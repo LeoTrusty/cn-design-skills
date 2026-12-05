@@ -1,5 +1,25 @@
 # cn-fe-data-fetching — provider: react
 
-React / Next mapping only. Do not change generic defaults from React fashion alone.
+## Mapping
 
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+| Pattern | React / ecosystem |
+|---------|-------------------|
+| On-demand + dedupe | `useQuery` / SWR hooks keyed by identity |
+| Dependent | `enabled: !!id` / nested keys |
+| Prefetch | `queryClient.prefetchQuery` on link hover / router intent |
+| Parallel | Multiple hooks / `useQueries` |
+| Suspense | `useSuspenseQuery` + `<Suspense>` boundaries |
+| Infinite | `useInfiniteQuery` + cursor pageParam |
+| Race | key changes auto-supersede; AbortSignal in `queryFn` |
+| Mutation | `useMutation` + `invalidateQueries` / `setQueryData` |
+
+## Anti-patterns
+
+- `useEffect` + `fetch` + `useState` for shared remote data (reinvents cache).
+- Putting every fetch in the root layout without boundaries (all-or-nothing spinner).
+- `await` in one effect for independent resources.
+
+## Next.js
+
+- Prefer server fetch for first paint; client Query for post-hydrate interaction.
+- Route `loading.tsx` / Suspense align with boundary strategy — don't double-spin.

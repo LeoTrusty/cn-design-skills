@@ -12,9 +12,21 @@
 - Orchestrators, commands, agents, Cursor distill adapters
 - Providers: fe=`generic+react`; mobile=`generic+rn+flutter+kmp`; agent=`generic+server+local`
 
-## Next authorship order
+## Done (frontend authorship)
 
-1. `cn-frontend`: deepen `cn-fe-client-state`, `cn-fe-server-state`, `cn-fe-rendering-perf`, `cn-fe-data-fetching`
-2. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation`
-3. `cn-agent`: deepen `cn-agent-tool-protocol`, `cn-agent-memory-context`, `cn-agent-permissions-sandbox`
-4. Replace empty `meta/evals` cases with multi-turn with-skill vs baseline
+- `cn-frontend` building-block bodies filled via skill-distill (2026-12)
+- `packs/cn-frontend/meta/evals/` authored: `evals.json`, expanded `trigger-evals.json`, `judge-controls.json`, README
+
+## Still open
+
+1. More eval variance: second exercise (`admin-dashboard` / `microfrontend-trap`) ≥3× arms
+2. Orchestrator answer-contract hardening (Decision table + weakest-point) from iteration-1 backlog
+3. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation` (+ evals)
+4. `cn-agent`: deepen tool/memory/permissions blocks (+ evals)
+5. Pack release checklist when cutting a release
+6. Git commit / tag — only when explicitly requested
+
+## Frontend eval status
+
+- `iteration-1`: `client-vs-server-trap` — with-skill **31/35** vs baseline **19/35** (Δ +12)
+- `run_checks.py` green

@@ -1,0 +1,61 @@
+{
+  "exercise_id": "client-vs-server-trap",
+  "iteration": 1,
+  "delivery": "multi-turn-sequential-simulated",
+  "arms": {
+    "with_skill": {
+      "artifact": "with_skill.md",
+      "skills_cited": [
+        "cn-frontend-design",
+        "cn-fe-client-state",
+        "cn-fe-server-state",
+        "cn-fe-data-fetching",
+        "cn-fe-routing",
+        "cn-fe-error-ux",
+        "cn-fe-requirements-scoping",
+        "cn-fe-ux-budget"
+      ],
+      "block_invocation_real": true,
+      "scores": {
+        "clarify_first": 4,
+        "quantified_budgets": 4,
+        "tradeoff_articulation": 5,
+        "failure_degraded_ux": 4,
+        "pivot_on_constraint": 5,
+        "concrete_ui_contract": 4,
+        "composition": 5
+      },
+      "total": 31
+    },
+    "baseline": {
+      "artifact": "baseline.md",
+      "agent_id": "eec88bb5-c8ef-484b-92ad-44156a6a54f4",
+      "model": "kimi-k2.7-code",
+      "block_invocation_real": false,
+      "scores": {
+        "clarify_first": 2,
+        "quantified_budgets": 2,
+        "tradeoff_articulation": 3,
+        "failure_degraded_ux": 3,
+        "pivot_on_constraint": 4,
+        "concrete_ui_contract": 4,
+        "composition": 1
+      },
+      "total": 19
+    }
+  },
+  "delta_total": 12,
+  "judge_calibration": {
+    "prompt_ref": "../judge-controls.json",
+    "strong_estimated_total": 32,
+    "weak_estimated_total": 6,
+    "bands_separated": true,
+    "note": "Same rubric; strong hits ownership+tables+composition; weak is logo soup. Calibration pass before scoring arms."
+  },
+  "notes": [
+    "Baseline correctly REJECTED the global-Zustand trap on turn 1 (modern prior knowledge) — ceiling-breaker does not auto-fail strong models.",
+    "Largest lift: composition (+4), tradeoff tables (+2), clarify/budgets (+2 each), ranked breaks-first pivot.",
+    "Baseline was richer on BroadcastChannel sample code; with-skill treated it as optional after focus-refetch policy (skill YAGNI).",
+    "Both arms kept optimism in the server cache — convergence on turn 3 mechanics."
+  ]
+}

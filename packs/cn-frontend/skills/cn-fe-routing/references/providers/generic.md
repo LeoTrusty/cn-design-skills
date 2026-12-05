@@ -1,5 +1,15 @@
 # cn-fe-routing — provider: generic
 
-Platform-neutral recipe notes. Prefer forces and budgets over library names.
+## URL partition
 
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+| Kind | Put in |
+|------|--------|
+| Which entity | Path param |
+| How it's viewed (tab/filter/page) | Query |
+| Ephemeral chrome | Memory |
+| Secrets | Never URL |
+
+## Nesting heuristic
+
+Share visual chrome or auth gate → nested layout. Otherwise keep flat.
+Avoid parent loaders that block unrelated child paints.

@@ -1,78 +1,140 @@
 ---
 name: cn-fe-server-state
 description: >
-  This skill should be used when the user asks about server state, remote cache, React Query, SWR, cache as source of truth. Model remote data as server state with freshness and ownership rules. Use it whenever this concern is active, even if they do not name `cn-fe-server-state`.
+  This skill should be used when the user asks about server state, remote cache,
+  React Query, SWR, cache as source of truth, stale-while-revalidate, or whether
+  API data belongs in Redux/Zustand. Model remote data as server state with
+  freshness and ownership rules. Use it whenever this concern is active, even if
+  they do not name `cn-fe-server-state`.
 ---
 
 # Server state
 
-Model remote data as server state with freshness and ownership rules.
+Model remote data as **borrowed snapshots**: the authority lives elsewhere
+(API, DB, another service, or any async source you do not own). The UI caches a
+copy that can go stale without the app being told.
+
+This skill decides **ownership, freshness, and cache shape**. How to fetch,
+dedupe, and invalidate in flight → `cn-fe-data-fetching`.
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- Separating remote entities from UI chrome / drafts (`cn-fe-client-state`).
+- Choosing cache-as-source-of-truth vs ad-hoc fetch-in-effects.
+- Setting staleness budgets, identity (query keys), and who may mutate the snapshot.
+- Cleaning a global store that holds GET payloads and loading flags.
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- Pure local UI (modals, drafts, sidebar) — `cn-fe-client-state`.
+- Only asking "how do I fire the request / retry / cancel" — `cn-fe-data-fetching`.
+- No remote data yet (YAGNI).
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **Who owns the truth?** Can it change while this tab is idle?
+- **Staleness budget** — seconds? minutes? must users see their own writes?
+- **Shared across screens?** Same entity shown in list + detail + badge?
+- **Mutation model** — optimistic? wait-for-server? who invalidates whom?
+- **Offline / multi-tab** — is a stale cache better than a spinner?
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
+| **Fetch-on-mount, discard** | One-shot screen; no reuse; simplest possible |
+| **Normalized server cache** (default for apps) | Same remote data reused; need freshness + dedupe |
+| **Document / page cache** | Page-shaped payloads; rare cross-screen reuse |
+| **Realtime subscription mirror** | Push is source of updates; cache is projection |
+| **SSR/RSC payload as initial cache** | First paint from server; client hydrates then owns freshness |
 
-_Replace scaffold rows during authorship._
+**Not an option:** treating remote lists as ordinary client-store fields without
+stale/invalidation semantics.
 
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
 |--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Fetch-on-mount | Zero cache complexity | Refetch storms; no cross-screen share; flicker | Second consumer appears or navigation revisits often |
+| Normalized cache | Dedupe, share, SWR UX, single identity | Key design + invalidation discipline | Team cannot agree on keys / entities explode into custom graphs |
+| Document cache | Matches API pages 1:1 | Duplicate entities across pages; hard partial updates | Same entity edited from multiple entry points |
+| Realtime mirror | Low perceived lag | Connection/backoff complexity; reconcile with REST | Push unavailable or mostly read-rarely data |
+| SSR initial | Fast first paint; SEO | Hydration mismatch risk; must define post-hydrate policy | App is authenticated SPA with no SSR need |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Silent staleness:** another writer changed the server; UI shows yesterday.
+  *Mitigate:* staleTime + refetch on focus/reconnect; invalidate on mutation;
+  optional polling for hot views.
+- **Cache as second database:** divergent shapes, manual merges, lost updates.
+  *Mitigate:* one cache library/policy; normalize by id; mutations return or
+  invalidate canonical queries.
+- **Thundering refetch:** many observers mount or window focuses → origin spike.
+  *Mitigate:* raise staleTime; coalesce; backoff; don't set refetchInterval globally.
+- **Optimistic lie:** UI commits, server rejects → user trusts wrong state.
+  *Mitigate:* rollback path; disable conflicting controls; surface error UX
+  (`cn-fe-error-ux`).
+- **Memory growth:** inactive queries never GC'd; huge lists kept forever.
+  *Mitigate:* gcTime; paginate/virtualize display (`cn-fe-rendering-perf`);
+  don't cache unbounded history.
+
+**Monitor:** cache hit vs network, invalidation fan-out, error/retry rate,
+payload size, inactive query count.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. Confirm remote ownership (Clarify). If UI-owned, stop → `cn-fe-client-state`.
+2. Pick cache style from the table (default: normalized server cache for multi-screen apps).
+3. Set **identity** (keys / entity ids), **staleTime**, **gcTime**, mutation→invalidate map.
+4. Define freshness per family (user profile ≠ live stock ticker).
+5. Stress silent staleness, refetch storms, optimistic failure.
+6. Platform named → `references/providers/<platform>.md`.
+7. Show `Decision | Solves | Worsens | Change it when…`.
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Treat the cache as a snapshot with an explicit freshness budget.
+- Key by resource identity + parameters that change the response.
+- Invalidate (or update) on successful mutation affecting that identity.
+- Prefer SWR UX: show cached data, refresh in background when stale.
+
+**Don't**
+- Don't duplicate server entities into Redux/Zustand "for global access".
+- Don't use one global staleTime for all families.
+- Don't invent loading/error flags in a client store that mirror the cache.
+- Don't claim strong consistency from a client cache alone.
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| Staleness budget (s) | Drives staleTime / polling / focus refetch |
+| Screens sharing one entity | ≥2 → shared cache; 1 → fetch-on-mount may suffice |
+| Mutation rate vs read rate | Write-heavy → tighter invalidation; careful optimism |
+| Payload size / list length | Large → pagination + partial keys; watch structural share cost |
+| Observer fan-out on one key | High → coalesce; avoid aggressive refetchInterval |
+| Inactive retention need | gcTime; drop unused detail caches |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default to the generic recipe above. If the user names a platform, read
+`references/providers/<platform>.md`. If no file exists, the generic recipe is
+the answer — do not invent APIs.
 
 ## Related building blocks
 
-- `cn-fe-data-fetching` — *pairs with*
-- `cn-fe-client-state` — *pairs with*
+- `cn-fe-client-state` — *pairs with* (ownership boundary)
+- `cn-fe-data-fetching` — *implements* fetch/invalidation/concurrency knobs
+- `cn-fe-error-ux` — *surfaces* empty/error/retry for cache misses & failures
+- `cn-fe-routing` — *supplies* params that belong in cache keys
+- `cn-fe-rendering-perf` — *escalates* when large cached lists hurt render
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/react.md` — react mapping
-
+- `references/providers/generic.md`
+- `references/providers/react.md`
+- `references/deep-dive.md`
+- [TanStack Query — Important Defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)
+- [What precisely is "server state"?](https://github.com/TanStack/query/discussions/10602)
+- [TkDodo — Practical React Query](https://tkdodo.eu/blog/practical-react-query)

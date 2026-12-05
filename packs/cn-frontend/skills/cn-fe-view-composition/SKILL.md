@@ -1,78 +1,119 @@
 ---
 name: cn-fe-view-composition
 description: >
-  This skill should be used when the user asks about view composition, layout vs feature components, design system boundaries. Compose screens from layouts/features without premature abstraction. Use it whenever this concern is active, even if they do not name `cn-fe-view-composition`.
+  This skill should be used when the user asks about view composition, layout vs
+  feature components, design system boundaries, container/presentational split,
+  slots, or premature abstraction in UI structure. Compose screens from
+  layouts/features without premature abstraction. Use it whenever this concern is
+  active, even if they do not name `cn-fe-view-composition`.
 ---
 
 # View composition
 
-Compose screens from layouts/features without premature abstraction.
+Compose screens from **layouts, features, and primitives** so structure matches
+change rates and ownership — without inventing a component taxonomy for its own
+sake.
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- Splitting page shells vs feature modules vs design-system primitives.
+- Deciding props/slots vs deep trees; avoiding premature shared components.
+- Aligning UI islands with route layouts and error boundaries.
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- Pure state placement — `cn-fe-client-state`.
+- Pure URL shell — `cn-fe-routing` (compose *with* it, don't replace it).
+- One-off leaf styling with no reuse pressure (YAGNI).
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **What changes together?** (layout chrome vs feature vs leaf visual)
+- **Reuse count** — 1 screen or N?
+- **Team ownership** — who ships this island?
+- **Data boundary** — where do fetches/errors stop?
+- **Design system** — primitive already exists?
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
-
-_Replace scaffold rows during authorship._
+| **Page-local composition** (default) | Single screen; extract later |
+| **Layout shell + outlet** | Shared chrome across routes |
+| **Feature module island** | Cohesive domain UI + data + errors |
+| **Slots / children API** | Parent owns structure; child owns bits |
+| **Design-system primitive** | Visual/interaction reused widely, no domain data |
+| **Headless behavior + skin** | Behavior reused; visuals vary |
 
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
 |--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Page-local | Fast delivery; no wrong abstraction | Duplication risk | 3rd copy appears with same behavior |
+| Layout shell | Consistent chrome | God-layout fetching | Shell starts owning feature data |
+| Feature island | Clear ownership; isolatable errors/split | Boundaries to negotiate | Island is one button — overkill |
+|Slots | Flexible layout without prop explosion | Indirection | Everything becomes slots → spaghetti |
+| DS primitive | Consistency + speed | Wrong domain leaks into DS | Needs product data/API — keep out |
+| Headless + skin | Reuse logic across brands | More files/API surface | Only one skin exists |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Premature design system:** abstract at copy #1 → awkward API forever.
+  *Mitigate:* rule of three; promote with pain evidence.
+- **God page:** one file owns fetch, layout, table, modals.
+  *Mitigate:* extract feature islands at data/error boundaries.
+- **Prop drilling theater:** 8 layers of pass-through.
+  *Mitigate:* slots, colocated state, or composition move — not random Context.
+- **Cross-feature imports:** circular modules; deploy coupling.
+  *Mitigate:* depend inward to primitives; share via explicit APIs.
+
+**Monitor (design proxies):** files touched per feature PR, import depth,
+duplicate UI count, boundary error containment.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. Sketch screen regions by change rate / ownership.
+2. Default page-local; introduce layout shell from routing.
+3. Draw feature islands at data + error boundaries.
+4. Promote to DS only with ≥3 real call sites and no domain fetch inside.
+5. Platform → provider.
+6. Decision table.
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Colocate feature UI with its data hooks and empty/error states.
+- Prefer duplication briefly over the wrong shared component.
+- Align islands with code-split and error-boundary cuts.
+
+**Don't**
+- Don't put API calls inside button primitives.
+- Don't build a "utils/components" junk drawer.
+- Don't force container/presentational dogma when hooks already colocated.
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| Duplicate call sites | Promote vs keep local |
+| Teams owning a region | Island boundaries |
+| Import depth / prop hops | Slots or state move |
+| JS weight of island | Split candidate (`cn-fe-rendering-perf`) |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default generic. Named platform → `references/providers/<platform>.md`.
 
 ## Related building blocks
 
-- `cn-fe-routing` — *pairs with*
-- `cn-fe-client-state` — *pairs with*
+- `cn-fe-routing` — *provides* layout outlets
+- `cn-fe-client-state` / `cn-fe-server-state` — *sit inside* islands
+- `cn-fe-error-ux` — *boundaries* per island
+- `cn-fe-rendering-perf` — *splits* heavy islands
+- `cn-fe-scaling-evolution` — *grows* module boundaries with teams
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/react.md` — react mapping
-
+- `references/providers/generic.md`
+- `references/providers/react.md`
+- `references/deep-dive.md`

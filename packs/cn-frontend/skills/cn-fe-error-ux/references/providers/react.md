@@ -1,5 +1,12 @@
 # cn-fe-error-ux — provider: react
 
-React / Next mapping only. Do not change generic defaults from React fashion alone.
+| Concern | Mapping |
+|---------|---------|
+| Render isolation | `ErrorBoundary` (class or library) around optional islands |
+| Route-level | Router `errorElement` / Next `error.tsx` |
+| Loading UI | `<Suspense fallback>` aligned with skeleton geometry |
+| Query errors | `isError` / `error` from Query/SWR → inline or section |
+| Toasts | Global provider for session/offline — not field validation |
 
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+Expected async failures are **not** boundary throws — handle as data states.
+Boundaries catch unexpected render/lifecycle throws.

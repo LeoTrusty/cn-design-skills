@@ -14,13 +14,22 @@ Load this skill fully, then drive the family reasoning loop in `../../../../meta
 
 ## Routing
 
-See the building-blocks table in this file's pack README / remaining sections below. When a concern becomes active, invoke the owning `cn-*` skill.
+When a concern becomes active, invoke the owning `cn-*` skill (table below). Typical early sequence:
+
+1. `cn-fe-requirements-scoping`
+2. `cn-fe-ux-budget`
+3. `cn-fe-routing` + `cn-fe-view-composition`
+4. `cn-fe-client-state` ↔ `cn-fe-server-state` + `cn-fe-data-fetching`
+5. `cn-fe-error-ux` / `cn-fe-rendering-perf` as budgets demand
+6. `cn-fe-scaling-evolution` when 10× is in scope
+7. `cn-fe-architecture-diagram` when the design settles
 
 ## Guardrails
 
 - Clarify before designing; quantify before choosing.
 - Every major choice: solves / worsens / when-to-change (`meta/TRADEOFF-FRAMEWORK.md`).
 - Prefer the cheapest design that meets constraints.
+- Keep remote authority out of client stores (ownership boundary).
 - Score weakest dimension before wrap-up; never claim perfection.
 
 ## Output

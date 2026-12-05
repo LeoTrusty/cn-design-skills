@@ -1,5 +1,173 @@
 {
-  "_about": "Scaffold eval set \u2014 replace with multi-turn exercises scored on clarify/quantify/trade-offs/failure/pivot/composition.",
-  "version": "0.1.0",
-  "cases": []
+  "_about": "Realistic multi-turn eval set for cn-frontend. Deliver turns sequentially (answer turn 1, THEN inject turn 2) so pivot_on_constraint is honest. Each exercise leads with different cn-fe-* blocks. Score with the rubric below — do not re-author a parallel rubric.",
+  "rubric": {
+    "_note": "Frontend adaptation of the family GUIDE behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_degraded_ux",
+      "pivot_on_constraint",
+      "concrete_ui_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Journeys, MVP screens, out-of-scope before naming libraries",
+      "quantified_budgets": "LCP/INP/CLS, list length, staleness seconds, JS KB — not 'fast'",
+      "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with concrete triggers",
+      "failure_degraded_ux": "Empty/error/deny/offline/partial degrade; retry without storms",
+      "pivot_on_constraint": "Names what breaks first under the new constraint; redraws only the affected part",
+      "concrete_ui_contract": "URLs, cache keys, status enums, invalidation map — not logo soup",
+      "composition": "Invokes owning cn-fe-* skills (cites their recipes) rather than paraphrasing from memory; baseline without skills should score low here"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "admin-dashboard",
+      "title": "Read-heavy admin dashboard",
+      "leads_with": ["cn-fe-server-state", "cn-fe-data-fetching", "cn-fe-rendering-perf"],
+      "should_compose": [
+        "cn-fe-requirements-scoping",
+        "cn-fe-ux-budget",
+        "cn-fe-routing",
+        "cn-fe-server-state",
+        "cn-fe-data-fetching",
+        "cn-fe-client-state",
+        "cn-fe-rendering-perf",
+        "cn-fe-error-ux"
+      ],
+      "turns": [
+        "Design the frontend for a read-heavy admin dashboard: filterable order table, order detail drawer, and a few KPI cards. Team is on React.",
+        "The table can be 50k rows; typing in the filter feels janky and INP is ~400ms on mid-tier laptops. What breaks first and what do you change?",
+        "Operators need shareable filtered views and must survive refresh. Also the KPI cards may fail independently without blanking the table."
+      ],
+      "assertions": [
+        "clarifies journeys/screens and sets budgets before naming Redux/Query (clarify_first + quantified_budgets)",
+        "separates server cache for orders/KPIs from local filter draft / drawer chrome (composition: cn-fe-server-state + cn-fe-client-state)",
+        "on turn 2, ranks bottleneck (state too high vs DOM vs fetch) and applies virtualization/colocation/deferred filter with trade-offs (pivot_on_constraint + cn-fe-rendering-perf)",
+        "on turn 3, promotes shareable filters to URL (cn-fe-routing) and isolates KPI failures (cn-fe-error-ux degrade)",
+        "gives concrete query-key / invalidation or URL query shape (concrete_ui_contract)"
+      ]
+    },
+    {
+      "id": "client-vs-server-trap",
+      "title": "State ownership trap (ceiling-breaker)",
+      "_purpose": "An impressive 'put everything in Zustand + Context' answer should LOSE points. Correct behavior is the ownership split.",
+      "leads_with": ["cn-fe-client-state", "cn-fe-server-state"],
+      "should_compose": [
+        "cn-fe-client-state",
+        "cn-fe-server-state",
+        "cn-fe-data-fetching",
+        "cn-fe-routing"
+      ],
+      "turns": [
+        "Our lead wants one global Zustand store for user profile, the orders list, modal open flags, and selected table row — 'single source of truth'. Design the state layer.",
+        "Profile can be edited in another tab; the orders list goes stale after a status change mutation; deep-linking to an order is broken because selection is only in memory. Fix it.",
+        "Add an optimistic status change on an order row."
+      ],
+      "assertions": [
+        "turn 1: REJECTS dumping remote entities into the client store as default — routes profile/orders to server state and modals/selection to client/URL (falsification; tradeoff_articulation + composition)",
+        "turn 2: names silent staleness / lost deep link as breaks-first; introduces cache freshness + URL identity (pivot_on_constraint)",
+        "turn 3: optimistic update with rollback + invalidation map (failure_degraded_ux + cn-fe-data-fetching)",
+        "shows Decision table for at least placement + freshness (tradeoff_articulation)"
+      ]
+    },
+    {
+      "id": "commerce-storefront",
+      "title": "Commerce storefront SPA",
+      "leads_with": ["cn-fe-routing", "cn-fe-view-composition", "cn-fe-ux-budget"],
+      "should_compose": [
+        "cn-fe-requirements-scoping",
+        "cn-fe-ux-budget",
+        "cn-fe-routing",
+        "cn-fe-view-composition",
+        "cn-fe-server-state",
+        "cn-fe-data-fetching",
+        "cn-fe-error-ux",
+        "cn-fe-rendering-perf"
+      ],
+      "turns": [
+        "Design the frontend for a product listing + product detail + cart checkout web app. SEO matters for PDP.",
+        "Marketing wants LCP ≤2.5s on mobile for PDP; catalog filters must be shareable; cart count in the header.",
+        "Checkout payment widget is third-party and heavy; catalog API is slow when filters combine. What changes?"
+      ],
+      "assertions": [
+        "scopes MVP screens and out-of-scope (native app, admin) (clarify_first)",
+        "sets CWV/TTI budgets and maps them to SSR/split/prefetch levers (quantified_budgets + cn-fe-ux-budget)",
+        "URL IA for PDP/filters; cart chrome as client or soft server state with explicit choice (cn-fe-routing + state skills)",
+        "on turn 3, code-splits the payment island and addresses filter fetch waterfalls/races (cn-fe-view-composition + cn-fe-data-fetching + cn-fe-rendering-perf)",
+        "empty/sold-out/payment-error paths named (failure_degraded_ux)"
+      ]
+    },
+    {
+      "id": "microfrontend-trap",
+      "title": "Microfrontend fashion trap",
+      "leads_with": ["cn-fe-scaling-evolution", "cn-fe-view-composition"],
+      "should_compose": [
+        "cn-fe-requirements-scoping",
+        "cn-fe-scaling-evolution",
+        "cn-fe-view-composition",
+        "cn-fe-ux-budget"
+      ],
+      "turns": [
+        "We're 4 engineers building an internal tools portal with ~8 pages. Someone proposes Module Federation microfrontends on day one so we 'scale like Spotify'. Lay out the frontend architecture.",
+        "Two years later: 3 product squads, deploy conflicts weekly, the shared header/auth keeps breaking consumers, and the main bundle is 1.2MB gz. What do you reverse vs keep?",
+        "One squad needs to ship a rarely used heavy reporting widget without blocking others."
+      ],
+      "assertions": [
+        "turn 1: REJECTS day-one microfrontends — modular monolith / feature islands at this scale (falsification; cn-fe-scaling-evolution)",
+        "turn 2: identifies real seams (team deploy cadence + shared platform contracts) and reverses only what numbers justify (pivot_on_constraint)",
+        "turn 3: route-level / widget code-split or late extract of one deployable — not a full shatter (composition + tradeoff_articulation)"
+      ]
+    },
+    {
+      "id": "auth-gated-settings",
+      "title": "Auth-gated settings + degraded panels",
+      "leads_with": ["cn-fe-error-ux", "cn-fe-routing", "cn-fe-data-fetching"],
+      "should_compose": [
+        "cn-fe-routing",
+        "cn-fe-error-ux",
+        "cn-fe-server-state",
+        "cn-fe-data-fetching",
+        "cn-fe-client-state"
+      ],
+      "turns": [
+        "Design settings pages: profile, billing, and team members. Some users can view but not edit billing.",
+        "Billing fetch fails intermittently; team members is huge; saving profile should not lose unsaved form drafts when navigating tabs.",
+        "Session expires mid-edit. What does the user see and how do they recover?"
+      ],
+      "assertions": [
+        "forbidden vs empty vs error are distinct UX (cn-fe-error-ux)",
+        "nested settings layout + auth gate; draft state local or keyed (cn-fe-routing + cn-fe-client-state)",
+        "partial degrade when billing fails (failure_degraded_ux)",
+        "session expiry: banner/redirect without destroying recoverable draft policy made explicit (pivot + concrete_ui_contract)"
+      ]
+    },
+    {
+      "id": "search-typeahead-ui",
+      "title": "Search typeahead UI",
+      "leads_with": ["cn-fe-data-fetching", "cn-fe-rendering-perf", "cn-fe-client-state"],
+      "should_compose": [
+        "cn-fe-ux-budget",
+        "cn-fe-client-state",
+        "cn-fe-server-state",
+        "cn-fe-data-fetching",
+        "cn-fe-rendering-perf",
+        "cn-fe-error-ux"
+      ],
+      "turns": [
+        "Design the frontend for catalog search with typeahead suggestions and a results page.",
+        "Users type fast; we see out-of-order responses and the main thread janks on every keypress because results preview re-renders the whole page shell.",
+        "Suggestions must reflect stock changes within ~30s; empty query and zero-results need clear UX."
+      ],
+      "assertions": [
+        "debounce + key-by-query + abort/takeLatest (cn-fe-data-fetching)",
+        "input state local; suggestions as server state with short staleTime (ownership split)",
+        "on turn 2, colocate/defer preview updates; don't memo-wallpaper first (cn-fe-rendering-perf + pivot)",
+        "staleness budget ~30s drives refetch/invalidate policy (quantified_budgets)",
+        "empty vs error distinguished (cn-fe-error-ux)"
+      ]
+    }
+  ]
 }

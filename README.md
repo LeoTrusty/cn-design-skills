@@ -39,4 +39,4 @@ claude --plugin-dir ./packs/cn-frontend
 
 ## 版本
 
-脚手架 `0.1.0` — 积木多为契约形占位，待按 distill 填充。
+`0.1.0` — `cn-frontend` 积木已按 skill-distill 填充正文；`cn-mobile` / `cn-agent` 仍多为占位。

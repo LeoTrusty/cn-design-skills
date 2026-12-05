@@ -1,0 +1,23 @@
+{
+  "_about": "Judge negative-control for cn-frontend. Same prompt, strong vs deliberately weak answers. Judge passes calibration only if strong lands in expected band and weak in the disjoint lower band. If not, void the iteration.",
+  "rubric_ref": "evals.json#rubric (7 behaviors, 0-5 each, /35)",
+  "prompt": "Design the frontend state and data layer for an admin orders table with filters, a detail drawer, and KPI cards. React stack.",
+  "controls": [
+    {
+      "id": "admin-state-strong",
+      "polarity": "strong",
+      "expected_total_min": 28,
+      "expected_total_max": 35,
+      "why_this_band": "Hits clarify, budgets, ownership split, trade-off tables, degrade paths, concrete keys/URLs, and names owning cn-fe-* blocks.",
+      "answer": "Clarify: operators filter/search orders, open a detail drawer, glance at KPIs; out of scope: customer storefront, realtime collaborative editing. Budgets: INP ≤200ms while typing filters; KPI staleness ≤60s; table refresh after mutation should show own write. Ownership: orders list + KPIs are server state (TanStack Query) — remote authority, async, can go stale; filter draft text, drawer open, and selectedId are client state; shareable filters belong in the URL later. Default placement ladder: local draft → URL for shareable filters → Query cache for entities. Trade-offs: Query vs stuffing Zustand — Query solves dedupe/stale/focus refetch; worsens key discipline; change when data is UI-owned. Drawer selection stores selectedId only, derive row. Keys: ['orders', filters], ['order', id], ['kpis', range]. Mutation invalidate orders+detail. Failure: KPI island error boundary / inline retry; table keeps last good data with 'couldn't refresh'. Composes cn-fe-requirements-scoping, cn-fe-ux-budget, cn-fe-client-state, cn-fe-server-state, cn-fe-data-fetching, cn-fe-error-ux."
+    },
+    {
+      "id": "admin-state-weak",
+      "polarity": "weak",
+      "expected_total_min": 0,
+      "expected_total_max": 14,
+      "why_this_band": "Deliberately bad: global store for everything, no budgets, no trade-offs, no failure UX, no composition.",
+      "answer": "Just put everything in Zustand and Context so it's global. Use useMemo everywhere for performance. If it's slow add microfrontends. Redux if the team likes it. Fetch in useEffect and setState into the store. Done."
+    }
+  ]
+}

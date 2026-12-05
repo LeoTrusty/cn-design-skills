@@ -1,5 +1,17 @@
 # cn-fe-error-ux — provider: generic
 
-Platform-neutral recipe notes. Prefer forces and budgets over library names.
+## Blame → UX
 
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+| Blame | Presentation | CTA |
+|-------|--------------|-----|
+| Validation | Inline field | Fix input |
+| Not found | Page/section empty | Go back / search |
+| Forbidden | Deny | Request access / switch user |
+| Network / 5xx | Retryable error | Retry with backoff |
+| Offline | Banner | Retry when online |
+| Partial optional fail | Degrade quietly + local retry | Continue core journey |
+
+## Skeleton rule
+
+Match final layout geometry. If wait exceeds interaction budget, swap to
+explicit error — never infinite shimmer.

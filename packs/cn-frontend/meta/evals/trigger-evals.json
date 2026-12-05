@@ -1,25 +1,125 @@
 {
-  "_about": "Trigger/routing scaffold. Oracle = OWNERSHIP.pack.md",
+  "_about": "Trigger/routing evals for cn-frontend. Descriptions are the primary router; oracle = meta/OWNERSHIP.pack.md. Focus on orchestrator vs single-block and sibling near-misses. should_trigger=false = out of pack scope or maintainer-only distill.",
   "cases": [
     {
       "query": "Design the frontend architecture for a read-heavy admin dashboard",
       "should_trigger": true,
-      "route_to": "cn-frontend-design"
+      "route_to": "cn-frontend-design",
+      "why": "Open-ended multi-block UI design → orchestrator"
+    },
+    {
+      "query": "help me design a React storefront with listing, PDP, and checkout",
+      "should_trigger": true,
+      "route_to": "cn-frontend-design",
+      "why": "Casual open-ended design → orchestrator"
     },
     {
       "query": "What client state belongs in React context vs URL?",
       "should_trigger": true,
-      "route_to": "cn-fe-client-state"
+      "route_to": "cn-fe-client-state",
+      "why": "Placement of UI-owned state; not server cache"
+    },
+    {
+      "query": "should modal open flags and the orders list both live in Zustand?",
+      "should_trigger": true,
+      "route_to": "cn-fe-client-state",
+      "why": "Ownership split starts at client-state; pairs with server-state"
+    },
+    {
+      "query": "Model remote orders as server state — staleTime vs gcTime and cache as source of truth",
+      "should_trigger": true,
+      "route_to": "cn-fe-server-state",
+      "why": "Freshness/ownership of remote snapshots"
+    },
+    {
+      "query": "How should we invalidate React Query after an order status mutation?",
+      "should_trigger": true,
+      "route_to": "cn-fe-data-fetching",
+      "why": "Invalidation/choreography — not mere ownership definition"
+    },
+    {
+      "query": "parallel vs waterfall fetches on the dashboard critical path, plus race on search input",
+      "should_trigger": true,
+      "route_to": "cn-fe-data-fetching",
+      "why": "Concurrency and race handling"
     },
     {
       "query": "TTI budget and list virtualization strategy",
       "should_trigger": true,
-      "route_to": "cn-fe-rendering-perf"
+      "route_to": "cn-fe-rendering-perf",
+      "why": "Runtime/render perf levers (near miss: ux-budget alone)"
+    },
+    {
+      "query": "set LCP INP CLS budgets that force architecture choices for our PDP",
+      "should_trigger": true,
+      "route_to": "cn-fe-ux-budget",
+      "why": "Budget-setting method before render tactics"
+    },
+    {
+      "query": "nested layout routes vs flat, and which filters belong in the query string",
+      "should_trigger": true,
+      "route_to": "cn-fe-routing",
+      "why": "IA / URL partition"
+    },
+    {
+      "query": "layout shell vs feature islands vs design-system primitives — where do fetches live?",
+      "should_trigger": true,
+      "route_to": "cn-fe-view-composition",
+      "why": "Composition boundaries"
+    },
+    {
+      "query": "error boundary vs inline error vs skeleton for a flaky KPI card",
+      "should_trigger": true,
+      "route_to": "cn-fe-error-ux",
+      "why": "Degraded/loading/error presentation"
+    },
+    {
+      "query": "when do we adopt microfrontends as the team grows 10x?",
+      "should_trigger": true,
+      "route_to": "cn-fe-scaling-evolution",
+      "why": "Client scaling ladder / module boundaries over time"
+    },
+    {
+      "query": "turn this vague 'build a settings app' into MVP screens and out-of-scope",
+      "should_trigger": true,
+      "route_to": "cn-fe-requirements-scoping",
+      "why": "Scoping method"
+    },
+    {
+      "query": "draw a diagram of our frontend layers: shell, islands, server cache, API",
+      "should_trigger": true,
+      "route_to": "cn-fe-architecture-diagram",
+      "why": "Diagram method"
     },
     {
       "query": "distill this blog into the catalog",
       "should_trigger": false,
-      "route_to": "cn-skill-distill"
+      "route_to": "cn-skill-distill",
+      "why": "Maintainer distill — not a product design session"
+    },
+    {
+      "query": "shard our 400GB Postgres users table across machines",
+      "should_trigger": false,
+      "route_to": null,
+      "why": "Backend system design — out of cn-frontend pack"
+    },
+    {
+      "query": "write a python function to reverse a linked list",
+      "should_trigger": false,
+      "route_to": null,
+      "why": "Algorithms, not frontend design"
+    },
+    {
+      "query": "React Native cold start and bridge performance for our app",
+      "should_trigger": false,
+      "route_to": "cn-mobile-runtime-perf",
+      "why": "Mobile pack concern; frontend may mirror-link but should not own"
+    },
+    {
+      "query": "design tool schemas and permission sandbox for an AI agent",
+      "should_trigger": false,
+      "route_to": "cn-agent-design",
+      "why": "Agent pack — out of frontend"
     }
   ]
 }

@@ -1,78 +1,152 @@
 ---
 name: cn-fe-client-state
 description: >
-  This skill should be used when the user asks about client state, local UI state, React state management, context vs store. Own ephemeral UI state and decide what must not live on the server cache. Use it whenever this concern is active, even if they do not name `cn-fe-client-state`.
+  This skill should be used when the user asks about client state, local UI state,
+  React state management, context vs store, lifting state, form draft state, or
+  "what belongs in Redux/Zustand vs component state". Own ephemeral UI state and
+  decide what must not live on the server cache. Use it whenever this concern is
+  active, even if they do not name `cn-fe-client-state`.
 ---
 
 # Client state
 
-Own ephemeral UI state and decide what must not live on the server cache.
+Own data the **UI controls**: visibility, selection, drafts, chrome, prefs.
+Decide what must *not* live here (remote authority → `cn-fe-server-state`).
+
+Client state is synchronous, session-owned, and never goes stale without the app
+knowing. If another user or a TTL can change the truth while you stare at a
+snapshot, that is **not** client state.
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- Choosing where a piece of UI data should live (component / parent / URL / store).
+- Debating Context vs global store, or "do we need Redux".
+- Form drafts, modals, sidebars, selected IDs, wizard steps, theme/locale prefs.
+- Cleaning a store that has become a dumping ground for API payloads.
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- The data's authoritative copy is remote and async — use `cn-fe-server-state`
+  (+ `cn-fe-data-fetching` for how to load it).
+- The only question is URL shape / deep links — use `cn-fe-routing`.
+- No shared or durable UI concern yet (YAGNI) — keep it local and move on.
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **Who owns the truth?** Only this session's UI, or a remote system?
+- **Who else cares?** One leaf, siblings, whole tree, or shareable across users/tabs?
+- **Survive what?** Remount? Refresh? Share link? Back button?
+- **Update rate?** Keystrokes / drag vs rare toggles (drives re-render cost).
+- **Cheapest home?** Closest owner that still keeps it consistent.
 
 ## The options
 
+Placement ladder — climb only when a lower rung fails:
+
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
+| **Local component state** | One subtree owns it; default for almost everything |
+| **Lifted parent state** | Siblings must stay in sync; still no global store |
+| **URL / route state** | Must be shareable, bookmarkable, or back-button correct |
+| **Broadcast channel** (Context-like) | Tree-wide, **rarely changing** (theme, locale, auth display) |
+| **Ephemeral client store** | Cross-tree chrome with frequent updates or selective subscribe |
+| **Persisted client prefs** | User-owned, survives reload (theme, density, sidebar width) |
 
-_Replace scaffold rows during authorship._
+**Not an option here:** stuffing remote lists/entities into a client store "so
+everyone can read them". That is a server-state cache with the wrong tool.
 
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
 |--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Local | Lowest coupling; easy reset with remount/`key` | Prop-drilling if many consumers appear | ≥2 distant consumers need the same live value |
+| Lifted parent | Sibling sync without libraries | Parent becomes a bottleneck; props noise | Parent is not a natural owner, or depth > ~3 hops of pure plumbing |
+| URL | Share/refresh/back for free; IA stays honest | Ugly or sensitive values in the address bar | Value is secret, huge, or high-frequency (typing) |
+| Broadcast channel | Avoids prop drilling for stable globals | Any change re-renders **all** subscribers | Value updates often, or subscribers need field-level selectivity |
+| Ephemeral store | Cross-tree + selective subscribe; testable | Indirection; risk of becoming a junk drawer | Need time-travel, hard middleware pipeline, or multi-team conventions → heavier store |
+| Persisted prefs | Survives reload without a backend | Quota, migration, privacy, hydration flicker | Pref must sync across devices → it became server state |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Render amplification:** a high-churn value in a broad channel forces large
+  subtrees to re-render. *Mitigate:* push churn down to local state; split
+  channels; selective subscribe; don't put keystrokes in a tree-wide store.
+- **Impossible states:** parallel booleans (`isOpen` + `isLoading` + `isError`)
+  drift. *Mitigate:* one status enum / discriminated union.
+- **Duplicated truth:** selected **object** copied beside a list → edits diverge.
+  *Mitigate:* store `selectedId`, derive the object (normalize).
+- **Store as second API cache:** stale UI after mutations, duplicate loading
+  flags. *Mitigate:* delete those fields; own them in `cn-fe-server-state`.
+- **Hydration / persist mismatch:** persisted prefs flash wrong theme on first
+  paint. *Mitigate:* default → read → apply; or block paint for critical prefs only.
+- **Lost draft / wrong recipient:** remount preserves when you needed reset (or
+  the reverse). *Mitigate:* explicit `key` boundaries; decide draft lifetime up front.
+
+**Monitor (design-time proxies):** subscriber count per value, update frequency,
+prop-drill hop count, store key count growth, % of store keys that are remote DTOs.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. **Classify ownership** — client vs server (see Clarify). If remote authority,
+   stop and hand off to `cn-fe-server-state`.
+2. **Pick the lowest rung** on the placement ladder that meets share/survive needs.
+3. **Shape the state** — related fields together; no redundant/derived copies;
+   IDs not object clones; status enums over boolean flags; prefer flat over deep nests.
+4. **Set lifetime** — remount reset? refresh? persist? URL? Write it down.
+5. **Stress** — walk render amplification, impossible states, duplication, and
+   "did we invent a bad server cache?".
+6. If a platform is named, read `references/providers/<platform>.md`.
+7. Answer with a `Decision | Solves | Worsens | Change it when…` table.
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Default to local state; lift before reaching for a global store.
+- Put shareable navigation UI in the URL (`cn-fe-routing`).
+- Derive during render; keep stored state minimal.
+- Keep form draft state local until abandon-recovery is a product requirement.
+- Split "rarely changing globals" from "high-churn chrome".
+
+**Don't**
+- Don't put API entities, pagination cursors, or mutation status in a client store
+  by default — that belongs to server-state tooling.
+- Don't use a broadcast channel as a general-purpose store for frequent updates.
+- Don't mirror props into state "just in case".
+- Don't name a library before the placement and shape decisions are clear.
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| Consumers of one value | 1 → local; siblings → lift; many distant → store/URL |
+| Updates / second | High → local or selective store; never broad channel |
+| Prop-drill hops of pure plumbing | Roughly >3 → channel or store |
+| Must survive refresh / share? | Yes → URL or persist; No → memory is fine |
+| Persist payload size | Keep prefs tiny; large drafts need quota + migration plan |
+| % store keys that are remote DTOs | Rising → mis-owned server state; evacuate |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default to the generic recipe above. If the user names a platform, read
+`references/providers/<platform>.md`. If no file exists, the generic recipe is
+the answer — do not invent APIs.
 
 ## Related building blocks
 
-- `cn-fe-server-state` — *pairs with*
-- `cn-fe-routing` — *pairs with*
+- `cn-fe-server-state` — *pairs with* (ownership boundary: remote vs UI-owned)
+- `cn-fe-data-fetching` — *feeds* server snapshots; not a place for modal flags
+- `cn-fe-routing` — *owns* URL-as-state mechanics once you chose the URL rung
+- `cn-fe-view-composition` — *constrains* where state naturally lives in the tree
+- `cn-fe-rendering-perf` — *escalates* when subscriber/render fan-out is the pain
+- `cn-fe-error-ux` — *consumes* local status enums for loading/empty/error UI
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/react.md` — react mapping
-
+- `references/providers/generic.md` — vendor-neutral placement notes
+- `references/providers/react.md` — React / Next mapping
+- `references/deep-dive.md` — structure principles & interview-shaped drills
+- React docs: [Managing State](https://react.dev/learn/managing-state),
+  [Choosing the State Structure](https://react.dev/learn/choosing-the-state-structure)
+- TanStack Query discussion: [What precisely is "server state"?](https://github.com/TanStack/query/discussions/10602)
+- TkDodo: [Practical React Query](https://tkdodo.eu/blog/practical-react-query) (client vs server paradigm)
+- Redux FAQ: [Organizing State](https://redux.js.org/faq/organizing-state)

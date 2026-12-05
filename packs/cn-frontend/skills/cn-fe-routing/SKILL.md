@@ -1,78 +1,120 @@
 ---
 name: cn-fe-routing
 description: >
-  This skill should be used when the user asks about routing, information architecture, deep links, React Router layout routes. Choose URL/route structure, deep links, and navigation boundaries. Use it whenever this concern is active, even if they do not name `cn-fe-routing`.
+  This skill should be used when the user asks about routing, information
+  architecture, deep links, React Router layout routes, Next.js App Router
+  segments, nested layouts, or URL as state. Choose URL/route structure, deep
+  links, and navigation boundaries. Use it whenever this concern is active, even
+  if they do not name `cn-fe-routing`.
 ---
 
 # Routing & information architecture
 
-Choose URL/route structure, deep links, and navigation boundaries.
+Make URLs the **addressable contract** of the UI: what screen, which entity, which
+shareable filters. Routing defines navigation boundaries, deep links, and which
+UI state belongs in the address bar vs memory (`cn-fe-client-state`).
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- Designing path/query IA; nested layouts; list→detail deep links.
+- Choosing what belongs in the URL (tabs, filters, wizard step).
+- Auth gates, route-level code split, loader boundaries.
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- Ephemeral chrome that must not be shared (modal open for one gesture) — client state.
+- Fetch policy details — `cn-fe-data-fetching` (routing only supplies keys/triggers).
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **Share / refresh / back** — must this UI revive from a URL?
+- **Entity identity** in path vs query?
+- **Layout ownership** — which chrome persists across child routes?
+- **Authz** — public, login, role-gated?
+- **Sensitive data** — never put secrets in the URL.
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
-
-_Replace scaffold rows during authorship._
+| **Flat routes** | Few screens; little shared chrome |
+| **Nested layout routes** (default for apps) | Shared shell; child outlets swap |
+| **Path params for identity** | Canonical entity pages (`/orders/:id`) |
+| **Query for shareable UI state** | Filters, sort, tab, pagination |
+| **Opaque client state** | Non-shareable ephemeral UI |
+| **Parallel / intercepted routes** | Soft overlays keeping background addressable |
 
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
 |--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Flat | Simple mental model | Duplicated shells; weak deep structure | Shared chrome appears → nest |
+| Nested layouts | Persistent shell; clear IA | Deep trees hard to reason; loading waterfalls | Over-nesting; flatten segments |
+| Path identity | Stable deep links; SEO/bookmark | Harder multi-entity selection | Selection is multi or ephemeral |
+| Query state | Share/back for filters | Ugly/long URLs; leaking prefs | High-churn typing or secrets |
+| Client-only | Clean URLs | Lost on refresh/share | Users need revive → promote to URL |
+| Intercepted overlay | Fast modal UX + linkable | Router complexity | Overlay isn't shareable → local modal |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Broken back button:** filters in memory only → user rage.
+  *Mitigate:* promote shareable state to query.
+- **Layout fetch waterfall:** parent waits then child waits.
+  *Mitigate:* parallel loaders; don't block shell on detail.
+- **Auth flicker / bounce loops:** gate races with session hydrate.
+  *Mitigate:* explicit auth boundary; stable redirect targets.
+- **Stale param races:** quick navigation shows wrong entity flash.
+  *Mitigate:* key UI by param; abort fetches (`cn-fe-data-fetching`).
+
+**Monitor:** 404 rate, auth redirect loops, back/forward correctness,
+avg query length, route-level LCP.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. List primary journeys → one URL each for the shareable steps.
+2. Draw layout tree (shell vs pages vs overlays).
+3. Partition state: path / query / client memory.
+4. Define auth gates and not-found behavior (`cn-fe-error-ux`).
+5. Align loaders/keys with server-state identity.
+6. Platform → provider.
+7. Decision table.
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Put entity ids in the path; filters in the query.
+- Keep layouts thin; don't fetch the world in the root.
+- Design back/refresh as features, not accidents.
+
+**Don't**
+- Don't hide canonical pages behind un-linkable modals by default.
+- Don't put tokens/PII in query strings.
+- Don't mirror the entire Redux store into the URL.
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| Screens sharing chrome | Nest vs flat |
+| Filters that must survive refresh | Query vs memory |
+| Max acceptable URL length | Cap query state |
+| Auth roles | Gate placement |
+| Route JS weight | Split boundaries |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default generic. Named platform → `references/providers/<platform>.md`.
 
 ## Related building blocks
 
-- `cn-fe-view-composition` — *pairs with*
-- `cn-fe-client-state` — *pairs with*
+- `cn-fe-client-state` — *receives* non-URL ephemeral state
+- `cn-fe-server-state` / `cn-fe-data-fetching` — *keys off* params
+- `cn-fe-view-composition` — *aligns* layouts with route shells
+- `cn-fe-error-ux` — *owns* not-found / deny route UI
+- `cn-mobile-navigation` — *mirrors* (stack/tab differences)
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/react.md` — react mapping
-
+- `references/providers/generic.md`
+- `references/providers/react.md`
+- `references/deep-dive.md`

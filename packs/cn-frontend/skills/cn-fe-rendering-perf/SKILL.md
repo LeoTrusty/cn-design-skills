@@ -1,78 +1,130 @@
 ---
 name: cn-fe-rendering-perf
 description: >
-  This skill should be used when the user asks about rendering performance, virtualization, memoization, re-renders, TTI, bundle split. Improve render/runtime performance from budgets — forces first, React APIs second. Use it whenever this concern is active, even if they do not name `cn-fe-rendering-perf`.
+  This skill should be used when the user asks about rendering performance,
+  virtualization, memoization, re-renders, TTI, INP, bundle split, React.memo,
+  or janky scrolling lists. Improve render/runtime performance from budgets —
+  forces first, React APIs second. Use it whenever this concern is active, even
+  if they do not name `cn-fe-rendering-perf`.
 ---
 
 # Rendering performance
 
-Improve render/runtime performance from budgets — forces first, React APIs second.
+Meet interaction and load budgets by reducing **work that users feel**: long
+tasks, oversized DOM, unnecessary subtree renders, and overweight JS.
+
+**Forces first, library APIs second.** Measure → find the bottleneck class →
+apply the cheapest fix. Memoization is not a personality.
+
+Budgets & CWV targets → `cn-fe-ux-budget`. State placement that causes render
+fan-out → often fix in `cn-fe-client-state` before memo.
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- Janky typing/scroll; high INP/TBT; large lists; heavy charts.
+- Debating `memo` / `useMemo` / virtualization / code-split.
+- Profiler shows wide commits or ranked expensive components.
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- No budget or measurement shows a problem (YAGNI) — don't wallpaper `useMemo`.
+- The pain is network freshness — `cn-fe-data-fetching` / `cn-fe-server-state`.
+- Only first-byte/TTFB — that is backend/CDN, not this block's center.
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **Which budget fails?** Load (LCP/bundle) vs interaction (INP) vs scroll FPS?
+- **Measured cause?** Commit time, layout/paint, JS parse, network?
+- **List length / row cost?** DOM nodes? per-row widgets?
+- **Update frequency?** Keystrokes at the top of the tree?
+- **Cheapest lever?** Move state down before memoizing the world.
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
-
-_Replace scaffold rows during authorship._
+| **Fix ownership / colocate state** (default first) | High tree re-renders from state living too high |
+| **Split work / defer non-urgent** | Typing must stay snappy; heavy filter can lag |
+| **Memoize expensive pure work/subtrees** | Profiler proves repeat cost with stable inputs |
+| **Virtualize / window lists** | Thousands of rows; DOM/layout is the bottleneck |
+| **Code-split routes & heavy widgets** | Bundle/parse blocks LCP/TTI; route-level islands |
+| **Simplify row/UI** | Rows too rich; virtualization alone not enough |
 
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
 |--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Colocate state | Removes whole classes of re-renders | More props plumbing sometimes | Still hot after move → memo/defer |
+| Defer non-urgent | Keeps input responsive (INP) | Stale intermediate UI | Work is actually urgent for correctness |
+| Memoize | Skips repeat expensive work | Compare cost; stale-deps bugs; noise | No measured win; props identity unstable |
+| Virtualize | Caps DOM size; scroll stays smooth | A11y/focus/find-in-page complexity | List is small (<~100 cheap rows) |
+| Code-split | Smaller initial JS | Extra round-trips; spinners | Chunk too small or critical for LCP |
+| Simplify row | Less work per frame | Less density/features | Product forbids simplification |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Memo theater:** wrap everything; props are new objects each time → no wins,
+  more overhead. *Mitigate:* fix identities or drop memo; profile before/after.
+- **Virtualization footguns:** lost focus, broken find-in-page, wrong keys.
+  *Mitigate:* stable ids; in-app search; manage focus; overscan modestly.
+- **Main-thread storm:** one interaction schedules huge sync render + layout.
+  *Mitigate:* defer; chunk; virtualize; reduce CSS thrash.
+- **Hydration / bundle cliff:** huge JS before interactive.
+  *Mitigate:* route split; defer below-fold; audit deps.
+
+**Monitor:** Profiler commit times, INP/TBT, FPS while scrolling, DOM node count,
+JS bundle bytes on critical route, CLS if placeholders wrong.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. Read budgets from `cn-fe-ux-budget` (or set them).
+2. Measure (Profiler / Performance / field CWV) — name the bottleneck class.
+3. Try colocation / fewer subscribers before memo.
+4. Apply one option from the table; re-measure.
+5. Only then virtualize or micro-memoize hot leaves.
+6. Platform → `references/providers/<platform>.md`.
+7. Decision table with **measured** triggers in "Change it when".
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Measure first; optimize the ranked offender.
+- Prefer architectural fixes (state down, split lists, smaller rows).
+- Virtualize when DOM/layout cost dominates, not "because 50 items".
+- Keep list keys stable and unique.
+
+**Don't**
+- Don't default to `useMemo`/`useCallback` on every function.
+- Don't virtualize tiny lists.
+- Don't chase render count to zero — chase user-facing latency.
+- Don't confuse network slowness with render slowness.
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| INP / TBT / interaction p75 | Interaction path urgency |
+| LCP / JS KB on route | Code-split pressure |
+| Visible rows × row complexity | Virtualize threshold |
+| Commit ms of top component | Memo/split candidate |
+| State update fan-out (components) | Colocation pressure |
+| Scroll FPS | DOM/layout vs JS |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default generic. Named platform → `references/providers/<platform>.md`.
 
 ## Related building blocks
 
-- `cn-fe-ux-budget` — *pairs with*
-- `cn-fe-view-composition` — *pairs with*
+- `cn-fe-ux-budget` — *sets* the numbers this skill must meet
+- `cn-fe-client-state` — *often fixes* fan-out without memo
+- `cn-fe-view-composition` — *shapes* islands that can code-split
+- `cn-fe-data-fetching` — *reduces* work by fetching less
+- `cn-mobile-runtime-perf` — *mirrors* (mobile cold start / bridge extras)
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/react.md` — react mapping
-
+- `references/providers/generic.md`
+- `references/providers/react.md`
+- `references/deep-dive.md`
+- [web.dev — Web Vitals](https://web.dev/articles/vitals) (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at p75)
