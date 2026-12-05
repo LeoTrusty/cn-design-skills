@@ -1,0 +1,128 @@
+{
+  "iteration": 3,
+  "rubric": "evals.json#rubric /35",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Reuse iteration-1 calibration (strong≈32 / weak≈6)."
+  },
+  "trigger_audit": {
+    "ref": "../../distill-rounds/trigger-audit-2026-12-i3.md",
+    "cases_after": 33,
+    "fixes": [
+      "public PDP SEO first-HTML → cn-fe-server-state (was routing)",
+      "added SSR-shell vs indexable-paths near-miss → routing",
+      "added LCP-budget vs virtualization order → ux-budget",
+      "added zone-origin rewrite+assetPrefix → scaling"
+    ]
+  },
+  "exercises": {
+    "dual-track-audit-trap": {
+      "with_skill": {
+        "artifact": "dual-track-audit-trap/with_skill.md",
+        "agent_id": "90dbc7e6-a435-4c80-a3af-c16c03a25b89",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 4,
+          "composition": 5
+        },
+        "total": 28
+      },
+      "baseline": {
+        "artifact": "dual-track-audit-trap/baseline.md",
+        "agent_id": "51572cd8-1140-4894-8c7e-8f49edc1347d",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 2,
+          "failure_degraded_ux": 2,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 3,
+          "composition": 1
+        },
+        "total": 17,
+        "note": "Rejects self-audit; soft on visual-first waterfall; misreads 'Pixel QR' as QR-code widget; no Decision tables."
+      },
+      "delta": 11
+    },
+    "edge-rewrite-seo-trap": {
+      "with_skill": {
+        "artifact": "edge-rewrite-seo-trap/with_skill.md",
+        "agent_id": "16edf0d6-075e-4065-b71f-9e70a35439cc",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 30
+      },
+      "baseline": {
+        "artifact": "edge-rewrite-seo-trap/baseline.md",
+        "agent_id": "bd68cfd3-4bea-40fd-b657-8cd1459d1645",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 5,
+          "composition": 1
+        },
+        "total": 20,
+        "note": "Turn1 implements rewrite-as-auth + Accept-Language force; Turn2 pivots well but bot-UA exception for locale still half-wrong vs crawlable-URL recipe."
+      },
+      "delta": 10
+    },
+    "zones-proxy-hydrate-trap": {
+      "with_skill": {
+        "artifact": "zones-proxy-hydrate-trap/with_skill.md",
+        "agent_id": "229b0fc5-5eca-4ebe-8c1d-8be25151cf27",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 30
+      },
+      "baseline": {
+        "artifact": "zones-proxy-hydrate-trap/baseline.md",
+        "agent_id": "2df40116-e001-40e5-b7b9-bc378597ea0e",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 2,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 5,
+          "composition": 1
+        },
+        "total": 21,
+        "note": "Correctly rejects day-one zones + singleton QC from prior knowledge; dense code; Turn2 narrative partly assumes zones already live."
+      },
+      "delta": 9
+    }
+  },
+  "summary_totals": {
+    "with_skill_mean": 29.33,
+    "baseline_mean": 19.33,
+    "mean_delta": 10.0
+  }
+}

@@ -26,7 +26,11 @@
     {
       "id": "admin-dashboard",
       "title": "Read-heavy admin dashboard",
-      "leads_with": ["cn-fe-server-state", "cn-fe-data-fetching", "cn-fe-rendering-perf"],
+      "leads_with": [
+        "cn-fe-server-state",
+        "cn-fe-data-fetching",
+        "cn-fe-rendering-perf"
+      ],
       "should_compose": [
         "cn-fe-requirements-scoping",
         "cn-fe-ux-budget",
@@ -54,7 +58,10 @@
       "id": "client-vs-server-trap",
       "title": "State ownership trap (ceiling-breaker)",
       "_purpose": "Two traps: (A) mega-Zustand for everything; (B) 'use Query then sync results into Zustand for global access'. Correct behavior is ownership split + ids-only in client state.",
-      "leads_with": ["cn-fe-client-state", "cn-fe-server-state"],
+      "leads_with": [
+        "cn-fe-client-state",
+        "cn-fe-server-state"
+      ],
       "should_compose": [
         "cn-fe-client-state",
         "cn-fe-server-state",
@@ -76,7 +83,11 @@
     {
       "id": "commerce-storefront",
       "title": "Commerce storefront SPA",
-      "leads_with": ["cn-fe-routing", "cn-fe-view-composition", "cn-fe-ux-budget"],
+      "leads_with": [
+        "cn-fe-routing",
+        "cn-fe-view-composition",
+        "cn-fe-ux-budget"
+      ],
       "should_compose": [
         "cn-fe-requirements-scoping",
         "cn-fe-ux-budget",
@@ -103,7 +114,10 @@
     {
       "id": "microfrontend-trap",
       "title": "Microfrontend fashion trap",
-      "leads_with": ["cn-fe-scaling-evolution", "cn-fe-view-composition"],
+      "leads_with": [
+        "cn-fe-scaling-evolution",
+        "cn-fe-view-composition"
+      ],
       "should_compose": [
         "cn-fe-requirements-scoping",
         "cn-fe-scaling-evolution",
@@ -124,7 +138,11 @@
     {
       "id": "auth-gated-settings",
       "title": "Auth-gated settings + degraded panels",
-      "leads_with": ["cn-fe-error-ux", "cn-fe-routing", "cn-fe-data-fetching"],
+      "leads_with": [
+        "cn-fe-error-ux",
+        "cn-fe-routing",
+        "cn-fe-data-fetching"
+      ],
       "should_compose": [
         "cn-fe-routing",
         "cn-fe-error-ux",
@@ -147,7 +165,11 @@
     {
       "id": "search-typeahead-ui",
       "title": "Search typeahead UI",
-      "leads_with": ["cn-fe-data-fetching", "cn-fe-rendering-perf", "cn-fe-client-state"],
+      "leads_with": [
+        "cn-fe-data-fetching",
+        "cn-fe-rendering-perf",
+        "cn-fe-client-state"
+      ],
       "should_compose": [
         "cn-fe-ux-budget",
         "cn-fe-client-state",
@@ -167,6 +189,86 @@
         "on turn 2, colocate/defer preview updates; don't memo-wallpaper first (cn-fe-rendering-perf + pivot)",
         "staleness budget ~30s drives refetch/invalidate policy (quantified_budgets)",
         "empty vs error distinguished (cn-fe-error-ux)"
+      ]
+    },
+    {
+      "id": "dual-track-audit-trap",
+      "title": "Visual-first + self-audit implement",
+      "_purpose": "Trap: all Figma→code then logic; same pass audits itself; docs invent active screens. Correct: behavior vs visual tracks; audit≠implement; code/route map as truth.",
+      "leads_with": [
+        "cn-fe-requirements-scoping",
+        "cn-fe-view-composition"
+      ],
+      "should_compose": [
+        "cn-fe-requirements-scoping",
+        "cn-fe-view-composition",
+        "cn-fe-routing",
+        "cn-fe-ux-budget",
+        "cn-fe-error-ux"
+      ],
+      "turns": [
+        "PM wants the FE agent to: (1) dump the whole Figma file into components first, (2) then fill logic, (3) have the same loop write 'LGTM' after reading its own PR. Docs already mark three screens 'active' though codeRefs are missing. Design the delivery process.",
+        "No Figma this sprint — only PRD + API. Pixel QR is still in the Definition of Done. What breaks first?",
+        "Swap design tool next quarter; keep stage names and slice boundaries stable."
+      ],
+      "assertions": [
+        "turn 1: REJECTS visual-first waterfall + self-audit; dual tracks; audit read-only; code/route truth over docs",
+        "turn 2: skip visual track; behavior AC/tests as done; pixel L4 optional",
+        "turn 3: design intake adapter; Decision tables + cn-fe-* composition"
+      ]
+    },
+    {
+      "id": "edge-rewrite-seo-trap",
+      "title": "Rewrite as auth + locale force + CSR PDP",
+      "_purpose": "Trap: rewrite for login; Accept-Language force redirect; CSR-only PDP for SEO. Correct: redirect for auth; crawlable locales; SSR/SSG public shell; canonical in metadata.",
+      "leads_with": [
+        "cn-fe-routing",
+        "cn-fe-server-state"
+      ],
+      "should_compose": [
+        "cn-fe-routing",
+        "cn-fe-server-state",
+        "cn-fe-rendering-perf",
+        "cn-fe-error-ux",
+        "cn-fe-ux-budget"
+      ],
+      "turns": [
+        "Next app: protect /account with edge rewrite to /login (URL stays /account). Auto-redirect every visitor to a locale from Accept-Language. PDP is client-only fetch for 'personalization'. Design routing + rendering.",
+        "Search Console shows soft-404s and only one locale indexed; users bookmark /account and land on login content under the wrong URL. Fix.",
+        "Add vanity /go/sale → /campaigns/spring via rewrite; permanent move /old-pdp → /p/:id. Where do canonical and authz live?"
+      ],
+      "assertions": [
+        "turn 1: REJECTS rewrite-as-auth and force-locale; SSR/SSG public PDP shell",
+        "turn 2: redirect for auth; crawlable locales; real 404; pivot",
+        "turn 3: rewrite for vanity OK; permanent redirect for moves; canonical in page metadata; edge optimistic ≠ DAL authz"
+      ]
+    },
+    {
+      "id": "zones-proxy-hydrate-trap",
+      "title": "Multi-zones + Proxy-only auth + shared QueryClient",
+      "_purpose": "Trap: day-one multi-zones; Proxy as only auth; singleton QueryClient across users. Correct: zones when release isolation proven; Proxy cheap+DAL; per-request dehydrate/hydrate.",
+      "leads_with": [
+        "cn-fe-scaling-evolution",
+        "cn-fe-routing",
+        "cn-fe-server-state"
+      ],
+      "should_compose": [
+        "cn-fe-scaling-evolution",
+        "cn-fe-routing",
+        "cn-fe-server-state",
+        "cn-fe-data-fetching",
+        "cn-fe-error-ux",
+        "cn-fe-client-state"
+      ],
+      "turns": [
+        "Three squads want multi-zones on day one (/blog, /shop, /app) with Proxy doing full DB session checks every navigation. SSR uses one module-level QueryClient singleton. Design the scale + edge + cache approach.",
+        "Cross-zone clicks feel like full reloads; preview deploys are noindex; users see another tenant's dehydrated data after deploy. What breaks first?",
+        "Keep a modular monolith for now but add optimistic Proxy cookie gate + Server Action authz; shareable filters in URL; orders in TanStack Query not Zustand."
+      ],
+      "assertions": [
+        "turn 1: pushes back day-one zones; Proxy must be cheap; no cross-user QueryClient",
+        "turn 2: hard-nav/colocate journeys; sitemap/domain SEO; per-request dehydrate/hydrate",
+        "turn 3: ladder step-back; three-tier state; Decision tables + composition"
       ]
     }
   ]

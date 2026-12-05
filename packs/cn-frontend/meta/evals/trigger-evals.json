@@ -148,8 +148,8 @@
     {
       "query": "public PDP SEO — crawlers must see title and body in first HTML",
       "should_trigger": true,
-      "route_to": "cn-fe-routing",
-      "why": "Indexable public shell / IA (near miss: server-state cache alone)"
+      "route_to": "cn-fe-server-state",
+      "why": "Indexable HTML / SSR payload ownership (near miss: routing public-shell IA)"
     },
     {
       "query": "do not force locale via Accept-Language redirect — keep each locale URL crawlable",
@@ -161,7 +161,7 @@
       "query": "Next.js proxy.ts matcher auth cookie check must not replace Server Action authz",
       "should_trigger": true,
       "route_to": "cn-fe-routing",
-      "why": "Optimistic edge gate vs data auth (provider-shaped; ownership still routing)"
+      "why": "Optimistic edge gate owned with routing/URL bounce; DAL authz still required (near miss: scaling Proxy infra)"
     },
     {
       "query": "multi-zones assetPrefix and hard navigation between /blog and /dashboard",
@@ -180,6 +180,24 @@
       "should_trigger": true,
       "route_to": "cn-fe-client-state",
       "why": "Client placement ladder vs server cache (near miss: server-state)"
+    },
+    {
+      "query": "SSR public shell vs which path segments are indexable — who owns what?",
+      "should_trigger": true,
+      "route_to": "cn-fe-routing",
+      "why": "URL/IA indexability contract (near miss: server-state SSR mechanics)"
+    },
+    {
+      "query": "should LCP budget or virtualization come first for a janky filterable table?",
+      "should_trigger": true,
+      "route_to": "cn-fe-ux-budget",
+      "why": "Budgets before tactics (near miss: rendering-perf virtualization)"
+    },
+    {
+      "query": "path rewrite to another Next zone origin with assetPrefix",
+      "should_trigger": true,
+      "route_to": "cn-fe-scaling-evolution",
+      "why": "Multi-zone composition (near miss: routing rewrite vanity alone)"
     }
   ]
 }

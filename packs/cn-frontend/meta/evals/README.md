@@ -36,3 +36,4 @@ recorded with-skill > baseline.
 |-----------|----------|------------|----------|---|
 | 1 | `client-vs-server-trap` | 31/35 | 19/35 | +12 |
 | 2 | trap hardened / admin / mfe (mean) | 30.7 | 19.7 | +11 |
+- `iteration-3/` — variance: `dual-track-audit-trap` / `edge-rewrite-seo-trap` / `zones-proxy-hydrate-trap`
