@@ -120,6 +120,66 @@
       "should_trigger": false,
       "route_to": "cn-agent-design",
       "why": "Agent pack — out of frontend"
+    },
+    {
+      "query": "behavior acceptance vs visual design intake — two tracks in one feature slice",
+      "should_trigger": true,
+      "route_to": "cn-fe-requirements-scoping",
+      "why": "Delivery tracks / truth sources (near miss: view-composition islands)"
+    },
+    {
+      "query": "design-file audit must be read-only separate from implement pass",
+      "should_trigger": true,
+      "route_to": "cn-fe-requirements-scoping",
+      "why": "Audit≠implement scoping (near miss: view-composition)"
+    },
+    {
+      "query": "swap Figma for another design intake without renaming the delivery stages",
+      "should_trigger": true,
+      "route_to": "cn-fe-view-composition",
+      "why": "Design intake adapter (near miss: requirements only)"
+    },
+    {
+      "query": "rewrite vs redirect for login gate and vanity paths at the edge",
+      "should_trigger": true,
+      "route_to": "cn-fe-routing",
+      "why": "Edge URL semantics (near miss: scaling zones)"
+    },
+    {
+      "query": "public PDP SEO — crawlers must see title and body in first HTML",
+      "should_trigger": true,
+      "route_to": "cn-fe-routing",
+      "why": "Indexable public shell / IA (near miss: server-state cache alone)"
+    },
+    {
+      "query": "do not force locale via Accept-Language redirect — keep each locale URL crawlable",
+      "should_trigger": true,
+      "route_to": "cn-fe-routing",
+      "why": "SEO locale trap (near miss: client-state locale prefs)"
+    },
+    {
+      "query": "Next.js proxy.ts matcher auth cookie check must not replace Server Action authz",
+      "should_trigger": true,
+      "route_to": "cn-fe-routing",
+      "why": "Optimistic edge gate vs data auth (provider-shaped; ownership still routing)"
+    },
+    {
+      "query": "multi-zones assetPrefix and hard navigation between /blog and /dashboard",
+      "should_trigger": true,
+      "route_to": "cn-fe-scaling-evolution",
+      "why": "Routing zones composition (near miss: routing IA alone)"
+    },
+    {
+      "query": "dehydrate QueryClient on server then HydrationBoundary — avoid singleton across users",
+      "should_trigger": true,
+      "route_to": "cn-fe-server-state",
+      "why": "SSR initial cache ownership (near miss: data-fetching races)"
+    },
+    {
+      "query": "URL filters + Zustand chrome + TanStack Query orders — three tiers not one store",
+      "should_trigger": true,
+      "route_to": "cn-fe-client-state",
+      "why": "Client placement ladder vs server cache (near miss: server-state)"
     }
   ]
 }

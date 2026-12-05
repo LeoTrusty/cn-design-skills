@@ -47,6 +47,7 @@ dedupe, and invalidate in flight → `cn-fe-data-fetching`.
 | **Document / page cache** | Page-shaped payloads; rare cross-screen reuse |
 | **Realtime subscription mirror** | Push is source of updates; cache is projection |
 | **SSR/RSC payload as initial cache** | First paint from server; client hydrates then owns freshness |
+| **Indexable HTML payload** | Public SEO routes need title/body in first response |
 
 **Not an option:** treating remote lists as ordinary client-store fields without
 stale/invalidation semantics.
@@ -77,6 +78,10 @@ stale/invalidation semantics.
 - **Memory growth:** inactive queries never GC'd; huge lists kept forever.
   *Mitigate:* gcTime; paginate/virtualize display (`cn-fe-rendering-perf`);
   don't cache unbounded history.
+- **Prefetch without dehydrate:** SSR HTML and client cache diverge → refetch or
+  mismatch. *Mitigate:* dehydrate → hydrate boundary; per-request QueryClient.
+- **Personalized HTML indexed:** unique URLs per user dilute SEO.
+  *Mitigate:* public shell SSR; personal bits client/noindex.
 
 **Monitor:** cache hit vs network, invalidation fan-out, error/retry rate,
 payload size, inactive query count.

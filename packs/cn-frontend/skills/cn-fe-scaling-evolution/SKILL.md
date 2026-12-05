@@ -57,7 +57,7 @@ Climb only as far as the constraint requires (org solution ≠ user-perf solutio
 | Locus | Techniques | Use when | Cost |
 |-------|------------|----------|------|
 | **Build-time** | monorepo packages | Types + one optimized bundle > independent deploy | Coupled release |
-| **Routing zones** | path proxy / multi-zones | Team owns a whole app behind a path; no shared runtime | Hard nav; duplicated shell |
+| **Routing zones** | path proxy / multi-zones | Team owns a whole app behind a path; no shared runtime | Hard nav across zones; duplicated shell; SEO/sitemap/canonical coherence |
 | **Server/edge compose** | SSI/ESI / fragment HTML | SEO + first paint; fragment-level assemble | Infra; hydrate interactivity |
 | **Runtime client** | Module Federation, import maps, web components, iframes | True independent deploy + in-page composition / stack freedom | Runtime tax, dep governance, remote failure UX |
 
@@ -83,6 +83,10 @@ inventory) over horizontal layers (buttons, forms).
 - **Ignoring UX continuity** — each team a different spinner language.
 - **Skipping step 2** — federation without module discipline = distributed mess.
 - **Remote without fallback** — treat remote load failure as a first-class degrade path (`cn-fe-error-ux`).
+- **Zone SEO traps** — preview/noindex hosts, conflicting canonicals, split sitemaps.
+  *Mitigate:* production custom domain; coherent sitemap index; one trailing-slash/404 owner.
+- **Cross-zone hard nav tax** — journeys that hop zones every click feel slow.
+  *Mitigate:* colocate co-browsed paths in one zone before adding remotes.
 
 ## Dos and don'ts
 

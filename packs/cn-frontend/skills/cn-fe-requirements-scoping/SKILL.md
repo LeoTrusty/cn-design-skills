@@ -43,8 +43,14 @@ If unanswered, **write assumptions aloud** and proceed.
 3. **Rank & cut** — 2–4 MVP capabilities; defer the rest explicitly.
 4. **Screen map** — MVP screens + key empty/error/deny paths.
 5. **Non-functionals** — budgets, devices, offline?, i18n, a11y bar; numbers over adjectives.
-6. **Out-of-scope list** — named exclusions (admin, native app, realtime… ).
-7. **Confirm the three lists** — contract for the rest of the loop.
+6. **Delivery tracks** — behavior/contract (AC, API, tests) vs visual (design intake,
+   align). No design? Skip visual track; keep TDD on behavior. Do not serialize
+   "all UI then all logic" across remote handoffs inside one slice.
+7. **Truth sources** — PRD = behavior; design file = pixels/layout; **code (+ route
+   map) = whether a screen is active**. Docs index with `codeRefs`, never invent
+   "active" without code.
+8. **Out-of-scope list** — named exclusions (admin, native app, realtime… ).
+9. **Confirm the three lists** — contract for the rest of the loop.
 
 Hand budgets to `cn-fe-ux-budget`; then compose building blocks.
 
@@ -55,6 +61,10 @@ Hand budgets to `cn-fe-ux-budget`; then compose building blocks.
 - **Screen sprawl** — twenty screens for an MVP.
 - **Silent auth/empty paths** — happy path only designs fail review.
 - **Stack religion** — picking Next/Redux before journeys exist.
+- **Audit mixed into implement** — design-quality review must be read-only;
+  implementing agents/skills are a separate pass with evidence gates.
+- **Design-tool lock-in** — treat Figma/other as a **swappable intake adapter**;
+  stage names stay Design Intake / Visual Spec, not vendor nouns.
 
 ## Dos and don'ts
 

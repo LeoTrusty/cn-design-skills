@@ -79,6 +79,8 @@ fan-out → often fix in `cn-fe-client-state` before memo.
   forced sync layout; shrink DOM.
 - **Hydration / bundle cliff:** huge JS before interactive.
   *Mitigate:* route split; defer below-fold; audit deps.
+- **CSR-only public PDP:** crawlers see empty shell; LCP waits on JS.
+  *Mitigate:* SSR/SSG for indexable routes (`cn-fe-server-state` + routing).
 
 **Monitor:** Profiler commit times, INP/TBT, FPS while scrolling, DOM node count,
 JS bundle bytes on critical route, CLS if placeholders wrong.

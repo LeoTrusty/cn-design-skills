@@ -46,6 +46,8 @@ sake.
 | **Slots / children API** | Parent owns structure; child owns bits |
 | **Design-system primitive** | Visual/interaction reused widely, no domain data |
 | **Headless behavior + skin** | Behavior reused; visuals vary |
+| **Design intake adapter** | Visual Spec from an external design tool; swap tool without new flow |
+| **Slice = shippable vertical** | 2–5 screens with UI+logic tasks; independently acceptable |
 
 ## Trade-offs
 
@@ -68,6 +70,10 @@ sake.
   *Mitigate:* slots, colocated state, or composition move — not random Context.
 - **Cross-feature imports:** circular modules; deploy coupling.
   *Mitigate:* depend inward to primitives; share via explicit APIs.
+- **Pixel gate as only done:** visual-diff green while AC/API fail.
+  *Mitigate:* behavior evidence first; pixel/L4 optional (`cn-fe-ux-budget`).
+- **God design→code dump:** one pass maps entire file to components.
+  *Mitigate:* intake → tech align (find references) → slice → implement.
 
 **Monitor (design proxies):** files touched per feature PR, import depth,
 duplicate UI count, boundary error containment.

@@ -61,6 +61,10 @@ Store **`selectedId` / entity ids** in client state; read the entity from the
 server cache. Copying Query results into Zustand forces you to reinvent
 invalidation, dedupe, and staleness.
 
+**Three-tier reminder:** URL (shareable UI) → client store (ephemeral chrome) →
+server cache (API truth). Ownership test: after refresh offline, who still holds
+the truth?
+
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
