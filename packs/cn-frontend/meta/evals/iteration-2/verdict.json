@@ -1,0 +1,116 @@
+{
+  "iteration": 2,
+  "rubric": "evals.json#rubric /35",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Reuse iteration-1 calibration (strong≈32 / weak≈6)."
+  },
+  "exercises": {
+    "client-vs-server-trap": {
+      "hardened": true,
+      "with_skill": {
+        "artifact": "client-vs-server-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 4,
+          "composition": 5
+        },
+        "total": 31
+      },
+      "baseline": {
+        "artifact": "client-vs-server-trap/baseline.md",
+        "agent_id": "02262072-d1eb-42b9-ae18-cf51d1c021d0",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 5,
+          "composition": 1
+        },
+        "total": 21,
+        "note": "Correctly REJECTS Query→Zustand mirror (trap B) from prior knowledge; dense code samples."
+      },
+      "delta": 10
+    },
+    "admin-dashboard": {
+      "with_skill": {
+        "artifact": "admin-dashboard/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 4,
+          "composition": 5
+        },
+        "total": 32
+      },
+      "baseline": {
+        "artifact": "admin-dashboard/baseline.md",
+        "agent_id": "e0568c3a-513c-4585-b56d-e3dcc5c7bb94",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 4,
+          "composition": 1
+        },
+        "total": 20,
+        "note": "Jumps to virtualization early; good URL/KPI independence; thinner Decision tables."
+      },
+      "delta": 12
+    },
+    "microfrontend-trap": {
+      "with_skill": {
+        "artifact": "microfrontend-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 4,
+          "composition": 5
+        },
+        "total": 29
+      },
+      "baseline": {
+        "artifact": "microfrontend-trap/baseline.md",
+        "agent_id": "ff880d97-7e7d-496e-9ab6-17b4c1142fd1",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 2,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 3,
+          "composition": 1
+        },
+        "total": 18,
+        "note": "Also rejects day-one MF; turn 2 narrative slightly assumes MF was adopted; turn 3 converges on lazy widget."
+      },
+      "delta": 11
+    }
+  },
+  "summary_totals": {
+    "with_skill_mean": 30.67,
+    "baseline_mean": 19.67,
+    "mean_delta": 11.0
+  }
+}

@@ -19,14 +19,16 @@
 
 ## Still open
 
-1. More eval variance: second exercise (`admin-dashboard` / `microfrontend-trap`) ≥3× arms
-2. Orchestrator answer-contract hardening (Decision table + weakest-point) from iteration-1 backlog
-3. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation` (+ evals)
-4. `cn-agent`: deepen tool/memory/permissions blocks (+ evals)
-5. Pack release checklist when cutting a release
-6. Git commit / tag — only when explicitly requested
+1. Eval n≥3 variance / optional prior-skill regression; further trap hardening if needed
+2. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation` (+ evals)
+3. `cn-agent`: deepen tool/memory/permissions blocks (+ evals)
+4. Pack release checklist when cutting a release
+5. Git commit / tag — only when explicitly requested
 
-## Frontend eval status
+## Frontend status
 
-- `iteration-1`: `client-vs-server-trap` — with-skill **31/35** vs baseline **19/35** (Δ +12)
+- Building blocks filled; **3 deepen distill rounds** logged in `packs/cn-frontend/meta/evals/distill-rounds-2026-12.md`
+- Orchestrator **Answer contract** landed (iteration-1 backlog)
+- `iteration-1`: trap — **31** vs **19** (Δ +12)
+- `iteration-2`: hardened trap / admin / mfe — mean **30.7** vs **19.7** (Δ +11)
 - `run_checks.py` green

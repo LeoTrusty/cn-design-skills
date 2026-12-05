@@ -66,9 +66,11 @@ fail — and that bad recovery can amplify outages (retry storms, blank screens)
 - **Blank page:** one optional widget throws → whole tree dies.
   *Mitigate:* boundaries around optional islands.
 - **Skeleton forever:** pending with no timeout/error path.
-  *Mitigate:* timebox; transition to error with retry.
+  *Mitigate:* timebox against `cn-fe-ux-budget`; transition to error with retry.
 - **CLS from late error:** layout jumps when spinner swaps.
-  *Mitigate:* reserved space; skeleton matching final layout.
+  *Mitigate:* reserved space; skeleton matching final layout (geometry = CLS budget).
+- **Toast for required recovery:** user misses the only path forward.
+  *Mitigate:* blocking/inline CTA when the journey cannot continue.
 - **Stale-while-error:** show old data without saying it's stale.
   *Mitigate:* subtle "couldn't refresh" + keep data if policy allows.
 

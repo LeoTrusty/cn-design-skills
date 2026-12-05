@@ -259,6 +259,36 @@ def check_iteration_1() -> None:
         fail(f"iteration-1 ({exc})")
 
 
+def check_iteration_2() -> None:
+    """Variance pass: hardened trap + admin-dashboard + microfrontend-trap."""
+    verdict_p = os.path.join(HERE, "iteration-2", "verdict.json")
+    try:
+        v = json.load(open(verdict_p, encoding="utf-8"))
+        ex = v["exercises"]
+        required = {
+            "client-vs-server-trap",
+            "admin-dashboard",
+            "microfrontend-trap",
+        }
+        assert required <= set(ex), f"missing exercises {required - set(ex)}"
+        for name, row in ex.items():
+            ws = row["with_skill"]["total"]
+            bl = row["baseline"]["total"]
+            assert ws > bl, f"{name}: with-skill {ws} should beat baseline {bl}"
+            assert row["with_skill"].get("block_invocation_real") is True
+        mean_d = v["summary_totals"]["mean_delta"]
+        ok(
+            f"iteration-2 verdict — 3 exercises, mean Δ +{mean_d} "
+            f"(trap/admin/mfe all with>baseline)"
+        )
+    except FileNotFoundError:
+        failures.append("iteration-2/verdict.json missing")
+        fail("iteration-2 verdict missing — run variance with-skill vs baseline")
+    except Exception as exc:  # noqa: BLE001
+        failures.append(f"iteration-2: {exc}")
+        fail(f"iteration-2 ({exc})")
+
+
 def check_manifests() -> None:
     paths = [
         os.path.join(PACK, "plugin.json"),
@@ -293,6 +323,7 @@ def main() -> int:
     check_skills()
     check_orchestrator_routes()
     check_iteration_1()
+    check_iteration_2()
     check_manifests()
     print()
     if failures:

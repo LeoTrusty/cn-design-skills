@@ -32,12 +32,14 @@ Use these as **clarify prompts**, not as flashcards to recite library APIs.
 
 | Prompt | Decision-changing answer |
 |--------|---------------------------|
-| "Context vs Redux/Zustand?" | Context = rare broadcast; store = selective subscribe / cross-tree chrome; neither replaces server cache |
+| "Context vs Redux/Zustand?" | Context = DI + rare broadcast; store = selective subscribe / cross-tree chrome; neither replaces server cache |
 | "What goes in global state?" | Only what multiple distant consumers need live; climb the placement ladder; default local |
-| "Why not put API data in Redux?" | You don't own it; you rebuild fetch/dedupe/stale/retry poorly — use server-state tooling |
+| "Why not put API data in Redux/Zustand?" | You don't own it; you rebuild fetch/dedupe/stale/retry poorly — use server-state tooling |
+| "Can I sync Query → Zustand?" | No by default — store ids; read entities from the query cache |
 | "State lifting?" | Sync siblings via closest common parent before inventing a store |
 | "How to avoid stale UI selection?" | Store IDs; derive objects; reset with `key` when identity changes |
 | "Form state in the store?" | Local until product needs cross-route draft recovery or multi-step orchestration |
+| "Is Context a state manager?" | No — it distributes a value; state still lives in a hook/store |
 
 ## EVAL-ONLY (do not paste into answers as filler)
 
@@ -52,4 +54,4 @@ order belong in evals — not in design recommendations.
 | TanStack query discussion #10602 | Server-state definition | **Authoritative** (library maintainers' framing) |
 | TkDodo Practical React Query | Paradigm: stop treating server data as client store | Strong practitioner (validate against RQ docs) |
 | Redux FAQ Organizing State | When global store is justified | **Authoritative** for Redux; forces are generic |
-| Interview blogs / 掘金合集 | Prompt shapes only | **Raw** — never sole authority |
+| 掘金/面试合集（状态演进、Query↔Zustand） | Trap phrasing + drills | **Raw** — never sole authority |

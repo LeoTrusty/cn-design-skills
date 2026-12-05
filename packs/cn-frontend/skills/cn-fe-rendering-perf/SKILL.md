@@ -45,8 +45,10 @@ fan-out → often fix in `cn-fe-client-state` before memo.
 |--------|----------|
 | **Fix ownership / colocate state** (default first) | High tree re-renders from state living too high |
 | **Split work / defer non-urgent** | Typing must stay snappy; heavy filter can lag |
+| **Yield so paint can happen** | Event handlers do visual update first; defer secondary work |
 | **Memoize expensive pure work/subtrees** | Profiler proves repeat cost with stable inputs |
 | **Virtualize / window lists** | Thousands of rows; DOM/layout is the bottleneck |
+| **Shrink / lazy-render DOM** | Huge off-screen trees; `content-visibility` / flatten |
 | **Code-split routes & heavy widgets** | Bundle/parse blocks LCP/TTI; route-level islands |
 | **Simplify row/UI** | Rows too rich; virtualization alone not enough |
 
@@ -56,8 +58,10 @@ fan-out → often fix in `cn-fe-client-state` before memo.
 |--------|----------------|-----------------|----------------|
 | Colocate state | Removes whole classes of re-renders | More props plumbing sometimes | Still hot after move → memo/defer |
 | Defer non-urgent | Keeps input responsive (INP) | Stale intermediate UI | Work is actually urgent for correctness |
-| Memoize | Skips repeat expensive work | Compare cost; stale-deps bugs; noise | No measured win; props identity unstable |
-| Virtualize | Caps DOM size; scroll stays smooth | A11y/focus/find-in-page complexity | List is small (<~100 cheap rows) |
+| Yield for paint | Shortens processing+presentation delay | Extra scheduling complexity | Handler already <~few ms |
+| Memoize | Skips repeat expensive work | Compare cost; stale-deps bugs; noise | Cheap calc (e.g. `a+b`); no measured win |
+| Virtualize | Caps DOM size; scroll stays smooth | A11y/focus/find-in-page complexity | List small OR server pagination already bounds DOM |
+| Shrink/lazy DOM | Less layout/paint work | Technique-specific footguns | DOM already small |
 | Code-split | Smaller initial JS | Extra round-trips; spinners | Chunk too small or critical for LCP |
 | Simplify row | Less work per frame | Less density/features | Product forbids simplification |
 
@@ -65,10 +69,14 @@ fan-out → often fix in `cn-fe-client-state` before memo.
 
 - **Memo theater:** wrap everything; props are new objects each time → no wins,
   more overhead. *Mitigate:* fix identities or drop memo; profile before/after.
+- **Virtualize-without-fetch-budget:** 1M rows over the wire then window DOM —
+  network/JSON/memory still kill you. *Mitigate:* paginate/cursor first
+  (`cn-fe-data-fetching`), then virtualize remaining DOM.
 - **Virtualization footguns:** lost focus, broken find-in-page, wrong keys.
   *Mitigate:* stable ids; in-app search; manage focus; overscan modestly.
-- **Main-thread storm:** one interaction schedules huge sync render + layout.
-  *Mitigate:* defer; chunk; virtualize; reduce CSS thrash.
+- **INP long task:** input delay (startup JS) + fat handlers + presentation
+  (huge DOM / layout thrash). *Mitigate:* yield after visual update; avoid
+  forced sync layout; shrink DOM.
 - **Hydration / bundle cliff:** huge JS before interactive.
   *Mitigate:* route split; defer below-fold; audit deps.
 

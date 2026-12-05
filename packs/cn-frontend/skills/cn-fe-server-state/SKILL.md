@@ -101,7 +101,9 @@ payload size, inactive query count.
 
 **Don't**
 - Don't duplicate server entities into Redux/Zustand "for global access".
-- Don't use one global staleTime for all families.
+- Don't `setState(query.data)` into a client store on every success — keep the
+  cache as source of truth; client holds ids / UI chrome only.
+- Don't use one global staleTime for all families (flags ≠ live stock).
 - Don't invent loading/error flags in a client store that mirror the cache.
 - Don't claim strong consistency from a client cache alone.
 

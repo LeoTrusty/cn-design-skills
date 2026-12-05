@@ -23,6 +23,7 @@ snapshot, that is **not** client state.
 - Debating Context vs global store, or "do we need Redux".
 - Form drafts, modals, sidebars, selected IDs, wizard steps, theme/locale prefs.
 - Cleaning a store that has become a dumping ground for API payloads.
+- Temptation to "mirror React Query / SWR results into Zustand for convenience".
 
 ## When NOT to
 
@@ -37,6 +38,8 @@ snapshot, that is **not** client state.
 - **Who else cares?** One leaf, siblings, whole tree, or shareable across users/tabs?
 - **Survive what?** Remount? Refresh? Share link? Back button?
 - **Update rate?** Keystrokes / drag vs rare toggles (drives re-render cost).
+  High-frequency pointer/drag often wants a **ref**, not reactive state.
+- **Form vs entity?** Field values while editing are client; submitted result is server.
 - **Cheapest home?** Closest owner that still keeps it consistent.
 
 ## The options
@@ -54,6 +57,9 @@ Placement ladder — climb only when a lower rung fails:
 
 **Not an option here:** stuffing remote lists/entities into a client store "so
 everyone can read them". That is a server-state cache with the wrong tool.
+Store **`selectedId` / entity ids** in client state; read the entity from the
+server cache. Copying Query results into Zustand forces you to reinvent
+invalidation, dedupe, and staleness.
 
 ## Trade-offs
 
@@ -110,7 +116,10 @@ prop-drill hop count, store key count growth, % of store keys that are remote DT
 **Don't**
 - Don't put API entities, pagination cursors, or mutation status in a client store
   by default — that belongs to server-state tooling.
+- Don't sync server-cache → Zustand on every fetch success (the 2026 interview trap).
 - Don't use a broadcast channel as a general-purpose store for frequent updates.
+- Don't treat Context as a "state library" — it is tree DI; state still lives in a
+  hook/store, and every consumer re-renders on value identity change.
 - Don't mirror props into state "just in case".
 - Don't name a library before the placement and shape decisions are clear.
 

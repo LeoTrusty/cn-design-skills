@@ -40,14 +40,17 @@ measurement forever after setting targets.
    - **LCP** ≤ **2.5s** (good)
    - **INP** ≤ **200ms** (good)
    - **CLS** ≤ **0.1** (good)
-3. **Add product budgets** — e.g. route JS KB, API p95 for key calls, time-to-editable.
-4. **Map budget → forced moves** (examples):
+3. **Prefer field INP** (RUM / CrUX) to name *which* interaction is slow; lab
+   reproduces after. Without RUM, walk critical journeys during load + after.
+4. **Add product budgets** — e.g. route JS KB, API p95 for key calls, time-to-editable.
+5. **Map budget → forced moves** (examples):
    - LCP miss → reduce critical JS / SSR / image priority / fewer fonts
-   - INP miss → colocate state / defer / shorter tasks (`cn-fe-rendering-perf`)
+   - INP miss → input delay / handler / presentation levers (`cn-fe-rendering-perf`)
    - CLS miss → skeletons with reserved space (`cn-fe-error-ux`)
    - Fat route → split islands (`cn-fe-view-composition`)
-5. **Write assumptions** (device/network) beside the numbers.
-6. **Hand off** — compose skills; revisit budgets when constraints pivot.
+   - "Make it fast" via microfrontends → **wrong lever**; stay on budgets first
+6. **Write assumptions** (device/network) beside the numbers.
+7. **Hand off** — compose skills; revisit budgets when constraints pivot.
 
 ## Pitfalls / where it misleads
 
@@ -56,6 +59,8 @@ measurement forever after setting targets.
 - **Budget without owner** — nobody drops deps.
 - **Chasing render count** instead of INP/LCP.
 - **Ignoring CLS** while swapping spinners for content.
+- **Architecture fashion as perf fix** — MF/runtime composition usually *worsens*
+  LCP (extra waterfalls / duplicate deps); solve bytes and critical path first.
 
 ## Dos and don'ts
 

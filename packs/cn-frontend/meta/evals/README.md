@@ -35,3 +35,4 @@ recorded with-skill > baseline.
 | Iteration | Exercise | with-skill | baseline | Δ |
 |-----------|----------|------------|----------|---|
 | 1 | `client-vs-server-trap` | 31/35 | 19/35 | +12 |
+| 2 | trap hardened / admin / mfe (mean) | 30.7 | 19.7 | +11 |

@@ -29,6 +29,8 @@ sake.
 ## Clarify first
 
 - **What changes together?** (layout chrome vs feature vs leaf visual)
+- **Vertical vs horizontal?** Prefer business-capability slices (orders, billing)
+  over technical layers (all forms, all tables) when drawing islands.
 - **Reuse count** — 1 screen or N?
 - **Team ownership** — who ships this island?
 - **Data boundary** — where do fetches/errors stop?
@@ -90,6 +92,7 @@ duplicate UI count, boundary error containment.
 - Don't put API calls inside button primitives.
 - Don't build a "utils/components" junk drawer.
 - Don't force container/presentational dogma when hooks already colocated.
+- Don't split "microfrontends" at Button/Form granularity — that is a package, not an island.
 
 ## Numbers that matter
 

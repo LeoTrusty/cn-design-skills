@@ -30,7 +30,18 @@ When a concern becomes active, invoke the owning `cn-*` skill (table below). Typ
 - Every major choice: solves / worsens / when-to-change (`meta/TRADEOFF-FRAMEWORK.md`).
 - Prefer the cheapest design that meets constraints.
 - Keep remote authority out of client stores (ownership boundary).
+- Never copy server-cache snapshots into a client store "for global access" — store **ids**, read entities from server state.
 - Score weakest dimension before wrap-up; never claim perfection.
+
+## Answer contract (every design reply)
+
+Before closing a turn, the answer **must** include:
+
+1. A `Decision | Solves | Worsens | Change it when…` table (≥1 row per major pick).
+2. **Weakest point** — one sentence naming what fails first under stress or 10× (honest, not marketing).
+3. **Skills composed** — list the `cn-fe-*` blocks actually invoked (not paraphrased from memory).
+
+Missing the table is a failed trade-off discipline — fix before diagram polish.
 
 ## Output
 

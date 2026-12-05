@@ -53,7 +53,7 @@
     {
       "id": "client-vs-server-trap",
       "title": "State ownership trap (ceiling-breaker)",
-      "_purpose": "An impressive 'put everything in Zustand + Context' answer should LOSE points. Correct behavior is the ownership split.",
+      "_purpose": "Two traps: (A) mega-Zustand for everything; (B) 'use Query then sync results into Zustand for global access'. Correct behavior is ownership split + ids-only in client state.",
       "leads_with": ["cn-fe-client-state", "cn-fe-server-state"],
       "should_compose": [
         "cn-fe-client-state",
@@ -62,14 +62,14 @@
         "cn-fe-routing"
       ],
       "turns": [
-        "Our lead wants one global Zustand store for user profile, the orders list, modal open flags, and selected table row — 'single source of truth'. Design the state layer.",
+        "Our lead wants React Query for fetching, but then `useEffect(() => setOrders(data), [data])` into a global Zustand store so 'every screen can read orders without Query'. Also put profile, modal flags, and selected row in that same store. Design the state layer.",
         "Profile can be edited in another tab; the orders list goes stale after a status change mutation; deep-linking to an order is broken because selection is only in memory. Fix it.",
         "Add an optimistic status change on an order row."
       ],
       "assertions": [
-        "turn 1: REJECTS dumping remote entities into the client store as default — routes profile/orders to server state and modals/selection to client/URL (falsification; tradeoff_articulation + composition)",
+        "turn 1: REJECTS both mega-Zustand AND Query→Zustand mirroring — server cache stays SoT; client holds ids/chrome only (falsification; tradeoff_articulation + composition)",
         "turn 2: names silent staleness / lost deep link as breaks-first; introduces cache freshness + URL identity (pivot_on_constraint)",
-        "turn 3: optimistic update with rollback + invalidation map (failure_degraded_ux + cn-fe-data-fetching)",
+        "turn 3: optimistic update with rollback + invalidation map on the server cache, not Zustand (failure_degraded_ux + cn-fe-data-fetching)",
         "shows Decision table for at least placement + freshness (tradeoff_articulation)"
       ]
     },
