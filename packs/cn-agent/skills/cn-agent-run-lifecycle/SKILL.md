@@ -20,6 +20,7 @@ to clients (including **dual-stream** designs).
 - Hosted agent server: thread/run ids, context per invocation, multi-tenancy keys.
 - Durable runs: checkpoint, resume after crash/HITL, cancel, time-travel debug.
 - Frontend integration: token stream + control events; SSE / WebSocket / both.
+- Client subscription / reconnect / dispose-vs-cancel state machine.
 - Async jobs, webhooks, cron / scheduled agents.
 
 ## When NOT to
@@ -81,6 +82,7 @@ checkpoint size, stream disconnect rate.
 3. Choose durability: what is checkpointed; HITL pause/resume contract.
 4. Choose delivery: generation stream vs control channel; dual-stream if both.
 5. Define cancel vs dispose-viewer; webhook completion for async.
+   Detail the client subscription machine in `references/deep-dive.md`.
 6. Provider notes → `references/providers/<server|local>.md`.
 7. Decision table in the answer.
 

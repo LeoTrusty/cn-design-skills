@@ -16,6 +16,9 @@
 12. 把知识库全文塞进 system；或把 RAG 当成记忆层而不做检索/引用设计
 13. 用单一 WebSocket 扛 token + cancel/HITL，控制面被生成面饿死
 14. 关闭一个 SSE 观众就取消服务端 run；无 checkpoint / resume 契约
-15. 答完没有 Decision 表 / 未点名最弱点 / 未列出组成的 `cn-agent-*`
+15. 用 prose LLM 或「高 confidence」代替 typed gate；或让 Jev 直接执行副作用
+15b. 设计早期堆 jev-mcp 工具清单当架构；终态才绑定具体 API（pack 不深写 jev-mcp）
+16. 生产仍把 agent 绑在宿主机 shell/磁盘；无租户绑定 / checkpoint / 凭证注入
+17. 答完没有 Decision 表 / 未点名最弱点 / 未列出组成的 `cn-agent-*`
 
 成功：澄清 → 量化 → 组合积木 → 权衡 → 压测 → 可转向。

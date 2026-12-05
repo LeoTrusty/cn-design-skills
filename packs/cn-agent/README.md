@@ -22,6 +22,7 @@ Agent 系统设计 pack（**server + local 共包**）。积木正文保持协�
 | `cn-agent-retrieval` | Component |
 | `cn-agent-orchestration` | Component |
 | `cn-agent-run-lifecycle` | Component |
+| `cn-agent-typed-judgment` | Component |
 | `cn-agent-permissions-sandbox` | Component |
 | `cn-agent-observability-evals` | Component |
 | `cn-agent-runtime-cost` | Component |

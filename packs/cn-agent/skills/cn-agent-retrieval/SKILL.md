@@ -46,6 +46,7 @@ Retrieved text is **data**, never system policy (`cn-agent-prompt-channels`).
 | **Structure-aware chunking** | Policies, PDFs, hierarchies, tables |
 | **Graph / relational + text** | Hybrid questions need links *and* prose |
 | **Live read tool over RAG** | Truth changes often (inventory, tickets) |
+| **Typed filter / verify / rerank** | Post-retrieve faithfulness gates (`cn-agent-typed-judgment`) |
 
 ## Trade-offs
 
@@ -116,6 +117,7 @@ Default generic. Hosted multi-tenant vs local IDE/codebase search → providers.
 - `cn-agent-permissions-sandbox` — *enforces* KB ACL / deny writes
 - `cn-agent-runtime-cost` — *budgets* retrieve tokens
 - `cn-agent-observability-evals` — *scores* faithfulness & poison cases
+- `cn-agent-typed-judgment` — *filters/verifies* chunks & claims cheaply
 
 ## References
 

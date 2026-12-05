@@ -6,9 +6,10 @@
 - `run_checks.py` — structural CI for the pack
 - `iteration-1/` — with-skill vs baseline on `mcp-trust-trap`
 - `iteration-2/` — variance: `coding-agent-local` / `multi-agent-premature` / `memory-poison-rag`
+- `iteration-3/` — variance: `confidence-gate-trap` / `dual-stream-deploy` / `kb-system-prompt-trap`
 
 ```bash
 python3 packs/cn-agent/meta/evals/run_checks.py
 ```
 
-Distill notes: `distill-rounds-2026-12-retrieval-channels-lifecycle.md`.
+Distill notes: `distill-rounds-2026-12-retrieval-channels-lifecycle.md`; deepen: `distill-rounds/iteration-3-deepen.md`.

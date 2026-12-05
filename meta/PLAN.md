@@ -41,6 +41,7 @@
 
 - New components: `cn-agent-retrieval`, `cn-agent-prompt-channels`, `cn-agent-run-lifecycle`
 - Dual-stream owned by run-lifecycle; memory hands off RAG pipeline to retrieval
+- `cn-agent-typed-judgment` (+ `providers/jev.md`); deploy deepen on run-lifecycle/permissions server
 - Ownership / triggers / GUIDE / design orchestrator updated
 
 ## Still open

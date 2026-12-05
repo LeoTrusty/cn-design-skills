@@ -15,7 +15,8 @@ Checks:
   7. Orchestrator routes only pack-local cn-* names
   8. iteration-1 verdict present with both arms (regression signal)
   9. iteration-2 variance (coding-agent-local / multi-agent-premature / memory-poison-rag)
-  10. plugin.json name/version consistency across pack manifests
+  10. iteration-3 variance (confidence-gate / dual-stream-deploy / kb-system-prompt)
+  11. plugin.json name/version consistency across pack manifests
 
 Exit 0 on success, 1 on failure.
 """
@@ -63,6 +64,7 @@ COMPONENT_SKILLS = {
     "cn-agent-permissions-sandbox",
     "cn-agent-observability-evals",
     "cn-agent-runtime-cost",
+    "cn-agent-typed-judgment",
 }
 
 OWNERSHIP_OWNERS = {
@@ -74,6 +76,7 @@ OWNERSHIP_OWNERS = {
     "cn-agent-retrieval",
     "cn-agent-orchestration",
     "cn-agent-run-lifecycle",
+    "cn-agent-typed-judgment",
     "cn-agent-permissions-sandbox",
     "cn-agent-observability-evals",
     "cn-agent-runtime-cost",
@@ -123,6 +126,7 @@ def check_trigger_evals() -> None:
             "cn-agent-retrieval",
             "cn-agent-prompt-channels",
             "cn-agent-run-lifecycle",
+            "cn-agent-typed-judgment",
             "cn-agent-permissions-sandbox",
             "cn-agent-orchestration",
             "cn-agent-runtime-cost",
@@ -251,6 +255,7 @@ def check_orchestrator_routes() -> None:
             "cn-agent-retrieval",
             "cn-agent-prompt-channels",
             "cn-agent-run-lifecycle",
+            "cn-agent-typed-judgment",
         ):
             assert required in cited, f"orchestrator missing {required}"
         assert "Answer contract" in text or "answer contract" in text.lower()
@@ -310,6 +315,36 @@ def check_iteration_2() -> None:
         fail(f"iteration-2 ({exc})")
 
 
+
+def check_iteration_3() -> None:
+    """Variance: confidence-gate-trap + dual-stream-deploy + kb-system-prompt-trap."""
+    verdict_p = os.path.join(HERE, "iteration-3", "verdict.json")
+    try:
+        v = json.load(open(verdict_p, encoding="utf-8"))
+        ex = v["exercises"]
+        required = {
+            "confidence-gate-trap",
+            "dual-stream-deploy",
+            "kb-system-prompt-trap",
+        }
+        assert required <= set(ex), f"missing exercises {required - set(ex)}"
+        for name, row in ex.items():
+            ws = row["with_skill"]["total"]
+            bl = row["baseline"]["total"]
+            assert ws > bl, f"{name}: with-skill {ws} should beat baseline {bl}"
+            assert row["with_skill"].get("block_invocation_real") is True
+        mean_d = v["summary_totals"]["mean_delta"]
+        ok(
+            f"iteration-3 verdict — 3 exercises, mean Δ +{mean_d} "
+            f"(judgment/lifecycle/retrieval-channels all with>baseline)"
+        )
+    except FileNotFoundError:
+        failures.append("iteration-3/verdict.json missing")
+        fail("iteration-3 verdict missing — run variance with-skill vs baseline")
+    except Exception as exc:  # noqa: BLE001
+        failures.append(f"iteration-3: {exc}")
+        fail(f"iteration-3 ({exc})")
+
 def check_manifests() -> None:
     paths = [
         os.path.join(PACK, "plugin.json"),
@@ -345,6 +380,7 @@ def main() -> int:
     check_orchestrator_routes()
     check_iteration_1()
     check_iteration_2()
+    check_iteration_3()
     check_manifests()
     print()
     if failures:

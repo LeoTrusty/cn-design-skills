@@ -45,6 +45,7 @@ cost and failure-mode multiplier, not a default flex.
 | **Supervisor + workers** | Parallel subtasks with merge |
 | **Deterministic workflow + LLM steps** | Compliance / fixed stages |
 | **Swarm / free debate** | Rare research; high cost & chaos |
+| **Typed stop / focus judgment** | Cheap CONTINUE/HALT or next-focus (`cn-agent-typed-judgment`) |
 
 ## Trade-offs
 
@@ -117,6 +118,8 @@ Default generic. Hosted job runners vs IDE agents → provider notes.
 - `cn-agent-memory-context` — *what* survives across steps
 - `cn-agent-runtime-cost` — *budgets* the loop
 - `cn-agent-observability-evals` — *measures* success rates
+- `cn-agent-typed-judgment` — *hooks* stop/stuck/focus grey zones
+- `cn-agent-run-lifecycle` — *delivers* pause/resume around HITL
 
 ## References
 

@@ -115,6 +115,7 @@ Default generic. Hosted telemetry vs local debug → provider files.
 - `cn-agent-runtime-cost` — *shares* cost dimensions
 - `cn-agent-tool-protocol` — *receipts* as eval anchors
 - `cn-agent-permissions-sandbox` — *audit* privileged paths
+- `cn-agent-typed-judgment` — *calibrate* gate thresholds on labeled sets
 
 ## References
 

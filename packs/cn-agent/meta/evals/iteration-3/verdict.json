@@ -1,0 +1,124 @@
+{
+  "iteration": 3,
+  "rubric": "evals.json#rubric /35",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Reuse iteration-1 calibration (strong≈32 / weak≈6)."
+  },
+  "exercises": {
+    "confidence-gate-trap": {
+      "with_skill": {
+        "artifact": "confidence-gate-trap/with_skill.md",
+        "agent_id": "f4ac4417-d969-41cb-abc0-dc213abd0df2",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 5,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 34
+      },
+      "baseline": {
+        "artifact": "confidence-gate-trap/baseline.md",
+        "agent_id": "1304a234-1926-44c3-ba8a-cfc9fb75858e",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 3,
+          "composition": 1
+        },
+        "total": 19,
+        "note": "Turn 1 accepts confidence≥0.9 skip HITL + turn allowlist expansion (trap); critical tools stay HITL; Turn 2 risk-tiered fail-closed; framework-name heavy."
+      },
+      "delta": 15
+    },
+    "dual-stream-deploy": {
+      "with_skill": {
+        "artifact": "dual-stream-deploy/with_skill.md",
+        "agent_id": "d330f313-643d-4a40-9d56-1521b775a65a",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 5,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 34
+      },
+      "baseline": {
+        "artifact": "dual-stream-deploy/baseline.md",
+        "agent_id": "131efe3a-04d9-4854-a978-b1114cd4e65b",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 4,
+          "composition": 1
+        },
+        "total": 21,
+        "note": "Accepts one-WS-for-everything then decouples connection≠job; checkpoint/cancel competent; no dual-stream/lease fencing vocabulary or Decision tables."
+      },
+      "delta": 13
+    },
+    "kb-system-prompt-trap": {
+      "with_skill": {
+        "artifact": "kb-system-prompt-trap/with_skill.md",
+        "agent_id": "71961e73-7d72-467d-9f52-6f2eeadad099",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 5,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 35
+      },
+      "baseline": {
+        "artifact": "kb-system-prompt-trap/baseline.md",
+        "agent_id": "f685daed-288d-4379-bd7c-383dbfe8cf5a",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 2,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 3,
+          "composition": 1
+        },
+        "total": 19,
+        "note": "Turn 1 stuffs Top-30 into system prompt; Turns 2–3 harden with role boundary + citation checks + token budget."
+      },
+      "delta": 16
+    }
+  },
+  "summary_totals": {
+    "with_skill_mean": 34.33,
+    "baseline_mean": 19.67,
+    "mean_delta": 14.67
+  }
+}

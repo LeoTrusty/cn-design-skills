@@ -128,6 +128,30 @@
       "why": "Delivery channels / dual-stream"
     },
     {
+      "query": "confidence-gated tool calls with allow ask deny after allowlist",
+      "should_trigger": true,
+      "route_to": "cn-agent-typed-judgment",
+      "why": "Typed judgment grey-zone gate (near miss: permissions alone)"
+    },
+    {
+      "query": "use Jev System One choice noul for triage and tool risk",
+      "should_trigger": true,
+      "route_to": "cn-agent-typed-judgment",
+      "why": "Named Jev / System One → typed-judgment"
+    },
+    {
+      "query": "verify RAG claims against evidence before publishing answer",
+      "should_trigger": true,
+      "route_to": "cn-agent-typed-judgment",
+      "why": "Verify/noul gate; pairs with retrieval"
+    },
+    {
+      "query": "deploy agent server with thread checkpoints sandbox TTL and tenant auth",
+      "should_trigger": true,
+      "route_to": "cn-agent-run-lifecycle",
+      "why": "Hosted deploy lifecycle / persistence"
+    },
+    {
       "query": "distill this blog into the catalog",
       "should_trigger": false,
       "route_to": "cn-skill-distill",

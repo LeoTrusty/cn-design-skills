@@ -48,6 +48,7 @@ Assume prompt injection and adversarial tool args. Defense is layered: allowlist
 | **OS / container sandbox** | Code execution, shell, untrusted files |
 | **Credential brokering** | Short-lived scoped tokens; no secrets in prompt |
 | **Dry-run / plan mode** | Show intended side effects before commit |
+| **Typed judgment grey-zone gate** | Semantic risk after hard rules (`cn-agent-typed-judgment`) |
 
 ## Trade-offs
 
@@ -82,8 +83,9 @@ scan hits, privileged action volume.
 3. Argument policies (roots, hosts, spend caps, rate limits).
 4. Choose isolation for execute/shell; broker credentials.
 5. Define HITL for irreversible; dry-run where useful.
-6. Provider notes → `references/providers/<server|local>.md`.
-7. Decision table in the answer.
+6. Optional: typed judgment on grey-zone tool calls after hard rules.
+7. Provider notes → `references/providers/<server|local>.md`.
+8. Decision table in the answer.
 
 ## Dos and don'ts
 
@@ -119,6 +121,7 @@ Default generic. Server multi-tenant vs local desktop → provider files.
 - `cn-agent-orchestration` — *when* to pause for approval mid-loop
 - `cn-agent-observability-evals` — *audits* privileged actions
 - `cn-agent-runtime-cost` — *spend caps* as policy inputs
+- `cn-agent-typed-judgment` — *scores* grey-zone allow/ask/deny (≠ permission itself)
 
 ## References
 

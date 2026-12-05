@@ -113,6 +113,7 @@ Default generic. API role names differ by vendor — providers map them.
 - `cn-agent-tool-protocol` — *delivers* tool results into the data channel
 - `cn-agent-memory-context` — *must not* promote data → durable policy
 - `cn-agent-orchestration` — *pairs with* plan-then-execute / map-reduce
+- `cn-agent-typed-judgment` — *screens* ingress / tool-risk semantics
 
 ## References
 

@@ -44,6 +44,7 @@ envelope you can afford at scale.
 | **Result truncation / paging** | Fat tool outputs |
 | **Batch / async** | Non-interactive workloads |
 | **Speculative smaller model** | Classification / routing only |
+| **Typed judgment router** | Finite model/queue pick with review band (`cn-agent-typed-judgment`) |
 
 ## Trade-offs
 
@@ -114,6 +115,7 @@ Default generic. API vendors differ on caching/billing — see providers.
 - `cn-agent-memory-context` — *drives* context size
 - `cn-agent-tool-protocol` — *schemas & results* as token sinks
 - `cn-agent-observability-evals` — *reports* cost/quality
+- `cn-agent-typed-judgment` — *cheap* route/gate vs large-model spend
 
 ## References
 
