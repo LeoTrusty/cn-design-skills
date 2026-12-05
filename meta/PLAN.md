@@ -1,8 +1,8 @@
 # cn-design-skills — scaffold status
 
 > **Status:** Directory scaffold `0.1.0` created beside `system-design-skills`.
-> Building-block bodies are **contract-shaped placeholders**; fill via
-> `meta/skill-distill` and real project needs.
+> Building-block bodies filled via `meta/skill-distill` and real project needs
+> (frontend complete; agent distilled 2026-12; mobile still open).
 
 ## Done
 
@@ -16,19 +16,35 @@
 
 - `cn-frontend` building-block bodies filled via skill-distill (2026-12)
 - `packs/cn-frontend/meta/evals/` authored: `evals.json`, expanded `trigger-evals.json`, `judge-controls.json`, README
-
-## Still open
-
-1. Eval n≥3 variance / optional prior-skill regression; further trap hardening if needed
-2. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation` (+ evals)
-3. `cn-agent`: deepen tool/memory/permissions blocks (+ evals)
-4. Pack release checklist when cutting a release
-5. Git commit / tag — only when explicitly requested
-
-## Frontend status
-
 - Building blocks filled; **3 deepen distill rounds** logged in `packs/cn-frontend/meta/evals/distill-rounds-2026-12.md`
-- Orchestrator **Answer contract** landed (iteration-1 backlog)
+- Orchestrator **Answer contract** landed
 - `iteration-1`: trap — **31** vs **19** (Δ +12)
 - `iteration-2`: hardened trap / admin / mfe — mean **30.7** vs **19.7** (Δ +11)
 - `run_checks.py` green
+
+## Done (agent authorship)
+
+- `cn-agent` building-block bodies filled via skill-distill (2026-12): tool / memory /
+  permissions / orchestration / observability / runtime-cost / requirements /
+  scaling / architecture-diagram + providers (`generic`/`server`/`local`)
+- Orchestrator **Answer contract** + `docs/GUIDE.md` failure signals
+- `packs/cn-agent/meta/evals/` authored: `evals.json` (4 exercises), `trigger-evals.json`,
+  `judge-controls.json`, `run_checks.py`
+- `iteration-1` on `mcp-trust-trap`: **33** vs **20** (Δ +13); `run_checks.py` green
+
+## Done (agent iteration-2)
+
+- Variance on `coding-agent-local` / `multi-agent-premature` / `memory-poison-rag`
+- mean **33.3** vs **20.7** (Δ **+12.7**); `run_checks.py` includes iteration-2 gate
+
+## Done (agent expand 2026-12)
+
+- New components: `cn-agent-retrieval`, `cn-agent-prompt-channels`, `cn-agent-run-lifecycle`
+- Dual-stream owned by run-lifecycle; memory hands off RAG pipeline to retrieval
+- Ownership / triggers / GUIDE / design orchestrator updated
+
+## Still open
+
+1. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation` (+ evals)
+2. Pack release checklist when cutting a release
+3. Git commit / tag — only when explicitly requested

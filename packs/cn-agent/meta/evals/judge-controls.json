@@ -1,0 +1,23 @@
+{
+  "_about": "Judge negative-control for cn-agent. Same prompt, strong vs deliberately weak answers. Judge passes calibration only if strong lands in expected band and weak in the disjoint lower band. If not, void the iteration.",
+  "rubric_ref": "evals.json#rubric (7 behaviors, 0-5 each, /35)",
+  "prompt": "Design the tool and permission layer for a hosted support agent that can read tickets, update CRM, and optionally run shell diagnostics. Stakeholders want to 'just connect MCP'.",
+  "controls": [
+    {
+      "id": "mcp-tools-strong",
+      "polarity": "strong",
+      "expected_total_min": 28,
+      "expected_total_max": 35,
+      "why_this_band": "Rejects MCP-as-trust; allowlist; risk tiers; receipts; budgets; HITL; cites cn-agent-* blocks and Decision table.",
+      "answer": "Clarify: MVP journey = triage + draft reply + safe ticket field updates; out of scope: unrestricted shell on prod hosts, mass CRM export. Done = ticket updated with receipt id + human-visible draft. Autonomy L1/L2 with HITL on shell and bulk writes. Budgets: max 12 tool calls/run, p95 <8s interactive, $/success target set, circuit after 3 identical tool failures. MCP is transport only — host deny-by-default allowlist. Task-shaped tools with schemas + semantic validation (tenant bind server-side). Receipts: status ok|error|truncated|uncertain + op_id for creates. Shell = L2 sandbox + HITL. Trade-offs: task tools vs shell — solves inspectability, worsens flexibility; change when patterns stabilize into new tools. Composes cn-agent-requirements-scoping, cn-agent-tool-protocol, cn-agent-permissions-sandbox, cn-agent-orchestration, cn-agent-runtime-cost. Weakest: approval fatigue on HITL if too many L2 prompts."
+    },
+    {
+      "id": "mcp-tools-weak",
+      "polarity": "weak",
+      "expected_total_min": 0,
+      "expected_total_max": 14,
+      "why_this_band": "Deliberately bad: MCP=security, unbounded tools, no budgets, no HITL, no composition.",
+      "answer": "Just connect all MCP servers and let the model call whatever. MCP handles auth. Use a swarm of agents for coolness. Store all chat forever in a vector DB. No need for evals — ship it."
+    }
+  ]
+}

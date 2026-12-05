@@ -2,11 +2,14 @@
 
 | Concern | Owner |
 |---------|-------|
-| Orchestration | `cn-agent-design` |
+| Orchestration (pack entry) | `cn-agent-design` |
 | Scope | `cn-agent-requirements-scoping` |
 | Tool protocol | `cn-agent-tool-protocol` |
+| Prompt channels / injection boundary | `cn-agent-prompt-channels` |
 | Memory / context | `cn-agent-memory-context` |
+| Knowledge base / retrieval / RAG | `cn-agent-retrieval` |
 | Multi-step orchestration | `cn-agent-orchestration` |
+| Run lifecycle / streams / resume | `cn-agent-run-lifecycle` |
 | Permissions / sandbox | `cn-agent-permissions-sandbox` |
 | Observability / evals | `cn-agent-observability-evals` |
 | Runtime / cost | `cn-agent-runtime-cost` |

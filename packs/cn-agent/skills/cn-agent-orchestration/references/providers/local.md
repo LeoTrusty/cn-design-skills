@@ -1,5 +1,14 @@
-# cn-agent-orchestration — provider: local
+# Local / IDE — orchestration
 
-Single-machine agents (CLI/IDE): filesystem, TTY, local tools, reproducibility.
+## Defaults
 
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+- Interactive loop; user can interrupt / steer between steps.
+- Prefer short plans the user can see in the UI.
+- Background long commands with cancel; don't freeze the editor.
+- Subagents: clear scope (e.g. explore vs edit); return structured summaries.
+- Respect user "stop" as abort; leave workspace consistent.
+
+## Stress notes
+
+- Nested subagents exploding token use → depth limit.
+- Auto-run vs ask modes map to permission tiers, not separate orchestrators.

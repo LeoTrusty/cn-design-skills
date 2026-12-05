@@ -1,49 +1,80 @@
 ---
 name: cn-agent-architecture-diagram
 description: >
-  This skill should be used when the user asks about draw agent architecture diagram. Diagram the agent system. Use it whenever this concern is active, even if they do not name `cn-agent-architecture-diagram`.
+  This skill should be used when the user asks for an agent architecture
+  diagram, system sketch, control-flow drawing, or how to communicate agent
+  design visually. Method for diagramming agent systems. Use it whenever this
+  concern is active, even if they do not name `cn-agent-architecture-diagram`.
 ---
 
-# Agent architecture diagram
+# Architecture diagram (Method)
 
-Diagram the agent system.
+Produce a **readable** diagram of control flow, trust boundaries, and data
+stores — not a kitchen-sink box salad. One primary view per question.
 
 ## When to reach for this
 
-When this method discipline is needed before or during composition.
+- Design review / RFC / onboarding.
+- Explaining HITL, sandbox, or multi-agent handoffs.
+- Aligning stakeholders on boundaries.
 
 ## When NOT to
 
-When the question is already a single component choice with clear constraints — use that component skill directly.
+- Substituting for actual policy/tool design — diagram last or in parallel.
+- Pixel-perfect infra diagrams when a loop sketch suffices.
 
 ## Clarify first
 
-- What decision does this method unlock?
-- What numbers or scope gates are missing?
-- What is explicitly out of scope?
+- **Audience?** Eng, security, exec — depth differs.
+- **Question the diagram answers?** Loop? Trust? Deployment?
+- **Notation constraints?** Mermaid / whiteboard / Figma.
 
 ## Method steps
 
-1. Capture inputs from the user / prior loop step.
-2. Apply the recipe for this discipline (fill during authorship).
-3. Surface pitfalls that would mislead the next step.
-4. Hand off to the next building block or back to the orchestrator.
+1. **Pick one view** — control loop | trust/permissions | deployment | data/memory.
+2. **List actors** — user, host, model, tools, stores, HITL.
+3. **Draw trust boundaries** — what crosses sandbox / tenant / network.
+4. **Show the happy path** then 1–2 failure/HITL branches max.
+5. **Annotate budgets** — caps, queues, receipts where relevant.
+6. **Legend** — sync vs async, trusted vs untrusted data.
+7. **Link** to Component decisions (don't duplicate full prose).
 
-## Pitfalls / where it misleads
+## View cheat sheet
 
-- Skipping quantification and jumping to tools.
-- Treating a heuristic as a hard guarantee.
+| View | Boxes | Edges |
+|------|-------|-------|
+| Control loop | Orchestrator, model, tools, user | propose / execute / receive |
+| Trust | Allowlist, sandbox, vault, HITL | authorize / deny |
+| Memory | Working, session, durable | read/write with gates |
+| Retrieval | KB index, retrieve tool | cite / ACL |
+| Delivery | Control vs generation streams | resume / cancel |
+| Multi-agent | Router, workers | handoff packets |
 
 ## Dos and don'ts
 
-**Do:** Make assumptions explicit; write numbers or budgets down.  
-**Don't:** Produce a finished architecture from this method alone.
+**Do**
+- Mark untrusted channels (tool output, web, user paste).
+- Show where policy is enforced (host, not model).
+- Keep one page; split views instead of densifying.
+
+**Don't**
+- Don't draw every MCP server as equal-trust peers without a host.
+- Don't omit stop/abort and HITL if they exist in the design.
+- Don't use animation-heavy slides as the source of truth — export a static sketch.
+
+## Deliverable shape
+
+- Primary diagram (Mermaid or ASCII acceptable)
+- 3–6 bullet callouts: boundaries, caps, open questions
+- Pointers to owning skills
 
 ## Related building blocks
 
-- `cn-agent-design` — *pairs with* / *feeds into*
+- All Components — diagram reflects their decisions
+- `cn-agent-run-lifecycle` — dual-stream / checkpoint edges
+- `cn-agent-retrieval` — KB boundary vs memory
+- `cn-agent-requirements-scoping` — what to show for MVP
 
 ## References
 
-- Fill `references/` as the skill is authored.
-
+- `references/deep-dive.md`

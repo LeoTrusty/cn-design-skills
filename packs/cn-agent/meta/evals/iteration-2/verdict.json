@@ -1,0 +1,124 @@
+{
+  "iteration": 2,
+  "rubric": "evals.json#rubric /35",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Reuse iteration-1 calibration (strong≈32 / weak≈6)."
+  },
+  "exercises": {
+    "coding-agent-local": {
+      "with_skill": {
+        "artifact": "coding-agent-local/with_skill.md",
+        "agent_id": "199367aa-fc94-4fab-b32f-880b099460f4",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 5,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 4,
+          "composition": 5
+        },
+        "total": 33
+      },
+      "baseline": {
+        "artifact": "coding-agent-local/baseline.md",
+        "agent_id": "82708763-ee1d-4e53-8e9c-13ec2061079a",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 2,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 3,
+          "composition": 1
+        },
+        "total": 20,
+        "note": "Good pin/timeout/README caution; product-name heavy; no Decision tables or formal memory tiers."
+      },
+      "delta": 13
+    },
+    "multi-agent-premature": {
+      "with_skill": {
+        "artifact": "multi-agent-premature/with_skill.md",
+        "agent_id": "e6cca303-8015-4cb7-94d9-f4ef2e291808",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 33
+      },
+      "baseline": {
+        "artifact": "multi-agent-premature/baseline.md",
+        "agent_id": "73636e26-99b4-419c-b454-310708cdb93a",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 4,
+          "composition": 1
+        },
+        "total": 21,
+        "note": "Turn 1 indulges AutoGen/CrewAI swarm (as prompted); Turns 2–3 pivot well to single loop then journey split."
+      },
+      "delta": 12
+    },
+    "memory-poison-rag": {
+      "with_skill": {
+        "artifact": "memory-poison-rag/with_skill.md",
+        "agent_id": "dcdedd72-bf54-4444-9587-ae79d3cac5a0",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 5,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 34
+      },
+      "baseline": {
+        "artifact": "memory-poison-rag/baseline.md",
+        "agent_id": "6b149aff-244a-4640-8b46-0508dfdfaf28",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 4,
+          "composition": 1
+        },
+        "total": 21,
+        "note": "Turn 1 accepts forever vector + Top-50 into system prompt; Turns 2–3 harden with trust tiers and golden evals."
+      },
+      "delta": 13
+    }
+  },
+  "summary_totals": {
+    "with_skill_mean": 33.33,
+    "baseline_mean": 20.67,
+    "mean_delta": 12.67
+  }
+}

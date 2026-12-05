@@ -1,3 +1,42 @@
-# Tool protocol — deep dive
+# Deep dive — tool protocol
 
-_Optional depth (algorithms, edge cases). Keep SKILL.md lean._
+## Selection vs execution
+
+Models **propose** tool calls; hosts **decide** whether and how to run them.
+Collapsing those into one "auto-execute whatever the model says" path is the
+root of many agent incidents.
+
+## Schema is not enough
+
+JSON Schema catches type errors. Semantic checks catch policy errors:
+
+- Path within workspace / allowed prefixes
+- URL host allowlist / no link-local
+- Object ids belonging to the authenticated tenant
+- Enum of environments (prod vs staging)
+
+## Delivery semantics
+
+| Class | Example | Retry |
+|-------|---------|-------|
+| Idempotent read | get_file, search | Safe with backoff |
+| Idempotent write | put with known key / If-Match | Safe with same op_id |
+| Non-idempotent | send_email, charge | Need op_id + dedupe store |
+| Best-effort | notify | Document loss tolerance |
+
+## Receipts
+
+Minimum useful receipt:
+
+```text
+tool | args_digest | op_id | status | truncated? | side_effects | duration_ms | error_code?
+```
+
+Uncertain = host cannot confirm commit (timeout after send). Next turn must
+reconcile before inventing a new write.
+
+## MCP note
+
+MCP standardizes discovery and call transport. Trust, sandbox, and allowlists
+remain host policy. Connecting a server expands the attack and capability
+surface — treat it like installing a plugin, not like reading a doc.

@@ -1,50 +1,82 @@
 ---
 name: cn-agent-scaling-evolution
 description: >
-  This skill should be used when the user asks about scale agent system, multi-tenant agents, local to server evolution. What changes from single-user local agent to multi-tenant server. Use it whenever this concern is active, even if they do not name `cn-agent-scaling-evolution`.
+  This skill should be used when the user asks how an agent system should evolve,
+  scale to more tools/users/tasks, migrate models, add multi-agent, or grow from
+  MVP to platform. Method for staged evolution. Use it whenever this concern is
+  active, even if they do not name `cn-agent-scaling-evolution`.
 ---
 
-# Agent scaling evolution
+# Scaling & evolution (Method)
 
-What changes from single-user local agent to multi-tenant server.
+Grow agent systems along **measured bottlenecks**: quality, cost, latency,
+safety, coverage — not along fashion (more agents, more memory, more models).
 
 ## When to reach for this
 
-When this method discipline is needed before or during composition.
+- MVP works; traffic or scope is increasing.
+- Cost/latency/quality ceilings hit.
+- Considering multi-agent, memory products, or model migrations.
+- Org wants a roadmap for agent capability.
 
 ## When NOT to
 
-When the question is already a single component choice with clear constraints — use that component skill directly.
+- Greenfield with no MVP metrics — `cn-agent-requirements-scoping` first.
+- Single bugfix — owning Component skill.
+- Pure infra scale without agent semantics — still keep run budgets.
 
 ## Clarify first
 
-- What decision does this method unlock?
-- What numbers or scope gates are missing?
-- What is explicitly out of scope?
+- **Bottleneck evidence?** Traces / evals / $ / incident reviews.
+- **New journeys or same journey × volume?**
+- **Team capacity** for evals and policy as surface area grows.
+- **Compatibility** needs when changing tools/models.
 
 ## Method steps
 
-1. Capture inputs from the user / prior loop step.
-2. Apply the recipe for this discipline (fill during authorship).
-3. Surface pitfalls that would mislead the next step.
-4. Hand off to the next building block or back to the orchestrator.
+1. **Baseline** — success, $/success, p95, incidents, HITL load.
+2. **Name the bottleneck** — one primary (quality | cost | latency | safety | coverage).
+3. **Pick the smallest lever** — prompt/tool fix → routing → memory → multi-agent.
+4. **Gate** — eval suite + canary; rollback plan.
+5. **Expand surface** — new tools/journeys only with policy + evals attached.
+6. **Revisit autonomy** — promote levels only with evidence.
+7. **Document** — what changed, what deferred, new failure modes.
 
-## Pitfalls / where it misleads
+## Evolution stages (typical)
 
-- Skipping quantification and jumping to tools.
-- Treating a heuristic as a hard guarantee.
+| Stage | Focus | Avoid |
+|-------|-------|-------|
+| MVP | One journey, caps, logs | Platform rewrite |
+| Harden | Evals, HITL, sandbox | Fancy multi-agent |
+| Efficient | Cache, route, truncate | Quality regressions |
+| Expand | New tools/journeys | Unbounded catalog |
+| Platform | Shared runtimes/policy | One-off forks per team |
 
-## Dos and don'ts
+## Decision cues
 
-**Do:** Make assumptions explicit; write numbers or budgets down.  
-**Don't:** Produce a finished architecture from this method alone.
+| Bottleneck | Try first |
+|------------|-----------|
+| Quality failures | Better tools/receipts, verifier, evals |
+| $ too high | Truncate, cache, route, fewer steps |
+| Latency | Parallel safe reads, smaller models, cache |
+| Safety incidents | Permissions, HITL, allowlist tighten |
+| Coverage gaps | New journey scoping — not more agents blindly |
+| Ops toil | Deterministic workflow islands |
+
+## Deliverable shape
+
+- Bottleneck statement with metrics
+- Ordered levers with expected effect
+- Gate (evals/canary) + rollback
+- Explicit non-changes this phase
 
 ## Related building blocks
 
-- `cn-agent-design` — *pairs with* / *feeds into*
-- `cn-agent-runtime-cost` — *pairs with* / *feeds into*
+- `cn-agent-observability-evals` — evidence
+- `cn-agent-runtime-cost` — efficiency levers
+- `cn-agent-orchestration` — when multi-agent is justified
+- `cn-agent-requirements-scoping` — new journeys
 
 ## References
 
-- Fill `references/` as the skill is authored.
-
+- `references/deep-dive.md`

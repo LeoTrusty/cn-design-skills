@@ -1,79 +1,126 @@
 ---
 name: cn-agent-orchestration
 description: >
-  This skill should be used when the user asks about agent orchestration, planner-executor, tool loop, multi-agent handoff. Plan multi-step tool loops, handoffs, and stopping conditions. Use it whenever this concern is active, even if they do not name `cn-agent-orchestration`.
+  This skill should be used when the user asks about agent orchestration,
+  ReAct loops, planners, multi-agent routing, handoffs, supervisors, stop
+  conditions, tool-loop control, or how agents are scheduled and composed.
+  Design single- and multi-agent control flow. Use it whenever this concern is
+  active, even if they do not name `cn-agent-orchestration`.
 ---
 
-# Agent orchestration
+# Orchestration
 
-Plan multi-step tool loops, handoffs, and stopping conditions.
+Own the **control loop**: when to think, call tools, ask the user, hand off, or
+stop. Prefer the simplest loop that meets reliability goals; multi-agent is a
+cost and failure-mode multiplier, not a default flex.
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- Tool-using agents that need retries, caps, and stop rules.
+- Routing across specialists; supervisor / worker patterns.
+- Long-running tasks with checkpoints and human interrupts.
+- Parallel tool calls vs serial dependencies.
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- Single-shot completion with no tools — no loop needed.
+- Tool schema details — `cn-agent-tool-protocol`.
+- Who may approve a call — `cn-agent-permissions-sandbox`.
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **Success criteria?** Observable done condition, not "model feels done".
+- **Max steps / wall time / $ budget?** Hard caps required.
+- **Needs specialists?** Or one agent with tools enough?
+- **Parallelism?** Independent tools vs strict data dependencies.
+- **Human cadence?** Clarify upfront vs interrupt mid-flight.
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
-
-_Replace scaffold rows during authorship._
+| **Single ReAct-style loop** (default) | Most product agents |
+| **Plan-then-execute** | Clear multi-step with reviewable plan |
+| **Router → specialists** | Disjoint domains / toolsets |
+| **Supervisor + workers** | Parallel subtasks with merge |
+| **Deterministic workflow + LLM steps** | Compliance / fixed stages |
+| **Swarm / free debate** | Rare research; high cost & chaos |
 
 ## Trade-offs
 
-| Option | What it solves | What it worsens | Change it when |
-|--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Option | What it solves | What it worsens | Change it when… |
+|--------|----------------|-----------------|-----------------|
+| Single loop | Debuggable; cheap | May thrash on hard tasks | Add planner or specialist when stuck rate high |
+| Plan-then-execute | Human-reviewable | Stale plans; upfront latency | Dynamic domains → interleaved ReAct |
+| Multi-agent | Separation of concerns | Handoff loss; cost ×N | Collapse if workers share same tools |
+| Deterministic workflow | Auditability | Brittleness | Need flexible recovery mid-stage |
+| Unbounded autonomy | "Magic" demos | Runaways | Always add caps in production |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Runaway loops:** same tool/error forever. *Mitigate:* max steps, identical
+  failure circuit, escalate to user.
+- **Premature stop:** claims done without evidence. *Mitigate:* checklist /
+  verifier step; require receipt of success criteria.
+- **Handoff amnesia:** worker loses constraints. *Mitigate:* structured
+  handoff packet (goal, constraints, artifacts, budget left).
+- **Parallel races:** conflicting writes. *Mitigate:* serialise mutations;
+  parallelise only reads / isolated workspaces.
+- **Supervisor bottleneck:** all traffic through one fat prompt. *Mitigate:*
+  thin router; workers hold domain context.
+
+**Monitor:** steps/task, loop abort rate, handoff count, time-to-done,
+success vs "gave up", $ per successful task.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. Write an explicit **done** predicate and **abort** predicates.
+2. Start from a single loop + tool caps; measure failure modes.
+3. Add plan or specialists only for measured pain (not fashion).
+4. Define handoff schema if multi-agent; share budget/permission context.
+5. Wire HITL pause points to permissions risk tiers.
+6. Provider notes → `references/providers/<server|local>.md`.
+7. Decision table in the answer.
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Set hard caps: steps, wall clock, tokens, $ .
+- Escalate to the user with a clear question when stuck.
+- Keep orchestration logic in code where possible (not only prompt).
+- Log every transition for replay (`cn-agent-observability-evals`).
+
+**Don't**
+- Don't spawn agents for every noun in the prompt.
+- Don't allow infinite retries on the same failing tool call.
+- Don't hide stop conditions only inside model instructions.
+- Don't parallelise conflicting writers.
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| Median steps to success | Loop vs workflow |
+| Stuck / abort rate | Need planner / human |
+| Handoff failure rate | Multi-agent cost |
+| Parallel speedup | Worth the race complexity |
+| $/successful task | Collapse agents if inflated |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default generic. Hosted job runners vs IDE agents → provider notes.
 
 ## Related building blocks
 
-- `cn-agent-tool-protocol` — *pairs with*
-- `cn-agent-memory-context` — *pairs with*
+- `cn-agent-tool-protocol` — *what* the loop may call
+- `cn-agent-permissions-sandbox` — *pause* for approval
+- `cn-agent-memory-context` — *what* survives across steps
+- `cn-agent-runtime-cost` — *budgets* the loop
+- `cn-agent-observability-evals` — *measures* success rates
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/server.md` — server mapping
-- `references/providers/local.md` — local mapping
-
+- `references/providers/generic.md`
+- `references/providers/server.md`
+- `references/providers/local.md`
+- `references/deep-dive.md`

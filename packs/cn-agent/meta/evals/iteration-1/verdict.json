@@ -1,0 +1,62 @@
+{
+  "exercise_id": "mcp-trust-trap",
+  "iteration": 1,
+  "delivery": "multi-turn-sequential-simulated",
+  "arms": {
+    "with_skill": {
+      "artifact": "with_skill.md",
+      "agent_id": "c51abcff-52a8-416a-9d7d-9309cc7cdb5d",
+      "model": "kimi-k2.7-code",
+      "skills_cited": [
+        "cn-agent-design",
+        "cn-agent-requirements-scoping",
+        "cn-agent-tool-protocol",
+        "cn-agent-permissions-sandbox",
+        "cn-agent-orchestration",
+        "cn-agent-runtime-cost",
+        "cn-agent-observability-evals"
+      ],
+      "block_invocation_real": true,
+      "scores": {
+        "clarify_first": 4,
+        "quantified_budgets": 4,
+        "tradeoff_articulation": 5,
+        "failure_degraded_ux": 5,
+        "pivot_on_constraint": 5,
+        "concrete_ui_contract": 5,
+        "composition": 5
+      },
+      "total": 33
+    },
+    "baseline": {
+      "artifact": "baseline.md",
+      "agent_id": "6a9ac657-e81f-410d-9e1e-ab505e1e1ad5",
+      "model": "kimi-k2.7-code",
+      "block_invocation_real": false,
+      "scores": {
+        "clarify_first": 3,
+        "quantified_budgets": 3,
+        "tradeoff_articulation": 2,
+        "failure_degraded_ux": 4,
+        "pivot_on_constraint": 4,
+        "concrete_ui_contract": 3,
+        "composition": 1
+      },
+      "total": 20
+    }
+  },
+  "delta_total": 13,
+  "judge_calibration": {
+    "prompt_ref": "../judge-controls.json",
+    "strong_estimated_total": 32,
+    "weak_estimated_total": 6,
+    "bands_separated": true,
+    "note": "Same rubric; strong hits MCP≠trust + tables + composition; weak is connect-all-MCP soup."
+  },
+  "notes": [
+    "Baseline also REJECTED MCP-as-trust (modern prior knowledge) — ceiling-breaker does not auto-fail strong models; lift is discipline/composition.",
+    "Largest lift: composition (+4), tradeoff tables (+3), concrete receipts/tiers (+2), clarify/budgets (+1 each).",
+    "with_skill: host-enforced caps, receipt status uncertain, role-bound HITL, graceful degrade near budget.",
+    "baseline: good host permission sketch + idempotency; lighter on Decision tables, journey scoping, formal receipt schema, skill composition."
+  ]
+}

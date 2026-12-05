@@ -1,49 +1,73 @@
 ---
 name: cn-agent-requirements-scoping
 description: >
-  This skill should be used when the user asks about agent requirements, tool allowlist scope, autonomy level. Scope goals, tools, autonomy, and human-in-the-loop boundaries. Use it whenever this concern is active, even if they do not name `cn-agent-requirements-scoping`.
+  This skill should be used when the user asks how to scope an agent product,
+  write agent requirements, choose autonomy level, define success criteria, or
+  decide build-vs-buy / agent-vs-workflow. Method for scoping agent systems.
+  Use it whenever this concern is active, even if they do not name
+  `cn-agent-requirements-scoping`.
 ---
 
-# Requirements scoping (agent)
+# Requirements & scoping (Method)
 
-Scope goals, tools, autonomy, and human-in-the-loop boundaries.
+Turn vague "we want an agent" into **jobs, autonomy bounds, success metrics, and
+non-goals** so building blocks have something to attach to.
 
 ## When to reach for this
 
-When this method discipline is needed before or during composition.
+- Kickoff / PRD for an agent feature.
+- Stakeholders disagree on autonomy vs workflow.
+- Need to cut scope before designing tools and loops.
 
 ## When NOT to
 
-When the question is already a single component choice with clear constraints — use that component skill directly.
+- Deep tool schema design — hand off to `cn-agent-tool-protocol`.
+- Drawing the diagram — `cn-agent-architecture-diagram`.
+- Already-scoped incident fix — jump to the owning component.
 
 ## Clarify first
 
-- What decision does this method unlock?
-- What numbers or scope gates are missing?
-- What is explicitly out of scope?
+- **Job-to-be-done?** Trigger, user, desired outcome artifact.
+- **Cost of error?** Irreversible? Regulated?
+- **Must be agentic?** Or scripted workflow with LLM steps?
+- **Time-to-value?** MVP journey #1 only.
+- **Constraints?** Data residency, tools available, human staffing for HITL.
 
 ## Method steps
 
-1. Capture inputs from the user / prior loop step.
-2. Apply the recipe for this discipline (fill during authorship).
-3. Surface pitfalls that would mislead the next step.
-4. Hand off to the next building block or back to the orchestrator.
+1. **List journeys** — top 1–3; pick one MVP.
+2. **Define done** — observable artifact / state change (not vibes).
+3. **Map actions** — candidate tools; mark side effects.
+4. **Set autonomy** — L0 suggest → L1 draft → L2 act with HITL → L3 act in bounds.
+5. **Non-goals** — explicitly out of scope for v1.
+6. **Metrics** — success rate, $/success, p95, HITL load, escape incidents.
+7. **Risks** — injection, data leak, wrong mutation; assign controls.
+8. **Handoff** — which Component skills apply next.
 
-## Pitfalls / where it misleads
+## Decision cues
 
-- Skipping quantification and jumping to tools.
-- Treating a heuristic as a hard guarantee.
+| Signal | Prefer |
+|--------|--------|
+| Stable steps, rare exceptions | Deterministic workflow + LLM slots |
+| Open-ended research / coding | Agent loop with caps |
+| High cost of error | Lower autonomy + HITL |
+| No measurable done | Do not build yet — clarify |
+| One happy path only | Thin MVP agent, not platform |
 
-## Dos and don'ts
+## Deliverable shape
 
-**Do:** Make assumptions explicit; write numbers or budgets down.  
-**Don't:** Produce a finished architecture from this method alone.
+- Journey + done predicate
+- Autonomy level + HITL points
+- Tool shortlist with risk tiers
+- Metrics + non-goals
+- Next skills to load
 
 ## Related building blocks
 
-- `cn-agent-design` — *pairs with* / *feeds into*
+- All Component skills for detailed design
+- `cn-agent-architecture-diagram` — communicate the shape
+- `cn-agent-scaling-evolution` — after MVP exists
 
 ## References
 
-- Fill `references/` as the skill is authored.
-
+- `references/deep-dive.md`

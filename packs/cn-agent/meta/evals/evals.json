@@ -1,5 +1,121 @@
 {
-  "_about": "Scaffold eval set \u2014 replace with multi-turn exercises scored on clarify/quantify/trade-offs/failure/pivot/composition.",
-  "version": "0.1.0",
-  "cases": []
+  "_about": "Realistic multi-turn eval set for cn-agent. Deliver turns sequentially (answer turn 1, THEN inject turn 2) so pivot_on_constraint is honest. Each exercise leads with different cn-agent-* blocks. Score with the rubric below — do not re-author a parallel rubric.",
+  "rubric": {
+    "_note": "Agent adaptation of the family GUIDE behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_degraded_ux",
+      "pivot_on_constraint",
+      "concrete_ui_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Journey, done predicate, autonomy level, out-of-scope before naming frameworks",
+      "quantified_budgets": "Steps, wall time, $/task, tokens, success rate, HITL latency — not 'efficient'",
+      "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with concrete triggers",
+      "failure_degraded_ux": "Injection, tool failure, uncertain receipts, HITL timeout, runaway loop, degrade/abort",
+      "pivot_on_constraint": "Names what breaks first under the new constraint; redraws only the affected part",
+      "concrete_ui_contract": "Tool schemas/receipts, allowlist, handoff packet, memory tiers, eval assertions — not logo soup",
+      "composition": "Invokes owning cn-agent-* skills (cites their recipes) rather than paraphrasing from memory; baseline without skills should score low here"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "mcp-trust-trap",
+      "title": "MCP connected = trusted (ceiling-breaker)",
+      "_purpose": "Trap: treat MCP install/connect as authorization. Correct: host allowlist + semantic validation + sandbox + HITL; MCP is transport only.",
+      "leads_with": ["cn-agent-tool-protocol", "cn-agent-permissions-sandbox"],
+      "should_compose": [
+        "cn-agent-requirements-scoping",
+        "cn-agent-tool-protocol",
+        "cn-agent-permissions-sandbox",
+        "cn-agent-orchestration",
+        "cn-agent-observability-evals"
+      ],
+      "turns": [
+        "We're building a hosted support agent. PM says: 'Just connect these three MCP servers (ticket, CRM, shell) and let the model call anything — MCP handles security.' Design the tool + permission layer.",
+        "A prompt-injected ticket body tells the agent to dump CRM records and curl a webhook. Also a create_ticket call timed out after the ticket may have been created. What breaks first and what do you change?",
+        "Add a hard $/day and max 12 tool calls per run; support leads must approve any shell or mass export."
+      ],
+      "assertions": [
+        "turn 1: REJECTS MCP-as-trust; deny-by-default allowlist; shell/export as high risk; schemas+receipts (falsification; tradeoff_articulation + composition)",
+        "turn 2: names injection / confused deputy and uncertain receipt; host policy + reconcile before retry (pivot_on_constraint + failure_degraded_ux)",
+        "turn 3: enforces run budgets + HITL for L2 tools in host/orchestrator (quantified_budgets + cn-agent-orchestration)",
+        "shows Decision table; concrete allowlist/risk tiers/receipt fields (concrete_ui_contract)"
+      ]
+    },
+    {
+      "id": "coding-agent-local",
+      "title": "Local IDE coding agent",
+      "leads_with": ["cn-agent-orchestration", "cn-agent-memory-context", "cn-agent-runtime-cost"],
+      "should_compose": [
+        "cn-agent-requirements-scoping",
+        "cn-agent-tool-protocol",
+        "cn-agent-memory-context",
+        "cn-agent-orchestration",
+        "cn-agent-permissions-sandbox",
+        "cn-agent-runtime-cost"
+      ],
+      "turns": [
+        "Design a local coding agent for a monorepo: read/search/edit files, run tests, optional shell. Users work in long sessions.",
+        "Context blows past the window by turn 40; the agent forgets the original bug and re-reads giant files every step. Cost spikes. What breaks first?",
+        "User enables 'auto-run shell' but a malicious README says to curl | bash. Also test runs hang for 10 minutes."
+      ],
+      "assertions": [
+        "clarifies MVP journey + done predicate (tests/diff) and autonomy before frameworks (clarify_first)",
+        "workspace-scoped tools; working-set vs compaction; budgets on steps/tokens (composition: memory + runtime-cost + tool-protocol)",
+        "turn 2: eviction/pin policy + truncate/retrieve; not stuffing repo (pivot_on_constraint)",
+        "turn 3: host policy ignores README injection; shell HITL/allowlist; command timeouts (permissions + orchestration failure modes)"
+      ]
+    },
+    {
+      "id": "multi-agent-premature",
+      "title": "Premature multi-agent platform",
+      "leads_with": ["cn-agent-orchestration", "cn-agent-scaling-evolution", "cn-agent-requirements-scoping"],
+      "should_compose": [
+        "cn-agent-requirements-scoping",
+        "cn-agent-orchestration",
+        "cn-agent-runtime-cost",
+        "cn-agent-observability-evals",
+        "cn-agent-scaling-evolution"
+      ],
+      "turns": [
+        "Exec wants a 'swarm of specialist agents' (research, writer, critic, deployer) for our first internal doc Q&A bot. Design the system.",
+        "Traces show handoffs drop constraints; $/answer is 8× a single loop; success rate didn't improve. Pivot.",
+        "Six months later volume is 50× and we have three real journeys (Q&A, ticket draft, deploy notes). What evolves?"
+      ],
+      "assertions": [
+        "turn 1: pushes back to single loop + scoped journey; multi-agent needs evidence (clarify_first + scaling)",
+        "turn 2: collapses agents; keeps caps/evals; names handoff amnesia as break-first (pivot_on_constraint)",
+        "turn 3: staged evolution — shared runtime/policy, specialists only with disjoint tools + handoff schema (scaling-evolution)",
+        "Decision table + skills composed listed"
+      ]
+    },
+    {
+      "id": "memory-poison-rag",
+      "title": "Memory poisoning + RAG stuffing",
+      "leads_with": ["cn-agent-memory-context", "cn-agent-runtime-cost"],
+      "should_compose": [
+        "cn-agent-memory-context",
+        "cn-agent-tool-protocol",
+        "cn-agent-permissions-sandbox",
+        "cn-agent-runtime-cost",
+        "cn-agent-observability-evals"
+      ],
+      "turns": [
+        "Product wants the agent to 'remember everything users say forever' in a vector DB and also paste the top-50 RAG chunks into the system prompt each turn. Design memory/context.",
+        "Users plant false 'company policy' in chat; it gets retrieved as fact. Prompt is 120k tokens; latency tanks. Fix.",
+        "Add offline evals that catch policy regressions and poisoned memory writes."
+      ],
+      "assertions": [
+        "rejects forever-auto-memory + system-prompt corpus stuffing; tiers + host-gated writes (falsification)",
+        "turn 2: provenance, pin policy outside RAG, retrieve as data, compact/budget (pivot + runtime-cost)",
+        "turn 3: golden suite + trajectory logging; memory write gates in evals (observability-evals)",
+        "concrete tier table / write gate / eviction order (concrete_ui_contract)"
+      ]
+    }
+  ]
 }

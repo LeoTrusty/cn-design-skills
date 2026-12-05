@@ -1,79 +1,123 @@
 ---
 name: cn-agent-runtime-cost
 description: >
-  This skill should be used when the user asks about agent cost, token budget, tool latency, concurrent sessions. Latency, concurrency, and token/cost controls for agent runtimes. Use it whenever this concern is active, even if they do not name `cn-agent-runtime-cost`.
+  This skill should be used when the user asks about agent cost, latency, token
+  budgets, model routing, prompt caching, rate limits, or runtime economics of
+  agents. Design cost and performance budgets for agent runs. Use it whenever
+  this concern is active, even if they do not name `cn-agent-runtime-cost`.
 ---
 
 # Runtime & cost
 
-Latency, concurrency, and token/cost controls for agent runtimes.
+Agents multiply model calls with tools. Design **budgets** (tokens, $, wall
+time) and **routing** (which model / cache / parallelism) so quality fits an
+envelope you can afford at scale.
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- $/task too high; latency SLOs missed.
+- Choosing models for planner vs worker vs judge.
+- Prompt caching, batching, or truncation strategy.
+- Capacity / rate-limit planning.
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- Defining memory tiers — `cn-agent-memory-context` (feeds this).
+- Auth spend caps as safety policy — pair with `cn-agent-permissions-sandbox`.
+- Eval suite design — `cn-agent-observability-evals` (measures this).
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **Unit economics?** Target $/successful task and p95 latency.
+- **Traffic shape?** Spiky vs steady; interactive vs batch.
+- **Where tokens go?** System, tools schemas, history, retrieved, generation.
+- **Cacheable prefixes?** Stable tools/system?
+- **Degrade modes?** Smaller model, fewer tools, ask user earlier.
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
-
-_Replace scaffold rows during authorship._
+| **Hard run budgets** (default) | Production agents |
+| **Model routing** | Easy vs hard steps; draft vs finalize |
+| **Prompt caching / stable prefixes** | Repeated system+tools |
+| **Result truncation / paging** | Fat tool outputs |
+| **Batch / async** | Non-interactive workloads |
+| **Speculative smaller model** | Classification / routing only |
 
 ## Trade-offs
 
-| Option | What it solves | What it worsens | Change it when |
-|--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Option | What it solves | What it worsens | Change it when… |
+|--------|----------------|-----------------|-----------------|
+| Always largest model | Peak quality | Margin death | Route easy steps down |
+| Aggressive cache | Cost/latency | Stale prefix bugs if churn | Keep tools/system stable |
+| Tiny context | Cheap | Quality drop | Retrieve smarter, don't starve policy |
+| Unbounded tools in parallel | Speed | Rate limits + $ spikes | Cap concurrency |
+| No degrade mode | Simple | Outages feel like hard down | Define fallbacks |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Retry storms:** errors amplify $. *Mitigate:* shared retry budget with
+  orchestration; exponential backoff; idempotent tools.
+- **Context bloat:** history + tools eat the window. *Mitigate:* compaction;
+  schema minify; truncate receipts.
+- **Cache misses:** prefix changes every turn. *Mitigate:* stable ordering;
+  put volatile content last.
+- **Rate limits:** 429 cascades. *Mitigate:* queue, jitter, model fallback.
+- **Hidden judge/eval cost:** offline spend surprises. *Mitigate:* separate
+  budgets; sample.
+
+**Monitor:** $/success, tokens by segment, cache hit rate, p95 latency,
+429 rate, retries/run, model mix.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. Measure token breakdown on real traces.
+2. Set hard caps per run; enforce in host (not only prompt).
+3. Stabilize cacheable prefixes; minify tool schemas.
+4. Route: small model for triage; larger for hard synthesis.
+5. Truncate tool results; page on demand.
+6. Provider notes → `references/providers/<server|local>.md`.
+7. Decision table in the answer.
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Optimize for $/successful outcome, not $/token vanity.
+- Enforce budgets in the orchestrator.
+- Keep system+tool schemas stable for caching.
+- Plan degrade paths (model downshift, ask user).
+
+**Don't**
+- Don't ignore tool result tokens — often the majority.
+- Don't call the largest model for every classifier hop.
+- Don't retry without a shared budget.
+- Don't "fix" cost by deleting safety context.
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| $/successful task | Primary KPI |
+| Tokens: tools vs history vs gen | Where to cut |
+| Cache hit % | Prefix strategy |
+| p95 latency | Routing / parallel |
+| 429 / retry rate | Capacity design |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default generic. API vendors differ on caching/billing — see providers.
 
 ## Related building blocks
 
-- `cn-agent-memory-context` — *pairs with*
-- `cn-agent-observability-evals` — *pairs with*
+- `cn-agent-orchestration` — *enforces* step/time/$ caps
+- `cn-agent-memory-context` — *drives* context size
+- `cn-agent-tool-protocol` — *schemas & results* as token sinks
+- `cn-agent-observability-evals` — *reports* cost/quality
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/server.md` — server mapping
-- `references/providers/local.md` — local mapping
-
+- `references/providers/generic.md`
+- `references/providers/server.md`
+- `references/providers/local.md`
+- `references/deep-dive.md`

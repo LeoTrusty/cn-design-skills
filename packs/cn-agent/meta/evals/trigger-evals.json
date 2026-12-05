@@ -1,25 +1,149 @@
 {
-  "_about": "Trigger/routing scaffold. Oracle = OWNERSHIP.pack.md",
+  "_about": "Trigger/routing evals for cn-agent. Descriptions are the primary router; oracle = meta/OWNERSHIP.pack.md. Focus on orchestrator vs single-block and sibling near-misses. should_trigger=false = out of pack scope or maintainer-only distill.",
   "cases": [
     {
       "query": "Design a local coding agent with filesystem tools",
       "should_trigger": true,
-      "route_to": "cn-agent-design"
+      "route_to": "cn-agent-design",
+      "why": "Open-ended multi-block agent design → orchestrator"
     },
     {
-      "query": "MCP tool protocol and idempotent tool calls",
+      "query": "help me architect a hosted support agent with tools and HITL",
       "should_trigger": true,
-      "route_to": "cn-agent-tool-protocol"
+      "route_to": "cn-agent-design",
+      "why": "Casual open-ended design → orchestrator"
+    },
+    {
+      "query": "MCP tool protocol and idempotent tool calls with receipts",
+      "should_trigger": true,
+      "route_to": "cn-agent-tool-protocol",
+      "why": "Contract/delivery at tool boundary"
+    },
+    {
+      "query": "JSON schema validation vs semantic path allowlists for agent tools",
+      "should_trigger": true,
+      "route_to": "cn-agent-tool-protocol",
+      "why": "Schema + semantic validation (near miss: permissions)"
     },
     {
       "query": "Context window eviction for long agent sessions",
       "should_trigger": true,
-      "route_to": "cn-agent-memory-context"
+      "route_to": "cn-agent-memory-context",
+      "why": "Memory tiers / compaction"
+    },
+    {
+      "query": "Should chat history or a vector DB be the source of truth for workflow progress?",
+      "should_trigger": true,
+      "route_to": "cn-agent-memory-context",
+      "why": "Remember vs retrieve vs external SoT (near miss: retrieval for KB pipeline)"
+    },
+    {
+      "query": "ReAct loop stop conditions and max tool-call caps",
+      "should_trigger": true,
+      "route_to": "cn-agent-orchestration",
+      "why": "Control loop / abort"
+    },
+    {
+      "query": "When do we split into supervisor + worker agents vs one loop?",
+      "should_trigger": true,
+      "route_to": "cn-agent-orchestration",
+      "why": "Multi-agent composition (near miss: scaling method)"
+    },
+    {
+      "query": "deny-by-default allowlist and human approval for prod deploys",
+      "should_trigger": true,
+      "route_to": "cn-agent-permissions-sandbox",
+      "why": "Authorization / HITL / isolation"
+    },
+    {
+      "query": "sandbox the shell tool and broker short-lived credentials",
+      "should_trigger": true,
+      "route_to": "cn-agent-permissions-sandbox",
+      "why": "Sandbox + credential brokering"
+    },
+    {
+      "query": "golden task suite and trajectory logging before we swap models",
+      "should_trigger": true,
+      "route_to": "cn-agent-observability-evals",
+      "why": "Evals / telemetry"
+    },
+    {
+      "query": "cut $/successful task — prompt cache and truncate tool results",
+      "should_trigger": true,
+      "route_to": "cn-agent-runtime-cost",
+      "why": "Runtime economics"
+    },
+    {
+      "query": "turn 'we want an agent' into MVP journey, autonomy level, non-goals",
+      "should_trigger": true,
+      "route_to": "cn-agent-requirements-scoping",
+      "why": "Scoping method"
+    },
+    {
+      "query": "how should this agent platform evolve after MVP when traffic is 50x?",
+      "should_trigger": true,
+      "route_to": "cn-agent-scaling-evolution",
+      "why": "Evolution method"
+    },
+    {
+      "query": "draw a diagram of orchestrator, model, policy, sandbox, tools",
+      "should_trigger": true,
+      "route_to": "cn-agent-architecture-diagram",
+      "why": "Diagram method"
+    },
+    {
+      "query": "design hybrid search and citation for our product knowledge base",
+      "should_trigger": true,
+      "route_to": "cn-agent-retrieval",
+      "why": "KB/RAG pipeline — not memory tiers alone"
+    },
+    {
+      "query": "chunking strategy and KB ACL for multi-tenant doc Q&A",
+      "should_trigger": true,
+      "route_to": "cn-agent-retrieval",
+      "why": "Ingest + ACL for retrieval"
+    },
+    {
+      "query": "should retrieved docs go in system prompt or tool results to resist injection?",
+      "should_trigger": true,
+      "route_to": "cn-agent-prompt-channels",
+      "why": "Trusted vs untrusted channels"
+    },
+    {
+      "query": "quarantine LLM pattern before the planner sees hostile email bodies",
+      "should_trigger": true,
+      "route_to": "cn-agent-prompt-channels",
+      "why": "Channel isolation pattern"
+    },
+    {
+      "query": "thread_id vs run context and checkpoint resume after HITL pause",
+      "should_trigger": true,
+      "route_to": "cn-agent-run-lifecycle",
+      "why": "Harness lifecycle / durability"
+    },
+    {
+      "query": "SSE for tokens plus WebSocket for cancel — dual stream design",
+      "should_trigger": true,
+      "route_to": "cn-agent-run-lifecycle",
+      "why": "Delivery channels / dual-stream"
     },
     {
       "query": "distill this blog into the catalog",
       "should_trigger": false,
-      "route_to": "cn-skill-distill"
+      "route_to": "cn-skill-distill",
+      "why": "Maintainer distill — not a product design session"
+    },
+    {
+      "query": "Design the React admin dashboard frontend state layer",
+      "should_trigger": false,
+      "route_to": "cn-frontend-design",
+      "why": "Wrong pack — frontend ownership"
+    },
+    {
+      "query": "Flutter offline sync strategy for mobile",
+      "should_trigger": false,
+      "route_to": "cn-mobile-offline-sync",
+      "why": "Wrong pack — mobile ownership"
     }
   ]
 }
