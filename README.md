@@ -1,0 +1,42 @@
+# cn-design-skills
+
+与 `system-design-skills` 平级、相互隔离的设计技能家族：**frontend / mobile / agent** 三个可独立安装的 pack。
+
+## 安装
+
+```bash
+# 任选其一（本地路径或日后 git URL）
+npx skills add ./packs/cn-frontend
+npx skills add ./packs/cn-mobile
+npx skills add ./packs/cn-agent
+```
+
+Claude Code：
+
+```bash
+claude --plugin-dir ./packs/cn-frontend
+# 或 marketplace / plugin install，见各 pack 的 README
+```
+
+## 结构
+
+| 路径 | 作用 |
+|------|------|
+| `meta/` | 家族契约、推理环、ownership、skill-distill（**不**计入积木目录） |
+| `packs/cn-frontend` | Web 前端设计（正文公共力；栈映射先仅 React） |
+| `packs/cn-mobile` | App（generic + rn / flutter / kmp） |
+| `packs/cn-agent` | Agent（generic + server / local） |
+| `hosts/` | Cursor 等宿主的薄入口 |
+
+所有对外 skill / 插件名以 **`cn-`** 开头，避免装入全局目录时与上游技能冲突。
+
+## 设计原则
+
+- 推理，不背模板；积木可组合。
+- 公共力写在 SKILL 正文 + `providers/generic.md`；栈差异进对应 provider。
+- frontend ↔ mobile 重叠概念用 ownership **镜像链接**，不跨包复制长文。
+- 维护用 `meta/skill-distill`（含 Landing / Fork test）。
+
+## 版本
+
+脚手架 `0.1.0` — 积木多为契约形占位，待按 distill 填充。

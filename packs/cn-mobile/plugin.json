@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cn-mobile-skills",
+  "version": "0.1.0",
+  "description": "Composable mobile app design skills (cn-*). Navigation, state, offline sync, runtime performance, lifecycle — generic forces with RN / Flutter / KMP providers.",
+  "author": {
+    "name": "cn-design-skills",
+    "url": "https://github.com/cn-design-skills"
+  },
+  "homepage": "https://github.com/cn-design-skills/cn-mobile-skills",
+  "repository": "https://github.com/cn-design-skills/cn-mobile-skills",
+  "license": "MIT",
+  "keywords": [
+    "mobile",
+    "react-native",
+    "flutter",
+    "kmp",
+    "architecture",
+    "cn-"
+  ]
+}

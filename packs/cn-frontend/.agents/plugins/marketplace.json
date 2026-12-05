@@ -1,0 +1,9 @@
+{
+  "name": "cn-frontend-skills-marketplace",
+  "plugins": [
+    {
+      "name": "cn-frontend-skills",
+      "source": "./"
+    }
+  ]
+}

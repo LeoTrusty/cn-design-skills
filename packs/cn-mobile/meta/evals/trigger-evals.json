@@ -1,0 +1,25 @@
+{
+  "_about": "Trigger/routing scaffold. Oracle = OWNERSHIP.pack.md",
+  "cases": [
+    {
+      "query": "Design an offline-first mobile app architecture",
+      "should_trigger": true,
+      "route_to": "cn-mobile-design"
+    },
+    {
+      "query": "React Native FlatList performance and JS bridge costs",
+      "should_trigger": true,
+      "route_to": "cn-mobile-runtime-perf"
+    },
+    {
+      "query": "Conflict resolution for offline sync",
+      "should_trigger": true,
+      "route_to": "cn-mobile-offline-sync"
+    },
+    {
+      "query": "distill this blog into the catalog",
+      "should_trigger": false,
+      "route_to": "cn-skill-distill"
+    }
+  ]
+}

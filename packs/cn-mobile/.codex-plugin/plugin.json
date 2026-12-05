@@ -1,0 +1,19 @@
+{
+  "name": "cn-mobile-skills",
+  "version": "0.1.0",
+  "description": "Composable mobile app design skills (cn-*). Navigation, state, offline sync, runtime performance, lifecycle — generic forces with RN / Flutter / KMP providers.",
+  "keywords": [
+    "mobile",
+    "react-native",
+    "flutter",
+    "kmp",
+    "architecture",
+    "cn-"
+  ],
+  "author": {
+    "name": "cn-design-skills"
+  },
+  "homepage": "https://github.com/cn-design-skills/cn-mobile-skills",
+  "repository": "https://github.com/cn-design-skills/cn-mobile-skills",
+  "license": "MIT"
+}

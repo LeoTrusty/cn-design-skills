@@ -1,0 +1,25 @@
+{
+  "_about": "Trigger/routing scaffold. Oracle = OWNERSHIP.pack.md",
+  "cases": [
+    {
+      "query": "Design the frontend architecture for a read-heavy admin dashboard",
+      "should_trigger": true,
+      "route_to": "cn-frontend-design"
+    },
+    {
+      "query": "What client state belongs in React context vs URL?",
+      "should_trigger": true,
+      "route_to": "cn-fe-client-state"
+    },
+    {
+      "query": "TTI budget and list virtualization strategy",
+      "should_trigger": true,
+      "route_to": "cn-fe-rendering-perf"
+    },
+    {
+      "query": "distill this blog into the catalog",
+      "should_trigger": false,
+      "route_to": "cn-skill-distill"
+    }
+  ]
+}

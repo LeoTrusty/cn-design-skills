@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cn-frontend-skills",
+  "version": "0.1.0",
+  "description": "Composable frontend design skills (cn-*). Reason about UI architecture: scope, budgets, routing, state, data fetching, rendering performance, and failure UX — generic forces with React provider mapping. Not memorized page templates.",
+  "author": {
+    "name": "cn-design-skills",
+    "url": "https://github.com/cn-design-skills"
+  },
+  "homepage": "https://github.com/cn-design-skills/cn-frontend-skills",
+  "repository": "https://github.com/cn-design-skills/cn-frontend-skills",
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "react",
+    "architecture",
+    "performance",
+    "cn-"
+  ]
+}

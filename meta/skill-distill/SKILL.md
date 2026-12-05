@@ -1,0 +1,65 @@
+---
+name: cn-skill-distill
+description: >
+  Maintainer-only: distill external knowledge into cn-design-skills packs
+  (frontend / mobile / agent). Triage, validate, route by ownership, apply
+  contract-shaped edits. Do NOT use for product design sessions — those use
+  cn-*-design orchestrators. Explicit invocation only.
+---
+
+# Skill distill（家族维护）
+
+把外部知识变成 **改变决策** 的 pack 更新，或明确拒绝。先读：
+
+1. `meta/DESIGN-CONTRACT.md`
+2. `meta/OWNERSHIP.md` + 目标 pack 的 `meta/OWNERSHIP.pack.md`
+3. 目标 skill 现有 `SKILL.md` / `references/`（禁止盲追加）
+
+## 输入
+
+**必填：** 外部材料（粘贴、笔记、摘要、postmortem、文档摘录）。
+
+**可选默认：**
+
+| 旋钮 | 默认 |
+|------|------|
+| 目标 pack | 从材料推断；不清则问 |
+| 平台范围 | 先 vendor-neutral / generic |
+| 允许新建积木 | **no** |
+| 自动落地 | 先出 Validate 表；用户说「直接落地」可跳过确认但仍须 Validate |
+| Git commit | 除非用户明确要求，否则不做 |
+
+## Triage
+
+拆成原子 claim。**临时 ACCEPT** 需同时：
+
+1. Decision-changing（改选项、权衡触发、压力缓解、clarify 问题、或 provider 限额）
+2. 非冗余
+3. 落在 frontend / mobile / agent 设计推理范围内（非营销、非整页成品模板）
+
+**REJECT：** 背诵整站架构、百科填充、纯模型已知理论、重复已有归属、不稳定 trivia。
+
+**EVAL-ONLY：** 适合进 `meta/evals/`，不进正文。
+
+## Landing + Fork test（多栈必做）
+
+| Landing | 条件 |
+|---------|------|
+| `SKILL.md` / 正文 generic 层 | 去掉栈名词后仍改变决策 |
+| `references/providers/<platform>.md` | 仅该平台映射/限额/API |
+| `new-block-proposal` | options 集合都变；或 allow-new-block |
+
+**Fork test：** 删掉 React/RN/Flutter/… 专有名词后 claim 是否仍成立？  
+- 是 → generic  
+- 否 → 对应 provider  
+- options/trade-off 表无法共用 → **禁止**塞 provider，提案新块或拆 pack
+
+**Default 绑架检查：** 单一栈习惯不得改写 generic 的默认配方。
+
+## Validate
+
+对临时 ACCEPT：权威来源正确性、default vs heuristic、更弱→更强缓解阶梯、强度标签（默认 / 可选 / 仅 deep-dive）。博客/面试文是原料不是权威。
+
+## 落地
+
+合同形编辑 → 更新 pack ownership / trigger evals（若路由变）→ 向用户展示变更摘要。不提交 git，除非用户要求。

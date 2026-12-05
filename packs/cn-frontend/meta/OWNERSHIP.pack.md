@@ -1,0 +1,18 @@
+# cn-frontend ownership
+
+| Concern | Owner skill |
+|---------|-------------|
+| Orchestration / method | `cn-frontend-design` |
+| Scope | `cn-fe-requirements-scoping` |
+| UX / perf budgets | `cn-fe-ux-budget` |
+| Routing / IA URLs | `cn-fe-routing` |
+| View composition | `cn-fe-view-composition` |
+| Client state | `cn-fe-client-state` |
+| Server/cache state | `cn-fe-server-state` |
+| Fetching | `cn-fe-data-fetching` |
+| Rendering performance | `cn-fe-rendering-perf` |
+| Error / degraded UX | `cn-fe-error-ux` |
+| Growth / module boundaries | `cn-fe-scaling-evolution` |
+| Diagrams | `cn-fe-architecture-diagram` |
+
+Mirrored by mobile: `cn-fe-client-state` ← `cn-mobile-client-state`; `cn-fe-rendering-perf` ← `cn-mobile-runtime-perf`.

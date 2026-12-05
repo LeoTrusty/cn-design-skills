@@ -1,0 +1,25 @@
+{
+  "_about": "Trigger/routing scaffold. Oracle = OWNERSHIP.pack.md",
+  "cases": [
+    {
+      "query": "Design a local coding agent with filesystem tools",
+      "should_trigger": true,
+      "route_to": "cn-agent-design"
+    },
+    {
+      "query": "MCP tool protocol and idempotent tool calls",
+      "should_trigger": true,
+      "route_to": "cn-agent-tool-protocol"
+    },
+    {
+      "query": "Context window eviction for long agent sessions",
+      "should_trigger": true,
+      "route_to": "cn-agent-memory-context"
+    },
+    {
+      "query": "distill this blog into the catalog",
+      "should_trigger": false,
+      "route_to": "cn-skill-distill"
+    }
+  ]
+}

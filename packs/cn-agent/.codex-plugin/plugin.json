@@ -1,0 +1,19 @@
+{
+  "name": "cn-agent-skills",
+  "version": "0.1.0",
+  "description": "Composable agent-system design skills (cn-*). Tool protocols, memory/context, orchestration, permissions, evals/cost — generic forces with server and local (dsh/codex-class) providers.",
+  "keywords": [
+    "agent",
+    "llm",
+    "tools",
+    "mcp",
+    "architecture",
+    "cn-"
+  ],
+  "author": {
+    "name": "cn-design-skills"
+  },
+  "homepage": "https://github.com/cn-design-skills/cn-agent-skills",
+  "repository": "https://github.com/cn-design-skills/cn-agent-skills",
+  "license": "MIT"
+}

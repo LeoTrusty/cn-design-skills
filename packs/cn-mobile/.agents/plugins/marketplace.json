@@ -1,0 +1,9 @@
+{
+  "name": "cn-mobile-skills-marketplace",
+  "plugins": [
+    {
+      "name": "cn-mobile-skills",
+      "source": "./"
+    }
+  ]
+}

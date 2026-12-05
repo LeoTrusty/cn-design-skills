@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+node_modules/
+.venv/
+__pycache__/
+.idea/
+.vscode/
+*.html
+!**/assets/**/*.html
+docs/design/
+.claude/settings.local.json

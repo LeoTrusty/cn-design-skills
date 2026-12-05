@@ -1,0 +1,28 @@
+{
+  "name": "cn-agent-skills",
+  "owner": {
+    "name": "cn-design-skills",
+    "url": "https://github.com/cn-design-skills"
+  },
+  "metadata": {
+    "description": "cn-agent-skills marketplace entry",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "cn-agent-skills",
+      "source": "./",
+      "description": "Composable agent-system design skills (cn-*). Tool protocols, memory/context, orchestration, permissions, evals/cost — generic forces with server and local (dsh/codex-class) providers.",
+      "version": "0.1.0",
+      "homepage": "https://github.com/cn-design-skills/cn-agent-skills",
+      "keywords": [
+        "agent",
+        "llm",
+        "tools",
+        "mcp",
+        "architecture",
+        "cn-"
+      ]
+    }
+  ]
+}

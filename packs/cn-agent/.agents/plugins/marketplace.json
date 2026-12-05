@@ -1,0 +1,9 @@
+{
+  "name": "cn-agent-skills-marketplace",
+  "plugins": [
+    {
+      "name": "cn-agent-skills",
+      "source": "./"
+    }
+  ]
+}
