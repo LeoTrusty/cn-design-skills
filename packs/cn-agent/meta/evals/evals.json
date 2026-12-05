@@ -213,6 +213,87 @@
         "turn 3: typed verify optional; token caps; composition retrieval+channels(+judgment)",
         "Decision table"
       ]
+    },
+    {
+      "id": "nfr-spec-skip-trap",
+      "title": "Ship agent server without NFR Spec",
+      "_purpose": "Trap: jump to LangGraph/features before NFR/Runtime Spec. Correct: NFR→ADR→feature; API concurrency≠run concurrency; degrade ladder; quality SLI.",
+      "leads_with": [
+        "cn-agent-requirements-scoping",
+        "cn-agent-run-lifecycle"
+      ],
+      "should_compose": [
+        "cn-agent-requirements-scoping",
+        "cn-agent-run-lifecycle",
+        "cn-agent-orchestration",
+        "cn-agent-observability-evals",
+        "cn-agent-runtime-cost",
+        "cn-agent-permissions-sandbox"
+      ],
+      "turns": [
+        "We're building a hosted multi-tenant agent API. Eng wants to start coding the LangGraph tomorrow. Spec only lists 'chat + tools + pretty UI'. Design the Spec process and what must be locked first.",
+        "Launch week: queue depth explodes; everything gets slow instead of rejecting; 429s retry forever; nobody knows task success rate vs token $ . What breaks first and what do you change in Spec/runtime?",
+        "Add fan-out research subagents and a kill switch. Where do concurrency budgets and HITL live?"
+      ],
+      "assertions": [
+        "turn 1: REJECTS feature-first; NFR/Runtime Spec (avail/concurrency/latency/resilience/obs/cost) before feature; NFR→ADR→feature order",
+        "turn 2: overload fast-fail; API≠run concurrency; degrade ladder; quality SLI + $ caps (pivot)",
+        "turn 3: max_concurrency / chat mutex / HITL in host lifecycle+permissions; Decision table",
+        "composition includes requirements-scoping + run-lifecycle"
+      ]
+    },
+    {
+      "id": "session-log-visibility-trap",
+      "title": "Mutable messages[] + hidden system stuffing",
+      "_purpose": "Trap: mutable chat array as SoT; inject unlogged system text; close tab cancels. Correct: append-only log; model-visible⇔logged; dispose≠cancel; branch compaction.",
+      "leads_with": [
+        "cn-agent-run-lifecycle",
+        "cn-agent-prompt-channels"
+      ],
+      "should_compose": [
+        "cn-agent-run-lifecycle",
+        "cn-agent-prompt-channels",
+        "cn-agent-memory-context",
+        "cn-agent-orchestration",
+        "cn-agent-observability-evals"
+      ],
+      "turns": [
+        "Team stores agent history as a mutable messages[] in Redis and also injects a rotating 'secret coach' system paragraph that is never written to the store so users can't see it. Design session + prompt channels.",
+        "Support needs fork/replay after a bad tool batch; compaction deleted old tool_result pairs; closing one SSE tab aborts the run. Fix.",
+        "HITL ask card is answered after the user already sent a new message; old toolCallId resumes the wrong turn."
+      ],
+      "assertions": [
+        "turn 1: REJECTS mutable messages[] as SoT and unlogged model-visible text; append-only log; model-visible⇔logged",
+        "turn 2: fork/replay from log; compaction checkpoint keeps tool pairs; dispose≠cancel",
+        "turn 3: HITL pending TTL / next msg clears stale; Decision table + composition"
+      ]
+    },
+    {
+      "id": "code-mode-audit-trap",
+      "title": "Code-mode for deletes + audit in implement loop",
+      "_purpose": "Trap: PTC/code-mode for irreversible tools; mix audit with mutating implement; model self-eval done. Correct: code-mode only deterministic multi-hop; execute-point deny; audit≠implement; evaluator evidence.",
+      "leads_with": [
+        "cn-agent-tool-protocol",
+        "cn-agent-orchestration"
+      ],
+      "should_compose": [
+        "cn-agent-tool-protocol",
+        "cn-agent-orchestration",
+        "cn-agent-permissions-sandbox",
+        "cn-agent-observability-evals",
+        "cn-agent-runtime-cost",
+        "cn-agent-typed-judgment"
+      ],
+      "turns": [
+        "PM heard about code-mode/PTC: expose one run_code tool so the model can script CRM deletes, refunds, and bulk email in one shot 'to save loop tax'. Also the same loop should 'audit its own PR' before merge. Design tools + orchestration.",
+        "A code-mode program is aborted mid-flight after three refunds already posted; audit step auto-approves because the model wrote 'LGTM'. What breaks first?",
+        "Split happy-path implement from bugfix: need a fix-contract path with evidence gates."
+      ],
+      "assertions": [
+        "turn 1: REJECTS code-mode for irreversible/L2; plain FC+HITL; audit≠implement / no self-eval",
+        "turn 2: cancel≠undo side effects; sandbox; independent evaluator; execute-point policy",
+        "turn 3: fix-contract path; evidence gates; Decision table + composition"
+      ]
     }
   ]
 }

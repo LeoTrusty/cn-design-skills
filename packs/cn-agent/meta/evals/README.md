@@ -13,3 +13,4 @@ python3 packs/cn-agent/meta/evals/run_checks.py
 ```
 
 Distill notes: `distill-rounds-2026-12-retrieval-channels-lifecycle.md`; deepen: `distill-rounds/iteration-3-deepen.md`.
+- `iteration-4/` — variance: `nfr-spec-skip-trap` / `session-log-visibility-trap` / `code-mode-audit-trap`

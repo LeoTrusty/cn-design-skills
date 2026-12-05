@@ -63,6 +63,12 @@ safety, coverage — not along fashion (more agents, more memory, more models).
 | Coverage gaps | New journey scoping — not more agents blindly |
 | Ops toil | Deterministic workflow islands |
 
+## Behavior under stress
+
+- **Harness self-edit ≠ RSI:** patching prompts/plugins ≠ long-horizon self-improvement.
+  *Mitigate:* bounded edit surface; benchmark gate; human approve; never auto-edit the
+  core loop/validator without versioning + rollback.
+
 ## Deliverable shape
 
 - Bottleneck statement with metrics

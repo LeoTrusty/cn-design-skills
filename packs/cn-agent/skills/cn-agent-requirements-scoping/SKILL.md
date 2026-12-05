@@ -27,6 +27,9 @@ non-goals** so building blocks have something to attach to.
 
 ## Clarify first
 
+- **Prompt vs Workflow vs Agent?** No side effects → prompt; fixed SLA stages →
+  workflow; unknown path + tools → agent. Do not agent-ify deterministic jobs.
+
 - **Job-to-be-done?** Trigger, user, desired outcome artifact.
 - **Cost of error?** Irreversible? Regulated?
 - **Must be agentic?** Or scripted workflow with LLM steps?
@@ -41,13 +44,25 @@ non-goals** so building blocks have something to attach to.
 4. **Set autonomy** — L0 suggest → L1 draft → L2 act with HITL → L3 act in bounds.
 5. **Non-goals** — explicitly out of scope for v1.
 6. **Metrics** — success rate, $/success, p95, HITL load, escape incidents.
-7. **Risks** — injection, data leak, wrong mutation; assign controls.
-8. **Handoff** — which Component skills apply next.
+7. **NFR / Runtime Spec** (hosted agents) — availability/RTO-RPO/checkpoint;
+   API concurrency vs run concurrency; p95/TTFT/timeouts; retry/idempotency/
+   circuit/degrade ladder; traces + quality SLI + kill switch; $/task caps.
+   No measurement/acceptance method ⇒ Spec incomplete.
+8. **Risks** — injection, data leak, wrong mutation; assign controls.
+9. **Handoff** — which Component skills apply next.
+   Order: NFR Spec → ADR (queue/checkpoint/obs) → feature Spec → implement.
 
 ## Decision cues
 
+**Experience packing:** real guidance is `problem → constraints → decision →
+consequences → acceptance` — not noun lists. Interview glossaries are background
+only. Cite playbooks **by chapter**, do not paste them into Spec.
+
 | Signal | Prefer |
 |--------|--------|
+| Interview dumps / glossary-only notes | Background only — rewrite as decision chains |
+| Fat playbooks pasted into Spec | Cite by chapter; progressive load |
+| Hosted agent Spec missing NFR/Runtime | Fill Runtime Spec before feature details |
 | Stable steps, rare exceptions | Deterministic workflow + LLM slots |
 | Open-ended research / coding | Agent loop with caps |
 | High cost of error | Lower autonomy + HITL |
@@ -60,6 +75,7 @@ non-goals** so building blocks have something to attach to.
 - Autonomy level + HITL points
 - Tool shortlist with risk tiers
 - Metrics + non-goals
+- NFR / Runtime checklist (if hosted)
 - Next skills to load
 
 ## Related building blocks

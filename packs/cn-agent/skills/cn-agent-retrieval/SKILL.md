@@ -47,6 +47,11 @@ Retrieved text is **data**, never system policy (`cn-agent-prompt-channels`).
 | **Graph / relational + text** | Hybrid questions need links *and* prose |
 | **Live read tool over RAG** | Truth changes often (inventory, tickets) |
 | **Typed filter / verify / rerank** | Post-retrieve faithfulness gates (`cn-agent-typed-judgment`) |
+| **Parent-Child index** | Need precise recall *and* full section for generation |
+| **Query route / adaptive RAG** | Mix of chitchat, FAQ, facts, multi-hop — not one pipeline |
+| **Agent multi-hop (not vector hop)** | Evidence needs tools/explore; vector alone fails multi-hop |
+| **FAQ short-circuit** | High-confidence FAQ hit → return curated answer, skip LLM |
+| **Entity hard-filter then retrieve** | Answers must not cross product/ticket/policy ids |
 
 ## Trade-offs
 
@@ -58,14 +63,17 @@ Retrieved text is **data**, never system policy (`cn-agent-prompt-channels`).
 | Aggressive chunk merge | Fewer hops | Mixed topics in one chunk | Precision@k falls |
 | Multi-agent retrieve/filter/cite | Fancy pipelines | Cost ×N; orchestration debt | Single retrieve+cite fails evals first |
 | Shared org KB writable by agents | "Learns company" | Cross-user poisoning | Host-only writes for shared policy |
+| Post-filter ACL after global Top-K | Easy to bolt on | Side-channel + quota steal by unauthorized neighbors | Always pre-filter in the query |
+| Classic vector multi-hop first | Feels thorough | Cost; brittle; often wrong hop | Prefer agent tool loop; Graph only after measured need |
 
 ## Behavior under stress
 
 - **Poisoned / adversarial docs:** instructions in PDFs steer the agent.
   *Mitigate:* data-channel labeling; host policy immutable; optional quarantine extract.
-- **Stale index:** wrong policy version cited. *Mitigate:* version keys, reindex SLA, prefer live tool for critical facts.
+- **Stale index:** wrong policy version cited. *Mitigate:* version/alias + `index_gen` cache bust; four-way delete; prefer live tool for critical facts.
 - **Empty / low-score hits:** model invents. *Mitigate:* score floor + abstain / ask-clarify.
-- **ACL leak:** retrieve across tenants. *Mitigate:* filter at query time with server principal; never trust model-supplied tenant ids.
+- **Evidence conflict:** two chunks disagree. *Mitigate:* surface both + ask; do not unilaterally pick.
+- **ACL leak:** retrieve across tenants. *Mitigate:* **pre-filter** ACL in the ANN/BM25 query with server principal (not post-filter Top-K); never trust model-supplied tenant ids.
 - **Token blow-up:** top-50 fulltext. *Mitigate:* hard token budget; summaries; page-on-demand.
 
 **Monitor:** recall@k, citation faithfulness, abstain rate, p95 retrieve latency, index lag, cross-tenant deny rate.
@@ -75,6 +83,8 @@ Retrieved text is **data**, never system policy (`cn-agent-prompt-channels`).
 1. Define corpus owners, SoT, and citation/abstain rules.
 2. Pick ingest: chunk strategy + metadata (doc id, section, version, ACL).
 3. Choose retrieve path: tool vs always-on; hybrid/rerank as measured.
+   Prefer RRF when fusing incomparable scores; Parent-Child when chunk≠prompt grain.
+   Route: no-retrieve / FAQ / hybrid / agentic — measure distribution.
 4. Cap tokens; label sources; never inject into system/policy channel.
 5. Wire ACL to authenticated principal; eval poison + stale + empty cases
    (`cn-agent-observability-evals`).

@@ -40,3 +40,15 @@ reconcile before inventing a new write.
 MCP standardizes discovery and call transport. Trust, sandbox, and allowlists
 remain host policy. Connecting a server expands the attack and capability
 surface — treat it like installing a plugin, not like reading a doc.
+
+## Programmatic tool calling (code-mode)
+
+When the model must chain many **deterministic** tool hops, expose a typed SDK
+inside a sandbox and a single `run_code`-style entry. Intermediate prints stay
+in the runtime; only the final return re-enters the model context. Scheduler
+still classifies side effects (exclusive vs parallel). Cancel stops pending
+calls but cannot undo effects already issued — pair with OS/container sandbox.
+
+Use when: multi-hop fetch/transform with large intermediates. Avoid when: one
+or two calls, or irreversible mutations (prefer ordinary FC + HITL).
+

@@ -46,6 +46,11 @@ the **contract** at the tool boundary.
 | **Read-only tools first** | Diagnosis without mutation authority |
 | **MCP adapter layer** | Multi-server discovery; host still owns allowlist |
 | **Receipt-rich results** | Need audit, reconcile, truncated/uncertain outcomes |
+| **Catalog shaping** (subset / retrieve-tool / meta-describe) | Dozens–hundreds of tools; selection error high |
+| **Rule route + FC hybrid** | Stable high-frequency intents + open-ended tasks |
+| **Progressive disclosure** | Name directory → describe/schema → execute |
+| **Programmatic / code-mode tools** | Many deterministic tool hops; return only final summary |
+| **Barrier vs rolling pool** | Mixed exclusive vs parallel-safe tools in one step |
 
 ## Trade-offs
 
@@ -56,6 +61,10 @@ the **contract** at the tool boundary.
 | Read/write split | Safer default loops | Extra round-trips | Combined transaction must be atomic |
 | MCP adapter | Shared protocol | Peer is active; capability ≠ trust | Single in-process catalog is enough |
 | Receipts | Audit + reconcile | Verbosity / tokens | Pure ephemeral reads with no audit need |
+| Full catalog every turn | Model sees everything | Token waste; selection errors | Shape catalog when >~20 tools |
+| Rules-only routing | Cheap/stable | Misses novel params | Add FC for open tasks; FC-fail → rules |
+| Code-mode / PTC | Cuts loop tax on multi-tool scripts | Harder to authorize; weak on irreversible | Few calls or L2 tools → plain FC |
+| Parallel tool pool | Wall-clock | Race / order bugs | Barrier exclusive tools; commit results in call order |
 
 ## Behavior under stress
 
@@ -70,6 +79,11 @@ the **contract** at the tool boundary.
   idempotent ops + receipts with committed/uncertain; reconcile before retry.
 - **Prompt injection via tool output:** untrusted content steers next steps.
   *Mitigate:* label sources; sanitize; don't treat tool text as system policy.
+- **Huge catalogs / wrong tool:** model picks overlapping or unused tools.
+  *Mitigate:* inject only scene subsets; vector-retrieve tool defs; meta
+  `describe_tool`; merge overlaps; corrective observations on miss.
+- **Code-mode abort mid-program:** unfinished calls cancel; **emitted side effects
+  stay**. *Mitigate:* sandbox; avoid code-mode for irreversible ops.
 
 **Monitor:** tool error rate, p95 latency, retries/loop count, truncation rate,
 schema-validation rejects.
@@ -79,6 +93,8 @@ schema-validation rejects.
 1. Inventory capabilities as **smallest actions** with side-effect labels.
 2. Write schemas: required fields, enums, max lengths, reject unknown keys.
 3. Define delivery: timeout, retry class (idempotent vs not), receipt fields.
+   Prefer pre-execute → execute → post-execute hooks (auth / run / rewrite).
+   Log the tool intent **before** execute; denials still yield a model-visible result.
 4. Cap and label outputs; reserve context budget (`cn-agent-runtime-cost`).
 5. Hand risky mutations to permissions/HITL (`cn-agent-permissions-sandbox`).
 6. Platform → `references/providers/<server|local>.md`.
@@ -90,6 +106,7 @@ schema-validation rejects.
 - Validate twice: schema then semantic (path/URL/tenant/object).
 - Separate selection → authorization → execution → receipt.
 - Document side effects and risk level on every tool.
+- Write JD-style descriptions: what / when / when-not; semantic param names.
 - Prefer structured errors the model can branch on.
 
 **Don't**
@@ -124,4 +141,5 @@ Default generic. Named host class → `server.md` or `local.md`.
 - `references/providers/generic.md`
 - `references/providers/server.md`
 - `references/providers/local.md`
+- `references/providers/dsh.md`
 - `references/deep-dive.md`

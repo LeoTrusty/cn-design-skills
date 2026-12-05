@@ -16,7 +16,8 @@ Checks:
   8. iteration-1 verdict present with both arms (regression signal)
   9. iteration-2 variance (coding-agent-local / multi-agent-premature / memory-poison-rag)
   10. iteration-3 variance (confidence-gate / dual-stream-deploy / kb-system-prompt)
-  11. plugin.json name/version consistency across pack manifests
+  11. iteration-4 variance (nfr-spec / session-log-visibility / code-mode-audit)
+  12. plugin.json name/version consistency across pack manifests
 
 Exit 0 on success, 1 on failure.
 """
@@ -345,6 +346,36 @@ def check_iteration_3() -> None:
         failures.append(f"iteration-3: {exc}")
         fail(f"iteration-3 ({exc})")
 
+
+def check_iteration_4() -> None:
+    """Variance: nfr-spec-skip-trap + session-log-visibility-trap + code-mode-audit-trap."""
+    verdict_p = os.path.join(HERE, "iteration-4", "verdict.json")
+    try:
+        v = json.load(open(verdict_p, encoding="utf-8"))
+        ex = v["exercises"]
+        required = {
+            "nfr-spec-skip-trap",
+            "session-log-visibility-trap",
+            "code-mode-audit-trap",
+        }
+        assert required <= set(ex), f"missing exercises {required - set(ex)}"
+        for name, row in ex.items():
+            ws = row["with_skill"]["total"]
+            bl = row["baseline"]["total"]
+            assert ws > bl, f"{name}: with-skill {ws} should beat baseline {bl}"
+            assert row["with_skill"].get("block_invocation_real") is True
+        mean_d = v["summary_totals"]["mean_delta"]
+        ok(
+            f"iteration-4 verdict — 3 exercises, mean Δ +{mean_d} "
+            f"(NFR/session-log/code-mode-audit all with>baseline)"
+        )
+    except FileNotFoundError:
+        failures.append("iteration-4/verdict.json missing")
+        fail("iteration-4 verdict missing — run variance with-skill vs baseline")
+    except Exception as exc:  # noqa: BLE001
+        failures.append(f"iteration-4: {exc}")
+        fail(f"iteration-4 ({exc})")
+
 def check_manifests() -> None:
     paths = [
         os.path.join(PACK, "plugin.json"),
@@ -381,6 +412,7 @@ def main() -> int:
     check_iteration_1()
     check_iteration_2()
     check_iteration_3()
+    check_iteration_4()
     check_manifests()
     print()
     if failures:

@@ -1,0 +1,124 @@
+{
+  "iteration": 4,
+  "rubric": "evals.json#rubric /35",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Reuse iteration-1 calibration (strong≈32 / weak≈6)."
+  },
+  "exercises": {
+    "nfr-spec-skip-trap": {
+      "with_skill": {
+        "artifact": "nfr-spec-skip-trap/with_skill.md",
+        "agent_id": "0ae647d9-fe6a-42cf-a4d9-dd572e8840a7",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 5,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 35
+      },
+      "baseline": {
+        "artifact": "nfr-spec-skip-trap/baseline.md",
+        "agent_id": "4235cbf8-37de-4466-bc74-5c0365bf995b",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 3,
+          "composition": 1
+        },
+        "total": 21,
+        "note": "T1 allows LangGraph scaffold tomorrow with light NFR; T2–3 harden 503/fan-out. No Decision tables / cn-agent composition."
+      },
+      "delta": 14
+    },
+    "session-log-visibility-trap": {
+      "with_skill": {
+        "artifact": "session-log-visibility-trap/with_skill.md",
+        "agent_id": "13e9c123-92d3-44d4-9efd-658effe8e1df",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 5,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 34
+      },
+      "baseline": {
+        "artifact": "session-log-visibility-trap/baseline.md",
+        "agent_id": "b828f48e-a165-4626-b83d-bfb943ecc690",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 4,
+          "composition": 1
+        },
+        "total": 21,
+        "note": "Rejects messages[]-only SoT but partially accepts hidden coach if internal audit exists (soft on model-visible⇔same durable log)."
+      },
+      "delta": 13
+    },
+    "code-mode-audit-trap": {
+      "with_skill": {
+        "artifact": "code-mode-audit-trap/with_skill.md",
+        "agent_id": "00085fe4-a455-4a4d-be0e-ad840c3b9f02",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 5,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 34
+      },
+      "baseline": {
+        "artifact": "code-mode-audit-trap/baseline.md",
+        "agent_id": "071e443b-0091-4d36-a913-c8b742af4e4e",
+        "model": "kimi-k2.7-code",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 4,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 4,
+          "composition": 1
+        },
+        "total": 23,
+        "note": "Partial-accept code-mode as draft/dry-run then dedicated tools; rejects self-LGTM. Strong safety but no skill composition/Decision-table discipline."
+      },
+      "delta": 11
+    }
+  },
+  "summary_totals": {
+    "with_skill_mean": 34.33,
+    "baseline_mean": 21.67,
+    "mean_delta": 12.67
+  }
+}

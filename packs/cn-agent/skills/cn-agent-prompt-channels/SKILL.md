@@ -45,6 +45,9 @@ authority (`cn-agent-permissions-sandbox` still enforces tools).
 | **Plan-then-execute** | Tool output must not rewrite the action list |
 | **Quarantine / map reader (no tools)** | Process hostile docs; extract schema fields only |
 | **Action-selector only** | Highest assurance; no tool feedback into planner |
+| **Skill progressive load** | Many skills; inject short triggers, expand on hit |
+| **AGENTS.md as index** | Cross-tool project rules; keep short, link deep docs |
+| **Playbook chapter cite** | Specs reference section ids — do not paste whole playbooks |
 
 ## Trade-offs
 
@@ -57,6 +60,9 @@ authority (`cn-agent-permissions-sandbox` still enforces tools).
 | Action-selector | Injection-immune actions | Low flexibility | Open-ended research returns |
 
 ## Behavior under stress
+
+- **Hidden prompt not in session log:** resume/audit diverge from what the model saw.
+  *Mitigate:* model-visible ⇔ logged; projections only from durable events.
 
 - **Indirect injection** in email/PDF/tool HTML. *Mitigate:* tool_result only;
   label source; JSON wrap; host deny consequential tools after tainted reads

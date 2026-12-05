@@ -168,6 +168,90 @@
       "should_trigger": false,
       "route_to": "cn-mobile-offline-sync",
       "why": "Wrong pack — mobile ownership"
+    },
+    {
+      "query": "lock availability concurrency observability and cost caps in Spec before writing the agent graph",
+      "should_trigger": true,
+      "route_to": "cn-agent-requirements-scoping",
+      "why": "NFR/Runtime Spec method (near miss: run-lifecycle implements them)"
+    },
+    {
+      "query": "append-only session event log vs mutable messages array for fork and replay",
+      "should_trigger": true,
+      "route_to": "cn-agent-run-lifecycle",
+      "why": "Session durability SoT (near miss: memory compaction tiers)"
+    },
+    {
+      "query": "model-visible prompt must equal what was logged — no hidden system coach text",
+      "should_trigger": true,
+      "route_to": "cn-agent-prompt-channels",
+      "why": "Channel/trust boundary + visibility invariant (near miss: run-lifecycle log storage)"
+    },
+    {
+      "query": "terminate tool result means stop tool batch not end the whole session",
+      "should_trigger": true,
+      "route_to": "cn-agent-run-lifecycle",
+      "why": "Turn/step/run done signals (near miss: orchestration stop predicates)"
+    },
+    {
+      "query": "when should the ReAct loop halt vs when the run lifecycle settles idle",
+      "should_trigger": true,
+      "route_to": "cn-agent-orchestration",
+      "why": "Control-loop done predicate (near miss: run-lifecycle settle)"
+    },
+    {
+      "query": "code-mode programmatic tools for multi-hop fetch vs plain function calling",
+      "should_trigger": true,
+      "route_to": "cn-agent-tool-protocol",
+      "why": "PTC/code-mode contract (near miss: permissions sandbox)"
+    },
+    {
+      "query": "deny irreversible tools at execute point even if schema still lists them",
+      "should_trigger": true,
+      "route_to": "cn-agent-permissions-sandbox",
+      "why": "Execute-point deny (near miss: tool-protocol schema)"
+    },
+    {
+      "query": "user preference memory write-manage-read vs product KB hybrid retrieval",
+      "should_trigger": true,
+      "route_to": "cn-agent-memory-context",
+      "why": "Durable memory loop (near miss: retrieval KB pipeline)"
+    },
+    {
+      "query": "Parent-Child chunk index and ACL pre-filter for doc Q&A",
+      "should_trigger": true,
+      "route_to": "cn-agent-retrieval",
+      "why": "Retrieval mechanics (near miss: memory spill/compaction)"
+    },
+    {
+      "query": "audit pass must be read-only separate from the implement agent loop",
+      "should_trigger": true,
+      "route_to": "cn-agent-orchestration",
+      "why": "Audit≠implement composition (near miss: observability eval suite)"
+    },
+    {
+      "query": "bad traces should enter a regression dataset gate before release",
+      "should_trigger": true,
+      "route_to": "cn-agent-observability-evals",
+      "why": "Eval/regression gate (near miss: runtime-cost $ dashboards)"
+    },
+    {
+      "query": "LLM degrade ladder after 429 — smaller model then async queue then refuse",
+      "should_trigger": true,
+      "route_to": "cn-agent-runtime-cost",
+      "why": "Cost/degrade economics (near miss: run-lifecycle delivery)"
+    },
+    {
+      "query": "docs are an index with codeRefs — code is truth for whether a feature is active",
+      "should_trigger": true,
+      "route_to": "cn-agent-memory-context",
+      "why": "Docs-as-index / SoT placement (near miss: retrieval corpus)"
+    },
+    {
+      "query": "draw queue workers checkpoint and dual-stream next to the think-tool loop",
+      "should_trigger": true,
+      "route_to": "cn-agent-architecture-diagram",
+      "why": "Runtime plane on diagram (near miss: run-lifecycle prose-only)"
     }
   ]
 }

@@ -81,3 +81,51 @@ When a worker holds a run lease and another claims after expiry, use a **fencing
 ## Stream reconcile
 
 UI may reconnect mid-token. Prefer **seq** or event ids on control frames; client merges generation chunks by run_id + offset. Do not treat socket close as cancel — only an explicit cancel RPC / control event.
+
+## HITL pending records
+
+Interactive asks pause the run and persist a **pending** record (tool call id,
+prompt, expiry). Resume by posting the user answer as a tool result on the same
+run — not a separate answer API. TTL or the next ordinary user message abandons
+stale cards so old clicks cannot attach to a new turn.
+
+## Append-only session log
+
+Durable agents should treat the session as an **append-only event log** (JSONL /
+event store), not a mutable `messages[]`. Fork, replay, compaction, and UI
+projections are **derived**. Compaction writes a checkpoint on the current
+branch path (summary + keep-from); it does not delete history.
+
+**Invariant — model-visible ⇔ logged:** anything included in a model request
+must be reconstructible from the log (or an explicit projection of it). Hidden
+prompt injection outside the log breaks audit and resume.
+
+## Turn / Step / Run
+
+- **Turn:** control boundary (may contain 0…N steps; pre-step may abort with a logged attempt).
+- **Step:** one model call + its tool executions.
+- **Run / operation:** may continue after a “model run” ends (compaction, retries, hooks).
+
+Do not overload one “done” signal for all layers. **Terminate** on a tool result
+means “don’t continue this tool batch into another model call” — not “end the
+session”. Abort drains in-flight tools and closes the tool protocol with
+error/skip results; it does not roll back external side effects.
+
+## Content vs schedule channels
+
+User text says *what*; a separate schedule intent (steer now vs follow-up after
+idle) says *when it joins the loop*. Steering injects only after the current
+tool batch commits, so tool_call/tool_result pairs stay intact.
+
+## Human plane ⊥ loop
+
+Commands, approvals, and ask-user can dispatch without a model turn. Approvals
+still produce a logged tool result the model can consume.
+
+## LLM degrade ladder (hosted)
+
+When providers fail or throttle: (1) backoff respecting 429 → (2) alternate
+model/region → (3) smaller model with **degraded** label → (4) cache/precompute →
+(5) async queue → (6) honest refuse. Prefer fast-fail under overload over
+slowing every tenant.
+

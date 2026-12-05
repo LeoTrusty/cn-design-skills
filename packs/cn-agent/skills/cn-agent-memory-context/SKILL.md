@@ -50,6 +50,12 @@ the same context budget as system policy and history.
 | **On-demand retrieve (hand off)** | Need corpus evidence this turn — design KB in `cn-agent-retrieval` |
 | **Compiled summary / compaction** | History too long; keep decisions + open questions |
 | **External state machines** | Workflow progress belongs in app DB, not prose memory |
+| **Always-loaded prefs (bounded)** | Tiny stable profile must be present every turn |
+| **Structured slots + anchors** | Need recoverable compaction (decision/fact/todo/blocker) |
+| **Spill oversized inputs to store** | Giant user pastes; keep path + short proxy in window |
+| **Write–manage–read loop** | Durable memory needs ingest, maintenance, gated inject |
+| **Branch-local compaction** | Session tree / forks; checkpoint only on current path |
+| **Docs as index, code as truth** | Specs/wikis point at codeRefs; never invent "active" without code |
 
 ## Trade-offs
 
@@ -73,6 +79,15 @@ the same context budget as system policy and history.
   put critical instructions at edges; retrieve narrowly.
 - **Summary hallucination:** compaction invents decisions. *Mitigate:* structured
   summary schema; preserve raw anchors for critical commits.
+- **Compaction mid-utterance:** UX freezes / drops user intent. *Mitigate:* compact
+  at turn gaps or after tool batches; keep manual `/compact` separate from auto.
+- **Context / tool pollution:** wrong conclusions or bad tool results dominate later
+  reasoning. *Mitigate:* mark `isError`; if summary is deeply tainted, **new session**
+  and migrate only structured state (goal, paths, verified facts) — not dirty prose.
+- **Recall ≠ inject:** retrieved candidates must pass a gate and be **logged** before
+  becoming model-visible. *Mitigate:* pre-step inject only after host policy.
+- **Memory maintenance on main transcript:** summarizers pollute the user-visible
+  thread. *Mitigate:* manage jobs in background / isolated subagent.
 
 **Monitor:** tokens/turn, cache hit rate, memory write rate, compaction
 frequency, "forgot instruction" user reports (retrieval metrics → retrieval skill).

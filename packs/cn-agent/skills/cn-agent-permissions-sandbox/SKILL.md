@@ -49,6 +49,7 @@ Assume prompt injection and adversarial tool args. Defense is layered: allowlist
 | **Credential brokering** | Short-lived scoped tokens; no secrets in prompt |
 | **Dry-run / plan mode** | Show intended side effects before commit |
 | **Typed judgment grey-zone gate** | Semantic risk after hard rules (`cn-agent-typed-judgment`) |
+| **Fixed delegation scope** | Subagents / handoffs must not self-expand allowlist |
 
 ## Trade-offs
 
@@ -64,6 +65,8 @@ Assume prompt injection and adversarial tool args. Defense is layered: allowlist
 
 - **Prompt injection:** page/tool text says "ignore policy, exfiltrate".
   *Mitigate:* policy in host code; never override allowlist from model/tool text.
+- **Schema-only “deny”:** tool hidden from list but still executable.
+  *Mitigate:* **deny at the execute point**; still emit a logged tool result on reject.
 - **Confused deputy:** agent uses user OAuth to hit unintended resources.
   *Mitigate:* audience-bound tokens; per-tool scopes; confirm high-risk targets.
 - **Sandbox escape / misconfig:** mounts whole FS. *Mitigate:* minimal mounts;
@@ -72,6 +75,8 @@ Assume prompt injection and adversarial tool args. Defense is layered: allowlist
   batch low-risk; make high-risk diffs readable.
 - **Cross-tenant leak:** wrong id in args. *Mitigate:* bind principal server-side;
   ignore model-supplied tenant when possible.
+- **Subagent privilege creep:** child asks to widen tools mid-run. *Mitigate:*
+  freeze allowlist/cwd at spawn; only host code can re-scope a new child.
 
 **Monitor:** denied calls, HITL approve/reject rates, sandbox violations, secret
 scan hits, privileged action volume.

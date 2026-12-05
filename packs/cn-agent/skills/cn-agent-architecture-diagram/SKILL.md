@@ -25,6 +25,8 @@ stores — not a kitchen-sink box salad. One primary view per question.
 
 ## Clarify first
 
+- **Show runtime plane?** Queue/workers/checkpoint/obs — not only the think/tool loop.
+
 - **Audience?** Eng, security, exec — depth differs.
 - **Question the diagram answers?** Loop? Trust? Deployment?
 - **Notation constraints?** Mermaid / whiteboard / Figma.

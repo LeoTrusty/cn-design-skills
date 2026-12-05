@@ -58,6 +58,16 @@ Evals are product tests for non-deterministic systems — imperfect but mandator
 
 ## Behavior under stress
 
+- **Telemetry stalls the loop:** tracing blocks tool/LLM. *Mitigate:* emit
+  async; flush on turn/process end; never piggyback product log defaults for
+  full prompt traces (separate privacy gate).
+- **Wrong blame via message text:** brittle string match. *Mitigate:* stable
+  error codes across validate / execute / inject / loop-fingerprint spans.
+- **Multi-agent lineage missing:** cannot audit who delegated what.
+  *Mitigate:* log parent/child edges as metadata events (not model-visible).
+- **Quality regressions ship unseen.** *Mitigate:* online eval + **bad-trace →
+  dataset** regression gate blocking release.
+
 - **Flaky evals:** CI red/green noise. *Mitigate:* deterministic seeds where
   possible; retry budgets; separate flaky lane.
 - **Goodhart:** optimize judge score, hurt users. *Mitigate:* outcome metrics +

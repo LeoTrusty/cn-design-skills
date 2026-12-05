@@ -46,6 +46,14 @@ cost and failure-mode multiplier, not a default flex.
 | **Deterministic workflow + LLM steps** | Compliance / fixed stages |
 | **Swarm / free debate** | Rare research; high cost & chaos |
 | **Typed stop / focus judgment** | Cheap CONTINUE/HALT or next-focus (`cn-agent-typed-judgment`) |
+| **Plan shell + ReAct steps** | Need reviewable 3–7 step outline; adapt inside steps |
+| **Fast vs deep path** | Interactive latency vs isolated deep gather |
+| **Subagent as optional seam** | Delegation is not required inside the base loop |
+| **One-shot vs continuable child** | Fire-and-forget vs durable child session |
+| **Scripted workflow (no checkpoint)** | One-shot DAGs; no resume/nest budgets |
+| **Planner / Generator / Evaluator** | Long builds: contract first; independent evidence accept |
+| **Audit ≠ implement** | Separate review-only passes from mutating loops |
+| **Fix-contract path** | Bugfix with aligned repro/root-cause/AC — not the happy-path loop |
 
 ## Trade-offs
 
@@ -54,6 +62,9 @@ cost and failure-mode multiplier, not a default flex.
 | Single loop | Debuggable; cheap | May thrash on hard tasks | Add planner or specialist when stuck rate high |
 | Plan-then-execute | Human-reviewable | Stale plans; upfront latency | Dynamic domains → interleaved ReAct |
 | Multi-agent | Separation of concerns | Handoff loss; cost ×N | Collapse if workers share same tools |
+| Super-agent with all tools | Simple mental model | Context blow-up; fat allowlist | Prefer Host+specialists when tools/roles diverge |
+| Isolated sub (default) | Clean context/permissions | Loses parent nuance | Use when exploration is noisy |
+| Fork sub (inherit thread) | Needs parent history | Pollution / recursion risk | No further delegate; narrow tools |
 | Deterministic workflow | Auditability | Brittleness | Need flexible recovery mid-stage |
 | Unbounded autonomy | "Magic" demos | Runaways | Always add caps in production |
 
@@ -69,6 +80,22 @@ cost and failure-mode multiplier, not a default flex.
   parallelise only reads / isolated workspaces.
 - **Supervisor bottleneck:** all traffic through one fat prompt. *Mitigate:*
   thin router; workers hold domain context.
+- **Permission leak via subagents:** child inherits or widens host rights.
+  *Mitigate:* fix **delegation scope at spawn**; never allow session self-upgrade.
+- **Multi-agent cycles:** A calls B calls A. *Mitigate:* call-chain DFS reject +
+  depth/rate caps; degrade to single agent or HITL.
+- **Handoff prose amnesia:** constraints lost in narrative. *Mitigate:* structured
+  packet (status/summary/evidence/next/blocker + cwd/budget/permissions).
+- **Subagent dumps raw tool output** into parent. *Mitigate:* summary-only returns;
+  large artifacts stay in shared workspace paths.
+- **Fake done / self-eval:** model grades its own work. *Mitigate:* independent
+  evaluator + evidence gate; receipts required before "done".
+- **Audit mixed into implement:** review pass mutates prod. *Mitigate:* audit
+  read-only; implement loop separate; HITL at contract boundaries.
+- **Steering mid tool-batch:** breaks tool_call/result pairing. *Mitigate:* separate
+  content vs schedule channels; inject steering only after batch commit.
+- **Recursive re-delegate:** fork children spawn more children. *Mitigate:* forbid
+  further delegation on forked/context-inheriting children.
 
 **Monitor:** steps/task, loop abort rate, handoff count, time-to-done,
 success vs "gave up", $ per successful task.
