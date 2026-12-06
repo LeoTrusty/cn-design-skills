@@ -1,0 +1,56 @@
+# 快速开始
+
+[English](../en/getting-started.md) · [中文索引](./README.md)
+
+## 1. 安装一个 pack
+
+```bash
+# 从 GitHub（推荐）
+npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-frontend
+
+# 或本地
+git clone git@github.com:LeoTrusty/cn-design-skills.git
+cd cn-design-skills
+npx skills add ./packs/cn-frontend
+```
+
+Claude Code：
+
+```bash
+claude --plugin-dir ./packs/cn-frontend
+```
+
+把路径换成其他 pack：`cn-product`、`cn-backend`、`cn-mobile`、`cn-agent`、`cn-delivery`。
+
+## 2. 在 Agent 里复制提示词
+
+### 产品定范围
+
+```text
+请按 cn-product-design 做产品定范围（不要写前后端/CI）：
+生鲜电商小站「鲜到家」，普通消费者，Web 优先。
+要：特价+分类、列表筛选、PDP、购物车结算、订单；登录后猜你喜欢。
+请输出：一句话问题、假设、成功指标、旅程优先级、MVP(2–4)+拒做、handoff 给哪个设计 pack。
+```
+
+### 前端架构
+
+```text
+请按 cn-frontend-design 做 C 端前端设计（Next App Router 可默认）：
+鲜到家：首页特价+分类 → 列表筛选排序 → PDP → 购物车结算 → 我的订单。
+约束：列表/PDP 可 SEO 收录；登录后猜你喜欢；1 个 FE 小队，不上微前端。
+```
+
+### 后端交易
+
+```text
+请按 cn-backend-design 做「鲜到家」交易链路：浏览/加购/下单/支付回调/履约；
+防超卖；写清库存、幂等、状态机；每个选型含 solves/worsens/change-it-when。
+```
+
+## 3. 期望看到什么
+
+好的回复/定稿应有：**假设与拒做、数字预算表、决策表、故障表、Pivot、Weakest**。  
+若只有「建议用某某框架」散文 → 合同不合格，让 Agent 按 `cn-*-design` Answer contract 补齐。
+
+下一步：[核心概念](./concepts.md) · [鲜到家案例](./examples/xiandaojia.md)
