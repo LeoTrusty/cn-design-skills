@@ -91,6 +91,12 @@ the truth?
   paint. *Mitigate:* default → read → apply; or block paint for critical prefs only.
 - **Lost draft / wrong recipient:** remount preserves when you needed reset (or
   the reverse). *Mitigate:* explicit `key` boundaries; decide draft lifetime up front.
+- **Client-only validation as security:** browser checks passed, server accepts junk.
+  *Mitigate:* client validates for UX; **authoritative validation at API/DAL**
+  (`cn-fe-web-security` / server). Keep field drafts here; submitted entity in
+  server state after success.
+- **Submit without draft policy:** navigation wipes half-filled forms.
+  *Mitigate:* decide remount/`key` vs persist-draft; warn on unload for dirty forms.
 
 **Monitor (design-time proxies):** subscriber count per value, update frequency,
 prop-drill hop count, store key count growth, % of store keys that are remote DTOs.

@@ -2,8 +2,9 @@
 name: cn-fe-ux-budget
 description: >
   This skill should be used when the user asks about TTI budget, performance
-  budget, interaction budget, Core Web Vitals targets, LCP, INP, CLS, or how fast
-  the UI must feel. Set interaction and performance budgets that force
+  budget, interaction budget, Core Web Vitals targets, LCP, INP, CLS, how fast
+  the UI must feel, image/font budgets, resource hints (preload/preconnect), or
+  third-party script weight. Set interaction and performance budgets that force
   architecture choices. Use it whenever this concern is active, even if they do
   not name `cn-fe-ux-budget`.
 ---
@@ -44,10 +45,16 @@ measurement forever after setting targets.
    reproduces after. Without RUM, walk critical journeys during load + after.
 4. **Add product budgets** — e.g. route JS KB, API p95 for key calls, time-to-editable.
 5. **Map budget → forced moves** (examples):
-   - LCP miss → reduce critical JS / SSR / image priority / fewer fonts
-   - INP miss → input delay / handler / presentation levers (`cn-fe-rendering-perf`)
-   - CLS miss → skeletons with reserved space (`cn-fe-error-ux`)
+   - LCP miss → SSR/critical CSS cut; **HTML-discoverable** LCP media;
+     `fetchpriority="high"` / `<link rel=preload as=image>`; **never**
+     `loading="lazy"` on the LCP element; fewer/blocking fonts
+   - INP miss → input delay / handler / presentation levers (`cn-fe-rendering-perf`);
+     third-party async/defer / facades off critical path
+   - CLS miss → reserved space + image width/height or aspect-ratio;
+     font fallback / `font-display` / size-adjust; skeletons (`cn-fe-error-ux`)
    - Fat route → split islands (`cn-fe-view-composition`)
+   - Slow origin connect → limited `preconnect` (critical few) or `dns-prefetch`;
+     `preload` only for resources known needed soon (not a spray)
    - "Make it fast" via microfrontends → **wrong lever**; stay on budgets first
 6. **Write assumptions** (device/network) beside the numbers.
 7. **Hand off** — compose skills; revisit budgets when constraints pivot.
@@ -59,6 +66,13 @@ measurement forever after setting targets.
 - **Budget without owner** — nobody drops deps.
 - **Chasing render count** instead of INP/LCP.
 - **Ignoring CLS** while swapping spinners for content.
+- **Lazy LCP / JS-injected hero** — preload scanner never sees the resource.
+- **Preconnect spray** — unused connections close (~10s) and starve others.
+- **Sync third-party on critical path** — analytics/embeds tank INP/LCP; use
+  facade + click-to-load / import-on-interaction instead.
+- **Cache-Control without fingerprint** — long TTL on mutable `/app.js` freezes bugs.
+  *Mitigate:* hashed URLs + `immutable`; HTML/API use short TTL or `no-store`
+  (`cn-fe-scaling-evolution` cache ladder).
 - **Architecture fashion as perf fix** — MF/runtime composition usually *worsens*
   LCP (extra waterfalls / duplicate deps); solve bytes and critical path first.
 
@@ -71,10 +85,11 @@ measurement forever after setting targets.
 
 | Budget | Good starting gate | Forces |
 |--------|-------------------|--------|
-| LCP p75 | ≤ 2.5s | SSR/priority/critical CSS/JS cut |
-| INP p75 | ≤ 200ms | Main-thread / render path |
-| CLS p75 | ≤ 0.1 | Reserved layout / font strategy |
-| Critical route JS | Team-set (e.g. ≤ 200–300KB gz) | Split / dep audit |
+| LCP p75 | ≤ 2.5s | SSR; HTML-discoverable LCP; fetchpriority/preload; no lazy LCP |
+| INP p75 | ≤ 200ms | Main-thread / render path; third-party off critical path |
+| CLS p75 | ≤ 0.1 | Reserved layout; image dimensions; font fallback strategy |
+| Critical route JS | Team-set (e.g. ≤ 200–300KB gz) | Split / dep audit / facades |
+| Preconnect origins | ≤ ~2–4 critical | Early TLS; measure; drop unused |
 | Key API p95 | Journey-specific | BFF / prefetch / cache |
 
 ## Related building blocks
@@ -87,4 +102,9 @@ measurement forever after setting targets.
 ## References
 
 - [web.dev — Web Vitals](https://web.dev/articles/vitals)
+- [web.dev — Optimize LCP](https://web.dev/articles/optimize-lcp)
+- [web.dev — Optimize CLS](https://web.dev/articles/optimize-cls)
+- [web.dev — Fetch Priority](https://web.dev/articles/fetch-priority)
+- [web.dev — Efficiently load third-party JavaScript](https://web.dev/articles/efficiently-load-third-party-javascript)
+- [web.dev — Embed best practices / facades](https://web.dev/articles/embed-best-practices)
 - Family loop quantify step: `meta/REASONING-LOOP.md`

@@ -44,8 +44,12 @@ block owns the **transport choreography**.
 | **Parallel fan-out** | Independent resources on same screen |
 | **Sequential / dependent** | Later key needs earlier result |
 | **Suspense boundary fetch** | Want declarative loading boundaries |
-| **Pagination / infinite** | Large collections; bounded page size |
+| **Pagination / cursor** (prefer for large sets) | Need stable URLs, SEO, shareable position, bounded payload |
+| **Load-more button** | Explicit user control; better than auto-infinite for many admin UIs |
+| **Infinite / feed append** | Engagement feed; next page via sentinel near viewport |
 | **Polling / live** | Freshness cannot wait for focus/mutation |
+| **BFF / screen aggregation** | Client would waterfall many domain calls; need shaped DTO + auth edge |
+| **Idempotent mutation + conflict policy** | Writes that may retry or collide (double-submit, stale edit) |
 
 ## Trade-offs
 
@@ -56,8 +60,12 @@ block owns the **transport choreography**.
 | Parallel | Minimal wait for independent data | More simultaneous pressure on API | API concurrency limits / rate limits |
 | Sequential | Correct dependent keys | Latency sum; waterfall | Backend can join / BFF can batch |
 | Suspense | Cleaner loading trees | Boundary placement skill; error bubbles | Need fine-grained partial paint without boundary redesign |
-| Pagination | Bounded work & payload | UX complexity; key design | Users need full-set ops client-side |
+| Pagination / cursor | Bounded work & payload; shareable page | More clicks; key design | Users need continuous skim → load-more/infinite |
+| Load-more | Clear control; easier a11y than infinite | Friction vs auto-append | Feed UX demands continuous scroll |
+| Infinite / feed | Low friction skim | Footer/CLS; SEO/deep-link hard; a11y contract | Need stable URL/position → paginate; DOM grows → virtualize (`cn-fe-rendering-perf`) |
 | Polling | Keeps hot views fresh | Battery/API cost; thrash | Prefer push or invalidate-on-event |
+| BFF aggregation | One round-trip; client-shaped DTO; edge auth | Extra hop/ops; temptation to stuff business rules | Screen is 1 call already → skip; rules belong in domain services |
+| Idempotent mutation | Safe retry; clearer conflict handling | Needs idempotency keys / version fields | Read-only screens |
 
 ## Behavior under stress
 
@@ -71,6 +79,18 @@ block owns the **transport choreography**.
   *Mitigate:* parallelize independents; BFF; defer secondary panels.
 - **Duplicate in-flight:** same key fetched N times from N mounts.
   *Mitigate:* dedupe by identity (server-state cache observers).
+- **Infinite CLS / footer shove:** next page paints without reserved space or
+  pushes a sticky footer. *Mitigate:* skeleton geometry; avoid footer under feed;
+  prefetch next page with IO `rootMargin` ahead of sentinel
+  (`cn-fe-error-ux` + `cn-fe-rendering-perf`).
+- **Infinite without virtualize:** DOM grows forever → scroll/INP collapse.
+  *Mitigate:* window rendered rows; still paginate fetch (`cn-fe-rendering-perf`).
+- **BFF god-service:** eligibility/pricing copied into BFF per client.
+  *Mitigate:* aggregate + shape only; domain services remain authority.
+- **Non-idempotent retry:** double charge / double create on flaky networks.
+  *Mitigate:* idempotency key; optimistic UI only with rollback (`cn-fe-error-ux`).
+- **Stale write conflict:** two tabs overwrite without version check.
+  *Mitigate:* ETag/version; surface conflict UX; refetch-before-overwrite.
 
 **Monitor:** in-flight count, duplicate ratio, p95 fetch time, abort rate,
 invalidation→refetch count per mutation, error composition (4xx vs 5xx).
@@ -81,8 +101,8 @@ invalidation→refetch count per mutation, error composition (4xx vs 5xx).
 2. Choose on-demand vs prefetch; parallelize independents.
 3. Define keys + invalidation map with `cn-fe-server-state` freshness budgets.
 4. Add race/abort for volatile inputs; bound retries for idempotent reads.
-5. Pick pagination when list length or payload blows budgets
-   (`cn-fe-ux-budget` / `cn-fe-rendering-perf`).
+5. Pick list-load ladder: **cursor/paginate → load-more → infinite**; pair infinite
+   with reserved space + optional virtualize (`cn-fe-ux-budget` / `cn-fe-rendering-perf`).
 6. Platform → `references/providers/<platform>.md`.
 7. Decision table in the answer.
 

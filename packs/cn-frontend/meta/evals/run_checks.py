@@ -60,6 +60,10 @@ COMPONENT_SKILLS = {
     "cn-fe-error-ux",
     "cn-fe-routing",
     "cn-fe-view-composition",
+    "cn-fe-observability",
+    "cn-fe-web-security",
+    "cn-fe-a11y",
+    "cn-fe-feature-flags",
 }
 
 OWNERSHIP_OWNERS = {
@@ -74,6 +78,10 @@ OWNERSHIP_OWNERS = {
     "cn-fe-rendering-perf",
     "cn-fe-error-ux",
     "cn-fe-scaling-evolution",
+    "cn-fe-observability",
+    "cn-fe-web-security",
+    "cn-fe-a11y",
+    "cn-fe-feature-flags",
     "cn-fe-architecture-diagram",
 }
 

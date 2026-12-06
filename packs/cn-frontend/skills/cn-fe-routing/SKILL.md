@@ -3,9 +3,9 @@ name: cn-fe-routing
 description: >
   This skill should be used when the user asks about routing, information
   architecture, deep links, React Router layout routes, Next.js App Router
-  segments, nested layouts, or URL as state. Choose URL/route structure, deep
-  links, and navigation boundaries. Use it whenever this concern is active, even
-  if they do not name `cn-fe-routing`.
+  segments, nested layouts, URL as state, or scroll restoration on back/forward.
+  Choose URL/route structure, deep links, and navigation boundaries. Use it
+  whenever this concern is active, even if they do not name `cn-fe-routing`.
 ---
 
 # Routing & information architecture
@@ -49,6 +49,10 @@ UI state belongs in the address bar vs memory (`cn-fe-client-state`).
 | **Edge gate (optimistic)** | Cheap cookie/session check before expensive render |
 | **Rewrite (URL stable)** | Vanity/A-B/multi-tenant path without changing address bar |
 | **Redirect (URL changes)** | Auth bounce, permanent moves, locale the user should see |
+| **Scroll restoration (auto)** | Default browser restore on back/forward |
+| **Scroll restoration (manual)** | App owns scroll (virtual lists, custom containers, async content) |
+| **Locale in URL path** | SEO + shareable locale (`/en/...`); pair with hreflang |
+| **Locale prefs (cookie/client)** | Remembered suggestion only — not the only crawlable URL |
 
 ## Trade-offs
 
@@ -63,6 +67,10 @@ UI state belongs in the address bar vs memory (`cn-fe-client-state`).
 | Rewrite as "auth" | Feels seamless | Bookmarks wrong URL; false security | Login/deny → **redirect**; authz at data layer |
 | Force locale by Accept-Language | Convenient UX | Crawlers trapped in one locale | Suggest locale; keep each URL crawlable |
 | Canonical in edge only | Centralized | Wrong after rewrite; template-wide SEO bugs | Canonical/alternates in page metadata |
+| Scroll restore auto | Zero code for document scroll | Wrong for virtualized/async height | Virtual list / delayed content → manual restore after paint |
+| Scroll restore manual | Correct position after async/virtual | Must persist & reapply offsets | Simple document scroll → auto |
+| Locale in URL | Crawlable + shareable locale | More routes/sitemaps | App is fully auth'd with no SEO need → client prefs may suffice |
+| Locale cookie only | Convenient recall | SEO/trapped crawlers if used as force-redirect | Public marketing → keep URL locales |
 
 ## Behavior under stress
 
@@ -80,9 +88,11 @@ UI state belongs in the address bar vs memory (`cn-fe-client-state`).
   *Mitigate:* allowlist same-origin relative paths only.
 - **Edge-only security:** matcher skips POST/server actions.
   *Mitigate:* optimistic edge gate + **authoritative checks at data/mutation**.
+- **Lost scroll on back:** virtual list or late layout → browser restored too early.
+  *Mitigate:* `history.scrollRestoration = 'manual'`; restore after content height known.
 
 **Monitor:** 404 rate, auth redirect loops, back/forward correctness,
-avg query length, route-level LCP.
+avg query length, route-level LCP, scroll-restore miss rate.
 
 ## How to apply
 

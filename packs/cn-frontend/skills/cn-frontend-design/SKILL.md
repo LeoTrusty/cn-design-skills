@@ -20,9 +20,11 @@ When a concern becomes active, invoke the owning `cn-*` skill (table below). Typ
 2. `cn-fe-ux-budget`
 3. `cn-fe-routing` + `cn-fe-view-composition`
 4. `cn-fe-client-state` ↔ `cn-fe-server-state` + `cn-fe-data-fetching`
-5. `cn-fe-error-ux` / `cn-fe-rendering-perf` as budgets demand
-6. `cn-fe-scaling-evolution` when 10× is in scope
-7. `cn-fe-architecture-diagram` when the design settles
+5. `cn-fe-error-ux` / `cn-fe-rendering-perf` / `cn-fe-a11y` as budgets demand
+6. `cn-fe-web-security` when trust boundaries / XSS / secrets appear
+7. `cn-fe-observability` + `cn-fe-feature-flags` when shipping / rollout is in scope
+8. `cn-fe-scaling-evolution` when 10× is in scope
+9. `cn-fe-architecture-diagram` when the design settles
 
 ## Guardrails
 
@@ -31,6 +33,7 @@ When a concern becomes active, invoke the owning `cn-*` skill (table below). Typ
 - Prefer the cheapest design that meets constraints.
 - Keep remote authority out of client stores (ownership boundary).
 - Never copy server-cache snapshots into a client store "for global access" — store **ids**, read entities from server state.
+- Flags are not authorization; edge checks are not data authz.
 - Score weakest dimension before wrap-up; never claim perfection.
 
 ## Answer contract (every design reply)
@@ -57,6 +60,10 @@ Maintain a running design doc; persist under `docs/design/` when settled; render
 - `cn-fe-data-fetching`
 - `cn-fe-rendering-perf`
 - `cn-fe-error-ux`
+- `cn-fe-a11y`
+- `cn-fe-web-security`
+- `cn-fe-observability`
+- `cn-fe-feature-flags`
 - `cn-fe-scaling-evolution`
 - `cn-fe-architecture-diagram`
 
@@ -70,8 +77,12 @@ Maintain a running design doc; persist under `docs/design/` when settled; render
 | Layout vs features | `cn-fe-view-composition` |
 | Local UI state | `cn-fe-client-state` |
 | Remote/cache state | `cn-fe-server-state` |
-| Fetch / invalidate | `cn-fe-data-fetching` |
-| Render / bundle perf | `cn-fe-rendering-perf` |
-| Error / empty / deny | `cn-fe-error-ux` |
-| 10× evolution | `cn-fe-scaling-evolution` |
+| Fetch / invalidate / BFF | `cn-fe-data-fetching` |
+| Render / bundle / visibility perf | `cn-fe-rendering-perf` |
+| Error / empty / deny / offline scope | `cn-fe-error-ux` |
+| Accessibility | `cn-fe-a11y` |
+| XSS / CSP / secrets / trust | `cn-fe-web-security` |
+| RUM / errors / release evidence | `cn-fe-observability` |
+| Flags / rollout / kill switch | `cn-fe-feature-flags` |
+| 10× evolution / cache layers | `cn-fe-scaling-evolution` |
 | Diagram | `cn-fe-architecture-diagram` |

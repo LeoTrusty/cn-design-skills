@@ -198,6 +198,102 @@
       "should_trigger": true,
       "route_to": "cn-fe-scaling-evolution",
       "why": "Multi-zone composition (near miss: routing rewrite vanity alone)"
+    },
+    {
+      "query": "show below-fold chart only when it enters the viewport",
+      "should_trigger": true,
+      "route_to": "cn-fe-rendering-perf",
+      "why": "Viewport-triggered mount / visibility ladder (near miss: view-composition island only)"
+    },
+    {
+      "query": "content-visibility vs IntersectionObserver for a long article body",
+      "should_trigger": true,
+      "route_to": "cn-fe-rendering-perf",
+      "why": "Render-skip vs JS mount decision"
+    },
+    {
+      "query": "paginate vs load-more vs infinite scroll for the orders catalog",
+      "should_trigger": true,
+      "route_to": "cn-fe-data-fetching",
+      "why": "List-load ladder (near miss: rendering-perf virtualize alone)"
+    },
+    {
+      "query": "LCP hero must not use loading=lazy; set fetchpriority high",
+      "should_trigger": true,
+      "route_to": "cn-fe-ux-budget",
+      "why": "Budget → media discovery levers (near miss: rendering-perf tactics alone)"
+    },
+    {
+      "query": "replace YouTube embed with click-to-load facade for INP",
+      "should_trigger": true,
+      "route_to": "cn-fe-ux-budget",
+      "why": "Third-party budget / facade (near miss: view-composition embed)"
+    },
+    {
+      "query": "back button loses scroll position in a virtualized feed",
+      "should_trigger": true,
+      "route_to": "cn-fe-routing",
+      "why": "Scroll restoration ownership (near miss: rendering-perf virtualize)"
+    },
+    {
+      "query": "lazy-mount the recommendations island below the PDP fold",
+      "should_trigger": true,
+      "route_to": "cn-fe-view-composition",
+      "why": "Composition boundary for lazy island (near miss: rendering-perf IO only)"
+    },
+    {
+      "query": "HTTP Cache-Control immutable for hashed assets vs CDN caching personalized HTML",
+      "should_trigger": true,
+      "route_to": "cn-fe-scaling-evolution",
+      "why": "Cache ownership ladder (near miss: data-fetching Query cache)"
+    },
+    {
+      "query": "do we need a BFF to aggregate the PDP waterfall without putting pricing rules in it",
+      "should_trigger": true,
+      "route_to": "cn-fe-data-fetching",
+      "why": "BFF aggregation boundary (near miss: scaling platform)"
+    },
+    {
+      "query": "form drafts local but server validates; idempotent submit on flaky network",
+      "should_trigger": true,
+      "route_to": "cn-fe-client-state",
+      "why": "Draft ownership starts client-state (near miss: data-fetching mutation)"
+    },
+    {
+      "query": "i18n catalogs ICU plurals RTL logical CSS and locale URL chunks",
+      "should_trigger": true,
+      "route_to": "cn-fe-view-composition",
+      "why": "i18n-ready composition (near miss: routing locale URL alone)"
+    },
+    {
+      "query": "RUM Core Web Vitals plus error monitoring with release SHA and private source maps",
+      "should_trigger": true,
+      "route_to": "cn-fe-observability",
+      "why": "Field evidence / release correlation"
+    },
+    {
+      "query": "strict CSP and Trusted Types for innerHTML sinks; no API keys in the bundle",
+      "should_trigger": true,
+      "route_to": "cn-fe-web-security",
+      "why": "Browser trust boundary"
+    },
+    {
+      "query": "keyboard focus trap for modal and accessible name for icon buttons",
+      "should_trigger": true,
+      "route_to": "cn-fe-a11y",
+      "why": "Focus / names (near miss: error-ux only)"
+    },
+    {
+      "query": "release flag with owner and remove-by; kill switch is not authorization",
+      "should_trigger": true,
+      "route_to": "cn-fe-feature-flags",
+      "why": "Flag lifecycle vs authz"
+    },
+    {
+      "query": "Service Worker offline scope for shell only; writes disabled offline",
+      "should_trigger": true,
+      "route_to": "cn-fe-error-ux",
+      "why": "Scoped offline UX (near miss: server-state SW as cache)"
     }
   ]
 }

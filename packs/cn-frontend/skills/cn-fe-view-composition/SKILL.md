@@ -3,9 +3,10 @@ name: cn-fe-view-composition
 description: >
   This skill should be used when the user asks about view composition, layout vs
   feature components, design system boundaries, container/presentational split,
-  slots, or premature abstraction in UI structure. Compose screens from
-  layouts/features without premature abstraction. Use it whenever this concern is
-  active, even if they do not name `cn-fe-view-composition`.
+  slots, lazy-mount below-fold islands, or premature abstraction in UI structure.
+  Compose screens from layouts/features without premature abstraction. Use it
+  whenever this concern is active, even if they do not name
+  `cn-fe-view-composition`.
 ---
 
 # View composition
@@ -48,6 +49,8 @@ sake.
 | **Headless behavior + skin** | Behavior reused; visuals vary |
 | **Design intake adapter** | Visual Spec from an external design tool; swap tool without new flow |
 | **Slice = shippable vertical** | 2–5 screens with UI+logic tasks; independently acceptable |
+| **Lazy-mount below-fold island** | Heavy feature/embed not needed for first paint; mount near viewport |
+| **i18n-ready composition** | Copy in catalogs; layout survives longer strings / RTL |
 
 ## Trade-offs
 
@@ -59,6 +62,8 @@ sake.
 |Slots | Flexible layout without prop explosion | Indirection | Everything becomes slots → spaghetti |
 | DS primitive | Consistency + speed | Wrong domain leaks into DS | Needs product data/API — keep out |
 | Headless + skin | Reuse logic across brands | More files/API surface | Only one skin exists |
+| Lazy-mount island | Cuts initial JS/fetch for below-fold | Blank until visible; CLS if no reserved box | Island is LCP/critical → mount eagerly; only paint cost → `content-visibility` (`cn-fe-rendering-perf`) |
+| i18n-ready composition | Swap locales without rewrite; RTL-safe layout | Catalog discipline; longer copy | Single-locale forever product (rare) |
 
 ## Behavior under stress
 
@@ -74,6 +79,12 @@ sake.
   *Mitigate:* behavior evidence first; pixel/L4 optional (`cn-fe-ux-budget`).
 - **God design→code dump:** one pass maps entire file to components.
   *Mitigate:* intake → tech align (find references) → slice → implement.
+- **Lazy-mount LCP miss:** hero/chat/map deferred incorrectly.
+  *Mitigate:* only below-fold non-LCP islands; reserve layout; pair with
+  `cn-fe-rendering-perf` visibility ladder.
+- **Hardcoded copy / LTR-only CSS:** locale swap breaks layout or ships all languages.
+  *Mitigate:* message catalogs (ICU plurals); CSS logical properties; `dir`;
+  per-locale chunks; URL locale via `cn-fe-routing`.
 
 **Monitor (design proxies):** files touched per feature PR, import depth,
 duplicate UI count, boundary error containment.

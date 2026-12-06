@@ -82,6 +82,9 @@ stale/invalidation semantics.
   mismatch. *Mitigate:* dehydrate → hydrate boundary; per-request QueryClient.
 - **Personalized HTML indexed:** unique URLs per user dilute SEO.
   *Mitigate:* public shell SSR; personal bits client/noindex.
+- **SW as second server cache:** offline Cache Storage diverges from Query keys.
+  *Mitigate:* treat SW as explicit shell/asset layer; app freshness stays here;
+  document what is offline-readable (`cn-fe-error-ux`, `cn-fe-scaling-evolution`).
 
 **Monitor:** cache hit vs network, invalidation fan-out, error/retry rate,
 payload size, inactive query count.

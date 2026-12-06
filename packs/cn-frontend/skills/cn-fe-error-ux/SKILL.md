@@ -46,6 +46,8 @@ fail — and that bad recovery can amplify outages (retry storms, blank screens)
 | **Global banner / toast** | Cross-cutting: offline, session expiry |
 | **Degraded partial UI** | Secondary widgets fail; core journey continues |
 | **Blocking deny** | Authz failure; no useful partial |
+| **Write conflict / idempotent retry UX** | Double-submit or stale version on mutation |
+| **Scoped offline / SW shell** | Explicit offline scope (not implied PWA everything) |
 
 ## Trade-offs
 
@@ -58,6 +60,8 @@ fail — and that bad recovery can amplify outages (retry storms, blank screens)
 | Toast/banner | Non-blocking signal | Easy to ignore; stack spam | Action required → modal/inline |
 | Degraded | Journey survives | Inconsistent page; silent missing features | Missing piece is safety-critical |
 | Blocking deny | Safe default for authz | Dead end if no next step | Offer request-access / switch account |
+| Write conflict UX | Honest recovery on version clash | Extra branch to design | Writes are always create-once with strong idempotency |
+| Scoped offline | Predictable degrade; no false "works offline" | Limited journeys | Need full offline product → plan SW + sync explicitly |
 
 ## Behavior under stress
 
@@ -69,6 +73,11 @@ fail — and that bad recovery can amplify outages (retry storms, blank screens)
   *Mitigate:* timebox against `cn-fe-ux-budget`; transition to error with retry.
 - **CLS from late error:** layout jumps when spinner swaps.
   *Mitigate:* reserved space; skeleton matching final layout (geometry = CLS budget).
+- **Infinite-append CLS:** next page / feed chunk appears without reserved height
+  or shoves a footer. *Mitigate:* next-page skeleton geometry; avoid footer under
+  feed (`cn-fe-data-fetching`).
+- **Implied offline:** SW caches random APIs; users trust stale mutations.
+  *Mitigate:* document offline scope; queue or disable writes offline; version SW.
 - **Toast for required recovery:** user misses the only path forward.
   *Mitigate:* blocking/inline CTA when the journey cannot continue.
 - **Stale-while-error:** show old data without saying it's stale.
