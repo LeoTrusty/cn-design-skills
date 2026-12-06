@@ -138,15 +138,28 @@ ask the user a clarifying question rather than guessing silently.
 
 ## Answer contract
 
+Family baseline: `meta/REASONING-LOOP.md` 强制产出章节 + `meta/DESIGN-CONTRACT.md`
+Orchestrator 产出合同 (backend template in `assets/design-doc-template.md` maps
+onto those sections).
+
 What the user reads must show the reasoning, not just contain it. Every design
 answer (first pass or revision) includes, in the reply itself:
 
+- **Clarify** — named **out-of-scope** + assumptions (not only happy-path APIs).
+- **Quantify** — scale/SLO **numbers with units** and assumptions.
 - **A decisions table** — one row per major choice (at least three for a full
   design): `Decision | Solves | Worsens | Change it when…`. The last column is a
   concrete trigger — a number or observable signal ("write QPS > 50k on one
   shard", "a second team needs independent deploys"), never "if needed".
+- **Stress / failure table** — SPOF × degradation × recovery (template §7).
+  **Weakest one-liner must not replace this.**
+- **Pivot triggers** — ≥3 signals that force redrawing only named slices
+  (template can live under Open questions / Scale evolution, but must be explicit).
 - **A closing weakest-point line** — the part of this design that breaks first
   as load or requirements grow, and the move you would make then.
+- If revising a **settled** design doc: **Decision delta** (prior/new/trigger/
+  keep|change|drop); default patch — no blind full rewrite. Prefer 两遍 Compose
+  on open-ended designs.
 
 A pros/cons list, or trade-offs for only one choice, does not meet the bar.
 

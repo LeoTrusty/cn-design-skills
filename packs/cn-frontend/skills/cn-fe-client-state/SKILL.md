@@ -2,10 +2,11 @@
 name: cn-fe-client-state
 description: >
   This skill should be used when the user asks about client state, local UI state,
-  React state management, context vs store, lifting state, form draft state, or
+  React state management, context vs store, lifting state, form draft state,
+  wizard/checkout interaction state machines, status enums vs booleans, or
   "what belongs in Redux/Zustand vs component state". Own ephemeral UI state and
-  decide what must not live on the server cache. Use it whenever this concern is
-  active, even if they do not name `cn-fe-client-state`.
+  interaction phases (not domain lifecycle authority). Use it whenever this
+  concern is active, even if they do not name `cn-fe-client-state`.
 ---
 
 # Client state
@@ -35,6 +36,12 @@ snapshot, that is **not** client state.
 ## Clarify first
 
 - **Who owns the truth?** Only this session's UI, or a remote system?
+- **Domain status vs interaction phase?** Server-owned lifecycle (`paid`, `shipped`)
+  is **not** the same as local request/UI phase (`submitting`, `reconciling`).
+  Keep them separate fields; never one string that means both.
+- **Do legal transitions matter?** If `(state, event) → next` must be explicit
+  (wizard steps, checkout place-order, pay/retry/cancel), shape as a transition
+  table / statechart — not a pile of booleans.
 - **Who else cares?** One leaf, siblings, whole tree, or shareable across users/tabs?
 - **Survive what?** Remount? Refresh? Share link? Back button?
 - **Update rate?** Keystrokes / drag vs rare toggles (drives re-render cost).
@@ -65,6 +72,22 @@ invalidation, dedupe, and staleness.
 server cache (API truth). Ownership test: after refresh offline, who still holds
 the truth?
 
+### Shape of interactive / workflow state (after placement)
+
+Placement answers *where* state lives. This table answers *how* exclusive phases
+and workflows are modeled (vendor-neutral; XState/reducer/enum are implementations).
+
+| Shape | Use when |
+|-------|----------|
+| **Ordinary value / boolean** | Independent facts (open menu, draft text) — few transitions |
+| **Single status enum / discriminated union** (default for async UI) | Mutually exclusive phases: `idle \| loading \| success \| error` |
+| **Explicit transition table / statechart** | Legal `(state, event)→next` matters: multi-step wizard, checkout submit, payment authorize/retry/cancel, branching paths with guards |
+
+**Not an option:** parallel booleans for exclusive phases (`isLoading && isError && isSuccess`).
+**Not an option:** treating a **client** transition table as the **domain** authority —
+domain lifecycle lives in `cn-fe-server-state` (API/DB); the client table mirrors
+contract for UX consistency and makes illegal UI moves unrepresentable.
+
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
@@ -75,6 +98,8 @@ the truth?
 | Broadcast channel | Avoids prop drilling for stable globals | Any change re-renders **all** subscribers | Value updates often, or subscribers need field-level selectivity |
 | Ephemeral store | Cross-tree + selective subscribe; testable | Indirection; risk of becoming a junk drawer | Need time-travel, hard middleware pipeline, or multi-team conventions → heavier store |
 | Persisted prefs | Survives reload without a backend | Quota, migration, privacy, hydration flicker | Pref must sync across devices → it became server state |
+| Status enum / DU | Impossible async combos become hard to represent | Must rename when phases grow / nest | Branching + guards + cancel/retry rules → transition table |
+| Transition table / statechart | Illegal clicks/events have no arrow; double-submit dies in `submitting` | Modeling cost; overkill for open/closed | Behavior is a counter/text field / single toggle → ordinary state |
 
 ## Behavior under stress
 
@@ -82,7 +107,18 @@ the truth?
   subtrees to re-render. *Mitigate:* push churn down to local state; split
   channels; selective subscribe; don't put keystrokes in a tree-wide store.
 - **Impossible states:** parallel booleans (`isOpen` + `isLoading` + `isError`)
-  drift. *Mitigate:* one status enum / discriminated union.
+  drift. *Mitigate:* one status enum / discriminated union; escalate to a
+  transition table when events are only legal in some phases.
+- **Domain ↔ UI collapse:** one field means both `order.status=paid` and
+  `submitting`. *Mitigate:* three layers — **domainStatus** (server snapshot) +
+  **interactionPhase** (client) + **availableActions** (derived from status×role
+  for UX only; server re-authorizes).
+- **Client as domain authority:** UI invents `paid→shipped` without API ack.
+  *Mitigate:* mutations go through the edge; on success update/invalidate server
+  cache; client FSM only gates buttons/steps (`cn-fe-server-state`).
+- **Timeout re-opens Pay:** lost response → user pays again. *Mitigate:* after
+  place-order timeout enter **reconciling** (poll/GET outcome), never return to
+  editable submit (`cn-fe-error-ux`).
 - **Duplicated truth:** selected **object** copied beside a list → edits diverge.
   *Mitigate:* store `selectedId`, derive the object (normalize).
 - **Store as second API cache:** stale UI after mutations, duplicate loading
@@ -107,10 +143,11 @@ prop-drill hop count, store key count growth, % of store keys that are remote DT
    stop and hand off to `cn-fe-server-state`.
 2. **Pick the lowest rung** on the placement ladder that meets share/survive needs.
 3. **Shape the state** — related fields together; no redundant/derived copies;
-   IDs not object clones; status enums over boolean flags; prefer flat over deep nests.
+   IDs not object clones; pick **ordinary / status enum / transition table**;
+   keep domainStatus out of interactionPhase; prefer flat over deep nests.
 4. **Set lifetime** — remount reset? refresh? persist? URL? Write it down.
-5. **Stress** — walk render amplification, impossible states, duplication, and
-   "did we invent a bad server cache?".
+5. **Stress** — walk render amplification, impossible states, domain↔UI collapse,
+   double-submit / reconcile, duplication, and "did we invent a bad server cache?".
 6. If a platform is named, read `references/providers/<platform>.md`.
 7. Answer with a `Decision | Solves | Worsens | Change it when…` table.
 
@@ -122,6 +159,8 @@ prop-drill hop count, store key count growth, % of store keys that are remote DT
 - Derive during render; keep stored state minimal.
 - Keep form draft state local until abandon-recovery is a product requirement.
 - Split "rarely changing globals" from "high-churn chrome".
+- For workflows: put **values** in context/store; put **phases/steps** in the
+  enum/table; derive action buttons from domain status — hide ≠ authorize.
 
 **Don't**
 - Don't put API entities, pagination cursors, or mutation status in a client store
@@ -132,6 +171,8 @@ prop-drill hop count, store key count growth, % of store keys that are remote DT
   hook/store, and every consumer re-renders on value identity change.
 - Don't mirror props into state "just in case".
 - Don't name a library before the placement and shape decisions are clear.
+- Don't use a statechart for a single open/closed toggle or a free-text field.
+- Don't claim the browser transition table replaces server domain validation.
 
 ## Numbers that matter
 

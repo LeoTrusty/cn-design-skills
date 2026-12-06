@@ -63,3 +63,11 @@ description: >
 ## 落地
 
 合同形编辑 → 更新 pack ownership / trigger evals（若路由变）→ 向用户展示变更摘要。不提交 git，除非用户要求。
+
+## 负空间 / 邻域不回归（防显著性偏置）
+
+蒸馏正确落地某一 claim 后，编排注意力会偏向新段落，**静默削弱**未改动的合同块（Stress、Pivot、Catalog、out-of-scope、settled 决策）。落地后做一次轻量闸：
+
+1. 若 pack 有 **设计 fixture** / 上一版 `docs/design` settled 样例：对同一提示再跑（或人工 diff 决策表），**只允许**与本轮 ACCEPT 相关的增强。
+2. **无关 Decision 翻转**、或 Required 章节（见 `meta/REASONING-LOOP.md`）被删/被 Weakest 顶替 = **蒸馏或编排回归失败**，即使新 claim 本身正确。
+3. 禁止用「正文更短更干净」当理由删除 Stress/Pivot/Catalog 合同块。

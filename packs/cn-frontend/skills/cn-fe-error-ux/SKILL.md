@@ -71,6 +71,13 @@ fail — and that bad recovery can amplify outages (retry storms, blank screens)
   *Mitigate:* boundaries around optional islands.
 - **Skeleton forever:** pending with no timeout/error path.
   *Mitigate:* timebox against `cn-fe-ux-budget`; transition to error with retry.
+- **Phase ≠ domain mix-up:** copy says "已支付" because `submitting` was written
+  into `order.status`. *Mitigate:* render domainStatus from server cache;
+  interactionPhase only drives spinner/disable (`cn-fe-client-state` /
+  `cn-fe-server-state`).
+- **Timeout re-enables money CTA:** lost place-order response → Pay clickable again.
+  *Mitigate:* enter **reconciling** (poll/GET outcome); keep CTA disabled until
+  known terminal or explicit safe retry policy.
 - **CLS from late error:** layout jumps when spinner swaps.
   *Mitigate:* reserved space; skeleton matching final layout (geometry = CLS budget).
 - **Infinite-append CLS:** next page / feed chunk appears without reserved height

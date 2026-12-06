@@ -42,13 +42,24 @@ and recovery without stampede. What the user experiences during each failure.
 The current bottleneck, and what changes at the next order of magnitude (10×/100×).
 What metric signals it's time to evolve.
 
-## 9. Open questions
+## 9. Pivot triggers
+Explicit list (≥3): **If signal X → redraw only Y** (do not bury under "open questions").
+Example shape: `| Signal | Invalidates assumption | Redraw scope |`
+
+## 10. Open questions
 Assumptions to confirm; things deferred for time.
+
+## 11. Decision delta (settled revisions only)
+When patching a settled doc: `| Decision | Prior | New | Trigger evidence | Action |`
+Default is section patch; full rewrite only with explicit permission.
 
 ---
 ### Validation (fill-in gate — check before sharing)
 - [ ] Every row in §6 Key decisions has a **non-empty "Worsens"** and a breaking point.
 - [ ] §2 estimates carry **units** and state their assumptions.
-- [ ] §7 names a **degradation path** for each critical dependency (not just "retry").
+- [ ] §1 names **out-of-scope** (or explicit "none beyond YAGNI" with rejected options).
+- [ ] §7 names a **degradation path** for each critical dependency (not just "retry") — not replaced by a weakest-point one-liner.
+- [ ] §9 lists ≥3 **Pivot** triggers with redraw scope.
 - [ ] Each component in §4 ties to a **requirement or number** in §1–§2 (nothing unjustified).
 - [ ] The coverage sweep ran: media / IDs / search / logs / SLOs each addressed **or explicitly deferred**.
+- [ ] Settled revision includes §11 **Decision delta** (or N/A: first settle).

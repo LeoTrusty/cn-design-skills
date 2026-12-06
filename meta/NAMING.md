@@ -8,6 +8,7 @@
 | 积木 skill 目录/name | `cn-<abbr\|domain>-<block>` | `cn-fe-client-state` · `cn-backend-caching` |
 | Agent 文件 | `cn-<domain>-orchestrator.md` | `agents/` 下 |
 | Slash 命令 | 带域前缀 | `/design-frontend` · `/design-backend` |
+| 家族维护 skill（meta） | `cn-<purpose>`；目录 `meta/<purpose>/` | `cn-skill-distill` · `cn-design-doc-review` |
 
 规则：
 

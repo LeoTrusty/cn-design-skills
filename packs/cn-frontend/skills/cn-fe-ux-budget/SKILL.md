@@ -57,10 +57,16 @@ measurement forever after setting targets.
      `preload` only for resources known needed soon (not a spray)
    - "Make it fast" via microfrontends → **wrong lever**; stay on budgets first
 6. **Write assumptions** (device/network) beside the numbers.
-7. **Hand off** — compose skills; revisit budgets when constraints pivot.
+7. **Budget provenance** — start from the starter gates below (or a named prior
+   design). **Tightening or loosening** KB/ms targets needs measurement, product
+   class rationale, or an explicit **初值待测** label. Silent invent-stricter
+   numbers (e.g. chopping critical JS 30% with no evidence) is a contract miss.
+8. **Hand off** — compose skills; revisit budgets when constraints pivot.
 
 ## Pitfalls / where it misleads
 
+- **Fake precision** — inventing tighter gates than the starter table / prior
+  without field/lab evidence or 「初值待测」.
 - **Lab-only optimism** — green Lighthouse, red field INP.
 - **One number for all pages** — login shell ≠ data grid.
 - **Budget without owner** — nobody drops deps.
@@ -78,8 +84,8 @@ measurement forever after setting targets.
 
 ## Dos and don'ts
 
-**Do:** Prefer p75 field targets; tie each miss to a structural lever.  
-**Don't:** Quote CWV without saying which journey/page; don't gold-plate admin tools to marketing LCP if product rejects the cost.
+**Do:** Prefer p75 field targets; tie each miss to a structural lever; label speculative cells **初值待测**.  
+**Don't:** Quote CWV without saying which journey/page; don't gold-plate admin tools to marketing LCP if product rejects the cost; don't silently invent stricter KB/ms than the starter gates.
 
 ## Numbers that matter (starter table)
 

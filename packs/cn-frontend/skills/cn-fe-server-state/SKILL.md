@@ -35,6 +35,9 @@ identity).
 ## Clarify first
 
 - **Who owns the truth?** Can it change while this tab is idle?
+- **Domain lifecycle fields?** Status enums like `order.status` are **remote
+  snapshots** here — not UI chrome. Client interaction phases (`submitting`)
+  stay in `cn-fe-client-state`; do not merge them into the entity status string.
 - **Staleness budget** — seconds? minutes? must users see their own writes?
 - **Shared across screens?** Same entity shown in list + detail + badge?
 - **Mutation model** — optimistic? wait-for-server? who invalidates whom?
@@ -77,6 +80,12 @@ stale/invalidation semantics.
 - **Optimistic lie:** UI commits, server rejects → user trusts wrong state.
   *Mitigate:* rollback path; disable conflicting controls; surface error UX
   (`cn-fe-error-ux`).
+- **Client domain FSM as SoT:** UI applies `paid→shipped` locally without ack.
+  *Mitigate:* only update domainStatus from mutation response / invalidate /
+  refetch; client transition tables gate UX only (`cn-fe-client-state`).
+- **Stale action affordances:** cache says `pending_payment` while server already
+  `paid` → cancel still shown. *Mitigate:* tighten staleTime on hot journeys;
+  disable actions while reconciling; refetch on focus after mutations.
 - **Memory growth:** inactive queries never GC'd; huge lists kept forever.
   *Mitigate:* gcTime; paginate/virtualize display (`cn-fe-rendering-perf`);
   don't cache unbounded history.
@@ -116,6 +125,8 @@ payload size, inactive query count.
 - Don't use one global staleTime for all families (flags ≠ live stock).
 - Don't invent loading/error flags in a client store that mirror the cache.
 - Don't claim strong consistency from a client cache alone.
+- Don't treat cached `status` + local button rules as authorization — server
+  must reject illegal domain transitions.
 
 ## Numbers that matter
 

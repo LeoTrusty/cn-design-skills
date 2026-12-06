@@ -2,10 +2,11 @@
 name: cn-mobile-client-state
 description: >
   This skill should be used when the user asks about mobile state management,
-  Riverpod, Bloc, Redux RN, Compose state, local UI state, form drafts, or what
-  belongs in a global store vs widget state. Own ephemeral UI state and decide
-  what must not live in the remote cache. Use it whenever this concern is active,
-  even if they do not name `cn-mobile-client-state`.
+  Riverpod, Bloc, Redux RN, Compose state, local UI state, form drafts,
+  wizard/checkout interaction state machines, status enums vs booleans, or what
+  belongs in a global store vs widget state. Own ephemeral UI state and
+  interaction phases (not domain lifecycle authority). Use it whenever this
+  concern is active, even if they do not name `cn-mobile-client-state`.
 ---
 
 # Mobile client state
@@ -38,8 +39,15 @@ deltas in providers; do not copy long FE prose.
 ## Clarify first
 
 - **Who owns the truth?** Only this session's UI, or a remote system?
+- **Domain status vs interaction phase?** Server-owned lifecycle (`paid`, `shipped`)
+  ≠ local request/UI phase (`submitting`, `reconciling`). Keep separate fields.
+- **Do legal transitions matter?** If `(state, event) → next` must be explicit
+  (wizard, checkout place-order, pay/retry/cancel), use a transition table /
+  statechart — not parallel booleans.
 - **Who else cares?** One leaf, siblings, whole tree, cross-feature?
 - **Survive what?** Remount? Process death? Soft kill? Deep link revive?
+  Mid-submit kill → resume via **remote domainStatus + reconciling**, not by
+  replaying a half-applied local domain migration.
 - **Update rate?** Keystrokes / scroll vs rare toggles.
 - **Form vs entity?** Field values while editing are client; submitted result is remote.
 - **Cheapest home?** Closest owner that still keeps it consistent.
@@ -62,6 +70,20 @@ Placement ladder — climb only when a lower rung fails:
 from `cn-mobile-remote-state`. Copying GET payloads into a client store forces
 you to reinvent invalidation, dedupe, and staleness.
 
+### Shape of interactive / workflow state (after placement)
+
+Same vendor-neutral shapes as web (`cn-fe-client-state`); mobile adds kill/resume.
+
+| Shape | Use when |
+|-------|----------|
+| **Ordinary value / boolean** | Independent facts (sheet open, draft text) |
+| **Single status enum / discriminated union** (default for async UI) | `idle \| loading \| success \| error` |
+| **Explicit transition table / statechart** | Legal `(state, event)→next` matters: wizard, checkout, payment authorize/retry/cancel |
+
+**Not an option:** parallel booleans for exclusive phases.
+**Not an option:** client transition table as **domain** authority — domain
+lifecycle is remote (`cn-mobile-remote-state`); client table gates UX only.
+
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
@@ -72,13 +94,26 @@ you to reinvent invalidation, dedupe, and staleness.
 | Feature store | Cross-tree + selective subscribe | Indirection; junk-drawer risk | Need multi-team conventions → heavier store |
 | App-wide store | Universal access | Everything becomes global | Most keys are remote DTOs → evacuate |
 | Persisted prefs | Survives relaunch without backend | Quota, migration, first-frame flash | Must sync across devices → remote state |
+| Status enum / DU | Impossible async combos hard to represent | Renames when phases nest | Branching + guards + cancel/retry → transition table |
+| Transition table / statechart | Illegal taps have no arrow; double-submit dies in `submitting` | Modeling cost | Single toggle / free text → ordinary state |
 
 ## Behavior under stress
 
 - **Render amplification:** high-churn value high in the tree.
   *Mitigate:* push churn down; selective subscribe; don't put keystrokes globally.
 - **Impossible states:** parallel booleans drift.
-  *Mitigate:* one status enum / sealed class.
+  *Mitigate:* one status enum / sealed class; escalate to transition table when
+  events are only legal in some phases.
+- **Domain ↔ UI collapse:** one field means both `order.status=paid` and
+  `submitting`. *Mitigate:* **domainStatus** (remote) + **interactionPhase**
+  (client) + **availableActions** (derived UX; server re-authorizes).
+- **Client as domain authority:** UI invents `paid→shipped` without ack.
+  *Mitigate:* mutate via networking; update/invalidate remote cache on success;
+  client FSM only gates CTAs/steps.
+- **Timeout / kill re-opens Pay:** lost response or process death mid-submit →
+  second charge invite. *Mitigate:* **reconciling** (GET outcome / session);
+  never return to editable submit until terminal known (`cn-mobile-error-ux`,
+  `cn-mobile-app-lifecycle`).
 - **Duplicated truth:** selected **object** copied beside a list → edits diverge.
   *Mitigate:* store `selectedId`, derive the object.
 - **Store as second API cache:** stale UI after mutations.
@@ -89,6 +124,7 @@ you to reinvent invalidation, dedupe, and staleness.
   (`cn-mobile-screen-composition`).
 - **Process death wipe:** draft/wizard lost on kill.
   *Mitigate:* decide lifetime with `cn-mobile-app-lifecycle`; persist only what product requires.
+  Deep-link into a wizard step must be **gated** by the same transition rules.
 - **Client-only validation as security:** device checks passed, server accepts junk.
   *Mitigate:* client validates for UX; authoritative checks on server (`cn-mobile-security`).
 
@@ -98,9 +134,11 @@ you to reinvent invalidation, dedupe, and staleness.
 
 1. **Classify ownership** — client vs remote. If remote → `cn-mobile-remote-state`.
 2. **Pick the lowest rung** that meets share/survive needs.
-3. **Shape the state** — IDs not object clones; status enums; flat over deep nests.
+3. **Shape the state** — IDs not object clones; ordinary / status enum /
+   transition table; keep domainStatus out of interactionPhase.
 4. **Set lifetime** — remount? process death? route? Write it down.
-5. **Stress** amplification, impossible states, duplication, bad remote cache.
+5. **Stress** amplification, impossible states, domain↔UI collapse,
+   double-submit/reconcile after kill, duplication, bad remote cache.
 6. Platform → `references/providers/<platform>.md`.
 7. Decision table.
 
@@ -110,11 +148,15 @@ you to reinvent invalidation, dedupe, and staleness.
 - Default to local; lift before global store.
 - Keep form drafts local until abandon-recovery is a product requirement.
 - Split rarely-changing globals from high-churn chrome.
+- For workflows: **values** in context/store; **phases/steps** in enum/table;
+  derive CTAs from domain status — hide ≠ authorize.
 
 **Don't**
 - Don't put API entities, cursors, or mutation status in a client store by default.
 - Don't sync remote-cache → global store on every fetch success.
 - Don't name Bloc/Riverpod/Redux before placement and shape are clear.
+- Don't use a statechart for a single open/closed sheet or free-text field.
+- Don't claim the on-device transition table replaces server domain validation.
 
 ## Numbers that matter
 

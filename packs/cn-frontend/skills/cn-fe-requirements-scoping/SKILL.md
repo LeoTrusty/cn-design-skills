@@ -41,7 +41,9 @@ If unanswered, **write assumptions aloud** and proceed.
 1. **Restate in one sentence** — product + primary actor + core outcome.
 2. **Functional list** — user-visible capabilities (no "use Redis/Zustand").
 3. **Rank & cut** — 2–4 MVP capabilities; defer the rest explicitly.
-4. **Screen map** — MVP screens + key empty/error/deny paths.
+4. **Screen / journey map** — MVP screens + key empty/error/deny paths.
+   Prefer a **table per journey** (columns: empty | error | deny / N/A), not only
+   a happy-path name list with failures parenthetical at the end.
 5. **Non-functionals** — budgets, devices, offline?, i18n, a11y bar; numbers over adjectives.
 6. **Delivery tracks** — behavior/contract (AC, API, tests) vs visual (design intake,
    align). No design? Skip visual track; keep TDD on behavior. Do not serialize
@@ -59,7 +61,8 @@ Hand budgets to `cn-fe-ux-budget`; then compose building blocks.
 - **Solution-shaped requirements** ("we need microfrontends") — rewrite as need.
 - **Unquantified NFRs** ("fast", "scalable") — force a number or assumption.
 - **Screen sprawl** — twenty screens for an MVP.
-- **Silent auth/empty paths** — happy path only designs fail review.
+- **Silent auth/empty paths** — happy path only designs fail review; trailing
+  "…and also handle empty/error" one-liners are a weak substitute for a table.
 - **Stack religion** — picking Next/Redux before journeys exist.
 - **Audit mixed into implement** — design-quality review must be read-only;
   implementing agents/skills are a separate pass with evidence gates.

@@ -39,6 +39,9 @@ Mirrors `cn-fe-server-state` with connectivity / process-death / offline deltas
 ## Clarify first
 
 - **Who owns the truth?** Can it change while the app is backgrounded?
+- **Domain lifecycle fields?** Status enums like `order.status` are **remote
+  snapshots** — not UI chrome. Interaction phases (`submitting`) stay in
+  `cn-mobile-client-state`; do not merge them into the entity status string.
 - **Which cache tier?** Memory remote vs disk dehydrate vs offline warehouse vs image?
 - **Staleness vs retention** — fresh window (`staleTime`) ≠ keep-in-memory (`gcTime`)?
 - **Shared across screens?** Same entity in list + detail + badge?
@@ -100,6 +103,12 @@ stale/invalidation semantics. **Not an option:** one global staleTime for all fa
   *Mitigate:* raise staleTime; coalesce; backoff; don't poll everything.
 - **Optimistic lie:** UI commits, server rejects → user trusts wrong state.
   *Mitigate:* rollback; disable conflicting controls; `cn-mobile-error-ux`.
+- **Client domain FSM as SoT:** UI applies `paid→shipped` locally without ack.
+  *Mitigate:* only update domainStatus from mutation response / invalidate /
+  refetch; client tables gate UX only (`cn-mobile-client-state`).
+- **Stale action affordances:** cache says `pending_payment` while server already
+  `paid`. *Mitigate:* tighter staleTime on hot journeys; disable while
+  reconciling; refetch on foreground after mutations.
 - **Memory growth:** inactive queries never GC'd; huge lists kept forever.
   *Mitigate:* gcTime; paginate/virtualize (`cn-mobile-runtime-perf`).
 - **Disk cache lies after kill:** restored snapshot older than user expects.
@@ -142,6 +151,8 @@ payload size, inactive query count, disk cache size/age, hydrate time vs TTID.
 - Don't claim strong consistency from a client cache alone.
 - Don't equate HTTP Cache-Control / CDN with app query cache policy.
 - Don't use remote disk dehydrate as a substitute for offline-sync outbox.
+- Don't treat cached `status` + local CTA rules as authorization — server must
+  reject illegal domain transitions.
 
 ## Numbers that matter
 

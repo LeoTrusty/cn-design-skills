@@ -74,6 +74,12 @@ Mirrors `cn-fe-error-ux` with offline / permission / process-death deltas.
   *Mitigate:* boundaries around optional islands (`screen-composition`).
 - **Skeleton forever:** pending with no timeout/error path.
   *Mitigate:* timebox against `ux-budget`; transition to error with retry.
+- **Phase ≠ domain mix-up:** copy says "已支付" because `submitting` was written
+  into `order.status`. *Mitigate:* domainStatus from remote cache;
+  interactionPhase only drives spinner/disable (`client-state` / `remote-state`).
+- **Timeout / kill re-enables money CTA:** lost place-order or process death →
+  Pay tappable again. *Mitigate:* **reconciling** (poll/GET outcome); keep CTA
+  disabled until terminal or explicit safe retry (`app-lifecycle`).
 - **Toast for required recovery:** user misses the only path forward.
   *Mitigate:* blocking/inline CTA when journey cannot continue.
 - **Fake offline-complete:** writes look done while only queued.

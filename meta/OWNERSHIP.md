@@ -32,3 +32,11 @@
 ## Distill
 
 Claim 先查本表与各 `meta/OWNERSHIP.pack.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。
+
+## Design doc review
+
+定稿/设计回复的 **合同回归审阅** 归家族协议 `meta/design-doc-review`（`cn-design-doc-review`），不放入各 pack 积木目录。
+
+- **Family core**（域无关步骤/闸）：`meta/design-doc-review/SKILL.md` + `REASONING-LOOP` / `DESIGN-CONTRACT`
+- **Pack overlay**（域特化闸与 delta 轴）：`packs/<pack>/meta/design-doc-review.overlay.md`（由该 pack 维护）
+- 改积木长文仍走 `cn-skill-distill`；加新 pack 时交 overlay，不改 core 默认架构

@@ -97,6 +97,10 @@ Mirrors `cn-mobile-networking` (web deltas: SSR/RSC, focus refetch, Suspense).
   *Mitigate:* precise keys; targeted invalidate; patch cache from mutation result.
 - **Waterfall amplify:** layout waits for user waits for list waits for details.
   *Mitigate:* parallelize independents; BFF / server join; defer secondary panels.
+- **Budget theater with BFF=skip:** SEO/first-paint path still fans out unsjoined
+  domain GETs (client or sequential loaders) while the doc claims LCP/API p95 pass.
+  *Mitigate:* loader-join / screen aggregate that matches Quantify RTT; or raise
+  the budget honestly — do not treat "skip" as free.
 - **No API facade:** components paste URLs / parse wire JSON / attach tokens.
   *Mitigate:* one facade; UI observes `cn-fe-server-state`, not raw `fetch`.
 - **Wire DTO leaked into UI/store:** rename fields break half the app.
@@ -165,6 +169,11 @@ invalidation→refetch count per mutation, error composition (4xx vs 5xx).
 
 1. Clarify；点名 **API facade** 与 wire↔domain map。
 2. 列出关键路径 round-trips；选 Direct / **server parallel join** / **per-family BFF**。
+   **First-paint / SEO HTML that needs multiple resources:** the pick must **close
+   the RTT story** against `cn-fe-ux-budget` (join and/or screen-shaped aggregate).
+   **BFF=skip is allowed** when RSC/loader-join (or equivalent) already collapses
+   the critical path — skip is **not** a license for a client-side multi-GET
+   waterfall on the LCP/SEO route while claiming the budget passes.
 3. **先写 Edge API catalog**，再写 **Interaction map**（上节）。
 4. Define keys + invalidation map with `cn-fe-server-state` freshness budgets.
 5. Add race/abort for volatile inputs; bound retries for idempotent reads.
@@ -181,6 +190,8 @@ invalidation→refetch count per mutation, error composition (4xx vs 5xx).
 - Prefetch only with measurable intent and a hit-rate story.
 - Ship **catalog + interaction map** in every remote-IO design.
 - Keep one API facade; BFF for shape/aggregate — not domain brain.
+- When BFF=skip, still show **loader-join** (or single-op) rows that meet the
+  first-paint budget — write the round-trip math next to Quantify.
 
 **Don't**
 - Don't `await` independent calls in series without a dependency.
@@ -190,6 +201,8 @@ invalidation→refetch count per mutation, error composition (4xx vs 5xx).
 - Don't let views own HTTP or leak wire DTOs into client stores.
 - Don't stop at「BFF=skip / RSC 拼一下」without listing ops and query/mutation keys.
 - Don't equate API gateway with BFF.
+- Don't claim LCP/API p95 pass while the SEO/first-paint path fans out unsjoined
+  domain GETs on the client (or an equivalent waterfall).
 
 ## Numbers that matter
 
