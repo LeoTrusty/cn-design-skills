@@ -19,4 +19,12 @@
 | Feature flags / rollout | `cn-fe-feature-flags` |
 | Diagrams | `cn-fe-architecture-diagram` |
 
-Mirrored by mobile: `cn-fe-client-state` ← `cn-mobile-client-state`; `cn-fe-rendering-perf` ← `cn-mobile-runtime-perf`.
+Mirrored by mobile:
+`cn-fe-client-state` ← `cn-mobile-client-state`;
+`cn-fe-rendering-perf` ← `cn-mobile-runtime-perf`;
+`cn-fe-ux-budget` ← `cn-mobile-ux-budget`;
+`cn-fe-data-fetching` ← `cn-mobile-networking`;
+`cn-fe-observability` ← `cn-mobile-observability`;
+`cn-fe-web-security` ← `cn-mobile-security`;
+`cn-fe-a11y` ← `cn-mobile-a11y`;
+`cn-fe-feature-flags` ← `cn-mobile-feature-flags`.

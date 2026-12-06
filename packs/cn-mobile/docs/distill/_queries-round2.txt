@@ -1,0 +1,21 @@
+# Round-2 targeted distill (weak coverage + deepen scaffolds)
+https://www.google.com/search?q=mobile+app+accessibility+TalkBack+VoiceOver+interview
+https://www.google.com/search?q=mobile+feature+flag+kill+switch+staged+rollout+architecture
+https://www.google.com/search?q=mobile+feature+module+architecture+screen+composition
+https://www.google.com/search?q=Android+process+death+savedInstanceState+interview
+https://www.google.com/search?q=iOS+background+execution+app+lifecycle+interview
+https://www.google.com/search?q=offline-first+outbox+pattern+mobile+architecture
+https://www.google.com/search?q=mobile+conflict+resolution+LWW+CRDT+interview
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E6%97%A0%E9%9A%9C%E7%A2%8D+%E9%9D%A2%E8%AF%95
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E7%81%B0%E5%BA%A6+%E5%8F%91%E5%B8%83+%E6%9E%B6%E6%9E%84
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E7%BB%84%E4%BB%B6%E5%8C%96+%E6%A8%A1%E5%9D%97%E5%8C%96+%E9%9D%A2%E8%AF%95
+https://www.zhihu.com/search?type=content&q=%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%97%A0%E9%9A%9C%E7%A2%8D
+https://www.zhihu.com/search?type=content&q=%E7%A7%BB%E5%8A%A8%E7%AB%AF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83
+https://www.zhihu.com/search?type=content&q=Android+%E8%BF%9B%E7%A8%8B%E6%AD%BB%E4%BA%A1
+https://juejin.cn/search?query=%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%97%A0%E9%9A%9C%E7%A2%8D
+https://juejin.cn/search?query=%E7%A6%BB%E7%BA%BF%E4%BC%98%E5%85%88+outbox
+https://juejin.cn/search?query=%E7%BB%84%E4%BB%B6%E5%8C%96+%E6%A8%A1%E5%9D%97%E5%8C%96+Android
+https://github.com/search?q=mobile+accessibility+interview&type=repositories
+https://github.com/search?q=offline+outbox+sync+mobile&type=repositories
+https://www.google.com/search?q=site:developer.android.com+app+standby+background+limits
+https://www.google.com/search?q=site:developer.apple.com+background+execution+best+practices

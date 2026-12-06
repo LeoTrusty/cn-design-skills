@@ -1,80 +1,132 @@
 ---
 name: cn-mobile-app-lifecycle
 description: >
-  This skill should be used when the user asks about app lifecycle, background fetch, process death, saved state. Background/foreground, process death, and task continuity. Use it whenever this concern is active, even if they do not name `cn-mobile-app-lifecycle`.
+  This skill should be used when the user asks about app lifecycle, background
+  fetch, process death, saved state, foreground resume, or task continuity.
+  Background/foreground, process death, and task continuity. Use it whenever this
+  concern is active, even if they do not name `cn-mobile-app-lifecycle`.
 ---
 
 # App lifecycle
 
-Background/foreground, process death, and task continuity.
+Design for **interrupted execution**: backgrounding, OS kills, warm resume, and
+what must continue or restore. Cold-start budgets pair with
+`cn-mobile-runtime-perf`; durable writes pair with `cn-mobile-offline-sync`.
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- Deciding what survives process death vs warm resume.
+- Background upload/sync, push-driven wake, scheduled work.
+- Restoring navigation / drafts / remote cache after kill.
+- Launch paths: cold / warm / deep-link / notification.
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- Pure frame jank with process always foreground — `runtime-perf`.
+- Cache freshness policy alone — `remote-state` (compose resume refetch here).
+- Online-only screen with no restore needs (YAGNI).
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **What user-visible failure** if killed mid-flow?
+- **Must continue in background?** Upload, location, audio?
+- **Restore bar?** Exact UI, last destination, or fresh home?
+- **Data classes:** ephemeral UI / remote snapshot / durable outbox?
+- **OS limits?** Background execution budget; OEM kills.
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
-
-_Replace scaffold rows during authorship._
+| **Ephemeral — accept loss** (default light) | Low-stakes UI; recreate cheap |
+| **Saved UI state** | Forms/scroll/nav that must return after kill |
+| **Disk-backed remote cache + age** | Show something on cold start; SWR on resume |
+| **Durable outbox** | Writes must not vanish mid-upload |
+| **Background task / worker** | Work must progress while backgrounded (within OS rules) |
+| **Deferred deep link / notification intent** | Continue journey after cold start + auth |
+| **Foreground-only refresh** | Resume triggers coalesced refetch; no background sync |
 
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
 |--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Accept loss | Simple | User rework | Drafts/payments matter → persist |
+| Saved UI state | Continuity | Migration; stale restore | State huge/sensitive → narrow fields |
+| Disk remote cache | Fast cold path | Stale-on-disk risk | Must be fresh → tighten age + resume SWR |
+| Outbox | No silent write loss | Queue complexity | Online-only → drop |
+| Background worker | Progress offline/BG | OEM kills; battery/review | Work can wait for foreground |
+| Deferred intent | Marketing/push continue | Dropped if not persisted | High drop rate → durable intent store |
+| Foreground refresh | Simple freshness | No BG updates | Need push/realtime → escalate |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Kill mid-upload:** user thinks send succeeded.
+  *Mitigate:* outbox + confirmed vs pending UX (`offline-sync`, `error-ux`).
+- **Resume refetch storm:** every screen refetches at once.
+  *Mitigate:* remote-state staleTime + coalesce; budget critical paths.
+- **Background promise theater:** claim "upload continues forever" against OEM kills.
+  *Mitigate:* durable outbox + resume flush; never promise OS-violating BG.
+- **Stale disk lie:** old cache shown as truth after long kill.
+  *Mitigate:* age stamp; banner if beyond policy; force refresh.
+- **Background denial:** OEM kills workers silently.
+  *Mitigate:* don't promise BG; flush on resume; user-visible pending.
+- **Notification open race:** intent lost during splash/auth.
+  *Mitigate:* durable deferred link until routed.
+- **Saved state too big:** slow restore / crash loops.
+  *Mitigate:* persist minimal ids; rehydrate entities from cache/network.
+
+**Monitor:** cold vs warm start rates, kill-during-pending rate, deferred-link
+drop rate, resume refresh volume, BG task failure class.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. Classify data: ephemeral / remote snapshot / durable intent.
+2. Pick restore + background options per class (table).
+3. Align with navigation (deferred links) and remote-state (resume SWR).
+4. Stress kill mid-write, resume storms, stale disk.
+5. Platform → provider (BG APIs differ sharply).
+6. Decision table.
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Assume process death is normal on mobile.
+- Persist **intent**, not whole object graphs, when possible.
+- Make pending/confirmed visible for BG-sensitive actions.
+
+**Don't**
+- Don't treat "onPause save everything" as a sync strategy.
+- Don't promise background work the OS won't allow.
+- Don't restore secrets into plaintext prefs (`security`).
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| Kill rate mid-pending | Forces outbox |
+| Time backgrounded before resume | Stale age / SWR policy |
+| Restore payload size | Minimal saved state |
+| BG execution window | Worker vs resume-only |
+| Deferred-link drop % | Durable intent store |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default generic. Named platform → `references/providers/<platform>.md`.
 
 ## Related building blocks
 
-- `cn-mobile-offline-sync` — *pairs with*
-- `cn-mobile-runtime-perf` — *pairs with*
+- `cn-mobile-offline-sync` — *owns* durable write queue
+- `cn-mobile-remote-state` — *owns* snapshot freshness on resume
+- `cn-mobile-runtime-perf` — *owns* cold-start work budget
+- `cn-mobile-navigation` — *owns* deferred destination routing
+- `cn-mobile-networking` — *implements* resume flush/refetch transport
+- `cn-mobile-error-ux` — *surfaces* interrupted / pending states
+- `cn-mobile-observability` — *measures* launch/kill/resume health
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/rn.md` — rn mapping
-- `references/providers/flutter.md` — flutter mapping
-- `references/providers/kmp.md` — kmp mapping
-
+- `references/providers/generic.md`
+- `references/providers/rn.md`
+- `references/providers/flutter.md`
+- `references/providers/kmp.md`
+- `references/deep-dive.md`

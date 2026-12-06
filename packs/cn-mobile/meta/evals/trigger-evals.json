@@ -17,6 +17,46 @@
       "route_to": "cn-mobile-offline-sync"
     },
     {
+      "query": "Set cold start and frame budgets for a consumer Android app",
+      "should_trigger": true,
+      "route_to": "cn-mobile-ux-budget"
+    },
+    {
+      "query": "Crashlytics ANR monitoring and release identity",
+      "should_trigger": true,
+      "route_to": "cn-mobile-observability"
+    },
+    {
+      "query": "Keychain token storage and certificate pinning",
+      "should_trigger": true,
+      "route_to": "cn-mobile-security"
+    },
+    {
+      "query": "TalkBack VoiceOver accessibility for checkout flow",
+      "should_trigger": true,
+      "route_to": "cn-mobile-a11y"
+    },
+    {
+      "query": "Feature flags and staged rollout kill switch on mobile",
+      "should_trigger": true,
+      "route_to": "cn-mobile-feature-flags"
+    },
+    {
+      "query": "Mobile HTTP retry backoff and request cancellation",
+      "should_trigger": true,
+      "route_to": "cn-mobile-networking"
+    },
+    {
+      "query": "Should API GET payloads live in Bloc or a remote cache?",
+      "should_trigger": true,
+      "route_to": "cn-mobile-remote-state"
+    },
+    {
+      "query": "Split tab shell vs feature modules vs design-system widgets",
+      "should_trigger": true,
+      "route_to": "cn-mobile-screen-composition"
+    },
+    {
       "query": "distill this blog into the catalog",
       "should_trigger": false,
       "route_to": "cn-skill-distill"

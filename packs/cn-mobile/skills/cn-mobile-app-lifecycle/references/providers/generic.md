@@ -1,5 +1,9 @@
 # cn-mobile-app-lifecycle — provider: generic
 
-Platform-neutral recipe notes. Prefer forces and budgets over library names.
-
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+| Knob | Starter | Notes |
+|------|---------|-------|
+| Assume | Process death is normal | Design restore classes |
+| Writes | Durable outbox if kill mid-send hurts | Pair offline-sync |
+| Resume | Coalesced refetch via remote-state | Avoid storm |
+| Background | Promise only what OS allows | OEM kills vary |
+| Intents | Persist deferred deep links | Until routed |

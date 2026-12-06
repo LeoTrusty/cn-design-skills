@@ -7,7 +7,15 @@
 | 概念 | 深写归属 | 镜像方 |
 |------|----------|--------|
 | 客户端状态建模 / 单向数据流 | `cn-fe-client-state` | `cn-mobile-client-state`（补端侧差异） |
+| 远程缓存 / server state 归属与新鲜度 | `cn-fe-server-state` | `cn-mobile-remote-state`（补进程死亡/磁盘缓存；无 SSR） |
+| 视图/屏幕组合与 feature island | `cn-fe-view-composition` | `cn-mobile-screen-composition`（补 shell/tab/modal） |
 | 渲染/运行时性能原则与预算思维 | `cn-fe-rendering-perf` | `cn-mobile-runtime-perf`（补冷启/桥/包体积） |
+| UX / 性能预算 | 各 pack 自有块 | `cn-fe-ux-budget` ↔ `cn-mobile-ux-budget` |
+| 网络传输编排 | `cn-fe-data-fetching` | `cn-mobile-networking`（补弱网/后台） |
+| 可观测性 | 各 pack 自有块 | `cn-fe-observability` ↔ `cn-mobile-observability` |
+| 客户端信任边界 | 各 pack 自有块 | `cn-fe-web-security` ↔ `cn-mobile-security` |
+| 无障碍 | 各 pack 自有块 | `cn-fe-a11y` ↔ `cn-mobile-a11y` |
+| Feature flags | 各 pack 自有块 | `cn-fe-feature-flags` ↔ `cn-mobile-feature-flags` |
 | 错误与降级 UX | 各 pack 自有块 | 原则可互相 *pairs with*，细节不合并 |
 | 离线同步 / 冲突 | `cn-mobile-offline-sync` | frontend 需要时链接 |
 

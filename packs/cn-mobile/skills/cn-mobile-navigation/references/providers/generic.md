@@ -1,5 +1,9 @@
 # cn-mobile-navigation — provider: generic
 
-Platform-neutral recipe notes. Prefer forces and budgets over library names.
-
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+| Knob | Starter | Notes |
+|------|---------|-------|
+| Default IA | Tabs + nested stacks | Parallel top-level tasks |
+| Identity | Entity id in route args | Not full objects |
+| Shareable UI | Params that survive recreate | High-churn → memory |
+| Overlays | Destination if shareable/back-worthy | Else local overlay |
+| Deep links | Explicit graph mapping + auth defer | No secrets in query |

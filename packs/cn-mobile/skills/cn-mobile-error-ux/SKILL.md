@@ -1,79 +1,143 @@
 ---
 name: cn-mobile-error-ux
 description: >
-  This skill should be used when the user asks about mobile error UX, offline banner, permission denied UX. Offline banners, permission denials, and crash-safe degradation. Use it whenever this concern is active, even if they do not name `cn-mobile-error-ux`.
+  This skill should be used when the user asks about mobile error UX, offline
+  banner, permission denied UX, empty states, retry UX, or degraded UI on apps.
+  Design loading/empty/error/permission-denied paths that degrade safely. Use it
+  whenever this concern is active, even if they do not name `cn-mobile-error-ux`.
 ---
 
 # Mobile error UX
 
-Offline banners, permission denials, and crash-safe degradation.
+Design **non-happy paths** as first-class states: loading, empty, error,
+forbidden, offline, permission denied, partial degradation. Assume every fetch,
+permission, and widget can fail — and bad recovery can amplify outages.
+
+Mirrors `cn-fe-error-ux` with offline / permission / process-death deltas.
 
 ## When to reach for this
 
-When the design turns to this concern (see description triggers).
+- Skeletons vs spinners; inline vs full-screen errors; retry UX.
+- Empty lists vs not-found vs no permission vs offline.
+- Degraded mode when a non-critical panel fails.
+- Pending/failed outbox visibility (compose with offline-sync).
 
 ## When NOT to
 
-When no number/constraint shows this part is needed (YAGNI), or another block already owns the decision.
+- Pure transport retry policy without UI — pair with `cn-mobile-networking`.
+- Conflict merge policy — `cn-mobile-offline-sync` (this block surfaces it).
+- No user-visible failure modes in scope (rare; usually wrong).
 
 ## Clarify first
 
-- What user-visible failure happens if we get this wrong?
-- What budget / scale / platform constraints apply?
-- What is the cheapest option that still works?
+- **Critical vs optional** on the screen?
+- **Blame** — input, auth, permission, not-found, server, network, offline?
+- **Recovery** — retry? open settings? edit input? wait for sync?
+- **Data already on screen?** Keep stale vs clear?
+- **A11y** — announce errors? focus order? (`cn-mobile-a11y`)
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
-| _(scaffold)_ Option A | Default / simple path |
-| _(scaffold)_ Option B | When constraints exceed A |
-
-_Replace scaffold rows during authorship._
+| **Inline status** (default for fields/panels) | Error scoped to one widget |
+| **Section skeleton / placeholder** | Known layout; avoid jump |
+| **Screen-level empty/error** | Whole view depends on one resource |
+| **Error boundary / isolate fallback** | Render/subtree throws; isolate blast radius |
+| **Global banner** | Cross-cutting: offline, session expiry |
+| **Degraded partial UI** | Secondary widgets fail; core journey continues |
+| **Blocking deny** | Authz / permission failure; no useful partial |
+| **Permission rationale → settings** | OS permission denied; recoverable via settings |
+| **Pending / sync status** | Outbox not yet confirmed |
+| **Stale-with-warning** | Show cached data; admit refresh failed |
 
 ## Trade-offs
 
 | Option | What it solves | What it worsens | Change it when |
 |--------|----------------|-----------------|----------------|
-| A | TBD | TBD | TBD |
-| B | TBD | TBD | TBD |
+| Inline | Precise recovery | Easy to miss | Failure blocks goal → screen-level |
+| Skeleton | Stable layout; perceived speed | Fake content; endless skeleton | > budget wait → explicit error/retry |
+| Screen error | Clear story | All-or-nothing | Only one panel failed → degrade |
+| Boundary | Contains render explosions | Coarse | Prefer typed errors for expected failures |
+| Banner | Non-blocking signal | Ignored; spam | Action required → blocking/inline CTA |
+| Degraded | Journey survives | Inconsistent screen | Missing piece is safety-critical |
+| Blocking deny | Safe default | Dead end | Offer request-access / switch account |
+| Permission path | Honest OS recovery | Extra hop | Soft feature → degrade without settings |
+| Pending status | Trustworthy sync UX | Noise if overused | Instant online confirms → hide |
+| Stale-with-warning | Useful continuity | User may miss staleness | Safety-critical freshness → block |
 
 ## Behavior under stress
 
-- How this part fails under load, partial outage, or bad input.
-- How it can *amplify* an outage (retry storms, render thrash, tool loops).
-- What to monitor.
+- **Retry amplification:** user + auto-retry hammer a dying API.
+  *Mitigate:* backoff, disable CTA, show last error, honor 429 (`networking`).
+- **Blank screen:** one optional widget throws → whole tree dies.
+  *Mitigate:* boundaries around optional islands (`screen-composition`).
+- **Skeleton forever:** pending with no timeout/error path.
+  *Mitigate:* timebox against `ux-budget`; transition to error with retry.
+- **Toast for required recovery:** user misses the only path forward.
+  *Mitigate:* blocking/inline CTA when journey cannot continue.
+- **Fake offline-complete:** writes look done while only queued.
+  *Mitigate:* pending vs confirmed; never imply server ACK early
+  (`cn-mobile-offline-sync` owns queue; this block owns the wording).
+- **Empty = error = offline = permission:** one generic "出错了" for all.
+  *Mitigate:* separate blame classes + CTAs (open settings vs retry vs wait sync).
+- **Permission loop:** deny → feature broken with no settings path.
+  *Mitigate:* rationale + deep link to settings + degrade alternative.
+
+**Monitor:** error rate by blame class, retry taps, time-to-recovery,
+permission conversion, pending age shown to users.
 
 ## How to apply
 
-1. Answer Clarify first.
-2. Pick from options using the trade-off table.
-3. Set key knobs / budgets.
-4. Stress-test the choice.
-5. If a platform is named, read `references/providers/<platform>.md`.
-6. Show a Decision | Solves | Worsens | Change it when… table in the answer.
+1. Map each region → critical/optional; list blame classes (include permission/offline).
+2. Pick presentation per region; define recovery CTA.
+3. Align with networking retry and outbox — UI must not double-storm.
+4. Reserve layout for status (no jump).
+5. Stress blank screen, infinite skeleton, retry storm, fake-complete.
+6. Platform → provider.
+7. Decision table.
 
 ## Dos and don'ts
 
-**Do:** Justify with solves/worsens/when-to-change; keep generic forces in the body.  
-**Don't:** Name a library without trade-offs; dump encyclopedia filler.
+**Do**
+- Make empty ≠ error ≠ forbidden ≠ offline ≠ permission-denied.
+- Keep stale useful data when refresh fails, and say so.
+- Isolate optional widgets; give one clear next action.
+
+**Don't**
+- Don't use a toast for field validation only.
+- Don't auto-retry POSTs from the UI layer.
+- Don't show a full-screen spinner for a badge failure.
+- Don't claim "saved" for outbox-pending mutations.
 
 ## Numbers that matter
 
-List the quantities that change the pick (latency budget, list length, payload size, cold-start ms, token cost, …).
+| Quantity | Why it changes the pick |
+|----------|-------------------------|
+| Time-to-first-status | Skeleton vs spinner |
+| Failure blast radius | Inline vs screen vs degrade |
+| Retry budget | CTA enablement / backoff |
+| Permission grant rate | Rationale / settings investment |
+| Pending age | When to escalate urgency |
 
 ## Choosing a provider
 
-Default to the generic recipe above. If the user names a platform, read `references/providers/<platform>.md`. If no file exists, the generic recipe is the answer — do not invent APIs.
+Default generic. Named platform → `references/providers/<platform>.md`.
 
 ## Related building blocks
 
-- `cn-mobile-offline-sync` — *pairs with*
+- `cn-mobile-networking` — *pairs with* retry/abort policy
+- `cn-mobile-remote-state` — *supplies* stale vs missing semantics
+- `cn-mobile-offline-sync` — *supplies* pending/conflict states
+- `cn-mobile-screen-composition` — *places* boundaries around islands
+- `cn-mobile-ux-budget` — *timeboxes* loading
+- `cn-mobile-a11y` — *announces* errors / focus
+- `cn-mobile-app-lifecycle` — *creates* interrupted-flow states
 
 ## References
 
-- `references/providers/generic.md` — vendor/platform-neutral mapping notes
-- `references/providers/rn.md` — rn mapping
-- `references/providers/flutter.md` — flutter mapping
-- `references/providers/kmp.md` — kmp mapping
-
+- `references/providers/generic.md`
+- `references/providers/rn.md`
+- `references/providers/flutter.md`
+- `references/providers/kmp.md`
+- `references/deep-dive.md`

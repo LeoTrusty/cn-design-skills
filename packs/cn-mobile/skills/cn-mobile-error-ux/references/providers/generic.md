@@ -1,5 +1,9 @@
 # cn-mobile-error-ux — provider: generic
 
-Platform-neutral recipe notes. Prefer forces and budgets over library names.
-
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+| Knob | Starter | Notes |
+|------|---------|-------|
+| Blame classes | empty ≠ error ≠ deny ≠ offline ≠ permission | Separate copy/CTA |
+| Default | Inline for panels; screen for whole-view deps | |
+| Offline writes | Pending ≠ confirmed | Never fake "saved" |
+| Permissions | Rationale → settings + degrade | |
+| Retry | UI must not double-storm networking | Honor backoff/429 |

@@ -1,0 +1,61 @@
+# cn-mobile interview/arch search queries (one per line; # comments ignored)
+# EN — Google
+https://www.google.com/search?q=mobile+system+design+interview
+https://www.google.com/search?q=Android+architecture+interview+questions+MVVM+Clean
+https://www.google.com/search?q=iOS+system+design+interview+questions
+https://www.google.com/search?q=React+Native+architecture+interview+questions
+https://www.google.com/search?q=Flutter+architecture+interview+questions
+https://www.google.com/search?q=mobile+offline+sync+conflict+resolution+interview
+https://www.google.com/search?q=mobile+app+cold+start+performance+interview
+https://www.google.com/search?q=mobile+networking+retry+backoff+architecture
+https://www.google.com/search?q=mobile+feature+flag+staged+rollout+interview
+https://www.google.com/search?q=site:github.com+mobile+system+design+interview
+https://www.google.com/search?q=Android+interview+questions+Jetpack+Compose+architecture
+https://www.google.com/search?q=Kotlin+Multiplatform+architecture+interview
+https://www.google.com/search?q=mobile+deep+link+navigation+architecture+interview
+https://www.google.com/search?q=mobile+certificate+pinning+secure+storage+interview
+https://www.google.com/search?q=mobile+observability+crash+ANR+interview
+# ZH — Google
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%9E%B6%E6%9E%84%E9%9D%A2%E8%AF%95%E9%A2%98
+https://www.google.com/search?q=Android+%E6%9E%B6%E6%9E%84+%E9%9D%A2%E8%AF%95%E9%A2%98+MVVM
+https://www.google.com/search?q=iOS+%E6%9E%B6%E6%9E%84+%E9%9D%A2%E8%AF%95%E9%A2%98
+https://www.google.com/search?q=React+Native+%E9%9D%A2%E8%AF%95%E9%A2%98+%E6%9E%B6%E6%9E%84
+https://www.google.com/search?q=Flutter+%E6%9E%B6%E6%9E%84+%E9%9D%A2%E8%AF%95%E9%A2%98
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E7%A6%BB%E7%BA%BF%E5%90%8C%E6%AD%A5+%E9%9D%A2%E8%AF%95
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E5%86%B7%E5%90%AF%E5%8A%A8+%E6%80%A7%E8%83%BD+%E9%9D%A2%E8%AF%95
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1+%E9%9D%A2%E8%AF%95
+# Zhihu
+https://www.zhihu.com/search?type=content&q=%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%9E%B6%E6%9E%84%E9%9D%A2%E8%AF%95
+https://www.zhihu.com/search?type=content&q=Android+%E6%9E%B6%E6%9E%84+%E9%9D%A2%E8%AF%95%E9%A2%98
+https://www.zhihu.com/search?type=content&q=iOS+%E6%9E%B6%E6%9E%84+%E9%9D%A2%E8%AF%95
+https://www.zhihu.com/search?type=content&q=Flutter+%E6%9E%B6%E6%9E%84+%E9%9D%A2%E8%AF%95
+https://www.zhihu.com/search?type=content&q=React+Native+%E9%9D%A2%E8%AF%95%E9%A2%98
+https://www.zhihu.com/search?type=content&q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E7%A6%BB%E7%BA%BF+%E5%90%8C%E6%AD%A5
+https://www.zhihu.com/search?type=content&q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1
+# Nowcoder / Juejin / CSDN / SegmentFault style
+https://www.nowcoder.com/exam/interview?query=%E7%A7%BB%E5%8A%A8%E7%AB%AF
+https://www.nowcoder.com/search?type=blog&query=Android%20%E9%9D%A2%E8%AF%95
+https://juejin.cn/search?query=%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%9E%B6%E6%9E%84%E9%9D%A2%E8%AF%95
+https://juejin.cn/search?query=Android%20MVVM%20%E9%9D%A2%E8%AF%95
+https://juejin.cn/search?query=Flutter%20%E6%9E%B6%E6%9E%84%20%E9%9D%A2%E8%AF%95
+https://juejin.cn/search?query=%E7%A7%BB%E5%8A%A8%E7%AB%AF%20%E7%A6%BB%E7%BA%BF%E5%90%8C%E6%AD%A5
+https://so.csdn.net/so/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%9E%B6%E6%9E%84%E9%9D%A2%E8%AF%95
+https://segmentfault.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%9E%B6%E6%9E%84%E9%9D%A2%E8%AF%95
+# GitHub search
+https://github.com/search?q=mobile+system+design+interview&type=repositories
+https://github.com/search?q=android+interview+questions&type=repositories
+https://github.com/search?q=ios+interview+questions+architecture&type=repositories
+https://github.com/search?q=flutter+interview+questions&type=repositories
+https://github.com/search?q=react-native+interview+questions&type=repositories
+https://github.com/search?q=mobile+offline+sync+architecture&type=repositories
+# More EN interview sites via Google
+https://www.google.com/search?q=site:interviewing.io+mobile+OR+android+OR+ios
+https://www.google.com/search?q=site:leetcode.com+discuss+mobile+system+design
+https://www.google.com/search?q=site:medium.com+mobile+system+design+interview
+https://www.google.com/search?q=site:dev.to+android+architecture+interview
+https://www.google.com/search?q=%22mobile+system+design%22+interview+guide
+https://www.google.com/search?q=Android+Clean+Architecture+interview+questions
+https://www.google.com/search?q=iOS+VIPER+MVVM+interview+questions
+https://www.google.com/search?q=mobile+push+notification+architecture+interview
+https://www.google.com/search?q=mobile+modularization+multi-module+interview
+https://www.google.com/search?q=KMP+shared+module+boundary+interview

@@ -1,5 +1,28 @@
 # cn-mobile-runtime-perf — provider: kmp
 
-KMP + Compose Multiplatform mapping.
+KMP mapping. Shared heavy work; **UI frame budgets still platform**.
 
-_Fill quotas, APIs, and platform-specific trade-offs during authorship._
+## Options → APIs
+
+| Generic option | Typical KMP mapping |
+|----------------|---------------------|
+| Colocate state | Platform UI; shared holders expose selective flows |
+| Defer non-critical init | Shared bootstrap phases; platform entry defers SDKs |
+| Virtualize lists | Platform lists (RecyclerView / LazyColumn / UITableView) |
+| Simplify cells | Platform cell design; shared models stay thin |
+| Off UI thread | Shared dispatchers (`Dispatchers.Default`); never block main |
+| Cut channel chatter | Minimize expect/actual chatty bridges on scroll paths |
+| Shrink binary | Shared module size audits; avoid pulling UI into shared |
+| Image decode | Platform image pipelines; shared only metadata/urls |
+| Prefetch | Shared policy; platform executors |
+
+## Boundary
+
+| Share | Keep platform |
+|-------|---------------|
+| Parse/merge/domain CPU | List virtualization, layout, GPU |
+| Budget numbers / policies | Profilers (Android Studio / Instruments) |
+
+## Fork reminder
+
+Strip coroutine/dispatcher names — cold-start and frame levers in `SKILL.md` hold.
