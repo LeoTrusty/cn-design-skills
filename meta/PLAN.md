@@ -2,15 +2,15 @@
 
 > **Status:** Directory scaffold `0.1.0` created beside `system-design-skills`.
 > Building-block bodies filled via `meta/skill-distill` and real project needs
-> (frontend complete; agent distilled 2026-12; mobile still open).
+> (frontend complete; agent distilled 2026-12; mobile still open; backend migrated 2026-12).
 
 ## Done
 
 - Family `meta/` (contract, loop, trade-offs, ownership, naming, distill)
-- Three installable packs: `cn-frontend` / `cn-mobile` / `cn-agent`
+- Four installable packs: `cn-frontend` / `cn-mobile` / `cn-agent` / `cn-backend`
 - Plugin manifests (Agent Plugins + Claude + Codex marketplace stubs)
 - Orchestrators, commands, agents, Cursor distill adapters
-- Providers: fe=`generic+react`; mobile=`generic+rn+flutter+kmp`; agent=`generic+server+local`
+- Providers: fe=`generic+react`; mobile=`generic+rn+flutter+kmp`; agent=`generic+server+local`; backend=`generic+aws+azure+gcp` (+ Temporal where present)
 
 ## Done (frontend authorship)
 
@@ -44,8 +44,16 @@
 - `cn-agent-typed-judgment` (+ `providers/jev.md`); deploy deepen on run-lifecycle/permissions server
 - Ownership / triggers / GUIDE / design orchestrator updated
 
+## Done (backend migration 2026-12)
+
+- `packs/cn-backend` scaffolded from sibling `system-design-skills`
+- All skills renamed to `cn-backend-*` (orchestrator=`cn-backend-design`)
+- Command `/design-backend`, agent `cn-backend-orchestrator`, evals + `run_checks.py` ported
+- Family README / OWNERSHIP / NAMING updated — distributed concerns owned here
+
 ## Still open
 
 1. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation` (+ evals)
-2. Pack release checklist when cutting a release
-3. Git commit / tag — only when explicitly requested
+2. `cn-backend`: optional distill deepen for CN/self-hosted providers; smoke evals under new names
+3. Pack release checklist when cutting a release
+4. Git commit / tag — only when explicitly requested

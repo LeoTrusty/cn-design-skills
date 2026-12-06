@@ -1,6 +1,6 @@
 # cn-design-skills
 
-与 `system-design-skills` 平级、相互隔离的设计技能家族：**frontend / mobile / agent** 三个可独立安装的 pack。
+与 `system-design-skills` 平级、相互隔离的设计技能家族：**frontend / mobile / agent / backend** 四个可独立安装的 pack。
 
 ## 安装
 
@@ -9,6 +9,7 @@
 npx skills add ./packs/cn-frontend
 npx skills add ./packs/cn-mobile
 npx skills add ./packs/cn-agent
+npx skills add ./packs/cn-backend
 ```
 
 Claude Code：
@@ -26,6 +27,7 @@ claude --plugin-dir ./packs/cn-frontend
 | `packs/cn-frontend` | Web 前端设计（正文公共力；栈映射先仅 React） |
 | `packs/cn-mobile` | App（generic + rn / flutter / kmp） |
 | `packs/cn-agent` | Agent（generic + server / local） |
+| `packs/cn-backend` | 后端 / 分布式（generic + aws / azure / gcp） |
 | `hosts/` | Cursor 等宿主的薄入口 |
 
 所有对外 skill / 插件名以 **`cn-`** 开头，避免装入全局目录时与上游技能冲突。
@@ -35,8 +37,9 @@ claude --plugin-dir ./packs/cn-frontend
 - 推理，不背模板；积木可组合。
 - 公共力写在 SKILL 正文 + `providers/generic.md`；栈差异进对应 provider。
 - frontend ↔ mobile 重叠概念用 ownership **镜像链接**，不跨包复制长文。
+- 分布式容量 / 存储 / 一致性深写归 `cn-backend-*`；客户端 BFF 塑形仍归 FE/Mobile。
 - 维护用 `meta/skill-distill`（含 Landing / Fork test）。
 
 ## 版本
 
-`0.1.0` — `cn-frontend` 积木已按 skill-distill 填充正文；`cn-mobile` / `cn-agent` 仍多为占位。
+`0.1.0` — `cn-frontend` / `cn-agent` 正文已按 skill-distill 填充；`cn-mobile` 仍在加深；`cn-backend` 自 `system-design-skills` 迁入并完成 `cn-backend-*` 重命名。

@@ -22,7 +22,12 @@
 
 ## Agent
 
-工具协议、记忆/上下文、权限沙箱归 `cn-agent-*`。UI 只谈展示；分布式容量类问题可口头对齐 `system-design-skills`，**本仓库不依赖其路径**。
+工具协议、记忆/上下文、权限沙箱归 `cn-agent-*`。UI 只谈展示。
+
+## Backend
+
+分布式容量、存储、缓存、消息、一致性、韧性、边缘与服务分解归 `cn-backend-*`（见 `packs/cn-backend/meta/OWNERSHIP.pack.md`）。  
+客户端接口交互层 / BFF 聚合塑形仍归 `cn-fe-data-fetching` / `cn-mobile-networking`；需要服务端 API 契约时 **链接** `cn-backend-api-design`，不复制长文。
 
 ## Distill
 

@@ -1,0 +1,28 @@
+{
+  "name": "cn-backend-skills",
+  "owner": {
+    "name": "cn-design-skills",
+    "url": "https://github.com/cn-design-skills"
+  },
+  "metadata": {
+    "description": "cn-backend-skills marketplace entry",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "cn-backend-skills",
+      "source": "./",
+      "description": "Composable backend / distributed-system design skills (cn-backend-*). Clarify, estimate, compose building blocks (APIs, storage, caching, messaging, consistency, resilience, scaling) with AWS/Azure/GCP/Temporal providers — reasoning over memorized architectures.",
+      "version": "0.1.0",
+      "homepage": "https://github.com/cn-design-skills/cn-backend-skills",
+      "keywords": [
+        "backend",
+        "system-design",
+        "architecture",
+        "distributed-systems",
+        "scalability",
+        "cn-"
+      ]
+    }
+  ]
+}
