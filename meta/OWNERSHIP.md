@@ -35,6 +35,11 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 应用内 feature flag 产品语义仍归 `cn-fe-feature-flags` / `cn-mobile-feature-flags`；应用 RUM / 服务 SLO 深写链对应 observability 积木，本 pack 管 **deploy marker 与发布门禁证据**。  
 服务容量与数据面韧性链 `cn-backend-*`，不在 delivery 复制。
 
+## Product
+
+问题陈述、假设登记、成功指标、旅程优先级、MVP 切刀、具名拒做、向各 `cn-*-design` 的 handoff 归 `cn-product-*`（见 `packs/cn-product/meta/OWNERSHIP.pack.md`）。  
+**薄 pack**：不写 UI 路由/BFF/QPS/流水线；那些分别归 frontend / backend / delivery / mobile / agent。各设计编排器的 Clarify 应能消费 product handoff，而不是在架构会话里默默发明产品范围。
+
 ## Distill
 
 Claim 先查本表与各 `meta/OWNERSHIP.pack.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。

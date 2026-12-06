@@ -1,0 +1,24 @@
+# cn-product ownership
+
+| Concern | Owner skill |
+|---------|-------------|
+| Orchestration | `cn-product-design` |
+| Problem / JTBD-style framing | `cn-product-problem-framing` |
+| Assumptions / bets registry | `cn-product-hypothesis-register` |
+| Outcome / success metrics | `cn-product-outcome-metrics` |
+| Journey ranking | `cn-product-journey-priority` |
+| MVP cut + named out-of-scope | `cn-product-mvp-cut` |
+| Handoff contract to design packs | `cn-product-handoff` |
+| Roadmap / portfolio evolution | `cn-product-roadmap-evolution` |
+| Framing diagram | `cn-product-framing-diagram` |
+
+## Link out
+
+| Need | Link |
+|------|------|
+| Web UI architecture | `cn-frontend-design` |
+| Mobile architecture | `cn-mobile-design` |
+| Backend / distributed | `cn-backend-design` |
+| Delivery / CI-CD | `cn-delivery-design` |
+| Agent runtime | `cn-agent-design` |
+| Design-doc review | `cn-design-doc-review` + this pack overlay |

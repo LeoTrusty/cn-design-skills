@@ -186,7 +186,7 @@ overlay 项失败 = 合同失败（与 core 同级），报告中标注来源 `o
 `cn-<…>-*`
 ```
 
-现有 overlay：`cn-frontend` / `cn-mobile` / `cn-agent` / `cn-backend` / `cn-delivery` 各一份（同路径）。
+现有 overlay：`cn-frontend` / `cn-mobile` / `cn-agent` / `cn-backend` / `cn-delivery` / `cn-product` 各一份（同路径）。
 
 ## Dos and don'ts
 

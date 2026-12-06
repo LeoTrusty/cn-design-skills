@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cn-product-skills",
+  "version": "0.1.0",
+  "description": "Thin product framing skills (cn-*). Clarify problem, hypotheses, journeys, MVP cut, and handoff into cn-*-design packs — not growth-hacking encyclopedias or UI/backend architecture.",
+  "author": {
+    "name": "cn-design-skills",
+    "url": "https://github.com/cn-design-skills"
+  },
+  "homepage": "https://github.com/cn-design-skills/cn-product-skills",
+  "repository": "https://github.com/cn-design-skills/cn-product-skills",
+  "license": "MIT",
+  "keywords": [
+    "product",
+    "discovery",
+    "mvp",
+    "framing",
+    "cn-"
+  ]
+}
