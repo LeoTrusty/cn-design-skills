@@ -28,10 +28,12 @@ what must continue or restore. Cold-start budgets pair with
 
 ## Clarify first
 
+- **Activation class?** Cold launch (new process) vs warm vs hot/resume — budgets differ.
 - **What user-visible failure** if killed mid-flow?
 - **Must continue in background?** Upload, location, audio?
 - **Restore bar?** Exact UI, last destination, or fresh home?
 - **Data classes:** ephemeral UI / remote snapshot / durable outbox?
+- **Cold shell?** Disk dehydrate for TTID vs wait for network (`remote-state`, `runtime-perf`)?
 - **OS limits?** Background execution budget; OEM kills.
 
 ## The options
@@ -40,11 +42,12 @@ what must continue or restore. Cold-start budgets pair with
 |--------|----------|
 | **Ephemeral — accept loss** (default light) | Low-stakes UI; recreate cheap |
 | **Saved UI state** | Forms/scroll/nav that must return after kill |
-| **Disk-backed remote cache + age** | Show something on cold start; SWR on resume |
+| **Disk-backed remote cache + age** | Cold **TTID** shell; SWR on resume (not offline outbox) |
 | **Durable outbox** | Writes must not vanish mid-upload |
 | **Background task / worker** | Work must progress while backgrounded (within OS rules) |
 | **Deferred deep link / notification intent** | Continue journey after cold start + auth |
 | **Foreground-only refresh** | Resume triggers coalesced refetch; no background sync |
+| **Stage resume work** | Avoid every screen refetching at once after foreground |
 
 ## Trade-offs
 
@@ -52,11 +55,12 @@ what must continue or restore. Cold-start budgets pair with
 |--------|----------------|-----------------|----------------|
 | Accept loss | Simple | User rework | Drafts/payments matter → persist |
 | Saved UI state | Continuity | Migration; stale restore | State huge/sensitive → narrow fields |
-| Disk remote cache | Fast cold path | Stale-on-disk risk | Must be fresh → tighten age + resume SWR |
+| Disk remote cache | Fast cold TTID shell | Stale-on-disk risk | Must be fresh → tighten age + resume SWR |
 | Outbox | No silent write loss | Queue complexity | Online-only → drop |
 | Background worker | Progress offline/BG | OEM kills; battery/review | Work can wait for foreground |
 | Deferred intent | Marketing/push continue | Dropped if not persisted | High drop rate → durable intent store |
 | Foreground refresh | Simple freshness | No BG updates | Need push/realtime → escalate |
+| Stage resume work | Stops resume storms | Needs coalesce policy | Pair remote-state staleTime |
 
 ## Behavior under stress
 

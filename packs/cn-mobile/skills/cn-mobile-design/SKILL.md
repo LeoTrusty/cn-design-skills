@@ -65,13 +65,14 @@ Examples:
 | Heading | Tag |
 |---------|-----|
 | Clarify — 范围与假设 | `cn-mobile-requirements-scoping` |
-| Quantify — UX 预算 | `cn-mobile-ux-budget` |
+| Quantify — UX 预算（含 TTID/TTFD） | `cn-mobile-ux-budget` |
 | 导航与 shell | `cn-mobile-navigation` (+ `cn-mobile-screen-composition`) |
 | Hybrid / WebView | `cn-mobile-hybrid-webview` |
-| 状态归属 | `cn-mobile-client-state` + `cn-mobile-remote-state` |
+| 状态归属 / 缓存边界 | `cn-mobile-client-state` + `cn-mobile-remote-state` |
 | 接口交互层 / 网络 / BFF | `cn-mobile-networking`（+ `cn-mobile-remote-state` 缓存形） |
 | 离线 / outbox | `cn-mobile-offline-sync` |
-| 生命周期 / 性能 / 错误 | respective skills |
+| 冷启动 / 运行时性能 | `cn-mobile-runtime-perf` (+ lifecycle) |
+| 生命周期 / 错误 | respective skills |
 | Trade-offs / Skills composed | `cn-mobile-design` (answer contract) |
 
 Bad: `## 2. Quantify — UX 预算` with no skill.  

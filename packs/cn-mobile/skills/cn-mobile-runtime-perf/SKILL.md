@@ -34,23 +34,29 @@ Budgets → `cn-mobile-ux-budget`. State fan-out → often fix in
 
 ## Clarify first
 
-- **Which budget fails?** Cold start vs frame/scroll vs binary vs memory?
-- **Measured cause?** Main-thread sync IO, layout, JS/Dart work, decode, bridge?
+- **Which budget fails?** **TTID** vs **TTFD** vs frame/scroll vs binary vs memory?
+- **Cold / warm / hot?** Optimize assuming **cold** (Android guidance); warm/hot follow.
+- **Measured cause?** Process create, Application/init, main-thread sync IO, layout,
+  JS/Dart eval, image decode, bridge?
 - **List length / row cost?**
 - **Update frequency?** High-churn state at the top of the tree?
-- **Cheapest lever?** Move state down / defer init before micro-optimizing.
+- **Cheapest lever?** Move state down / **stage init** before micro-optimizing.
 
 ## The options
 
 | Option | Use when |
 |--------|----------|
 | **Fix ownership / colocate state** (default first) | Wide rebuilds from state living too high |
-| **Defer non-critical init** | Cold start miss; SDKs/analytics not needed for first interactive |
+| **Stage cold-start work (TTID ladder)** | Anything runs before first frame that isn't required to paint |
+| **Defer non-critical init (TTFD ladder)** | SDKs/analytics/AB not needed for first interactive |
+| **Collapse multi-init / provider tax** | Many auto-init ContentProviders / static initializers inflate process start |
+| **Shell-first UI** | Need fast TTID while content still loading (pair disk cache / SWR) |
+| **Signal fully drawn** | Field/lab needs TTFD (interactive) distinct from first frame |
 | **Virtualize / window lists** | Long lists; cell layout dominates |
 | **Simplify cells** | Rows too rich; virtualization alone insufficient |
 | **Move heavy off UI thread** | Encode/JSON/image/CPU spikes stall frames |
 | **Cut bridge / channel chatter** | RN/Flutter platform calls in scroll/hot paths |
-| **Shrink binary / assets** | Download/install or memory pressure |
+| **Shrink binary / assets / defer modules** | Download/install or parse/eval on cold path |
 | **Image decode budget** | Large bitmaps; OOM / jank on feeds |
 | **Prefetch with care** | Hide latency without wasting radio/battery |
 
@@ -59,12 +65,16 @@ Budgets → `cn-mobile-ux-budget`. State fan-out → often fix in
 | Option | What it solves | What it worsens | Change it when |
 |--------|----------------|-----------------|----------------|
 | Colocate state | Removes whole classes of rebuilds | More plumbing | Still hot → memo/defer targeted |
-| Defer init | Faster first interactive | Feature late-ready; race bugs | Deferred work is on critical journey |
+| Stage TTID work | Faster first frame | Requires init inventory | Work truly required to paint |
+| Defer to post-TTFD | Faster interactive | Feature late-ready; race bugs | Deferred work is on critical journey |
+| Collapse init/providers | Cuts process tax | Init graph discipline | Already single init path |
+| Shell-first | Perceived snappy launch | Empty/stale shell risk | Must show live data before interact → tighten |
+| Signal fully drawn | Honest TTFD telemetry | Mis-signal if called too early | Call only when critical UI usable |
 | Virtualize | Caps active cells | Focus/a11y/scroll restore complexity | List already short or server-paginated small |
 | Simplify cells | Less work per frame | Less density | Product forbids |
 | Off UI thread | Smooth frames | Serialization/complexity | Work already < few ms |
 | Cut bridge traffic | Less hop latency/jank | May need native module redesign | Hot path still chatty |
-| Shrink binary | Install & memory | Feature flags/split complexity | Size within cap |
+| Shrink / defer modules | Install & cold eval | Split complexity; late features | Size/eval within cap |
 | Image budget | Fewer decode stalls/OOM | Quality trade | Hero must be sharp → reserve decode budget |
 | Prefetch | Feels instant | Wasted bytes/battery | Low hit rate → stop |
 
@@ -74,53 +84,77 @@ Budgets → `cn-mobile-ux-budget`. State fan-out → often fix in
   *Mitigate:* fix identities or drop memo; profile before/after.
 - **Virtualize without fetch budget:** huge JSON then window DOM/widgets.
   *Mitigate:* paginate first (`networking`), then virtualize.
-- **Cold-start SDK pile-on:** analytics/AB/crash all sync on launch.
-  *Mitigate:* defer; stage after first interactive; budget owners.
+- **TTID/TTFD conflated:** splash “looks fast” but users can't act; or opposite.
+  *Mitigate:* separate gates; don't celebrate TTID while TTFD red.
+- **Cold-start SDK pile-on:** analytics/AB/push all sync before first frame.
+  *Mitigate:* inventory init; stage after TTID; **don't defer crash reporter**
+  (crashes before init are invisible — pair `observability`).
+- **Provider / static-init tax:** many libraries each auto-start on process create.
+  *Mitigate:* single startup graph; lazy components; cut unused auto-init.
+- **Main-thread sync IO before paint:** disk/DB/prefs block first frame.
+  *Mitigate:* async after shell; or precomputed minimal restore only.
 - **Bridge in scroll:** per-row native calls.
   *Mitigate:* batch; precompute; move work native-side once.
 - **Image bomb:** full-res decode for thumbnails.
-  *Mitigate:* size-aware decode; disk/memory caps.
+  *Mitigate:* size-aware decode; memory+disk caps (`remote-state` image tier).
 - **Resume jank:** foreground refetch + rebuild storm.
   *Mitigate:* coalesce with remote-state staleTime; lifecycle-aware.
 
-**Monitor:** cold→interactive, frame drop rate, scroll FPS, binary Δ, peak RSS,
-bridge call rate on hot journeys.
+**Monitor:** cold **TTID**, cold **TTFD**/first-interactive, warm resume time,
+frame drop rate, scroll FPS, binary Δ, peak RSS, bridge call rate on hot journeys.
 
 ## How to apply
 
-1. Read budgets from `cn-mobile-ux-budget` (or set them).
-2. Measure — name bottleneck class (startup / frame / binary / memory).
-3. Try colocation / defer init before micro-memo.
-4. Apply one option; re-measure on mid-tier device.
-5. Platform → provider.
-6. Decision table with **measured** triggers.
+1. Read budgets from `cn-mobile-ux-budget` — require **TTID and TTFD** numbers.
+2. Measure on mid-tier **cold** start; name bottleneck class (pre-frame / post-frame /
+   frame / binary / memory).
+3. Inventory launch work → **TTID ladder** then **TTFD ladder** (see deep-dive).
+4. Try colocation / stage+defer before micro-memo.
+5. Apply one option; re-measure; signal fully drawn when TTFD is the gate.
+6. Platform → provider.
+7. Decision table with **measured** triggers.
 
 ## Dos and don'ts
 
 **Do**
-- Measure on mid-tier; optimize the ranked offender.
-- Prefer structural fixes (defer, paginate, simpler cells).
+- Measure cold start on mid-tier; optimize the ranked offender.
+- Separate **first frame** from **first interactive**.
+- Prefer structural fixes (stage init, defer, paginate, simpler cells).
 - Keep list keys stable; reserve layout for lazy widgets.
 
 **Don't**
 - Don't default to memo on every widget.
 - Don't virtualize tiny lists.
 - Don't confuse network slowness with render/startup slowness.
+- Don't treat warm-lab numbers as cold gates.
+- Don't call “fully drawn” before the critical journey is usable.
 
 ## Numbers that matter
 
 | Quantity | Why it changes the pick |
 |----------|-------------------------|
-| Cold → interactive (ms) | Defer init ladder |
+| Cold TTID (ms) | Pre-frame sync / provider / paint path |
+| Cold TTFD / first interactive (ms) | Defer SDK ladder; shell + cache |
 | Frame time / drop rate | Virtualize / off-thread / simplify |
 | Active cell count / row cost | Virtualize vs simplify |
-| Binary size Δ | SDK/asset audit |
+| Binary size Δ / JS·Dart eval cost | SDK/asset / defer modules |
 | Bridge calls / scroll second | Batch or redesign |
 | Image decode megapixels | Resize policy |
 
 ## Choosing a provider
 
-Default generic. Named platform → `references/providers/<platform>.md`.
+Default generic (TTID/TTFD ladders). Named stack → provider — **cold-start levers differ**:
+
+| Named stack | Open |
+|-------------|------|
+| Pure Android | `references/providers/android.md` |
+| Pure iOS | `references/providers/ios.md` |
+| React Native | `references/providers/rn.md` (+ host `android`/`ios` as needed) |
+| Flutter | `references/providers/flutter.md` (+ host as needed) |
+| KMP / CMP | `references/providers/kmp.md` (+ **per-target** host) |
+
+Do not copy Hermes / Baseline Profile / deferred-components into another stack’s design
+without that stack’s provider mapping (Fork fail).
 
 ## Related building blocks
 
@@ -136,8 +170,10 @@ Default generic. Named platform → `references/providers/<platform>.md`.
 ## References
 
 - `references/providers/generic.md`
+- `references/providers/android.md`
+- `references/providers/ios.md`
 - `references/providers/rn.md`
 - `references/providers/flutter.md`
 - `references/providers/kmp.md`
-- `references/deep-dive.md`
+- `references/deep-dive.md` (phases + **per-stack map**)
 - Mirror theory: `cn-fe-rendering-perf`

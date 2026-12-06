@@ -2,8 +2,11 @@
 
 | Knob | Starter | Notes |
 |------|---------|-------|
-| First lever | Colocate state / defer init | Before memo theater |
+| First lever | Colocate state / stage+defer init | Before memo theater |
+| Cold TTID | Inventory pre-frame work; cut sync IO / init tax | Splash ≠ real work |
+| Cold TTFD | Defer non-critical SDKs after first frame | Don't defer crash reporter |
+| Fully drawn signal | When critical journey usable | Too early collapses TTID≈TTFD |
 | Lists | Paginate then virtualize | Don't virtualize tiny lists |
-| Cold start | Defer non-critical SDKs | Owner per SDK |
-| Images | Size-aware decode + caps | Pair memory budget |
-| Measure | Mid-tier device + field | Flagship-only lies |
+| Images | Size-aware decode + memory/disk caps | Pair ux-budget RSS |
+| Measure | Mid-tier **cold** + field | Warm-lab / flagship lies |
+| Stack mapping | Open `android` / `ios` / `rn` / `flutter` / `kmp` | Levers differ; don't cross-paste |

@@ -39,11 +39,25 @@ Mirrors `cn-fe-server-state` with connectivity / process-death / offline deltas
 ## Clarify first
 
 - **Who owns the truth?** Can it change while the app is backgrounded?
-- **Staleness budget** — seconds? minutes? must users see their own writes?
+- **Which cache tier?** Memory remote vs disk dehydrate vs offline warehouse vs image?
+- **Staleness vs retention** — fresh window (`staleTime`) ≠ keep-in-memory (`gcTime`)?
 - **Shared across screens?** Same entity in list + detail + badge?
 - **Mutation model** — optimistic? wait-for-server? who invalidates whom?
 - **Offline** — is a stale cache better than a spinner? (pair offline-sync)
-- **Process death** — what must survive kill? (`cn-mobile-app-lifecycle`)
+- **Process death / cold TTID** — what must paint before network? (`app-lifecycle`, `runtime-perf`)
+
+## Cache boundary map（必画；禁止混为一谈）
+
+| Tier | What it is | Owner | Not |
+|------|------------|-------|-----|
+| **UI / client** | Selection, drafts, chrome | `client-state` | GET entity dumps |
+| **Remote memory cache** | Borrowed snapshots + keys | **this skill** | Durable write queue |
+| **Remote disk dehydrate** | Persist query snapshots for cold shell | **this skill** + lifecycle | Offline multi-writer truth |
+| **Offline working copy / outbox** | Local authority + durable intents | `offline-sync` | “Just HTTP disk cache” |
+| **Image memory / disk** | Bitmap pools / disk LRU | runtime-perf budgets + image stack | Query entity SoT |
+| **HTTP / CDN Cache-Control** | Transport intermediaries | networking / edge | App `staleTime` policy |
+
+Designs with remote IO should name **which tiers exist** and the **max age / size** for disk+image.
 
 ## The options
 
@@ -53,10 +67,13 @@ Mirrors `cn-fe-server-state` with connectivity / process-death / offline deltas
 | **Normalized remote cache** (default for apps) | Same remote data reused; need freshness + dedupe |
 | **Document / screen cache** | Screen-shaped payloads; rare cross-screen reuse |
 | **Realtime subscription mirror** | Push is source of updates; cache is projection |
-| **Disk-backed remote cache** | Survive process death / cold start with known staleness |
+| **Disk-backed remote cache** | Survive process death / faster cold **TTID** shell with known staleness |
+| **Per-family staleTime** (default) | Different freshness budgets (profile ≠ live ticker ≠ flags) |
+| **Bounded gcTime / eviction** | Memory pressure; inactive queries must die |
+| **Persist dehydrate with maxAge** | Cold shell needs disk; must drop too-old snapshots on hydrate |
 
 **Not an option:** treating remote lists as ordinary client-store fields without
-stale/invalidation semantics.
+stale/invalidation semantics. **Not an option:** one global staleTime for all families.
 
 ## Trade-offs
 
@@ -66,12 +83,17 @@ stale/invalidation semantics.
 | Normalized cache | Dedupe, share, SWR UX, single identity | Key + invalidation discipline | Team cannot agree on keys / entities explode |
 | Document cache | Matches API screens 1:1 | Duplicate entities; hard partial updates | Same entity edited from multiple entry points |
 | Realtime mirror | Low perceived lag | Connection/backoff; reconcile with REST | Push unavailable or mostly read-rarely data |
-| Disk-backed | Survives kill; faster cold path | Stale-on-disk risk; migration cost | Must show something before network |
+| Disk-backed | Cold shell / survives kill | Stale-on-disk; migrate; hydrate bugs | Must be fresh → tighten maxAge + resume SWR |
+| Per-family staleTime | Correct freshness | More knobs | Families truly share one budget (rare) |
+| Bounded gcTime | Caps RSS | Remount refetch | Users thrash same screens → raise carefully |
+| Persist + maxAge | TTID shell without network | Lying disk if age ignored | Persist only critical keys; drop expired |
 
 ## Behavior under stress
 
 - **Silent staleness:** another writer changed the server; UI shows yesterday.
   *Mitigate:* staleTime + refetch on foreground/reconnect; invalidate on mutation.
+- **staleTime confused with gcTime:** “still on screen” vs “allowed to refetch”.
+  *Mitigate:* staleTime = freshness; gcTime = memory retention after unused (TanStack vocabulary).
 - **Cache as second database:** divergent shapes, manual merges, lost updates.
   *Mitigate:* one cache policy; normalize by id; mutations return or invalidate.
 - **Thundering refetch:** many observers mount or app foregrounds → origin spike.
@@ -81,20 +103,25 @@ stale/invalidation semantics.
 - **Memory growth:** inactive queries never GC'd; huge lists kept forever.
   *Mitigate:* gcTime; paginate/virtualize (`cn-mobile-runtime-perf`).
 - **Disk cache lies after kill:** restored snapshot older than user expects.
-  *Mitigate:* stamp age; SWR on resume; pair lifecycle + networking.
+  *Mitigate:* stamp age / maxAge on hydrate; SWR on resume; banner if beyond policy.
+- **Tier collapse:** offline outbox treated as remote cache (or HTTP cache as SoT).
+  *Mitigate:* redraw boundary map; outbox ≠ dehydrate ≠ Cache-Control.
+- **Persist everything:** disk bloat; slow hydrate hurts TTID.
+  *Mitigate:* persist critical keys only; size budget.
 
 **Monitor:** cache hit vs network, invalidation fan-out, error/retry rate,
-payload size, inactive query count.
+payload size, inactive query count, disk cache size/age, hydrate time vs TTID.
 
 ## How to apply
 
 1. Confirm remote ownership (Clarify). If UI-owned → `cn-mobile-client-state`.
-2. Pick cache style (default: normalized remote cache for multi-screen apps).
-3. Set identity (keys / entity ids), staleTime, gcTime, mutation→invalidate map.
-4. Define freshness per family (profile ≠ live ticker ≠ offline queue).
-5. Stress silent staleness, foreground refetch storms, optimistic failure.
-6. Platform named → `references/providers/<platform>.md`.
-7. Show `Decision | Solves | Worsens | Change it when…`.
+2. Draw **cache boundary map** (tiers above).
+3. Pick cache style (default: normalized remote cache for multi-screen apps).
+4. Set identity (keys), **per-family staleTime**, **gcTime**, mutation→invalidate map.
+5. If cold shell needed → disk dehydrate + **maxAge** + resume SWR (`lifecycle`).
+6. Stress silent staleness, foreground storms, disk lies, tier collapse.
+7. Platform named → `references/providers/<platform>.md`.
+8. Show `Decision | Solves | Worsens | Change it when…`.
 
 ## Dos and don'ts
 
@@ -103,6 +130,8 @@ payload size, inactive query count.
 - Key by resource identity + parameters that change the response.
 - Invalidate (or update) on successful mutation affecting that identity.
 - Prefer SWR UX: show cached data, refresh in background when stale.
+- Separate **staleTime** (fresh?) from **gcTime** (still in memory?).
+- Stamp **age** on anything restored from disk.
 
 **Don't**
 - Don't duplicate remote entities into Bloc/Redux/Riverpod "for global access".
@@ -111,12 +140,16 @@ payload size, inactive query count.
 - Don't use one global staleTime for all families.
 - Don't invent loading/error flags in a client store that mirror the cache.
 - Don't claim strong consistency from a client cache alone.
+- Don't equate HTTP Cache-Control / CDN with app query cache policy.
+- Don't use remote disk dehydrate as a substitute for offline-sync outbox.
 
 ## Numbers that matter
 
 | Quantity | Why it changes the pick |
 |----------|-------------------------|
 | Staleness budget (s) | Drives staleTime / polling / foreground refetch |
+| gcTime / inactive retention | Memory vs remount refetch |
+| Disk maxAge / hydrate ms | Cold TTID shell honesty |
 | Screens sharing one entity | ≥2 → shared cache; 1 → fetch-on-mount may suffice |
 | Mutation rate vs read rate | Write-heavy → tighter invalidation; careful optimism |
 | Payload size / list length | Large → pagination + partial keys |

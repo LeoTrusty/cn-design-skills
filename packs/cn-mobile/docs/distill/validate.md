@@ -56,6 +56,7 @@ Component skills 均已具备 `generic` + `rn` + `flutter` + `kmp`（方法/orch
 |------|--------|
 | r1+r2 | **280** |
 | BFF/接口交互层 | SERP 320 链 → 深读 **40** |
+| 冷启动 + 缓存边界 | SERP 248 链 → 深读 **36** |
 
 ## BFF / 接口交互层轮（本轮）
 
@@ -92,6 +93,63 @@ Component skills 均已具备 `generic` + `rn` + `flutter` + `kmp`（方法/orch
 - `cn-mobile-design` guardrail：散文「有 facade」不算完成
 
 原料：`docs/distill/_harvested-links-bff.jsonl`、`_page-excerpts-bff.jsonl`、`_visit-queue-bff.jsonl`
+
+## 冷启动 + 缓存边界轮
+
+> allow-new-block = **no**。加深 `ux-budget` / `runtime-perf` / `remote-state` / `app-lifecycle`，不新建积木。
+
+### Validate
+
+| Claim（决策句） | 裁决 | Strength | Landing |
+|-----------------|------|----------|---------|
+| 按 **cold** 优化；温/热随之受益 | ACCEPT | 默认 | `runtime-perf` / `ux-budget` |
+| **TTID ≠ TTFD**；预算必须拆开 | ACCEPT | 默认 | `ux-budget` + `runtime-perf` |
+| TTID 红 → 砍首帧前同步/init 税；TTFD 红 → 延后非关键 SDK + shell | ACCEPT | 默认 | `runtime-perf` ladders |
+| 合并多自动初始化 / provider 税 | ACCEPT | 默认 | `runtime-perf` option |
+| 完全绘制须在关键旅程可用后信号 | ACCEPT | 可选 | `runtime-perf` + observability |
+| 崩溃上报勿延后到首屏后 | ACCEPT | 默认 | stress / observability 交叉 |
+| **staleTime ≠ gcTime** | ACCEPT | 默认 | `remote-state` |
+| 缓存分 tier：memory / disk dehydrate / outbox / image / HTTP | ACCEPT | 默认 | `remote-state` boundary map |
+| Disk dehydrate 须 maxAge；只持久关键 key | ACCEPT | 默认 | `remote-state` + lifecycle |
+| HTTP Cache-Control ≠ app query 策略 | ACCEPT | 可选 | deep-dive |
+| ContentProvider CRUD 百科 | REJECT | — | |
+| 具体 Hermes/Flutter deferred 实现细节 | EVAL-ONLY / provider | — | 不改 generic 默认 |
+
+### Landed
+
+- `cn-mobile-ux-budget`：TTID/TTFD 分闸
+- `cn-mobile-runtime-perf`：冷启动阶段、TTID/TTFD ladder、deep-dive
+- `cn-mobile-remote-state`：缓存边界表、stale vs gc、persist maxAge
+- `cn-mobile-app-lifecycle`：cold shell / stage resume
+- `cn-mobile-design` 标题 provenance 补冷启动 / 缓存边界
+
+原料：`_harvested-links-coldstart-cache.jsonl`、`_page-excerpts-coldstart-cache.jsonl`
+
+## 分栈冷启动轮
+
+> 用户指出「不同技术栈冷启动优化不一样」→ 继续搜索蒸馏；**不改 generic 默认配方**，加深 providers + deep-dive 对照表。
+
+### Validate
+
+| Claim | 裁决 | Strength | Landing |
+|-------|------|----------|---------|
+| RN 额外有 Bundle load / TTR / TTI；≠ 纯原生 TTID  alone | ACCEPT | 默认 | `providers/rn.md` |
+| RN：Hermes 默认 + 用 release 测；debug/Metro 无效 | ACCEPT | 默认 | `rn.md` |
+| RN：inlineRequires/lazy 延后 eval 不延后下载 | ACCEPT | 可选 | `rn.md` |
+| Flutter：只信 profile/release AOT 冷启动数 | ACCEPT | 默认 | `flutter.md` |
+| Flutter：deferred components = Android/web 体积/延后加载杠杆 | ACCEPT | 可选 | `flutter.md` |
+| Android 原生：App Startup 合并 Provider；Baseline/Startup Profile | ACCEPT | 默认 | **新建** `android.md` |
+| iOS 原生：pre-main/dyld；watchdog；prewarm 计量陷阱 | ACCEPT | 默认 | **新建** `ios.md` |
+| KMP：共享 init 不得堵平台 main；CMP≠Android Compose 启动 | ACCEPT | 默认 | `kmp.md` |
+| 跨栈粘贴 Hermes/Baseline 名词 | REJECT（Fork fail） | — | deep-dive 对照表明示 |
+
+### Landed
+
+- `runtime-perf` deep-dive **Per-stack cold-start map**
+- providers：`android.md` / `ios.md` 新建；`rn` / `flutter` / `kmp` 重写冷启动节
+- SKILL Choosing a provider 表
+
+原料：`_harvested-links-coldstart-stacks.jsonl`、`_page-excerpts-coldstart-stacks.jsonl`
 
 ## 仍可后续
 

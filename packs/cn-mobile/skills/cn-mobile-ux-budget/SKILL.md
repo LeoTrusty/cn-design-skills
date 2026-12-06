@@ -33,25 +33,30 @@ measurement after setting targets.
 - **Product class?** Consumer feed, messaging, admin/tool, marketplace?
 - **Critical journeys?** First interactive screen, send message, checkout?
 - **Device assumption?** Mid-tier Android? Older iPhone?
-- **Cold vs warm?** Ship gates on cold start when users reopen often.
+- **Cold vs warm vs hot?** Ship gates on **cold** (process create); warm/hot are cheaper.
+- **TTID vs TTFD?** First frame vs fully interactive — which is red?
 - **Binary ownership?** Who pays for SDK / assets on the critical path?
 
 ## Method steps
 
 1. **Name critical journeys** (from scoping).
-2. **Set starter gates** (team-tuned; examples):
-   - **Cold start → first interactive** ≤ **2–3s** mid-tier (tighter for chat)
+2. **Set starter gates** (team-tuned; examples) — **split startup**, don't collapse to one number:
+   - **Cold TTID** (time to initial display / first frame) ≤ **~1.5–2.5s** mid-tier
+   - **Cold TTFD** (time to fully drawn / first interactive on critical journey) ≤ **2–3s** mid-tier (tighter for chat)
    - **Frame budget** 16.7ms (60fps) / 8.3ms (120Hz); drop frames = jank
    - **Scroll / list** sustained ≥ 55fps on mid-tier with representative data
    - **Binary / download** team-set (e.g. Δ size per release + hard cap)
    - **Memory** peak / OOM rate on low-RAM devices for critical journeys
+   - **Cache RSS / disk cache size** team-set for image + remote disk tiers
 3. **Map budget → forced moves**:
-   - Cold start miss → defer non-critical init; splash vs real work; cut main-thread
-     sync IO (`cn-mobile-app-lifecycle`, `cn-mobile-runtime-perf`)
+   - **TTID miss** → cut process/Application sync work, ContentProvider tax, main-thread
+     IO before first frame (`cn-mobile-runtime-perf`)
+   - **TTFD miss** (TTID OK) → defer non-critical SDKs after first frame; show cached shell;
+     don't block interactive on secondary panels (`runtime-perf` + `remote-state`)
    - Jank → virtualize lists; shrink rebuild/bridge work; move heavy off UI thread
    - Fat binary → code/asset split; drop unused locales/assets; audit SDKs
-   - Memory → image decode size; cache caps; leak hunt on navigation
-4. **Write assumptions** (device/network) beside numbers.
+   - Memory → image decode size; **tiered cache caps**; leak hunt on navigation
+4. **Write assumptions** (device/network; cold vs warm lab) beside numbers.
 5. **Hand off** — compose skills; revisit when constraints pivot.
 
 ## Pitfalls / where it misleads
@@ -65,17 +70,19 @@ measurement after setting targets.
 ## Dos and don'ts
 
 **Do:** Prefer mid-tier field/device lab; tie each miss to a structural lever.  
-**Don't:** Quote cold start without saying which journey; don't gold-plate admin tools to consumer startup if product rejects the cost.
+**Don't:** Quote “cold start” without **TTID vs TTFD** and which journey; don't gold-plate admin tools to consumer startup if product rejects the cost.
 
 ## Numbers that matter (starter table)
 
 | Budget | Good starting gate | Forces |
 |--------|-------------------|--------|
-| Cold → interactive | ≤ 2–3s mid-tier | Defer init; cut sync work |
+| Cold **TTID** (first frame) | ≤ ~1.5–2.5s mid-tier | Cut pre-frame sync; splash ≠ work |
+| Cold **TTFD** (interactive) | ≤ 2–3s mid-tier | Defer SDKs; cache shell; critical path only |
 | Frame time | ≤ 16.7ms @60fps | UI-thread budget; virtualize |
 | List scroll | ≥ 55fps sustained | Cell complexity; prefetch policy |
 | Release Δ size | Team cap | SDK audit; asset pipeline |
 | Low-RAM OOM / kill | Near-zero on critical | Cache caps; image sizes |
+| Disk/remote cache age & size | Per family | Bound persist; GC / eviction |
 
 ## Related building blocks
 

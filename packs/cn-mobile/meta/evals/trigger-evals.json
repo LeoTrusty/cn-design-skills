@@ -17,6 +17,31 @@
       "route_to": "cn-mobile-ux-budget"
     },
     {
+      "query": "冷启动 TTID 和 TTFD 分别定多少，首帧红还是可交互红",
+      "should_trigger": true,
+      "route_to": "cn-mobile-ux-budget"
+    },
+    {
+      "query": "App 冷启动优化：Application 同步 IO、SDK 延后、ContentProvider 初始化税",
+      "should_trigger": true,
+      "route_to": "cn-mobile-runtime-perf"
+    },
+    {
+      "query": "React Native 冷启动 Hermes bytecode、TTR 和 TTI 怎么拆，和 Android TTID 什么关系",
+      "should_trigger": true,
+      "route_to": "cn-mobile-runtime-perf"
+    },
+    {
+      "query": "Flutter cold start measure in profile mode deferred components vs debug JIT",
+      "should_trigger": true,
+      "route_to": "cn-mobile-runtime-perf"
+    },
+    {
+      "query": "缓存边界：内存 query cache、磁盘 dehydrate、outbox、图片 LRU 怎么分，staleTime 和 gcTime",
+      "should_trigger": true,
+      "route_to": "cn-mobile-remote-state"
+    },
+    {
       "query": "Tabs nested stacks and deferred deep links after login",
       "should_trigger": true,
       "route_to": "cn-mobile-navigation"
