@@ -79,9 +79,14 @@ OWNERSHIP_OWNERS = {
     "cn-mobile-architecture-diagram",
 }
 
+# Absolute home dirs only — do NOT match API paths like `/users/{id}` (IGNORECASE).
 HOME_PATH_RE = re.compile(
-    r"(/Users/|/home/|[A-Za-z]:\\\\Users\\|[A-Za-z]:/Users/)",
-    re.IGNORECASE,
+    r"("
+    r"/Users/[A-Za-z0-9._-]+/"
+    r"|/home/[A-Za-z0-9._-]+/"
+    r"|[A-Za-z]:\\\\Users\\[A-Za-z0-9._-]+\\"
+    r"|[A-Za-z]:/Users/[A-Za-z0-9._-]+/"
+    r")"
 )
 FRONTMATTER_NAME_RE = re.compile(r"^name:\s*([^\s]+)\s*$", re.MULTILINE)
 SCAFFOLD_RE = re.compile(
@@ -298,6 +303,29 @@ def check_iteration_seed() -> None:
             fail(f"iteration-1 verdict ({exc})")
     else:
         ok("iteration-1 — with-skill seeds present (no scored verdict yet)")
+
+    # iteration-2 scored post-distill contracts (optional until present)
+    v2 = os.path.join(HERE, "iteration-2", "verdict.json")
+    if os.path.isfile(v2):
+        try:
+            v = json.load(open(v2, encoding="utf-8"))
+            assert v.get("status") == "scored", "iteration-2 status should be scored"
+            ex = v.get("exercises") or {}
+            assert ex, "iteration-2 exercises empty"
+            for name, row in ex.items():
+                ws = row["with_skill"]["total"]
+                bl = row["baseline"]["total"]
+                assert ws > bl, f"iteration-2 {name}: with-skill should beat baseline"
+                for arm in ("with_skill", "baseline"):
+                    art = os.path.join(HERE, "iteration-2", row[arm]["artifact"])
+                    assert os.path.isfile(art), f"missing {art}"
+            ok(
+                f"iteration-2 verdict — {len(ex)} exercises, "
+                f"mean Δ {v.get('summary', {}).get('mean_delta', '?')}"
+            )
+        except Exception as exc:  # noqa: BLE001
+            failures.append(f"iteration-2 verdict: {exc}")
+            fail(f"iteration-2 verdict ({exc})")
 
 
 def check_manifests() -> None:

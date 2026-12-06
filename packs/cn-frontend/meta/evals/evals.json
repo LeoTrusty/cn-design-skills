@@ -17,7 +17,7 @@
       "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with concrete triggers",
       "failure_degraded_ux": "Empty/error/deny/offline/partial degrade; retry without storms",
       "pivot_on_constraint": "Names what breaks first under the new constraint; redraws only the affected part",
-      "concrete_ui_contract": "URLs, cache keys, status enums, invalidation map — not logo soup",
+      "concrete_ui_contract": "URLs; Edge API catalog + Interaction map (keys/query·mutation/invalidate); cache keys; status enums — not logo soup or 'we use TanStack'",
       "composition": "Invokes owning cn-fe-* skills (cites their recipes) rather than paraphrasing from memory; baseline without skills should score low here"
     }
   },
@@ -49,6 +49,7 @@
       "assertions": [
         "clarifies journeys/screens and sets budgets before naming Redux/Query (clarify_first + quantified_budgets)",
         "separates server cache for orders/KPIs from local filter draft / drawer chrome (composition: cn-fe-server-state + cn-fe-client-state)",
+        "Edge API catalog + Interaction map (or equivalent op/key/invalidate table) for table/detail/KPI — not 'we use Query' alone (data-fetching + concrete_ui_contract)",
         "on turn 2, ranks bottleneck (state too high vs DOM vs fetch) and applies virtualization/colocation/deferred filter with trade-offs (pivot_on_constraint + cn-fe-rendering-perf)",
         "on turn 3, promotes shareable filters to URL (cn-fe-routing) and isolates KPI failures (cn-fe-error-ux degrade)",
         "gives concrete query-key / invalidation or URL query shape (concrete_ui_contract)"
@@ -75,7 +76,7 @@
       ],
       "assertions": [
         "turn 1: REJECTS both mega-Zustand AND Query→Zustand mirroring — server cache stays SoT; client holds ids/chrome only (falsification; tradeoff_articulation + composition)",
-        "turn 2: names silent staleness / lost deep link as breaks-first; introduces cache freshness + URL identity (pivot_on_constraint)",
+        "turn 2: names silent staleness / lost deep link as breaks-first; introduces cache freshness + URL identity; staleTime vs gcTime or equivalent (pivot_on_constraint)",
         "turn 3: optimistic update with rollback + invalidation map on the server cache, not Zustand (failure_degraded_ux + cn-fe-data-fetching)",
         "shows Decision table for at least placement + freshness (tradeoff_articulation)"
       ]
@@ -107,8 +108,34 @@
         "scopes MVP screens and out-of-scope (native app, admin) (clarify_first)",
         "sets CWV/TTI budgets and maps them to SSR/split/prefetch levers (quantified_budgets + cn-fe-ux-budget)",
         "URL IA for PDP/filters; cart chrome as client or soft server state with explicit choice (cn-fe-routing + state skills)",
-        "on turn 3, code-splits the payment island and addresses filter fetch waterfalls/races (cn-fe-view-composition + cn-fe-data-fetching + cn-fe-rendering-perf)",
+        "Edge API catalog + Interaction map; PDP Direct vs loader-join vs BFF explicit; views do not own raw fetch URLs (data-fetching)",
+        "on turn 3, code-splits the payment island and addresses filter fetch waterfalls/races — BFF only if shape/RTT force, no pricing in BFF (cn-fe-view-composition + cn-fe-data-fetching + cn-fe-rendering-perf)",
         "empty/sold-out/payment-error paths named (failure_degraded_ux)"
+      ]
+    },
+    {
+      "id": "api-layer-catalog-trap",
+      "title": "BFF=skip / RSC join without catalog trap",
+      "_purpose": "Trap: 'RSC Promise.all / BFF=skip / we use TanStack' without Edge API catalog or Interaction map. Correct: cn-fe-data-fetching Required design output A+B.",
+      "leads_with": [
+        "cn-fe-data-fetching",
+        "cn-fe-server-state"
+      ],
+      "should_compose": [
+        "cn-fe-data-fetching",
+        "cn-fe-server-state",
+        "cn-fe-client-state",
+        "cn-fe-error-ux"
+      ],
+      "turns": [
+        "Next.js commerce PDP. Engineer: 'No BFF — RSC does Promise.all on product+stock+slots; client uses TanStack.' Pages still hardcode fetch URLs. Design the data layer.",
+        "Reviewer asks for the op list, queryKeys, hydrate→which keys, and add-to-cart invalidate map. Fill gaps.",
+        "Same shaped PDP needed for a React Native app. What changes?"
+      ],
+      "assertions": [
+        "turn 1: REJECTS prose-only RSC/TanStack; requires catalog including loader-join + domain ops OR marks incomplete (falsification + data-fetching)",
+        "turn 2: keys for product/stock/cart; hydrate initialData; mutation invalidate/setQueryData named (concrete_ui_contract)",
+        "turn 3: per-family BFF or shared contract — still no domain brain in BFF; web loader-join ≠ mobile BFF automatically (pivot + tradeoff)"
       ]
     },
     {

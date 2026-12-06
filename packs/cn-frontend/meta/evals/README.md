@@ -36,4 +36,6 @@ recorded with-skill > baseline.
 |-----------|----------|------------|----------|---|
 | 1 | `client-vs-server-trap` | 31/35 | 19/35 | +12 |
 | 2 | trap hardened / admin / mfe (mean) | 30.7 | 19.7 | +11 |
-- `iteration-3/` — variance: `dual-track-audit-trap` / `edge-rewrite-seo-trap` / `zones-proxy-hydrate-trap`
+| 3 | dual-track / edge-seo / zones-hydrate (mean) | — | — | +10 |
+
+Post-distill（接口交互层 catalog/interaction map）：`evals.json` 已加强 commerce/admin 断言并新增 `api-layer-catalog-trap`；下次 scored run 前刷新 with-skill arms。

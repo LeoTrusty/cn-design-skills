@@ -85,9 +85,14 @@ OWNERSHIP_OWNERS = {
     "cn-fe-architecture-diagram",
 }
 
+# Absolute home dirs only — do NOT match API paths like `/users/{id}` (IGNORECASE).
 HOME_PATH_RE = re.compile(
-    r"(/Users/|/home/|[A-Za-z]:\\\\Users\\|[A-Za-z]:/Users/)",
-    re.IGNORECASE,
+    r"("
+    r"/Users/[A-Za-z0-9._-]+/"
+    r"|/home/[A-Za-z0-9._-]+/"
+    r"|[A-Za-z]:\\\\Users\\[A-Za-z0-9._-]+\\"
+    r"|[A-Za-z]:/Users/[A-Za-z0-9._-]+/"
+    r")"
 )
 FRONTMATTER_NAME_RE = re.compile(r"^name:\s*([^\s]+)\s*$", re.MULTILINE)
 SCAFFOLD_RE = re.compile(

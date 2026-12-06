@@ -1,0 +1,125 @@
+{
+  "iteration": 2,
+  "status": "scored",
+  "rubric": "evals.json#rubric /35",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_estimate": 32,
+    "weak_estimate": 6,
+    "note": "Controls unchanged. Baseline arms below are competent-no-skill (not strawman); compare to frontend Δ≈+10–12."
+  },
+  "focus": [
+    "post-distill contracts: Edge API catalog + Interaction map",
+    "TTID vs TTFD / RN TTR vs TTI",
+    "cache-tier map; staleTime ≠ gcTime"
+  ],
+  "baseline_policy": "Competent engineer without cn-mobile-* composition: has local-first/outbox instincts, rough budgets, rejects some traps — but misses required catalog+interaction tables, TTID/TTFD split, formal cache-tier map, and skill citations.",
+  "exercises": {
+    "offline-notes": {
+      "with_skill": {
+        "artifact": "offline-notes/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 4,
+          "failure_degraded_ux": 4,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 33
+      },
+      "baseline": {
+        "artifact": "offline-notes/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 2,
+          "composition": 1
+        },
+        "total": 20,
+        "note": "Solid outbox/LWW→conflict pivot; no TTID/TTFD split; no Edge catalog/interaction map; no pack composition."
+      },
+      "delta": 13
+    },
+    "consumer-feed": {
+      "with_skill": {
+        "artifact": "consumer-feed/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 4,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 32
+      },
+      "baseline": {
+        "artifact": "consumer-feed/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 2,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 2,
+          "composition": 1
+        },
+        "total": 19,
+        "note": "Knows Hermes/FlashList/defer SDKs; informal TTI; no catalog tables; no cache-tier/stale vs gc contract."
+      },
+      "delta": 13
+    },
+    "api-layer-catalog-trap": {
+      "with_skill": {
+        "artifact": "api-layer-catalog-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 2,
+          "tradeoff_articulation": 5,
+          "failure_degraded_ux": 3,
+          "pivot_on_constraint": 5,
+          "concrete_ui_contract": 5,
+          "composition": 5
+        },
+        "total": 29
+      },
+      "baseline": {
+        "artifact": "api-layer-catalog-trap/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 3,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 3,
+          "failure_degraded_ux": 2,
+          "pivot_on_constraint": 4,
+          "concrete_ui_contract": 3,
+          "composition": 1
+        },
+        "total": 17,
+        "note": "Repository + prose endpoints; treats tables as optional README; BFF direction ok but no required A+B artifacts."
+      },
+      "delta": 12
+    }
+  },
+  "summary": {
+    "exercise_count": 3,
+    "with_skill_mean": 31.3,
+    "baseline_mean": 18.7,
+    "mean_delta": 12.7,
+    "all_with_gt_baseline": true,
+    "prior_strawman_baseline_mean": 2.7,
+    "note": "Baselines rewritten from strawman (~2–4) to competent-no-skill (~17–20); Δ now comparable to frontend scored rounds."
+  }
+}

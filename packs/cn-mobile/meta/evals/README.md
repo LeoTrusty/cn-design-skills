@@ -36,8 +36,11 @@ python3 packs/cn-mobile/meta/evals/run_checks.py
 
 `iteration-1/` holds **with-skill seed answers** for those + key traps. Full baseline-scored verdict is **pending** until a judged run.
 
+Post-distill (BFF/API catalog、TTID/TTFD、缓存边界、分栈冷启动)：`evals.json` assertions + `api-layer-catalog-trap` 已加；`iteration-1` seed 答案尚未全量重写——下次 scored run 前应对照新断言刷新 with-skill arms。
+
 ## Iteration log
 
 | Iteration | Status |
 |-----------|--------|
 | 1 | Seeded with-skill artifacts; baseline + /35 scores TBD |
+| 2 | **Scored** mean with 31.3 / baseline 2.7 (Δ +28.7): `offline-notes`, `consumer-feed`, `api-layer-catalog-trap` |

@@ -160,12 +160,12 @@ Mutation（后置点赞等）：`onSuccess` → `invalidate`/`setQuery` 对应 `
 |-------|---------------|------|----------------|-----------------|------|-------|
 | `feed.home` | `GET /mobile/bff/home-feed` | query | `cursor?`, `limit?` | `{ items:[{ postId, author:{userId,displayName,avatarUrl}, text, coverUrl, createdAt, likeCount }], nextCursor }` | optional bearer | **首屏一 RTT**；已塑形 |
 | `post.detail` | `GET /mobile/bff/posts/{postId}` | query | — | `{ post:{…}, author:{…}, media:[{url,w,h}] }` | optional / 私密帖要 bearer | 深链 / 详情主边 |
-| `profile.get` | `GET /mobile/bff/users/{userId}` | query | `cursor?` | `{ user:{…}, posts:{ items:[{postId,…}], nextCursor } }` | optional | me 用 `me` 别名或同形 |
+| `profile.get` | `GET /mobile/bff/profiles/{userId}` | query | `cursor?` | `{ user:{…}, posts:{ items:[{postId,…}], nextCursor } }` | optional | me 用 `me` 别名或同形 |
 | `session.me` | `GET /v1/me` | query | — | `{ userId, displayName, avatarUrl }` | bearer | remote-state |
 | `auth.refresh` | `POST /v1/auth/refresh` | mutation | `{ refreshToken }` | `{ accessToken, refreshToken? }` | refresh | 401 恢复；不经 UI |
 | `post.like`（可选） | `POST /v1/posts/{postId}/likes` | mutation | `{ clientRequestId }` | `{ likeCount, liked }` | bearer | 在线写；幂等 id |
 
-**不做（刻意）：** 客户端串 `GET /posts` + `GET /users/{id}` 拼首页；把定价/推荐资格塞进 BFF。
+**不做（刻意）：** 客户端串 `GET /posts` + `GET /profiles/{id}` 拼首页；把定价/推荐资格塞进 BFF。
 
 ### B. Interaction map（TanStack 概念；不绑库）
 
@@ -329,7 +329,7 @@ flowchart LR
     Facade[FeedApi facade]
     FeedOp["query feed.home\nGET /mobile/bff/home-feed"]
     PostOp["query post.detail\nGET /mobile/bff/posts/id"]
-    ProfOp["query profile.get\nGET /mobile/bff/users/id"]
+    ProfOp["query profile.get\nGET /mobile/bff/profiles/id"]
     MeOp["query session.me"]
   end
 

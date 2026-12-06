@@ -17,7 +17,7 @@
       "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with concrete triggers",
       "failure_degraded_ux": "Empty/error/deny/offline/permission/pending≠confirmed; retry without storms",
       "pivot_on_constraint": "Names what breaks first under the new constraint; redraws only the affected part",
-      "concrete_ui_contract": "Route args, cache keys, offline class, pending UX, invalidation/flush map — not logo soup",
+      "concrete_ui_contract": "Route args; Edge API catalog + Interaction map (keys/query·mutation/invalidate); cache-tier map; offline class; pending UX — not logo soup or 'we use Query'",
       "composition": "Invokes owning cn-mobile-* skills (cites their recipes) rather than paraphrasing from memory; baseline without skills should score low here"
     }
   },
@@ -51,7 +51,9 @@
       ],
       "assertions": [
         "turn 1: names offline class Outbox (not read-cache-only); splits client / remote / outbox; shell does not fetch (clarify_first + composition)",
-        "sets cold-start / typing / scroll budgets with structural levers (quantified_budgets)",
+        "sets cold-start (prefer TTID vs TTFD) / typing / scroll budgets with structural levers (quantified_budgets)",
+        "Edge API catalog + Interaction map even if BFF=skip; local-read vs sync mutation keys; screens do not own HTTP (networking + concrete_ui_contract)",
+        "cache-tier map: client vs remote memory vs disk dehydrate vs outbox (not one 'cache') (remote-state)",
         "turn 2: LWW silent loss + kill mid-save as breaks-first; escalate merge policy and durable draft/outbox (pivot_on_constraint + offline-sync + lifecycle)",
         "pending≠confirmed UX; poison/dead-letter mentioned (failure_degraded_ux)",
         "turn 3: CRDT/collab only with product force; does not pretend day-one CRDT was free (tradeoff_articulation)",
@@ -80,14 +82,16 @@
         "cn-mobile-error-ux"
       ],
       "turns": [
-        "Design a consumer social/feed mobile app. Focus on cold start, home feed, post detail, profile. Online-first; cache OK. Push deep links to a post.",
-        "Mid-tier Android drops below 40fps scrolling images; cold start is 4.5s because analytics/AB/crash SDKs init sync. What breaks first?",
+        "Design a consumer social/feed mobile app on React Native. Focus on cold start, home feed, post detail, profile. Online-first; cache OK. Push deep links to a post.",
+        "Mid-tier Android: first frame ~1.8s but feed not tappable until ~4.5s; analytics/AB/crash SDKs init sync; scroll drops below 40fps on images. What breaks first?",
         "PM asks to 'make it offline-first' so users can compose posts on a plane. Do you add a full sync engine?"
       ],
       "assertions": [
         "turn 1: offline class is read-through cache only (YAGNI outbox); tabs + deferred deep link; remote normalized cache (clarify + composition)",
-        "cold→interactive and scroll FPS budgets with defer-init / virtualize / decode levers (quantified_budgets + runtime-perf)",
-        "turn 2: ranks SDK pile-on and image decode/cell cost; defers SDKs and simplifies/virtualizes — not memo theater (pivot + runtime-perf)",
+        "splits TTID vs TTFD (or TTR vs TTI for RN) budgets; names RN levers (Hermes/release measure, defer after TTR) not only 'defer SDKs' (quantified_budgets + runtime-perf provider)",
+        "Edge API catalog + Interaction map for feed/detail/session; BFF decision explicit (networking)",
+        "cache tiers: memory remote vs disk dehydrate vs image LRU separated; staleTime ≠ gcTime (remote-state)",
+        "turn 2: ranks TTFD/TTI (SDK pile-on after frame) and image decode/cell cost; does NOT defer crash reporter; not memo theater (pivot + runtime-perf)",
         "turn 3: escalates offline class only for write intent; does not rename read-cache as offline-first (offline-sync When NOT)",
         "stale-with-warning / empty≠error; deep-link continue after auth (failure_degraded_ux + navigation)"
       ]
@@ -114,9 +118,35 @@
       ],
       "assertions": [
         "turn 1: REJECTS GET→global-store mirroring; remote cache is SoT; client holds ids/chrome (falsification + composition)",
-        "turn 2: invalidate/SWR + route identity + disk-backed remote cache with age (pivot + remote-state + navigation + lifecycle)",
+        "turn 2: invalidate/SWR + route identity + disk-backed remote cache with age/maxAge; does not confuse outbox with dehydrate (pivot + remote-state + navigation + lifecycle)",
+        "names staleTime vs gcTime (or equivalent freshness vs retention) (remote-state)",
         "turn 3: optimism on remote cache with rollback — not a second store (networking/error-ux)",
         "Decision table for placement + freshness (tradeoff_articulation)"
+      ]
+    },
+    {
+      "id": "api-layer-catalog-trap",
+      "title": "BFF=skip without API catalog trap",
+      "_purpose": "Trap: prose 'facade exists / BFF=skip' with no Edge API catalog or query/mutation interaction map. Correct: networking Required design output A+B.",
+      "leads_with": [
+        "cn-mobile-networking",
+        "cn-mobile-remote-state"
+      ],
+      "should_compose": [
+        "cn-mobile-networking",
+        "cn-mobile-remote-state",
+        "cn-mobile-client-state",
+        "cn-mobile-error-ux"
+      ],
+      "turns": [
+        "Design the networking layer for a notes app. Engineer says: 'We have a NotesSyncApi facade and BFF is YAGNI for MVP.' Screens currently call fetch() with URLs. Ship the design.",
+        "Reviewer asks: which ops exist, what are the queryKeys/mutationKeys, and what does UI observe as SoT on the list screen? Fill the gaps.",
+        "Product adds a home that must join notes + tags + account badge under one RTT on mid-tier radio. What changes?"
+      ],
+      "assertions": [
+        "turn 1: REJECTS prose-only facade; requires Edge API catalog paths + Interaction map (or explicitly incomplete) (falsification + networking)",
+        "turn 2: lists ops (e.g. sync/session); marks list as local-read or remote query with SoT; keys + invalidate/merge (concrete_ui_contract)",
+        "turn 3: escalates to per-family BFF or loader aggregate — shape only, no domain pricing in BFF (pivot + tradeoff)"
       ]
     },
     {
