@@ -7,19 +7,59 @@
       "route_to": "cn-mobile-design"
     },
     {
-      "query": "React Native FlatList performance and JS bridge costs",
+      "query": "Scope platforms offline class and MVP screens for a notes app",
       "should_trigger": true,
-      "route_to": "cn-mobile-runtime-perf"
-    },
-    {
-      "query": "Conflict resolution for offline sync",
-      "should_trigger": true,
-      "route_to": "cn-mobile-offline-sync"
+      "route_to": "cn-mobile-requirements-scoping"
     },
     {
       "query": "Set cold start and frame budgets for a consumer Android app",
       "should_trigger": true,
       "route_to": "cn-mobile-ux-budget"
+    },
+    {
+      "query": "Tabs nested stacks and deferred deep links after login",
+      "should_trigger": true,
+      "route_to": "cn-mobile-navigation"
+    },
+    {
+      "query": "Split tab shell vs feature modules vs design-system widgets",
+      "should_trigger": true,
+      "route_to": "cn-mobile-screen-composition"
+    },
+    {
+      "query": "Should modal flags and selectedId live in Bloc or local state?",
+      "should_trigger": true,
+      "route_to": "cn-mobile-client-state"
+    },
+    {
+      "query": "Should API GET payloads live in Bloc or a remote cache?",
+      "should_trigger": true,
+      "route_to": "cn-mobile-remote-state"
+    },
+    {
+      "query": "Mobile HTTP retry backoff and request cancellation",
+      "should_trigger": true,
+      "route_to": "cn-mobile-networking"
+    },
+    {
+      "query": "Conflict resolution for offline sync outbox",
+      "should_trigger": true,
+      "route_to": "cn-mobile-offline-sync"
+    },
+    {
+      "query": "React Native FlatList performance and JS bridge costs",
+      "should_trigger": true,
+      "route_to": "cn-mobile-runtime-perf"
+    },
+    {
+      "query": "Process death saved state and resume refetch storms",
+      "should_trigger": true,
+      "route_to": "cn-mobile-app-lifecycle"
+    },
+    {
+      "query": "Offline banner permission denied and pending vs confirmed UX",
+      "should_trigger": true,
+      "route_to": "cn-mobile-error-ux"
     },
     {
       "query": "Crashlytics ANR monitoring and release identity",
@@ -42,24 +82,24 @@
       "route_to": "cn-mobile-feature-flags"
     },
     {
-      "query": "Mobile HTTP retry backoff and request cancellation",
+      "query": "When to introduce KMP shared modules vs modular monolith",
       "should_trigger": true,
-      "route_to": "cn-mobile-networking"
+      "route_to": "cn-mobile-scaling-evolution"
     },
     {
-      "query": "Should API GET payloads live in Bloc or a remote cache?",
+      "query": "Draw a mermaid diagram of nav shells remote cache and outbox",
       "should_trigger": true,
-      "route_to": "cn-mobile-remote-state"
-    },
-    {
-      "query": "Split tab shell vs feature modules vs design-system widgets",
-      "should_trigger": true,
-      "route_to": "cn-mobile-screen-composition"
+      "route_to": "cn-mobile-architecture-diagram"
     },
     {
       "query": "distill this blog into the catalog",
       "should_trigger": false,
       "route_to": "cn-skill-distill"
+    },
+    {
+      "query": "Design a React admin dashboard with TanStack Query",
+      "should_trigger": false,
+      "route_to": "cn-frontend-design"
     }
   ]
 }

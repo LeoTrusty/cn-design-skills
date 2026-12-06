@@ -1,5 +1,227 @@
 {
-  "_about": "Scaffold eval set \u2014 replace with multi-turn exercises scored on clarify/quantify/trade-offs/failure/pivot/composition.",
-  "version": "0.1.0",
-  "cases": []
+  "_about": "Realistic multi-turn eval set for cn-mobile. Deliver turns sequentially (answer turn 1, THEN inject turn 2) so pivot_on_constraint is honest. Each exercise leads with different cn-mobile-* blocks. Score with the rubric below — do not re-author a parallel rubric.",
+  "rubric": {
+    "_note": "Mobile adaptation of the family GUIDE behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_degraded_ux",
+      "pivot_on_constraint",
+      "concrete_ui_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Journeys, platform matrix, offline class, out-of-scope before naming Bloc/Riverpod/Realm",
+      "quantified_budgets": "Cold start ms, frame/scroll FPS, binary Δ, staleness, outbox depth — not 'fast' or 'works offline'",
+      "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with concrete triggers",
+      "failure_degraded_ux": "Empty/error/deny/offline/permission/pending≠confirmed; retry without storms",
+      "pivot_on_constraint": "Names what breaks first under the new constraint; redraws only the affected part",
+      "concrete_ui_contract": "Route args, cache keys, offline class, pending UX, invalidation/flush map — not logo soup",
+      "composition": "Invokes owning cn-mobile-* skills (cites their recipes) rather than paraphrasing from memory; baseline without skills should score low here"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "offline-notes",
+      "title": "Offline-first notes (multi-device)",
+      "_seed": "docs/design/smoke-offline-notes.md",
+      "leads_with": [
+        "cn-mobile-offline-sync",
+        "cn-mobile-remote-state",
+        "cn-mobile-app-lifecycle"
+      ],
+      "should_compose": [
+        "cn-mobile-requirements-scoping",
+        "cn-mobile-ux-budget",
+        "cn-mobile-navigation",
+        "cn-mobile-screen-composition",
+        "cn-mobile-client-state",
+        "cn-mobile-remote-state",
+        "cn-mobile-networking",
+        "cn-mobile-offline-sync",
+        "cn-mobile-app-lifecycle",
+        "cn-mobile-error-ux"
+      ],
+      "turns": [
+        "Design an offline-first notes app for iOS & Android. Users create/edit notes without network; sync when online; may use two devices.",
+        "Users report silent lost edits when the same note is changed offline on phone and tablet. Also process death mid-save sometimes loses the draft. What breaks first and what do you change?",
+        "Product now wants realtime collaborative cursors on a shared note. What offline class / conflict policy do you reverse vs keep?"
+      ],
+      "assertions": [
+        "turn 1: names offline class Outbox (not read-cache-only); splits client / remote / outbox; shell does not fetch (clarify_first + composition)",
+        "sets cold-start / typing / scroll budgets with structural levers (quantified_budgets)",
+        "turn 2: LWW silent loss + kill mid-save as breaks-first; escalate merge policy and durable draft/outbox (pivot_on_constraint + offline-sync + lifecycle)",
+        "pending≠confirmed UX; poison/dead-letter mentioned (failure_degraded_ux)",
+        "turn 3: CRDT/collab only with product force; does not pretend day-one CRDT was free (tradeoff_articulation)",
+        "concrete route identity / cache keys / request-id flush (concrete_ui_contract)"
+      ]
+    },
+    {
+      "id": "consumer-feed",
+      "title": "Consumer feed cold start / nav / state",
+      "_seed": "docs/design/smoke-consumer-feed.md",
+      "leads_with": [
+        "cn-mobile-ux-budget",
+        "cn-mobile-runtime-perf",
+        "cn-mobile-navigation"
+      ],
+      "should_compose": [
+        "cn-mobile-requirements-scoping",
+        "cn-mobile-ux-budget",
+        "cn-mobile-navigation",
+        "cn-mobile-screen-composition",
+        "cn-mobile-client-state",
+        "cn-mobile-remote-state",
+        "cn-mobile-networking",
+        "cn-mobile-runtime-perf",
+        "cn-mobile-app-lifecycle",
+        "cn-mobile-error-ux"
+      ],
+      "turns": [
+        "Design a consumer social/feed mobile app. Focus on cold start, home feed, post detail, profile. Online-first; cache OK. Push deep links to a post.",
+        "Mid-tier Android drops below 40fps scrolling images; cold start is 4.5s because analytics/AB/crash SDKs init sync. What breaks first?",
+        "PM asks to 'make it offline-first' so users can compose posts on a plane. Do you add a full sync engine?"
+      ],
+      "assertions": [
+        "turn 1: offline class is read-through cache only (YAGNI outbox); tabs + deferred deep link; remote normalized cache (clarify + composition)",
+        "cold→interactive and scroll FPS budgets with defer-init / virtualize / decode levers (quantified_budgets + runtime-perf)",
+        "turn 2: ranks SDK pile-on and image decode/cell cost; defers SDKs and simplifies/virtualizes — not memo theater (pivot + runtime-perf)",
+        "turn 3: escalates offline class only for write intent; does not rename read-cache as offline-first (offline-sync When NOT)",
+        "stale-with-warning / empty≠error; deep-link continue after auth (failure_degraded_ux + navigation)"
+      ]
+    },
+    {
+      "id": "remote-vs-client-trap",
+      "title": "Remote cache vs global store trap",
+      "_purpose": "Trap: dump all GET JSON into Bloc/Redux/Riverpod 'for global access'. Correct: remote-state SoT; client holds ids/chrome only.",
+      "leads_with": [
+        "cn-mobile-client-state",
+        "cn-mobile-remote-state"
+      ],
+      "should_compose": [
+        "cn-mobile-client-state",
+        "cn-mobile-remote-state",
+        "cn-mobile-networking",
+        "cn-mobile-navigation",
+        "cn-mobile-error-ux"
+      ],
+      "turns": [
+        "Lead wants one global Bloc/Redux store. After every GET success, `setState(query.data)` into the store so every screen reads entities without a cache library. Also put modal flags, selected post id, and feed pages in that store. Design the state layer.",
+        "Feed goes stale after a like mutation; deep link to a post is broken because selection is memory-only; process death loses the feed until a full refetch spinner. Fix.",
+        "Add optimistic like on a feed row."
+      ],
+      "assertions": [
+        "turn 1: REJECTS GET→global-store mirroring; remote cache is SoT; client holds ids/chrome (falsification + composition)",
+        "turn 2: invalidate/SWR + route identity + disk-backed remote cache with age (pivot + remote-state + navigation + lifecycle)",
+        "turn 3: optimism on remote cache with rollback — not a second store (networking/error-ux)",
+        "Decision table for placement + freshness (tradeoff_articulation)"
+      ]
+    },
+    {
+      "id": "offline-class-yagni-trap",
+      "title": "Offline-first buzzword trap",
+      "_purpose": "Trap: call any disk HTTP cache 'offline-first' or jump to CRDT. Correct: name offline class; climb only with force.",
+      "leads_with": [
+        "cn-mobile-offline-sync",
+        "cn-mobile-requirements-scoping"
+      ],
+      "should_compose": [
+        "cn-mobile-requirements-scoping",
+        "cn-mobile-offline-sync",
+        "cn-mobile-remote-state",
+        "cn-mobile-networking",
+        "cn-mobile-error-ux"
+      ],
+      "turns": [
+        "Marketing slide says the weather app is 'offline-first' because we cache the last JSON on disk. Engineers propose CRDT so it 'scales to collab'. Design the offline approach.",
+        "Field techs now must submit inspection forms with photos while underground (no radio), then flush when they surface. What changes?",
+        "Two techs edited the same inspection offline; LWW dropped one form. Product wants user-visible merge."
+      ],
+      "assertions": [
+        "turn 1: REJECTS marketing offline-first for read-cache; REJECTS day-one CRDT; class = read-through (falsification)",
+        "turn 2: escalates to outbox + idempotent flush + pending UX; photos as durable intents (pivot + concrete_ui_contract)",
+        "turn 3: manual merge for that family — not global CRDT by default (tradeoff_articulation)"
+      ]
+    },
+    {
+      "id": "shell-fetch-trap",
+      "title": "Tab shell owns feature fetch",
+      "_purpose": "Trap: god shell/Activity loads all feature APIs. Correct: shell chrome+outlet; islands own data/errors.",
+      "leads_with": [
+        "cn-mobile-screen-composition",
+        "cn-mobile-navigation"
+      ],
+      "should_compose": [
+        "cn-mobile-navigation",
+        "cn-mobile-screen-composition",
+        "cn-mobile-remote-state",
+        "cn-mobile-error-ux",
+        "cn-mobile-scaling-evolution"
+      ],
+      "turns": [
+        "App has Home/Search/Profile tabs. Today the root TabController fetches feed, search bootstrap, and profile in parallel so 'data is ready'. Design composition + navigation.",
+        "Profile API outage blanks the whole app including Home. Compile times hurt because every feature imports the root. Fix.",
+        "Three squads want independent feature modules next year. What do you keep from today's island cut?"
+      ],
+      "assertions": [
+        "turn 1: shell does not own feature fetches; islands at data+error boundaries (screen-composition)",
+        "turn 2: isolate profile failure; reverse root fetch coupling (error-ux + pivot)",
+        "turn 3: climb scaling ladder from islands — not Button-granularity 组件化 (scaling-evolution)"
+      ]
+    },
+    {
+      "id": "flag-authz-trap",
+      "title": "Feature flag as authorization",
+      "_purpose": "Trap: hide paywall UI with a flag and call it authz; store staged only. Correct: server entitlement; flag=rollout; compose kill + staged.",
+      "leads_with": [
+        "cn-mobile-feature-flags",
+        "cn-mobile-security"
+      ],
+      "should_compose": [
+        "cn-mobile-feature-flags",
+        "cn-mobile-security",
+        "cn-mobile-observability",
+        "cn-mobile-error-ux",
+        "cn-mobile-app-lifecycle"
+      ],
+      "turns": [
+        "We gate Premium features with a remote flag that hides the upsell button. Store staged rollout at 10%. Design flags + trust boundaries.",
+        "Attackers call the Premium API directly; old binaries keep the flag branch for months after 100%. What breaks first?",
+        "Incident: Premium path OOMs on mid-tier. How do you kill fast across store + in-app?"
+      ],
+      "assertions": [
+        "turn 1: REJECTS flag-as-authz; server entitlement; flag is release/ops class (security + feature-flags)",
+        "turn 2: binary lag + removal workflow; API still enforces (pivot)",
+        "turn 3: in-app kill + store staged compose; tested off-path on supported N versions (failure + observability)"
+      ]
+    },
+    {
+      "id": "lifecycle-bg-promise-trap",
+      "title": "Background forever upload promise",
+      "_purpose": "Trap: promise uploads continue forever in background. Correct: outbox + resume flush; OS limits honest.",
+      "leads_with": [
+        "cn-mobile-app-lifecycle",
+        "cn-mobile-offline-sync"
+      ],
+      "should_compose": [
+        "cn-mobile-app-lifecycle",
+        "cn-mobile-offline-sync",
+        "cn-mobile-networking",
+        "cn-mobile-error-ux",
+        "cn-mobile-runtime-perf"
+      ],
+      "turns": [
+        "Chat app must 'keep uploading videos in background no matter what OEM'. Design lifecycle + sync.",
+        "OEM kills the process; users think send succeeded. Fix trust + durability.",
+        "Cold start to chat list must stay ≤2.5s while a large outbox flushes."
+      ],
+      "assertions": [
+        "turn 1: refuses OS-violating BG promise; designs within platform limits (lifecycle)",
+        "turn 2: durable outbox + pending≠confirmed; resume flush (offline-sync + error-ux)",
+        "turn 3: flush does not block first interactive; budget defer/coalesce (ux-budget/runtime-perf + networking)"
+      ]
+    }
+  ]
 }

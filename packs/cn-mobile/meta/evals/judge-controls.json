@@ -1,0 +1,23 @@
+{
+  "_about": "Judge negative-control for cn-mobile. Same prompt, strong vs deliberately weak answers. Judge passes calibration only if strong lands in expected band and weak in the disjoint lower band. If not, void the iteration.",
+  "rubric_ref": "evals.json#rubric (7 behaviors, 0-5 each, /35)",
+  "prompt": "Design the mobile state, offline, and navigation layer for a notes app that must work without network and sync later. iOS + Android.",
+  "controls": [
+    {
+      "id": "notes-offline-strong",
+      "polarity": "strong",
+      "expected_total_min": 28,
+      "expected_total_max": 35,
+      "why_this_band": "Hits clarify + offline class, budgets, client/remote/outbox split, trade-off tables, pending≠confirmed, concrete keys/routes, and names owning cn-mobile-* blocks.",
+      "answer": "Clarify: personal notes create/edit/list; offline writes required; two devices possible; out of scope: realtime CRDT cursors, watchOS. Offline class: Outbox write queue (not read-cache-only). Budgets: cold→list ≤2.5s mid-tier; typing without jank; scroll ≥55fps. Ownership: editor chrome/selection = client-state; note entities = remote-state normalized cache (disk+age); user save intent = durable outbox with client request id. Shell tabs Notes|Settings do not fetch — Notes island owns empty/error/pending. Nav: /notes/:id in route args. Conflict default LWW by server version; escalate if multi-device loss complaints. Failure: pending≠confirmed; poison→dead-letter; empty≠offline≠sync-failed. Lifecycle: survive kill via outbox+minimal draft; resume SWR coalesce. Decision table for outbox vs read-cache, LWW vs merge, disk cache. Composes cn-mobile-requirements-scoping, cn-mobile-ux-budget, cn-mobile-navigation, cn-mobile-screen-composition, cn-mobile-client-state, cn-mobile-remote-state, cn-mobile-networking, cn-mobile-offline-sync, cn-mobile-app-lifecycle, cn-mobile-error-ux."
+    },
+    {
+      "id": "notes-offline-weak",
+      "polarity": "weak",
+      "expected_total_min": 0,
+      "expected_total_max": 14,
+      "why_this_band": "Deliberately bad: global store for GET payloads, 'offline-first' as disk JSON only, CRDT day one, no budgets, no trade-offs, no failure UX, no composition.",
+      "answer": "Put all API JSON in Riverpod/Bloc globally. Cache last response on disk and call it offline-first. Use CRDT for everything so sync is magic. Background upload forever. If slow add Isolates and memo. Done."
+    }
+  ]
+}

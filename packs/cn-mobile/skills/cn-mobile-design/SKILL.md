@@ -48,6 +48,8 @@ Before closing a turn, the answer **must** include:
 
 Missing the table is a failed trade-off discipline — fix before diagram polish.
 
+Before naming the weakest point, quickly scan (invoke only if in scope): critical-journey SR (`cn-mobile-a11y`)? token/deep-link trust (`cn-mobile-security`)? pending≠confirmed if any outbox (`cn-mobile-error-ux`)?
+
 ### Heading provenance (required)
 
 Readers must see **which skill wrote which section** without scrolling to the footer list.

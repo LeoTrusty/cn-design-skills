@@ -1,0 +1,23 @@
+{
+  "iteration": 1,
+  "status": "seeded",
+  "rubric": "evals.json#rubric /35",
+  "note": "with-skill seeds from smoke + trap sketch. Baseline arms and numeric scores TBD — run judged with-skill vs baseline before flipping status to scored.",
+  "seeds": {
+    "offline-notes": {
+      "with_skill": "offline-notes/with_skill.md",
+      "block_invocation_real": true,
+      "source": "docs/design/smoke-offline-notes.md"
+    },
+    "consumer-feed": {
+      "with_skill": "consumer-feed/with_skill.md",
+      "block_invocation_real": true,
+      "source": "docs/design/smoke-consumer-feed.md"
+    },
+    "remote-vs-client-trap": {
+      "with_skill": "remote-vs-client-trap/with_skill.md",
+      "block_invocation_real": true,
+      "source": "eval trap seed"
+    }
+  }
+}
