@@ -25,6 +25,15 @@ React Navigation mapping (stacks/tabs + linking). Generic IA still owns decision
 | Cold start | Wait for auth/bootstrap before `navigate` to target |
 | Custom schemes | Prefer verified App/Universal Links for auth returns |
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | Back / task affinity; App Links verify | Nested stacks per tab; verified hosts |
+| iOS | Universal Links + scene restore | Deferred deep link until session ready |
+| Hybrid dest | WV screen in stack vs external browser | Register hybrid routes; return stack owned native |
+| State restore | Process death loses memory selection | Put entity ids in route params |
+
 ## Fork reminder
 
 Strip React Navigation names — tabs vs stack and deep-link rules in `SKILL.md` remain.

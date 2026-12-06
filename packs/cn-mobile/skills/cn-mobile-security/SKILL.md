@@ -108,7 +108,8 @@ Default generic. Named platform → `references/providers/<platform>.md`.
 ## Related building blocks
 
 - `cn-mobile-navigation` — *deep links* / return paths
-- `cn-mobile-networking` — *TLS* / pinning placement
+- `cn-mobile-hybrid-webview` — *allowlist* / bridge ACL surface (compose trust)
+- `cn-mobile-networking` — *TLS* / pinning / BFF edge placement
 - `cn-mobile-feature-flags` — *not* entitlement
 - `cn-mobile-observability` — *security-relevant* telemetry hygiene
 - `cn-mobile-offline-sync` — *local data* at-rest sensitivity

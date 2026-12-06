@@ -123,6 +123,7 @@ Default generic. Named platform → `references/providers/<platform>.md`.
 ## Related building blocks
 
 - `cn-mobile-navigation` — *provides* shells / destinations
+- `cn-mobile-hybrid-webview` — *places* hybrid islands vs native islands
 - `cn-mobile-client-state` / `cn-mobile-remote-state` — *sit inside* islands
 - `cn-mobile-error-ux` — *boundaries* per island
 - `cn-mobile-runtime-perf` — *defers* heavy widgets

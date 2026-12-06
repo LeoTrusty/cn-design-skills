@@ -123,6 +123,7 @@ Default generic. Named platform → `references/providers/<platform>.md`.
 ## Related building blocks
 
 - `cn-mobile-screen-composition` — *aligns* shells with feature islands
+- `cn-mobile-hybrid-webview` — *registers* WebView destinations / return stacks
 - `cn-mobile-client-state` — *receives* non-route ephemeral state
 - `cn-mobile-remote-state` / `networking` — *keys off* route identity
 - `cn-mobile-app-lifecycle` — *affects* recreate / deferred links

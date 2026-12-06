@@ -25,6 +25,15 @@ React Native mapping. Measure before micro-optimizing; Hermes + lists first.
 | JS thread stalls | Profile with RN Perf Monitor / Flipper; Hermes bytecode |
 | Re-renders | Selectors; `React.memo` on expensive rows only after proof |
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | Mid-tier GPU / image decode; OEM thermal | Resize decode; simplify cells; measure 40fps floor |
+| iOS | Main-thread layout; Instruments time profiler | Cut nested Views; defer non-critical init |
+| Bridge / New Arch | Per-frame native chatter | Batch; avoid scroll-path MethodChannel storms |
+| Hybrid WebView | Cold Chromium/WK + RN mount | Pool/pre-warm; skeleton from native (`hybrid-webview`) |
+
 ## Fork reminder
 
 Strip FlatList/Hermes/bridge — budgets and levers in `SKILL.md` still decide.

@@ -128,6 +128,7 @@ Default generic. Named platform → `references/providers/<platform>.md`.
 - `cn-mobile-app-lifecycle` — *shapes* cold/warm/resume work
 - `cn-mobile-client-state` — *fixes* rebuild fan-out at source
 - `cn-mobile-networking` — *bounds* payload before virtualize
+- `cn-mobile-hybrid-webview` — *budgets* cold WV / pool memory
 - `cn-mobile-screen-composition` — *defers* heavy islands
 - `cn-mobile-observability` — *proves* field perf
 - `cn-mobile-navigation` — *affects* transition cost / first frame per destination

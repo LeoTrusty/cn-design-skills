@@ -22,6 +22,15 @@
 | `resumed` | Refresh stale remote; flush outbox |
 | `detached` | Treat as process end — durable state only |
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | `detached` ≈ death; WorkManager limited | Outbox on disk; resume coalesce |
+| iOS | Scene phase + BGTasks | Best-effort BG; foreground flush |
+| Hybrid | Platform-view WV across pause | Persist URL/allowlist state; don't promise BG JS |
+| Restoration | Over-saving remote DTOs | Minimal UI fields only |
+
 ## Fork reminder
 
 Strip WidgetsBindingObserver names — lifetime options in `SKILL.md` still decide.

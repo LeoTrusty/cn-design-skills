@@ -43,6 +43,7 @@ COMPONENT_SKILLS = {
     "cn-mobile-client-state",
     "cn-mobile-remote-state",
     "cn-mobile-networking",
+    "cn-mobile-hybrid-webview",
     "cn-mobile-offline-sync",
     "cn-mobile-runtime-perf",
     "cn-mobile-error-ux",
@@ -62,6 +63,7 @@ OWNERSHIP_OWNERS = {
     "cn-mobile-ux-budget",
     "cn-mobile-navigation",
     "cn-mobile-screen-composition",
+    "cn-mobile-hybrid-webview",
     "cn-mobile-client-state",
     "cn-mobile-remote-state",
     "cn-mobile-networking",
@@ -92,6 +94,7 @@ REQUIRED_TRIGGER_OWNERS = (
     "cn-mobile-remote-state",
     "cn-mobile-offline-sync",
     "cn-mobile-networking",
+    "cn-mobile-hybrid-webview",
     "cn-mobile-ux-budget",
     "cn-mobile-screen-composition",
 )
@@ -253,6 +256,8 @@ def check_orchestrator_routes() -> None:
             "cn-mobile-remote-state",
             "cn-mobile-ux-budget",
             "cn-mobile-offline-sync",
+            "cn-mobile-hybrid-webview",
+            "cn-mobile-networking",
         ):
             assert required in cited, f"orchestrator missing {required}"
         ok(f"orchestrator routes — {len(cited)} cn-* citations, pack-local")

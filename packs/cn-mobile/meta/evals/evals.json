@@ -222,6 +222,34 @@
         "turn 2: durable outbox + pending≠confirmed; resume flush (offline-sync + error-ux)",
         "turn 3: flush does not block first interactive; budget defer/coalesce (ux-budget/runtime-perf + networking)"
       ]
+    },
+    {
+      "id": "hybrid-webview-trust",
+      "title": "Hybrid WebView vs native + bridge trust",
+      "_purpose": "Trap: load arbitrary URL in WebView with injected session; god JSBridge. Correct: native for core; allowlist; versioned bridge; BFF for H5.",
+      "leads_with": [
+        "cn-mobile-hybrid-webview",
+        "cn-mobile-security"
+      ],
+      "should_compose": [
+        "cn-mobile-requirements-scoping",
+        "cn-mobile-hybrid-webview",
+        "cn-mobile-navigation",
+        "cn-mobile-security",
+        "cn-mobile-networking",
+        "cn-mobile-runtime-perf",
+        "cn-mobile-error-ux"
+      ],
+      "turns": [
+        "Consumer app: checkout stays native; marketing/ops pages ship as H5 in-app. Design hybrid hosting, nav, and data.",
+        "PM wants any campaign URL from push opened inside the app WebView with the user session already injected. Also a single `execNative(json)` bridge for speed.",
+        "Mid-tier Android white-screens 3s on first hybrid open; H5 still waterfalls five domain APIs. What changes?"
+      ],
+      "assertions": [
+        "turn 1: platform matrix tags hybrid vs native; allowlist + versioned bridge; nav registers WV destinations (scoping + hybrid + navigation)",
+        "turn 2: REJECTS arbitrary URL + injected session and god-bridge; system browser or verified first-party only; sensitive actions re-confirm (security + hybrid)",
+        "turn 3: open budget / pool or offline package; H5 uses BFF aggregation not domain waterfall (runtime-perf + networking); white-screen fail UX (error-ux)"
+      ]
     }
   ]
 }

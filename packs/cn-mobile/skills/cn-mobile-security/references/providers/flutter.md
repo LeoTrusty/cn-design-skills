@@ -25,6 +25,15 @@ failure rate. Prefer not pinning unless threat model requires it.
 | Custom scheme-only auth return | App / Universal Links + state |
 | Private keys in assets | Server-only secrets |
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | Keystore + App Links assetlinks | Verified links; rotate pins carefully |
+| iOS | Keychain + ATS + Universal Links | Match accessibility; no scheme-only auth |
+| Hybrid / JavascriptChannel | Broad channel = capability leak | Explicit channels; native re-confirm sensitive |
+| Pinning | Mass outage on bad rotate | Dual pins + staged enable |
+
 ## Fork reminder
 
 Strip flutter_secure_storage names — options in `SKILL.md` remain.

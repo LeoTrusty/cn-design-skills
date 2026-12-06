@@ -22,6 +22,15 @@ RN `AppState` + linking. Background execution remains OS-limited.
 | `active` | SWR / invalidate stale; resume outbox flush |
 | Cold start | Bootstrap flags/session before deferred navigate |
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | Process death / OEM kill | Disk outbox + minimal saved UI; no BG forever |
+| iOS | Background fetch quotas | Resume flush; declare modes honestly |
+| Hybrid | WV process / pool leaks across resume | Tear down or bound pool; native session SoT |
+| Push cold start | Navigate before auth | Deferred deep link store |
+
 ## Fork reminder
 
 Strip AppState/linking names — persist vs accept-loss choices in `SKILL.md` remain.

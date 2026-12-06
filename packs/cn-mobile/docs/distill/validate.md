@@ -31,6 +31,8 @@
 
 Component skills 均已具备 `generic` + `rn` + `flutter` + `kmp`（方法/orchestrator 除外）。Stub `_Fill quotas…_` 已清除。映射仅为 well-known 官方/惯用 API，**不改 generic 默认**。
 
+关键组件（networking / runtime-perf / security / navigation / app-lifecycle / hybrid）provider 已补 **「平台特有压力」** 表（Android / iOS / KMP·CMP / Hybrid 相关行）。
+
 ## Deep-dive 加厚
 
 | Skill | 更新要点 |
@@ -38,6 +40,15 @@ Component skills 均已具备 `generic` + `rn` + `flutter` + `kmp`（方法/orch
 | `cn-mobile-a11y` | SR 脚本、focus 表、virtualization、长辈模式陷阱 |
 | `cn-mobile-feature-flags` | binary lag、store vs in-app、offline eval、灰度用语 |
 | `cn-mobile-screen-composition` | 组件化 vs 模块化、shell fetch 禁令、REJECT trivia |
+| `cn-mobile-networking` | BFF 聚合/塑形选项 + god-BFF 压力（对齐 FE data-fetching） |
+| `cn-mobile-hybrid-webview` | **新建**；native vs WV vs island vs system browser；allowlist/bridge/pool |
+| `cn-mobile-requirements-scoping` | 交付形态矩阵：纯原生 / Hybrid / RN·Flutter / KMP / CMP |
+
+## Ownership / evals
+
+- `meta/OWNERSHIP.pack.md` + 跨包 `meta/OWNERSHIP.md` 已挂 hybrid + BFF 镜像说明
+- `cn-mobile-design` 路由索引含 hybrid
+- `meta/evals`：trigger（BFF + hybrid）+ `hybrid-webview-trust` 习题；`run_checks` COMPONENT/OWNERSHIP 含 hybrid
 
 ## 检索规模（不变）
 

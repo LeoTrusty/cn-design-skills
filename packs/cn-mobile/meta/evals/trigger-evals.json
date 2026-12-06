@@ -42,6 +42,16 @@
       "route_to": "cn-mobile-networking"
     },
     {
+      "query": "Do we need a BFF to aggregate the PDP waterfall without putting pricing rules in it",
+      "should_trigger": true,
+      "route_to": "cn-mobile-networking"
+    },
+    {
+      "query": "Native vs WebView for ops pages JSBridge allowlist and offline web package",
+      "should_trigger": true,
+      "route_to": "cn-mobile-hybrid-webview"
+    },
+    {
       "query": "Conflict resolution for offline sync outbox",
       "should_trigger": true,
       "route_to": "cn-mobile-offline-sync"

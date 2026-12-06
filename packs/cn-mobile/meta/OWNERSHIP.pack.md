@@ -9,7 +9,8 @@
 | Screen / feature composition | `cn-mobile-screen-composition` (mirrors `cn-fe-view-composition`) |
 | Client state | `cn-mobile-client-state` (mirrors `cn-fe-client-state`) |
 | Remote / server-cache state | `cn-mobile-remote-state` (mirrors `cn-fe-server-state`) |
-| Networking / transport | `cn-mobile-networking` (mirrors `cn-fe-data-fetching`) |
+| Networking / transport / BFF shape | `cn-mobile-networking` (mirrors `cn-fe-data-fetching`) |
+| Hybrid WebView / JSBridge host | `cn-mobile-hybrid-webview` (mobile-deep; FE has no 1:1) |
 | Offline sync | `cn-mobile-offline-sync` |
 | Runtime perf | `cn-mobile-runtime-perf` (mirrors `cn-fe-rendering-perf`) |
 | Lifecycle | `cn-mobile-app-lifecycle` |

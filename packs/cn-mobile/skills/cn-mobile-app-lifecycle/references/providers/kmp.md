@@ -24,6 +24,16 @@ Shared policies; platform lifecycle signals via expect/actual.
 Do not invent obscure BG APIs; treat background as best-effort and keep durable
 writes on disk.
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | ProcessLifecycleOwner ≠ Activity detail | Shared onForeground use-case; platform signals |
+| iOS | Scene phase / BGTaskScheduler | Shared outbox; platform quotas |
+| KMP | Fake "shared background forever" | Disk intents; honest limits |
+| Compose Multiplatform | Shared UI lifecycle ≠ OS BG | expect workers; measure each OS |
+| Hybrid | WebView host lifecycle platform-only | Shared session policy; platform WV teardown |
+
 ## Fork reminder
 
 Strip ProcessLifecycleOwner/scene phase — persist ladders in `SKILL.md` remain.

@@ -23,6 +23,16 @@ Shared policy; secrets via expect Keychain/Keystore or encrypted settings.
 
 Never put private keys in commonMain. Token interfaces hide platform storage.
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | Keystore expectants + App Links | Shared allowlist; platform association files |
+| iOS | Keychain accessibility classes | Shared TTL policy; platform storage |
+| KMP | Secrets leaking into commonMain | Public constants only in shared |
+| Compose Multiplatform | UI share ≠ shared Keychain | expect storage; server authz unchanged |
+| Hybrid | Bridge catalog in shared IDL | Platform enforces; security owns trust |
+
 ## Fork reminder
 
 Strip expect/Keystore names — authz and storage classes in `SKILL.md` decide.

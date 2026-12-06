@@ -24,6 +24,15 @@ Flutter mapping. Prefer `ListView.builder` + `const` before Isolates.
 | Rebuild noise | DevTools rebuild highlighter; `const` constructors |
 | Startup | Timeline events around plugin init |
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | Skia + platform-view hybrid cost | Avoid stacked WebViews; profile impeller/skia path |
+| iOS | Impeller/Skia deltas; large images | `cacheWidth`/`cacheHeight`; const widgets |
+| Platform views | Scroll/gesture competition with Flutter | Prefer destination WV over nested island when janky |
+| Isolates | JSON parse on UI isolate | `compute` for large payloads |
+
 ## Fork reminder
 
 Strip ListView/Isolate/DevTools names — frame/cold-start levers in `SKILL.md` remain.

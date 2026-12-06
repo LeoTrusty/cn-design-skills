@@ -25,6 +25,16 @@ Shared outbox + SQLDelight; platform workers execute flush.
 Shared: schema, outbox FSM, merge policy, request ids.  
 Platform: notifications of connectivity, exact BG quotas, UI pending banners.
 
+## 平台特有压力
+
+| Surface | Pressure | Design lever |
+|---------|----------|--------------|
+| Android | WorkManager ≠ must-complete | Disk outbox + resume; honest OEM limits |
+| iOS | BGTasks quotas | Foreground flush; pending≠confirmed UX |
+| KMP | Shared merge ≠ shared UI pending | Shared FSM; platform banners |
+| Compose Multiplatform | UI share does not share BG workers | expect workers; same outbox schema |
+| Hybrid writes | H5 intent without durable native queue | Escalate to outbox if must survive kill |
+
 ## Fork reminder
 
 Strip SQLDelight/WorkManager — outbox and conflict choices in `SKILL.md` remain.
