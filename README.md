@@ -1,6 +1,6 @@
 # cn-design-skills
 
-与 `system-design-skills` 平级、相互隔离的设计技能家族：**frontend / mobile / agent / backend** 四个可独立安装的 pack。
+与 `system-design-skills` 平级、相互隔离的设计技能家族：**frontend / mobile / agent / backend / delivery** 可独立安装的 pack。
 
 ## 安装
 
@@ -10,6 +10,7 @@ npx skills add ./packs/cn-frontend
 npx skills add ./packs/cn-mobile
 npx skills add ./packs/cn-agent
 npx skills add ./packs/cn-backend
+npx skills add ./packs/cn-delivery
 ```
 
 Claude Code：
@@ -28,6 +29,7 @@ claude --plugin-dir ./packs/cn-frontend
 | `packs/cn-mobile` | App（generic + rn / flutter / kmp） |
 | `packs/cn-agent` | Agent（generic + server / local） |
 | `packs/cn-backend` | 后端 / 分布式（generic + aws / azure / gcp） |
+| `packs/cn-delivery` | 软件交付 / 平台（CI·晋升·发布·IaC·回滚；scaffold，待 distill 加深） |
 | `hosts/` | Cursor 等宿主的薄入口 |
 
 所有对外 skill / 插件名以 **`cn-`** 开头，避免装入全局目录时与上游技能冲突。
@@ -42,4 +44,4 @@ claude --plugin-dir ./packs/cn-frontend
 
 ## 版本
 
-`0.1.0` — `cn-frontend` / `cn-agent` 正文已按 skill-distill 填充；`cn-mobile` 仍在加深；`cn-backend` 自 `system-design-skills` 迁入并完成 `cn-backend-*` 重命名。
+`0.1.0` — `cn-frontend` / `cn-agent` 正文已按 skill-distill 填充；`cn-mobile` 仍在加深；`cn-backend` 自 `system-design-skills` 迁入并完成 `cn-backend-*` 重命名；`cn-delivery` 为 scaffold（编排器+积木骨架+overlay）。

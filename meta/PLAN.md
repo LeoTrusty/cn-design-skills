@@ -2,12 +2,13 @@
 
 > **Status:** Directory scaffold `0.1.0` created beside `system-design-skills`.
 > Building-block bodies filled via `meta/skill-distill` and real project needs
-> (frontend complete; agent distilled 2026-12; mobile still open; backend migrated 2026-12).
+> (frontend complete; agent distilled 2026-12; mobile still open; backend migrated 2026-12;
+> delivery scaffold 2026-12).
 
 ## Done
 
 - Family `meta/` (contract, loop, trade-offs, ownership, naming, distill)
-- Four installable packs: `cn-frontend` / `cn-mobile` / `cn-agent` / `cn-backend`
+- Five installable packs: `cn-frontend` / `cn-mobile` / `cn-agent` / `cn-backend` / `cn-delivery`（delivery=scaffold）
 - Plugin manifests (Agent Plugins + Claude + Codex marketplace stubs)
 - Orchestrators, commands, agents, Cursor distill adapters
 - Providers: fe=`generic+react`; mobile=`generic+rn+flutter+kmp`; agent=`generic+server+local`; backend=`generic+aws+azure+gcp` (+ Temporal where present)
@@ -55,5 +56,6 @@
 
 1. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation` (+ evals)
 2. `cn-backend`: optional distill deepen for CN/self-hosted providers; smoke evals under new names
-3. Pack release checklist when cutting a release
-4. Git commit / tag — only when explicitly requested
+3. `cn-delivery`: deepen building-block bodies via `cn-skill-distill`; add providers (GHA/GitLab/Argo/TF…) + smoke evals
+4. Pack release checklist when cutting a release
+5. Git commit / tag — only when explicitly requested

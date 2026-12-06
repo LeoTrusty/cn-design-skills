@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cn-delivery-skills",
+  "version": "0.1.0",
+  "description": "Composable software delivery / platform design skills (cn-*). Reason about CI gates, env promotion, release strategy, IaC, secrets, rollback, and progressive delivery — forces first, vendor mapping later. Not memorized pipeline YAML.",
+  "author": {
+    "name": "cn-design-skills",
+    "url": "https://github.com/cn-design-skills"
+  },
+  "homepage": "https://github.com/cn-design-skills/cn-delivery-skills",
+  "repository": "https://github.com/cn-design-skills/cn-delivery-skills",
+  "license": "MIT",
+  "keywords": [
+    "delivery",
+    "devops",
+    "platform",
+    "ci-cd",
+    "release",
+    "cn-"
+  ]
+}

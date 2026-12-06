@@ -29,6 +29,12 @@
 分布式容量、存储、缓存、消息、一致性、韧性、边缘与服务分解归 `cn-backend-*`（见 `packs/cn-backend/meta/OWNERSHIP.pack.md`）。  
 客户端接口交互层 / BFF 聚合塑形仍归 `cn-fe-data-fetching` / `cn-mobile-networking`；需要服务端 API 契约时 **链接** `cn-backend-api-design`，不复制长文。
 
+## Delivery
+
+CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、发布证据、流水线级渐进/ops kill 归 `cn-delivery-*`（见 `packs/cn-delivery/meta/OWNERSHIP.pack.md`）。  
+应用内 feature flag 产品语义仍归 `cn-fe-feature-flags` / `cn-mobile-feature-flags`；应用 RUM / 服务 SLO 深写链对应 observability 积木，本 pack 管 **deploy marker 与发布门禁证据**。  
+服务容量与数据面韧性链 `cn-backend-*`，不在 delivery 复制。
+
 ## Distill
 
 Claim 先查本表与各 `meta/OWNERSHIP.pack.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。
