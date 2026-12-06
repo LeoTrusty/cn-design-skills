@@ -3,7 +3,7 @@
 > 编排：`cn-frontend-design` · 栈默认：Next.js App Router · React  
 > 状态：settled（MVP）
 
-## 1. Clarify — 范围与假设
+## 1. Clarify — 范围与假设 · `cn-fe-requirements-scoping`
 
 **一句话：** 面向普通消费者的生鲜电商小站——浏览特价/分类 → 筛选加购 → 选地址与时段结算 → 查订单。
 
@@ -46,7 +46,7 @@
 
 ---
 
-## 2. Quantify — UX 预算
+## 2. Quantify — UX 预算 · `cn-fe-ux-budget`
 
 假设设备 / 网络：国内中档 Android + 4G。门控用 **p75 字段**（有 RUM 后以字段为准）。
 
@@ -60,9 +60,9 @@
 
 ---
 
-## 3. Compose — 架构
+## 3. Compose — 架构 · `cn-frontend-design`
 
-### 3.1 路由与布局
+### 3.1 路由与布局 · `cn-fe-routing` + `cn-fe-architecture-diagram`
 
 ```mermaid
 flowchart TB
@@ -92,7 +92,7 @@ flowchart TB
 - **布局组：** `(shop)` 底栏；`(checkout)` 精简壳；`(account)` 乐观登录跳转（Proxy / Middleware），**权威鉴权在 DAL / API**
 - **SEO：** 列表 / PDP 可索引 HTML（title、主图、价格在首响）；「猜你喜欢」仅登录后客户端岛屿，不进公开首屏索引内容；个性化 HTML **不** CDN 公开缓存
 
-### 3.2 视图组合（feature islands）
+### 3.2 视图组合（feature islands） · `cn-fe-view-composition`
 
 | 岛 | 职责 | 错误边界 |
 |----|------|----------|
@@ -119,7 +119,7 @@ features/
   recommend/
 ```
 
-### 3.3 状态归属
+### 3.3 状态归属 · `cn-fe-client-state` + `cn-fe-server-state`
 
 | 层 | 放什么 | 不放什么 |
 |----|--------|----------|
@@ -129,7 +129,7 @@ features/
 
 **所有权纪律：** Client 只存 **ids**；实体从 server cache 读。禁止 `setState(query.data)` 镜像进全局 client store。
 
-### 3.4 数据获取与新鲜度
+### 3.4 数据获取与新鲜度 · `cn-fe-data-fetching` + `cn-fe-server-state`
 
 | 数据族 | 首屏 | 客户端新鲜度 | 变异后 |
 |--------|------|--------------|--------|
@@ -143,7 +143,7 @@ features/
 - **聚合：** Next 服务端并行拼 PDP（商品 + 库存 + 时段）；规则仍在领域 API，避免早期 BFF 上帝服务  
 - **加购：** 优先精确 invalidate；乐观 UI 必须带 rollback（见 error-ux）
 
-### 3.5 状态所有权图
+### 3.5 状态所有权图 · `cn-fe-architecture-diagram`
 
 ```mermaid
 flowchart LR
@@ -159,14 +159,14 @@ flowchart LR
   RSC -->|"server_parallel"| API
 ```
 
-### 3.6 渲染 / 错误 / a11y / 安全
+### 3.6 渲染 / 错误 / a11y / 安全 · `cn-fe-rendering-perf` + `cn-fe-error-ux` + `cn-fe-a11y` + `cn-fe-web-security`
 
 - **LCP：** PDP 主图在初始 HTML 可发现 + `fetchpriority="high"`；折叠下推荐 / 评价 lazy island  
 - **Error UX：** 列表 / 车 / 订单分区 skeleton + inline retry；推荐独立 Boundary；支付冲突 idempotency + 明确重试文案；MVP **不做**全量离线  
 - **a11y：** 原生控件优先；结算表单标签与错误关联；加购 live region；尊重 `prefers-reduced-motion`  
 - **安全：** 会话 `HttpOnly` / `Secure` / `SameSite`；订单 / 结算 / 支付 **服务端鉴权**；无密钥进 `NEXT_PUBLIC_*`；CSP Report-Only → Enforce；`returnTo` 同源相对路径白名单  
 
-### 3.7 可观测与 Feature Flags
+### 3.7 可观测与 Feature Flags · `cn-fe-observability` + `cn-fe-feature-flags`
 
 - **RUM：** 按路由打 LCP / INP / CLS；错误监控带 release SHA  
 - **旅程标记：** PDP 加购、结算提交、支付结果  
@@ -174,7 +174,7 @@ flowchart LR
 
 ---
 
-## 4. 库存 / CDN / 缓存边界（压力关键）
+## 4. 库存 / CDN / 缓存边界（压力关键） · `cn-fe-scaling-evolution` + `cn-fe-server-state`
 
 公开目录要快，库存要真——两套时钟，禁止混用一层缓存「通吃」。
 
@@ -197,7 +197,7 @@ flowchart LR
 
 ---
 
-## 5. Trade-offs — 决策表
+## 5. Trade-offs — 决策表 · `cn-frontend-design`（TRADEOFF-FRAMEWORK）
 
 | Decision | Solves | Worsens | Change it when… |
 |----------|--------|---------|-----------------|
@@ -211,7 +211,7 @@ flowchart LR
 
 ---
 
-## 6. Stress — 最弱点
+## 6. Stress — 最弱点 · `cn-frontend-design` + `cn-fe-error-ux`
 
 **最弱点：** 库存新鲜度与 CDN / RSC 缓存若边界不清，大促时会先出现「列表有货、加购无货」或错误缓存个性化页。公开 HTML 只缓存无 Cookie 的目录快照；库存与车以短 TTL + 变异失效为准，下单路径服务端再验。
 
@@ -226,7 +226,7 @@ flowchart LR
 
 ---
 
-## 7. Pivot — 10× 演进触发
+## 7. Pivot — 10× 演进触发 · `cn-fe-scaling-evolution`
 
 按 `cn-fe-scaling-evolution` 梯子，**默认停在第 1–2 档**（单应用清晰目录 + import 边界 + 路由拆包）。
 
@@ -246,6 +246,6 @@ flowchart LR
 
 ---
 
-## 8. Skills composed
+## 8. Skills composed · `cn-frontend-design`（answer contract）
 
 `cn-frontend-design`、`cn-fe-requirements-scoping`、`cn-fe-ux-budget`、`cn-fe-routing`、`cn-fe-view-composition`、`cn-fe-client-state`、`cn-fe-server-state`、`cn-fe-data-fetching`、`cn-fe-rendering-perf`、`cn-fe-error-ux`、`cn-fe-a11y`、`cn-fe-web-security`、`cn-fe-observability`、`cn-fe-feature-flags`、`cn-fe-scaling-evolution`、`cn-fe-architecture-diagram`

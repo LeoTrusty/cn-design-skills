@@ -43,12 +43,39 @@ Before closing a turn, the answer **must** include:
 1. A `Decision | Solves | Worsens | Change it when…` table (≥1 row per major pick).
 2. **Weakest point** — one sentence naming what fails first under stress or 10× (honest, not marketing).
 3. **Skills composed** — list the `cn-fe-*` blocks actually invoked (not paraphrased from memory).
+4. **Skill-tagged headings** — every major / subsection title that a building-block produced must name that skill inline (see below). Untagged loop steps are a contract miss.
 
 Missing the table is a failed trade-off discipline — fix before diagram polish.
 
+### Heading provenance (required)
+
+Readers must see **which skill wrote which section** without scrolling to the footer list.
+
+- Format: `{loop step / topic} · \`cn-fe-…\`` (multiple owners: `+`-join).
+- Tag the **owning** skill(s) from the routing table / index — not a paraphrase, not the orchestrator alone unless it truly owns that slice (e.g. trade-off table, skills-composed footer).
+- Apply to chat replies **and** persisted `docs/design/` docs.
+
+Examples:
+
+| Heading | Tag |
+|---------|-----|
+| Clarify — 范围与假设 | `cn-fe-requirements-scoping` |
+| Quantify — UX 预算 | `cn-fe-ux-budget` |
+| 路由与布局 | `cn-fe-routing` (+ `cn-fe-architecture-diagram` if diagram lives here) |
+| 视图组合 / feature islands | `cn-fe-view-composition` |
+| 状态归属 | `cn-fe-client-state` + `cn-fe-server-state` |
+| 数据获取与新鲜度 | `cn-fe-data-fetching` (+ server-state if freshness policy) |
+| 渲染 / 错误 / a11y / 安全 | respective `cn-fe-rendering-perf` / `error-ux` / `a11y` / `web-security` |
+| 可观测 / Flags | `cn-fe-observability` / `cn-fe-feature-flags` |
+| 缓存边界 / 10× 演进 | `cn-fe-scaling-evolution` |
+| Trade-offs / Skills composed | `cn-frontend-design` (answer contract) |
+
+Bad: `## 2. Quantify — UX 预算` with no skill.  
+Good: `## 2. Quantify — UX 预算 · \`cn-fe-ux-budget\``.
+
 ## Output
 
-Maintain a running design doc; persist under `docs/design/` when settled; render with the pack diagram skill when stable.
+Maintain a running design doc; persist under `docs/design/` when settled; render with the pack diagram skill when stable. Design-doc section titles **must** follow Heading provenance above.
 
 ## Related
 
