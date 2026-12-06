@@ -55,9 +55,47 @@ Component skills 均已具备 `generic` + `rn` + `flutter` + `kmp`（方法/orch
 | 轮次 | 深读页 |
 |------|--------|
 | r1+r2 | **280** |
+| BFF/接口交互层 | SERP 320 链 → 深读 **40** |
+
+## BFF / 接口交互层轮（本轮）
+
+> allow-new-block = **no** → 不新建积木；缺口是 **客户端接口交互层未写成可输出决策**，不是缺「又一个 BFF 百科块」。
+
+### Validate
+
+| Claim（决策句） | 裁决 | Strength | Route / Landing |
+|-----------------|------|----------|-----------------|
+| 有远程 IO 时必须有 API facade：屏幕不拥有 URL/wire/token | ACCEPT | 默认 | `networking` SKILL + deep-dive + design guardrail |
+| Wire DTO 在 facade 映射；UI/store 不吃 raw wire | ACCEPT | 默认 | `networking` + compose `remote-state` |
+| 屏幕形 BFF DTO → document cache；实体 API → normalized | ACCEPT | 启发式 | deep-dive 表 |
+| 多端 shape/字节差大 → per-client-family BFF（Newman） | ACCEPT | 默认触发 | options/trade-offs 强化 |
+| BFF 只聚合塑形；定价/资格留 domain | ACCEPT（已有） | 默认 | 重申 + When NOT |
+| 流量网关 ≠ BFF（适配层） | ACCEPT | 可选 | clarify + deep-dive |
+| 单资源且 RTT 够 → Direct domain APIs，BFF=skip 仍要写交互层 | ACCEPT | 默认 | how-to-apply + smoke 补节 |
+| Spring Data JPA Repository 子接口层级 | REJECT | — | 非移动设计决策 |
+| 强制 Clean Arch UseCase、UI 永不可经 VM 碰 Repository | REJECT / 弱化 | — | 防业务规则散落即可；不绑架默认分层名词 |
+| Serverless/SSE BFF 实现教程 | EVAL-ONLY | — | 不进正文 |
+
+### Landed
+
+- `cn-mobile-networking`：接口交互层选项、压力、How-to、deep-dive、providers
+- `cn-mobile-design`：输出合同强制写接口交互层 / BFF（含 skip）
+- `docs/design/smoke-offline-notes.md`：§5 补 facade / DTO / 调用图（BFF=skip 示例）
+- Ownership 行补「API facade」
+
+### Follow-up（输出可读性）
+
+用户反馈「看不出 BFF 接口列表 + 交互」→ 再补：
+
+- `networking` **Required design output**：A Edge API catalog + B Interaction map（TanStack：key/query·mutation/enabled/stale/invalidate）
+- `deep-dive` 可贴模板；smoke §4.3 已按模板重写（含 `notes.sync` / `session.me` 与 local-read 分界）
+- `cn-mobile-design` guardrail：散文「有 facade」不算完成
+
+原料：`docs/distill/_harvested-links-bff.jsonl`、`_page-excerpts-bff.jsonl`、`_visit-queue-bff.jsonl`
 
 ## 仍可后续
 
 - Provider 可对照官方文档再加限额数字（仍禁止编造）
 - 噪声 claim 池不必再导入；新蒸馏应提高抽取启发式
+- ~~可选：对齐 `cn-fe-data-fetching`~~ → **已镜像**：catalog + interaction map、`cn-frontend-design` guardrail、`xian-dao-jia` §3.4
 - 未要求则不 git commit

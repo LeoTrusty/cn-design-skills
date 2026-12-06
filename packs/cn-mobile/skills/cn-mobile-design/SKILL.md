@@ -20,7 +20,7 @@ When a concern becomes active, invoke the owning `cn-*` skill (table below). Typ
 2. `cn-mobile-ux-budget`
 3. `cn-mobile-navigation` + `cn-mobile-screen-composition`
 4. `cn-mobile-hybrid-webview` when any journey is H5-hosted or bridge-gated
-5. `cn-mobile-client-state` ↔ `cn-mobile-remote-state` + `cn-mobile-networking` (BFF)
+5. `cn-mobile-client-state` ↔ `cn-mobile-remote-state` + `cn-mobile-networking`（接口交互层 / BFF）
 6. `cn-mobile-offline-sync` / `cn-mobile-app-lifecycle` when offline or kill/resume matters
 7. `cn-mobile-error-ux` / `cn-mobile-runtime-perf` / `cn-mobile-a11y` as budgets demand
 8. `cn-mobile-security` when trust boundaries / secrets / deep-link / bridge trust appear
@@ -35,6 +35,7 @@ When a concern becomes active, invoke the owning `cn-*` skill (table below). Typ
 - Prefer the cheapest design that meets constraints.
 - Keep remote authority out of client stores (ownership boundary).
 - Never copy remote-cache snapshots into a client store "for global access" — store **ids**, read entities from remote state.
+- Any remote IO design **must** include `cn-mobile-networking` **Required design output**: (A) **Edge API catalog**（path/kind/wire）+ (B) **Interaction map**（类 TanStack：key / query·mutation / enabled / stale·refetch / invalidate·merge / UI SoT）. 「BFF=skip」仍要列出 Direct APIs；散文「有个 facade」不算。Screens must not own HTTP.
 - Flags are not authorization; client checks are not data authz.
 - Score weakest dimension before wrap-up; never claim perfection.
 
@@ -68,7 +69,8 @@ Examples:
 | 导航与 shell | `cn-mobile-navigation` (+ `cn-mobile-screen-composition`) |
 | Hybrid / WebView | `cn-mobile-hybrid-webview` |
 | 状态归属 | `cn-mobile-client-state` + `cn-mobile-remote-state` |
-| 网络 / BFF / 离线 | `cn-mobile-networking` / `cn-mobile-offline-sync` |
+| 接口交互层 / 网络 / BFF | `cn-mobile-networking`（+ `cn-mobile-remote-state` 缓存形） |
+| 离线 / outbox | `cn-mobile-offline-sync` |
 | 生命周期 / 性能 / 错误 | respective skills |
 | Trade-offs / Skills composed | `cn-mobile-design` (answer contract) |
 
@@ -111,7 +113,7 @@ Maintain a running design doc; persist under `docs/design/` when settled; render
 | Hybrid WebView / JSBridge | `cn-mobile-hybrid-webview` |
 | Client state | `cn-mobile-client-state` |
 | Remote cache / freshness | `cn-mobile-remote-state` |
-| Networking / retries / BFF | `cn-mobile-networking` |
+| API facade / retries / BFF | `cn-mobile-networking` |
 | Offline / conflicts | `cn-mobile-offline-sync` |
 | Perf / cold start / jank | `cn-mobile-runtime-perf` |
 | Lifecycle | `cn-mobile-app-lifecycle` |

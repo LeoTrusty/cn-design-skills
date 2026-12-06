@@ -4,6 +4,8 @@
 
 | Pattern | React / ecosystem |
 |---------|-------------------|
+| API facade | Shared `api/` / `lib/data` client; components call hooks, not raw `fetch` URLs |
+| Catalog → hooks | One op id → one `queryFn`/`mutationFn` (or RSC loader calling same client) |
 | On-demand + dedupe | `useQuery` / SWR hooks keyed by identity |
 | Dependent | `enabled: !!id` / nested keys |
 | Prefetch | `queryClient.prefetchQuery` on link hover / router intent |
@@ -12,6 +14,7 @@
 | Infinite | `useInfiniteQuery` + cursor pageParam |
 | Race | key changes auto-supersede; AbortSignal in `queryFn` |
 | Mutation | `useMutation` + `invalidateQueries` / `setQueryData` |
+| BFF / loader-join | Next RSC `Promise.all` domain calls, or dedicated BFF route — still list ops in catalog |
 
 ## Anti-patterns
 

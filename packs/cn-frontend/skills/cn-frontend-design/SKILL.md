@@ -19,7 +19,7 @@ When a concern becomes active, invoke the owning `cn-*` skill (table below). Typ
 1. `cn-fe-requirements-scoping`
 2. `cn-fe-ux-budget`
 3. `cn-fe-routing` + `cn-fe-view-composition`
-4. `cn-fe-client-state` ↔ `cn-fe-server-state` + `cn-fe-data-fetching`
+4. `cn-fe-client-state` ↔ `cn-fe-server-state` + `cn-fe-data-fetching`（接口交互层 / BFF）
 5. `cn-fe-error-ux` / `cn-fe-rendering-perf` / `cn-fe-a11y` as budgets demand
 6. `cn-fe-web-security` when trust boundaries / XSS / secrets appear
 7. `cn-fe-observability` + `cn-fe-feature-flags` when shipping / rollout is in scope
@@ -33,6 +33,7 @@ When a concern becomes active, invoke the owning `cn-*` skill (table below). Typ
 - Prefer the cheapest design that meets constraints.
 - Keep remote authority out of client stores (ownership boundary).
 - Never copy server-cache snapshots into a client store "for global access" — store **ids**, read entities from server state.
+- Any remote IO design **must** include `cn-fe-data-fetching` **Required design output**: (A) **Edge API catalog**（path/kind/wire）+ (B) **Interaction map**（类 TanStack：key / query·mutation / enabled / stale·refetch / invalidate·set / UI SoT）. 「BFF=skip / RSC 拼一下」仍要列出 ops；散文「用 Query」不算。Views must not own HTTP.
 - Flags are not authorization; edge checks are not data authz.
 - Score weakest dimension before wrap-up; never claim perfection.
 
@@ -64,7 +65,7 @@ Examples:
 | 路由与布局 | `cn-fe-routing` (+ `cn-fe-architecture-diagram` if diagram lives here) |
 | 视图组合 / feature islands | `cn-fe-view-composition` |
 | 状态归属 | `cn-fe-client-state` + `cn-fe-server-state` |
-| 数据获取与新鲜度 | `cn-fe-data-fetching` (+ server-state if freshness policy) |
+| 接口交互层 / 数据获取 / BFF | `cn-fe-data-fetching`（+ `cn-fe-server-state` 缓存形 / key） |
 | 渲染 / 错误 / a11y / 安全 | respective `cn-fe-rendering-perf` / `error-ux` / `a11y` / `web-security` |
 | 可观测 / Flags | `cn-fe-observability` / `cn-fe-feature-flags` |
 | 缓存边界 / 10× 演进 | `cn-fe-scaling-evolution` |
@@ -104,7 +105,7 @@ Maintain a running design doc; persist under `docs/design/` when settled; render
 | Layout vs features | `cn-fe-view-composition` |
 | Local UI state | `cn-fe-client-state` |
 | Remote/cache state | `cn-fe-server-state` |
-| Fetch / invalidate / BFF | `cn-fe-data-fetching` |
+| API facade / fetch / invalidate / BFF | `cn-fe-data-fetching` |
 | Render / bundle / visibility perf | `cn-fe-rendering-perf` |
 | Error / empty / deny / offline scope | `cn-fe-error-ux` |
 | Accessibility | `cn-fe-a11y` |

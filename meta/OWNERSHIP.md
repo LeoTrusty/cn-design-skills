@@ -11,7 +11,7 @@
 | 视图/屏幕组合与 feature island | `cn-fe-view-composition` | `cn-mobile-screen-composition`（补 shell/tab/modal） |
 | 渲染/运行时性能原则与预算思维 | `cn-fe-rendering-perf` | `cn-mobile-runtime-perf`（补冷启/桥/包体积） |
 | UX / 性能预算 | 各 pack 自有块 | `cn-fe-ux-budget` ↔ `cn-mobile-ux-budget` |
-| 网络传输编排 / BFF 聚合塑形 | `cn-fe-data-fetching` | `cn-mobile-networking`（补弱网/后台/同规则 H5） |
+| 网络传输编排 / 客户端接口交互层 / BFF 聚合塑形 | `cn-fe-data-fetching` | `cn-mobile-networking`（补弱网/后台/API facade/同规则 H5） |
 | Hybrid WebView / JSBridge | `cn-mobile-hybrid-webview` | frontend iframe/微前端不镜像；需要时链接 |
 | 可观测性 | 各 pack 自有块 | `cn-fe-observability` ↔ `cn-mobile-observability` |
 | 客户端信任边界 | 各 pack 自有块 | `cn-fe-web-security` ↔ `cn-mobile-security` |

@@ -14,6 +14,7 @@
 | Pagination / cursor | Shared paging models |
 | Cancel in-flight | Coroutine `Job` cancel on scope clear |
 | Connectivity-aware | expect connectivity; pause callers |
+| Client API facade | Shared API client / repository in commonMain |
 | BFF / screen aggregation | Shared API client to shaped edge; DTOs in common |
 
 ## Engines

@@ -47,6 +47,11 @@
       "route_to": "cn-mobile-networking"
     },
     {
+      "query": "设计移动端接口交互层：Repository/API facade、DTO 映射，BFF 要不要",
+      "should_trigger": true,
+      "route_to": "cn-mobile-networking"
+    },
+    {
       "query": "Native vs WebView for ops pages JSBridge allowlist and offline web package",
       "should_trigger": true,
       "route_to": "cn-mobile-hybrid-webview"

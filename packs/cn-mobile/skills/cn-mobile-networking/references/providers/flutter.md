@@ -14,6 +14,7 @@
 | Pagination / cursor | Page in request; repository merges |
 | Cancel in-flight | `CancelToken` on dispose / key change |
 | Connectivity-aware | `connectivity_plus` gate |
+| Client API facade | Repository / remote data source; widgets never own Dio URLs |
 | BFF / screen aggregation | Repository calls shaped edge DTO; no pricing in client |
 
 ## Notes

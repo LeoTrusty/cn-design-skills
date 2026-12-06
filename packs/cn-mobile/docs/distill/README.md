@@ -26,4 +26,4 @@
 
 ## 正文侧（同轮完成）
 
-原有 scaffold（client-state / offline-sync / runtime-perf / navigation / app-lifecycle / error-ux / requirements-scoping / scaling-evolution / architecture-diagram）与偏薄 orchestrator 已按合同填实；另新建 `cn-mobile-hybrid-webview`，networking 补 BFF，scoping 补交付形态矩阵；详见 `validate.md`。
+原有 scaffold（client-state / offline-sync / runtime-perf / navigation / app-lifecycle / error-ux / requirements-scoping / scaling-evolution / architecture-diagram）与偏薄 orchestrator 已按合同填实；另新建 `cn-mobile-hybrid-webview`，networking 补 **BFF + 客户端接口交互层（API facade）**，scoping 补交付形态矩阵；详见 `validate.md`。

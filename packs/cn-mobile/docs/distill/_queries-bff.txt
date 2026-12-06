@@ -1,0 +1,16 @@
+# BFF / mobile API interaction layer distill queries
+https://www.google.com/search?q=mobile+BFF+Backend+for+Frontend+architecture
+https://www.google.com/search?q=BFF+pattern+mobile+app+API+aggregation
+https://www.google.com/search?q=Android+iOS+BFF+screen+DTO+architecture
+https://www.google.com/search?q=React+Native+BFF+GraphQL+vs+REST+aggregation
+https://www.google.com/search?q=mobile+client+API+layer+repository+pattern+BFF
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+BFF+%E6%9E%B6%E6%9E%84
+https://www.google.com/search?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E6%8E%A5%E5%8F%A3%E8%81%9A%E5%90%88+%E4%B8%9A%E5%8A%A1%E7%BD%91%E5%85%B3
+https://www.google.com/search?q=site:zhuanlan.zhihu.com+%E7%A7%BB%E5%8A%A8%E7%AB%AF+BFF
+https://juejin.cn/search?query=BFF+%E7%A7%BB%E5%8A%A8%E7%AB%AF
+https://juejin.cn/search?query=%E7%A7%BB%E5%8A%A8%E7%AB%AF+%E6%8E%A5%E5%8F%A3%E5%B1%82+%E6%9E%B6%E6%9E%84
+https://www.zhihu.com/search?type=content&q=%E7%A7%BB%E5%8A%A8%E7%AB%AF+BFF
+https://www.zhihu.com/search?type=content&q=%E4%B8%9A%E5%8A%A1%E7%BD%91%E5%85%B3+%E7%A7%BB%E5%8A%A8%E7%AB%AF
+https://github.com/search?q=mobile+BFF+architecture&type=repositories
+https://www.google.com/search?q=site:martinfowler.com+BFF+Backend+for+frontend
+https://www.google.com/search?q=sam+newman+BFF+pattern+mobile

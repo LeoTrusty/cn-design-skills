@@ -254,6 +254,12 @@
       "why": "BFF aggregation boundary (near miss: scaling platform)"
     },
     {
+      "query": "设计前端接口交互层：API facade、DTO 映射，BFF 要不要，用 TanStack Query 怎么写 key 和 invalidate",
+      "should_trigger": true,
+      "route_to": "cn-fe-data-fetching",
+      "why": "API facade + catalog/interaction map (near miss: server-state only)"
+    },
+    {
       "query": "form drafts local but server validates; idempotent submit on flaky network",
       "should_trigger": true,
       "route_to": "cn-fe-client-state",

@@ -15,7 +15,9 @@ Model remote data as **borrowed snapshots**: the authority lives elsewhere
 copy that can go stale without the app being told.
 
 This skill decides **ownership, freshness, and cache shape**. How to fetch,
-dedupe, and invalidate in flight → `cn-fe-data-fetching`.
+dedupe, and invalidate in flight → `cn-fe-data-fetching` (including the Edge
+API catalog + Interaction map; **reuse the same keys** here for staleTime /
+identity).
 
 ## When to reach for this
 

@@ -14,9 +14,10 @@ Model remote data as **borrowed snapshots**: the authority lives elsewhere
 (API, backend, another service). The app caches a copy that can go stale without
 being told.
 
-This skill decides **ownership, freshness, and cache shape**. Transport
-(retry/cancel/pagination) → `cn-mobile-networking`. Durable offline / conflict →
-`cn-mobile-offline-sync`.
+This skill decides **ownership, freshness, and cache shape**. The client API
+facade / wire DTO map / retry-cancel-BFF choreography → `cn-mobile-networking`
+(including the Edge API catalog + Interaction map; **reuse the same keys** here
+for staleTime / identity). Durable offline / conflict → `cn-mobile-offline-sync`.
 
 Mirrors `cn-fe-server-state` with connectivity / process-death / offline deltas
 (no SSR/SEO options).

@@ -9,7 +9,7 @@
 | View composition | `cn-fe-view-composition` |
 | Client state | `cn-fe-client-state` |
 | Server/cache state | `cn-fe-server-state` |
-| Fetching | `cn-fe-data-fetching` |
+| Fetching / API facade / BFF shape | `cn-fe-data-fetching` |
 | Rendering performance | `cn-fe-rendering-perf` |
 | Error / degraded UX | `cn-fe-error-ux` |
 | Growth / module boundaries | `cn-fe-scaling-evolution` |

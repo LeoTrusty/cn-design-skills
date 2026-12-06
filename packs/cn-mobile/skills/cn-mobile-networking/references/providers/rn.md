@@ -14,6 +14,7 @@ RN transport mapping. Cache/freshness stays in `cn-mobile-remote-state`.
 | Pagination / cursor | Page params in Query key |
 | Cancel in-flight | `AbortController` on key change / unmount |
 | Connectivity-aware | `@react-native-community/netinfo` pause/resume |
+| Client API facade | Shared `api`/`repository` module; screens observe cache not `fetch` |
 | BFF / screen aggregation | Client hits shaped edge; domain rules stay server-side |
 
 ## Notes
