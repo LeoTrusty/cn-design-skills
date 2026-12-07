@@ -13,7 +13,7 @@ Each pack is **installable on its own**. Entry skill = `cn-<domain>-design`.
 | [cn-backend](../../packs/cn-backend) | Backend & distributed systems | `cn-backend-design` | migrated in | [README](../../packs/cn-backend/README.md) |
 | [cn-delivery](../../packs/cn-delivery) | CI/CD, promotion, release, rollback | `cn-delivery-design` | scaffold | [README](../../packs/cn-delivery/README.md) |
 | [cn-ai-dev](../../packs/cn-ai-dev) | AI eng change: route/context/autonomy/impl loop | `cn-ai-dev-design` | R1 distill | [README](../../packs/cn-ai-dev/README.md) |
-| [cn-skillware](../../packs/cn-skillware) | Production skill products: surface/gates/artifacts/config/packaging | `cn-skillware-design` | scaffold | [README](../../packs/cn-skillware/README.md) |
+| [cn-skillware](../../packs/cn-skillware) | Production skill products: surface/gates/artifacts/config/packaging | `cn-skillware-design` | scaffold | [README](../../packs/cn-skillware/README.md) · [GUIDE](../../packs/cn-skillware/docs/GUIDE.md) |
 
 ## Which pack?
 

@@ -13,7 +13,7 @@
 | [cn-backend](../../packs/cn-backend) | 后端与分布式 | `cn-backend-design` | 已迁入 | [README](../../packs/cn-backend/README.md) |
 | [cn-delivery](../../packs/cn-delivery) | CI/CD、晋升、发布、回滚 | `cn-delivery-design` | scaffold | [README](../../packs/cn-delivery/README.md) |
 | [cn-ai-dev](../../packs/cn-ai-dev) | AI 工程变更：路由/上下文/自治/实现环 | `cn-ai-dev-design` | R1 distill | [README](../../packs/cn-ai-dev/README.md) |
-| [cn-skillware](../../packs/cn-skillware) | 生产级 skill 产品：表面/门禁/产物/配置/打包 | `cn-skillware-design` | scaffold | [README](../../packs/cn-skillware/README.md) |
+| [cn-skillware](../../packs/cn-skillware) | 生产级 skill 产品：表面/门禁/产物/配置/打包 | `cn-skillware-design` | scaffold | [README](../../packs/cn-skillware/README.md) · [GUIDE](../../packs/cn-skillware/docs/GUIDE.md) |
 
 ## 怎么选
 

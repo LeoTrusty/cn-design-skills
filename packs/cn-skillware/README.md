@@ -6,6 +6,13 @@
 
 **状态：** `0.1.0` + **R1-P0/P1/P2 distill** + **evals i2/i3/i4**（i4 P2 progressive/routing mean Δ≈+26.7）。
 
+## Docs
+
+- **[GUIDE](./docs/GUIDE.md)** — 特性 / 可配置 / 定稿→MVP / 高级用法  
+  - [features](./docs/guide/features.md) · [config-overlay](./docs/guide/config-overlay.md) · [from-design-to-mvp](./docs/guide/from-design-to-mvp.md) · [advanced](./docs/guide/advanced.md)
+- 定稿与开口：`docs/design/` · 蒸馏校验：`docs/distill/`
+- 落地样例：[`simples/ashare-research`](../../simples/ashare-research/)（[usage](../../simples/ashare-research/docs/usage.md)）
+
 ## Install
 
 ```bash
