@@ -26,18 +26,35 @@ decisions. **残壳 settled** → A restore / B greenfield.
 2. `cn-product-hypothesis-register`
 3. `cn-product-outcome-metrics`
 4. `cn-product-journey-priority` + `cn-product-mvp-cut`
-5. `cn-product-handoff` when ready for architecture packs
-6. `cn-product-roadmap-evolution` when portfolio / phasing is in scope
-7. `cn-product-framing-diagram` when the framing settles
+5. `cn-product-example-mapping` when an in-scope rule is still ambiguous
+6. `cn-product-handoff` when ready for architecture packs
+7. `cn-product-roadmap-evolution` when portfolio / phasing is in scope
+8. `cn-product-framing-diagram` when the framing settles
 
 ## Guardrails
 
-- One-sentence problem before features.
-- MVP = 2–4 capabilities + **named** out-of-scope (≥3 or explicit YAGNI).
-- Metrics are outcomes with units/windows — not «更好用».
-- Hypotheses must say how they die (falsify).
+- One-sentence **solution-free** problem before features (beachhead + situation +
+  progress/outcome). One target **opportunity** before a solution list. Name who
+  is **not** served with an observable disqualifier.
+- MVP = 2–4 capabilities that can falsify the **riskiest** hypothesis + **named**
+  OOS (≥3 or explicit YAGNI); each OOS row = name + workaround + revisit trigger.
+  **Silence is not exclusion.**
+- Metrics: outcome / leading inputs / guardrails with units/windows — not «更好用»
+  or vanity totals; speculative cells **初值待测**.
+- Hypotheses: class + how they die + pre-registered thresholds; evidence rung
+  (say < behavior < paid); desirability before growth; one primary bet per slice.
+- Journeys: verb-first 2–4 with empty|error|deny (or N/A) — not happy-path-only.
+  If the outcome needs a chain, keep a thin path through that backbone; cut
+  depth, not a hole in the path.
+- Contested rules: one capability per story; key examples are intent paths, not
+  clicks (`cn-product-example-mapping`). Do not invent branches to fill a grid.
+  Do not default to Gherkin or UI scripts.
+- Rates name numerator and denominator. Baselines without a source stay
+  **初值待测**. Implementation specs may omit later work; this framing still
+  lists named OOS.
 - **Do not** emit route trees, BFF catalogs, QPS designs, or pipeline YAML here.
-- Handoff names target pack(s) and which product decisions are locked.
+- Handoff stays at what/why: target pack(s), locked decisions, owned open
+  questions (blocking vs not), explicit non-goals. Reviewed ≠ locked.
 - Prefer cheapest framing that unblocks design — except Settled 守恒.
 
 ## Answer contract
@@ -60,6 +77,7 @@ Family Required chapters apply. Product-specific minimum:
 | Quantify — 成功指标 | `cn-product-outcome-metrics` |
 | 旅程优先级 | `cn-product-journey-priority` |
 | MVP 切刀 | `cn-product-mvp-cut` |
+| 关键例子 | `cn-product-example-mapping` |
 | Handoff | `cn-product-handoff` |
 | Stress / Pivot / Trade-offs / Weakest / delta | `cn-product-design` |
 
@@ -72,6 +90,7 @@ Family Required chapters apply. Product-specific minimum:
 | Success metrics | `cn-product-outcome-metrics` |
 | Journey order | `cn-product-journey-priority` |
 | MVP / refuse list | `cn-product-mvp-cut` |
+| Rules / key examples | `cn-product-example-mapping` |
 | Pass to cn-*-design | `cn-product-handoff` |
 | Later phases | `cn-product-roadmap-evolution` |
 | Diagram | `cn-product-framing-diagram` |

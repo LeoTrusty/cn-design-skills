@@ -1,0 +1,11 @@
+{"id":"R2-01","claim":"Opportunity is a need; single-solution fit means solution in disguise","decision":"ACCEPT","route":"cn-product-problem-framing"}
+{"id":"R2-02","claim":"One target opportunity before solutions; full OST not mandatory","decision":"ACCEPT","route":"problem-framing+framing-diagram"}
+{"id":"R2-03","claim":"Beachhead + observable anti-persona; exclusion must be able to decline a real ask","decision":"ACCEPT","route":"problem-framing+mvp-cut"}
+{"id":"R2-04","claim":"Silence is not out-of-scope","decision":"ACCEPT","route":"mvp-cut+handoff"}
+{"id":"R2-05","claim":"Hypothesis class tags; feasibility/usability detail links out","decision":"ACCEPT","route":"hypothesis-register"}
+{"id":"R2-06","claim":"Evidence ladder say < story < observed < paid; opinion is not evidence","decision":"ACCEPT","route":"hypothesis-register"}
+{"id":"R2-07","claim":"Primary framing metric is a product outcome not business-only or feature traction","decision":"ACCEPT","route":"outcome-metrics"}
+{"id":"R2-08","claim":"Open questions owned, blocking flag, approved interim only; reviewed != locked","decision":"ACCEPT","route":"handoff"}
+{"id":"R2-09","claim":"Mandatory full OST every session","decision":"REJECT"}
+{"id":"R2-10","claim":"Segment scorecard as default cutter","decision":"REJECT"}
+{"id":"R2-11","claim":"Four-state spec workflow required","decision":"REJECT"}

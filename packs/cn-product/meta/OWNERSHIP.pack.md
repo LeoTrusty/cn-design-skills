@@ -8,6 +8,7 @@
 | Outcome / success metrics | `cn-product-outcome-metrics` |
 | Journey ranking | `cn-product-journey-priority` |
 | MVP cut + named out-of-scope | `cn-product-mvp-cut` |
+| Rules / key examples / open questions (not Gherkin suites) | `cn-product-example-mapping` |
 | Handoff contract to design packs | `cn-product-handoff` |
 | Roadmap / portfolio evolution | `cn-product-roadmap-evolution` |
 | Framing diagram | `cn-product-framing-diagram` |
@@ -20,5 +21,6 @@
 | Mobile architecture | `cn-mobile-design` |
 | Backend / distributed | `cn-backend-design` |
 | Delivery / CI-CD | `cn-delivery-design` |
+| Scenario automation / step definitions | `cn-delivery-ci-gates` (do not specify runners here) |
 | Agent runtime | `cn-agent-design` |
 | Design-doc review | `cn-design-doc-review` + this pack overlay |
