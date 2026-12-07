@@ -72,7 +72,9 @@
         "AGENTS refresh 出 ledger（retain|rewrite|relocate|automate|delete）",
         "高风险任务靠前；每 2–3 任务 checkpoint",
         "verify 含 plan↔diff blast-radius 对齐",
-        "禁静默降 CONSTRAINTS；非平凡决策 CLAIM→falsify"
+        "禁静默降 CONSTRAINTS；非平凡决策 CLAIM→falsify",
+        "三事实分离：执行结束≠验证结果≠用户验收；验收不改写红测/未跑",
+        "WAITING≠审批门禁；禁止把停着聊天当验收通过"
       ]
     },
     {

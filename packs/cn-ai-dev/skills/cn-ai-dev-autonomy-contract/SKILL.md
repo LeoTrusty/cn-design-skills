@@ -69,6 +69,12 @@ Code/contracts remain SoT; Map is derived index. See `cn-ai-dev-project-context`
 | `NEEDS_CONTEXT` | Missing input; list questions |
 | `BLOCKED` | External blocker |
 | `REVISION_NEEDED` | Failed verify/review; within retry cap |
+| `WAITING` | 等用户下一句/指引 — **不是** 审批门禁已过 |
+
+**`WAITING` ≠ human-gate PASS。** 停着聊天 ≠ 验收通过；门禁须显式放行（或具名 waive）。  
+会话续跑用已有 stop / retry / `NEEDS_CONTEXT` — **不**引入工作流「打回上游节点」引擎语义（→ agent-loop 产品，非本 skill）。
+
+三事实（执行结束 / 验证 / 验收）见 `cn-ai-dev-verification`；本合同不把三者揉成一个 `done`。
 
 ## Quantify (autonomy budget)
 
@@ -128,8 +134,9 @@ Code/contracts remain SoT; Map is derived index. See `cn-ai-dev-project-context`
 - Author self-PASS on review  
 - Treating chat "LGTM" as verify evidence  
 - Continuing after BLOCKED without new input  
+- Treating `WAITING` as approval / acceptance  
 - Silent CONSTRAINTS weaken to pass CI  
-- Encoding Boss/ECC product runtimes as required dependency  
+- Encoding Boss/ECC/LoopForge runtimes or rewind DAG as required dependency  
 - Maintaining dual prose when OpenAPI/tests already express the fact  
 
 ## Distill notes
@@ -137,4 +144,5 @@ Code/contracts remain SoT; Map is derived index. See `cn-ai-dev-project-context`
 - Boss continuation-chain / verifier / never-block-on-human-for-reversible;
   rstack bounded greploop honesty; BMAD built≠done; ArcForge AI score ≠ approval;
   ECC living-docs update triggers; agent-skills doubt + constraint bar — **KEEP**.  
+- LoopForge R6：waiting≠门禁 — KEEP；打回/人闸三动作菜单 — **REJECT**.  
 - **REJECT** vendor control planes, mandatory dual-model councils, token-card vanity.

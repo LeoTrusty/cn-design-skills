@@ -10,7 +10,18 @@ description: >
 # Verification
 
 **Plan ≠ evidence.** Cite command + exit, artifact path, or mark `UNVERIFIABLE`.  
+确定性检查用**命令/产物**，禁止模型口述「应该绿了」。  
 Evidence status vocabulary when useful: `executed` / `planned` / `claimed` / `unavailable` / `contradicted` — **planned must not be renamed executed**.
+
+## Three facts（勿合并）
+
+| Fact | Means | Must not imply |
+|------|--------|----------------|
+| **执行结束** | 本步/本片 agent 工作停了 | 测过、人验过、可合入 |
+| **验证结果** | 有引用的 PASS / FAIL / UNVERIFIABLE | 用户验收、MR 已合 |
+| **用户验收** | 人对产物明确接受 | 未跑/失败测试被改成绿；**已合入 MR/prod** |
+
+验收 **不得** 改写证据行；本地绿 ≠ 生产验收（见下）。
 
 ## When
 
@@ -77,10 +88,13 @@ Local green ≠ production acceptance. Staging/target results reported separatel
 - Fake green when checks unrun  
 - Requiring device recording for every typo PR  
 - Declaring “已上线” from local DoD alone  
+- Collapsing 执行结束 / 验证 / 验收 into one “done”  
+- Acceptance rewriting failed/unrun checks to green  
 - Claiming PASS while diff silently exceeds planned blast-radius  
 - Designing Jenkins/Argo/canary weights inside this skill  
 
 ## Distill notes
 
 - rstack EDT; boss evidence-gates; ECC verification-loop READY for PR; agent-skills definition-of-done  
+- LoopForge R6（纠偏）：三事实 — KEEP；打回/节点图 — REJECT  
 - Web contract-testing / OpenAPI-drift + impl-r4 SERP — KEEP SoT / DoD≠AC; REJECT CI encyclopedias  

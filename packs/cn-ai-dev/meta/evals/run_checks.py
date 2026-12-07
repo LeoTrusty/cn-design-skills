@@ -69,6 +69,8 @@ REQUIRED_ASSERTION_BITS = [
     "write-set",
     "bootstrap",
     "capability",
+    "三事实",
+    "WAITING",
 ]
 
 REQUIRED_SKILLS = [
