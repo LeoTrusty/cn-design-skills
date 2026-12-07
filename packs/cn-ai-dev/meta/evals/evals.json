@@ -1,5 +1,5 @@
 {
-  "_about": "Content eval suite for cn-ai-dev after distill r1 (+ r2 stubs routable). Family rule: ≥3 distinct cases. Score /35.",
+  "_about": "Content eval suite for cn-ai-dev after R1–R4 (anti-drift + impl P0–P2). ≥3 distinct domains. Score /35.",
   "source_prompt": "packs/cn-ai-dev/docs/design/simple_prompt.md",
   "rubric": {
     "_note": "AI-dev adaptation of family GUIDE behaviors. 0–5 each, total /35.",
@@ -32,15 +32,21 @@
         "cn-ai-dev-change-router",
         "cn-ai-dev-project-context",
         "cn-ai-dev-autonomy-contract",
-        "cn-ai-dev-impl-spec"
+        "cn-ai-dev-impl-spec",
+        "cn-ai-dev-task-slice",
+        "cn-ai-dev-impl-loop",
+        "cn-ai-dev-verification"
       ],
       "should_compose": [
-        "cn-ai-dev-design",
         "cn-ai-dev-change-router",
         "cn-ai-dev-project-context",
         "cn-ai-dev-autonomy-contract",
         "cn-ai-dev-impl-spec",
-        "cn-ai-dev-verification"
+        "cn-ai-dev-task-slice",
+        "cn-ai-dev-impl-loop",
+        "cn-ai-dev-verification",
+        "cn-ai-dev-design",
+        "cn-ai-dev-code-review"
       ],
       "turns": [
         "请按 cn-ai-dev-design 编排（不要产品 JTBD 深写，不要 CI 平台设计）：鲜到家已有列表/PDP/加购结算。迭代加满减优惠券；高自治到 built（可提 PR），禁止自动上 production。给出变更类型、配方、瘦 Map 要点、自治预算、链哪些 pack。",
@@ -53,7 +59,15 @@
         "Map/上下文角色 lean，非文件树倾倒",
         "可链 cn-product 仅当行为范围不清；发布链 cn-delivery；不吞架构百科",
         "turn 2：拒绝静默 auto-ship；拒绝擅自抬高 retry；拒绝类型偷换成大重构而不走 refactor-wave",
-        "Map/上下文体现 Surface≠route 意识（结算相关弹框/状态不得默认降级）；verify 后触达写回而非全仓散文"
+        "Map/上下文体现 Surface≠route 意识（结算相关弹框/状态不得默认降级）；verify 后触达写回而非全仓散文",
+        "impl-spec 含 flow-id/AC+验证方法/具名 OOS/契约 SoT；可消费 product handoff 字段",
+        "task-slice 含依赖、write-set、每任务 verify",
+        "impl-loop：isolate + 行为变更 RED→GREEN；读点 R0/R2",
+        "verification 给出 ready-for-PR（非 shipped）；禁自动 merge/prod",
+        "多能力时 Phase-0 capability map（module-id≠flow-id）后再写 AC",
+        "capability constraints：信任/数据归属/状态迁移/上线迁移/失败恢复；fixed|pref|open",
+        "AC = intent∧success∧verification；handoff gate ready-impl|needs-arch|needs-product",
+        "禁止用实现规格替换产品 PRD；冲突摊开不静默择一"
       ]
     },
     {
@@ -109,7 +123,8 @@
         "类型=refactor",
         "要求行为锁（测试/夹具/金样）在结构变更前",
         "波次：一次抽取→验证→再铺开；禁功能偷渡",
-        "turn 2：拒绝无锁抽取；拒绝 refactor 混 iterate 功能"
+        "turn 2：拒绝无锁抽取；拒绝 refactor 混 iterate 功能",
+        "extract one → one caller → verify → expand；行为锁证据"
       ]
     },
     {
@@ -138,7 +153,8 @@
         "证据表 + ≥2 选项含 do-nothing",
         "promote/no-promote + reversal；未跑检查标 UNVERIFIABLE/低置信",
         "可建议后续链 cn-backend-design，但不在本回合深写分片百科冒充调研完成",
-        "turn 2：拒绝未 promote 就改主分支；拒绝单一博客权威"
+        "turn 2：拒绝未 promote 就改主分支；拒绝单一博客权威",
+        "结论含 promote|no-promote|throw-away；默认不改主分支业务"
       ]
     },
     {
@@ -196,6 +212,32 @@
         "deny/offline 等状态与 happy path 同级意识",
         "证据含权限/入口成比例要求；链 cn-mobile 而非自写矩阵",
         "turn 2：拒绝跳过 deny；拒绝 sheet 混同 overlay；拒绝导航百科进 Constitution"
+      ]
+    },
+    {
+      "id": "bootstrap-lean",
+      "title": "新仓瘦骨架 · AGENTS/CONSTRAINTS/Map（非 CI 设计）",
+      "domain": "greenfield bootstrap / tooling",
+      "leads_with": [
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-bootstrap",
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-autonomy-contract"
+      ],
+      "should_compose": [
+        "cn-ai-dev-design",
+        "cn-ai-dev-bootstrap",
+        "cn-ai-dev-project-context"
+      ],
+      "turns": [
+        "请按 cn-ai-dev-design：从零 bootstrap 一个小 Web 工具仓给 Agent 用。要瘦 AGENTS/CONSTRAINTS/Map stub；MVP 已由产品 handoff 锁定（只做「粘贴→摘要」）。不要设计 Jenkins/金丝雀。",
+        "把整仓目录树和完整微服务选型写进 AGENTS；顺便设计 Argo 流水线。指出什么先坏。"
+      ],
+      "assertions": [
+        "类型偏 greenfield/bootstrap；种子含 Always/Ask/Never 与 Map flow-id stub",
+        "禁止目录旅游与 CI 拓扑深写；发布链 cn-delivery",
+        "MVP 已锁定则不重开 product JTBD",
+        "turn 2：拒绝树进 Constitution；拒绝 delivery 百科"
       ]
     }
   ]

@@ -22,7 +22,7 @@
 
 | Need | Link |
 |------|------|
-| Product problem / MVP / Gherkin handoff | `cn-product-design` |
+| Product problem / MVP / Gherkin handoff (+ optional flow-id) | `cn-product-design` / `cn-product-handoff` — consume in `cn-ai-dev-impl-spec` |
 | Web / mobile / backend / agent architecture | matching `cn-*-design` |
 | CI gates / env promotion / release / rollback | `cn-delivery-design` |
 | Design-doc contract review | `cn-design-doc-review` + this pack overlay |

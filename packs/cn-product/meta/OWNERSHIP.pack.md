@@ -24,5 +24,5 @@
 | Delivery / CI-CD | `cn-delivery-design` |
 | Scenario automation / step definitions | `cn-delivery-ci-gates` (do not specify runners here) |
 | Agent runtime | `cn-agent-design` |
-| AI eng impl loop / autonomy | `cn-ai-dev-design` |
+| AI eng impl loop / autonomy / flow-id bind | `cn-ai-dev-design` · `cn-ai-dev-impl-spec` |
 | Design-doc review | `cn-design-doc-review` + this pack overlay |

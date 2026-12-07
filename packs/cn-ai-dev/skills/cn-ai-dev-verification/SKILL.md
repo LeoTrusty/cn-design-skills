@@ -42,6 +42,18 @@ Before/after: match viewport/start state; do not assume current UI is "after" wi
 2. Evidence rows: `check | status | citation`  
 3. Overall `PASS` \| `FAIL` \| `UNVERIFIABLE`  
 4. Write-point **A** due? (`project-context` / autonomy)  
+5. **Ship thin status** (P2): `not-ready` | `ready-for-PR` | `ready-for-review` — never “shipped/prod” unless autonomy + delivery gates say so  
+
+## Thin delivery handoff（P2 — 不写 CI 拓扑）
+
+| Local result | Means | Next |
+|--------------|-------|------|
+| Task AC ∧ standing DoD ∧ evidence executed | Slice complete | Next slice or review |
+| Verify PASS + review PASS (needed L) | **ready-for-PR** | Open PR; present URL; **do not merge unless asked** |
+| Pipeline / env / canary / rollback design | Out of scope here | **Link** `cn-delivery-design` / `cn-delivery-ci-gates` |
+| Prod authorize | Irreversible | Human or explicit auto-ship + delivery green |
+
+Local green ≠ production acceptance. Staging/target results reported separately if run.
 
 ## Anti-patterns
 
@@ -51,8 +63,10 @@ Before/after: match viewport/start state; do not assume current UI is "after" wi
 - Migration claimed done with no coexistence/reconcile evidence  
 - Fake green when checks unrun  
 - Requiring device recording for every typo PR  
+- Declaring “已上线” from local DoD alone  
+- Designing Jenkins/Argo/canary weights inside this skill  
 
 ## Distill notes
 
-- rstack EDT; boss evidence-gates / Contract Matrix; arcforge quality-release honesty; ECC contract-first + test-collaboration  
-- Web contract-testing / OpenAPI-drift posts — KEEP SoT alignment, REJECT vendor mandates  
+- rstack EDT; boss evidence-gates; ECC verification-loop READY for PR; agent-skills definition-of-done  
+- Web contract-testing / OpenAPI-drift + impl-r4 SERP — KEEP SoT / DoD≠AC; REJECT CI encyclopedias  

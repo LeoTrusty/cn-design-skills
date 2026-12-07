@@ -34,7 +34,7 @@ Typical early sequence:
    - **research** → `cn-ai-dev-research` （必要时再转立项）
    - **align docs** / 漂移红 → `cn-ai-dev-brownfield-align`（**读点 R1**）+ 必要时 `cn-ai-dev-decision-docs`
    - **greenfield** → `cn-ai-dev-bootstrap`；产品范围不明则 **唤起** `cn-product-design`
-   - **iterate / hotfix** → `cn-ai-dev-impl-spec` → `cn-ai-dev-task-slice` → `cn-ai-dev-impl-loop`（**R2** 按 Map 收口）
+   - **iterate / hotfix** → `cn-ai-dev-impl-spec`（多能力先 Phase-0 map；约束桥≠PRD）→ `cn-ai-dev-task-slice` → `cn-ai-dev-impl-loop`（**R2** 按 Map 收口）
    - **refactor** → `cn-ai-dev-refactor-wave` （行为锁）再进 slice/loop
 5. Always before "done/built": `cn-ai-dev-verification`（**R3** → 写点 A）
 6. Before merge-ready claim: `cn-ai-dev-code-review`（**R4** → 写点 B）

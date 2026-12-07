@@ -1,0 +1,37 @@
+{
+  "iteration": 4,
+  "pack": "cn-ai-dev",
+  "focus": "R4 P0-P2 impl loop formal evals",
+  "rubric_total": 35,
+  "n_runs": 1,
+  "cases": [
+    {
+      "id": "brownfield-iterate",
+      "with_skill": 33,
+      "baseline": 11,
+      "delta": 22
+    },
+    {
+      "id": "refactor-wave-trap",
+      "with_skill": 31,
+      "baseline": 11,
+      "delta": 20
+    },
+    {
+      "id": "research-spike",
+      "with_skill": 31,
+      "baseline": 10,
+      "delta": 21
+    },
+    {
+      "id": "bootstrap-lean",
+      "with_skill": 32,
+      "baseline": 12,
+      "delta": 20
+    }
+  ],
+  "mean_with_skill": 31.8,
+  "mean_baseline": 11.0,
+  "mean_delta": 20.8,
+  "notes": "Formal with-skill vs baseline after R4 distill. Domains: retail iterate, checkout refactor, research spike, greenfield bootstrap."
+}

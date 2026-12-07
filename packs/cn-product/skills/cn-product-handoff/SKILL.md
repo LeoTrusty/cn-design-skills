@@ -2,8 +2,9 @@
 name: cn-product-handoff
 description: >
   This skill should be used when handing product framing to cn-frontend-design,
-  cn-backend-design, cn-mobile-design, cn-delivery-design, or cn-agent-design.
-  Produce an explicit handoff contract so design Clarify consumes facts.
+  cn-backend-design, cn-mobile-design, cn-delivery-design, cn-agent-design, or
+  cn-ai-dev-design (impl). Produce an explicit handoff contract so design /
+  impl Clarify consumes facts.
 ---
 
 # Handoff to design packs
@@ -26,11 +27,13 @@ design. **Don't** claim architecture settled. **Don't** embed BFF/API/QPS/CI YAM
 | Hypothesis under test | Primary bet + falsifier + evidence rung (say vs behavior vs paid) |
 | Key examples / Gherkin | In-scope stories ship **built-in** declarative Feature blocks via `cn-product-gherkin` (Background + path-level Scenarios). Prose-only As-a is not enough when rules were contested. Questions stay in Open questions. No selectors, step definitions, or Cucumber runners |
 | Altitude | **What/why locked here.** How (routes, APIs, QPS, pipelines) stays in target packs. An implementation slice may describe only this period’s target behavior, but **this handoff still carries named OOS**. Do not delete refusals so the build doc “looks clean” |
+| Optional `flow-id` hints | Stable ids for beachhead journeys so `cn-ai-dev` Map / impl-spec can bind AC without renaming product stories. Optional; if omitted ai-dev may propose ids when aligning |
 
 ## Method
 
 1. Name target orchestrator(s) from client/constraint (Web → frontend; App →
-   mobile; heavy distributed → backend; ship/CI → delivery; agent runtime → agent).
+   mobile; heavy distributed → backend; ship/CI → delivery; agent runtime → agent;
+   coding/impl loop → `cn-ai-dev-design`).
 2. Copy locked tables — do not paraphrase into vague “build a shop”.
 3. List open questions. Each row: specific question · **one** owner ·
    blocking or non-blocking · which locked field it can change · interim
@@ -54,5 +57,6 @@ design. **Don't** claim architecture settled. **Don't** embed BFF/API/QPS/CI YAM
 ## Related
 
 - All `cn-*-design` orchestrators — *consume* this contract in Clarify
+- `cn-ai-dev-impl-spec` — binds handoff + optional `flow-id` into AC (does not rewrite JTBD)
 - `cn-product-mvp-cut` · `cn-product-outcome-metrics` · `cn-product-journey-priority`
 - `cn-product-example-mapping` · `cn-product-gherkin` — examples then built-in Features

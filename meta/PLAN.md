@@ -52,11 +52,12 @@
 - Command `/design-backend`, agent `cn-backend-orchestrator`, evals + `run_checks.py` ported
 - Family README / OWNERSHIP / NAMING updated — distributed concerns owned here
 
-## Done (ai-dev R1 2026-12)
+## Done (ai-dev R1–R4 2026-12)
 
-- `packs/cn-ai-dev` scaffold + R1 distill: change-router / project-context /
-  decision-docs / autonomy-contract + orchestrator; R2+ stubs routable
-- Overlay + OWNERSHIP wiring; `meta/evals` iteration-1 (≥3 cases)
+- `packs/cn-ai-dev` scaffold + R1–R4 distill: anti-drift Surfaces/R0–R5 + P0–P2 impl loop
+- Skills: router/context/decision/autonomy + brownfield/verify/review + impl-spec/slice/loop + research/refactor/bootstrap
+- Overlay + OWNERSHIP; evals iteration-1…4（iteration-4 mean_delta≈20.8）
+- Thin product handoff `flow-id` → ai-dev Map/impl-spec
 
 ## Still open
 
@@ -64,6 +65,6 @@
 2. `cn-backend`: optional distill deepen for CN/self-hosted providers; smoke evals under new names
 3. `cn-delivery`: deepen building-block bodies via `cn-skill-distill`; add providers (GHA/GitLab/Argo/TF…) + smoke evals
 4. `cn-product`: deepen thin framing bodies via `cn-skill-distill`; smoke handoff → `cn-frontend-design` eval
-5. `cn-ai-dev`: R2-FE + R3-BE/Mobile done; continue impl-spec / research / loop / refactor / bootstrap
+5. `cn-ai-dev`: R1–R4 done (anti-drift + impl loop P0–P2); optional deepen providers / more eval variance
 6. Pack release checklist when cutting a release
 7. Git commit / tag — only when explicitly requested

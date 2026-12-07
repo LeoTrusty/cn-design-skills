@@ -44,6 +44,9 @@ REQUIRED_TRIGGER_IDS = {
     "be-job-path": ("cn-ai-dev-project-context", True),
     "mobile-deeplink": ("cn-ai-dev-project-context", True),
     "mobile-offline-matrix": (None, False),
+    "ready-for-pr": ("cn-ai-dev-verification", True),
+    "bootstrap-repo": ("cn-ai-dev-bootstrap", True),
+    "impl-tdd": ("cn-ai-dev-impl-loop", True),
 }
 
 REQUIRED_ASSERTION_BITS = [
@@ -60,6 +63,12 @@ REQUIRED_ASSERTION_BITS = [
     "job",
     "deep-link",
     "契约",
+    "ready-for-PR",
+    "RED",
+    "flow-id",
+    "write-set",
+    "bootstrap",
+    "capability",
 ]
 
 REQUIRED_SKILLS = [
@@ -71,6 +80,12 @@ REQUIRED_SKILLS = [
     "cn-ai-dev-brownfield-align",
     "cn-ai-dev-verification",
     "cn-ai-dev-code-review",
+    "cn-ai-dev-impl-spec",
+    "cn-ai-dev-task-slice",
+    "cn-ai-dev-impl-loop",
+    "cn-ai-dev-research",
+    "cn-ai-dev-refactor-wave",
+    "cn-ai-dev-bootstrap",
 ]
 
 
@@ -96,6 +111,10 @@ def main() -> int:
         verdict3 = None
         if os.path.isfile(verdict3_path):
             verdict3 = load(os.path.join("iteration-3", "verdict.json"))
+        verdict4_path = os.path.join(HERE, "iteration-4", "verdict.json")
+        verdict4 = None
+        if os.path.isfile(verdict4_path):
+            verdict4 = load(os.path.join("iteration-4", "verdict.json"))
     except (OSError, json.JSONDecodeError) as exc:
         print(f"FAIL parse: {exc}")
         return 1
@@ -175,6 +194,18 @@ def main() -> int:
                 if not os.path.isfile(p):
                     failures.append(f"missing {p}")
 
+
+    if verdict4 is not None:
+        md4 = float(verdict4.get("mean_delta") or 0)
+        if md4 < 8:
+            failures.append(f"iteration-4 mean_delta too low: {md4}")
+        for case in verdict4.get("cases") or []:
+            cid = case.get("id")
+            for kind in ("with_skill", "baseline"):
+                p = os.path.join(HERE, "iteration-4", cid, f"{kind}.md")
+                if not os.path.isfile(p):
+                    failures.append(f"missing {p}")
+
     if failures:
         print("FAIL")
         for f in failures:
@@ -187,6 +218,8 @@ def main() -> int:
         print(f"  iteration-2 mean_delta={verdict2.get('mean_delta')}")
     if verdict3 is not None:
         print(f"  iteration-3 mean_delta={verdict3.get('mean_delta')}")
+    if verdict4 is not None:
+        print(f"  iteration-4 mean_delta={verdict4.get('mean_delta')}")
     return 0
 
 

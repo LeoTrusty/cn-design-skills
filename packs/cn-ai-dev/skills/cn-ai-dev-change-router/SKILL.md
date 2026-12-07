@@ -34,6 +34,8 @@ do not fuse into one unbounded run.
 If product "做不做 / MVP 切什么" is still open → **stop and invoke `cn-product-design`**
 (or require an existing handoff). Do not fake product framing inside this router.
 
+**Phase 0（多能力）**：iterate/greenfield 若一条请求含多个可独立验收模块 → recipe 在 `impl-spec` 前标注 **capability-map gate**（见该 skill）；勿与 Map `flow-id` 混为一谈。
+
 ## Options
 
 | Option | Use when | Avoid when |

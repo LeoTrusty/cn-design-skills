@@ -83,6 +83,24 @@
       "expected_primary": null,
       "should_hit": false,
       "notes": "cn-mobile-offline-sync"
+    },
+    {
+      "id": "impl-tdd",
+      "prompt": "按实现规格拆任务并用红绿测试改优惠券",
+      "expected_primary": "cn-ai-dev-impl-loop",
+      "should_hit": true
+    },
+    {
+      "id": "bootstrap-repo",
+      "prompt": "新仓库先写瘦 AGENTS 和 Map stub",
+      "expected_primary": "cn-ai-dev-bootstrap",
+      "should_hit": true
+    },
+    {
+      "id": "ready-for-pr",
+      "prompt": "本地测过了可以直接说已上线吗",
+      "expected_primary": "cn-ai-dev-verification",
+      "should_hit": true
     }
   ]
 }
