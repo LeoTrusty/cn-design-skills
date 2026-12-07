@@ -20,6 +20,16 @@ Validate → 改 skill 落地 →（同一 PACK）skill-evals → commit / PR re
 
 **Pack 硬闸：** 两任务都只处理一个 `packs/` 目录；不明就停，禁止猜。
 
+**蒸馏原料（任务可指定）：**
+
+| 来源 | 怎么给 | 怎么用 |
+|------|--------|--------|
+| **网络** | 任务里的检索主题 / URL；未禁网时 | 只用 **kimi-webbridge**（本机 daemon + 该 skill 的 curl），单 session |
+| **本地** | 任务字段或附件列出的路径：目录、文件、仓库内 `docs/`、导出的 PDF/Markdown/笔记等 | **直接读本地路径**，不要改去网上「重新搜一遍」代替；路径无效就评论说明并停/跳过该项 |
+| 二者可同时有 | `SOURCES=local:…` + 网络关键词，或任务正文分节写清 | 先消化已给本地，再按需补网络；都是 **原料不是权威**（博客/面试/内部草稿同理） |
+
+未指定本地时，不假设有本地包。未指定且需要外网证据时，才走 webbridge。
+
 ---
 
 ## 任务 A — Distill（改积木）
@@ -27,7 +37,7 @@ Validate → 改 skill 落地 →（同一 PACK）skill-evals → commit / PR re
 ### 描述（255 字符内）
 
 ```text
-一次只蒸馏一个 pack（cn-frontend/mobile/backend/agent/delivery/product）。无唯一 PACK= 就停，勿猜。只读 meta/skill-distill/SKILL.md。默认直接落地、允许新建积木；先写 docs/distill/validate 再改 skill。落地后交接 skill-evals（同 PR 或下一任务）。开 MR 供 review，勿合并。
+一次只蒸馏一个 pack（cn-frontend/mobile/backend/agent/delivery/product）。无唯一 PACK= 就停，勿猜。只读 meta/skill-distill/SKILL.md。原料可指定本地路径和/或网络（网络仅 kimi-webbridge）。默认直接落地、允许新建积木；先 validate 再改 skill；落地后交接 skill-evals。开 MR 供 review，勿合并。
 ```
 
 ### 指令
@@ -39,12 +49,13 @@ Validate → 改 skill 落地 →（同一 PACK）skill-evals → commit / PR re
 缺失、写成多个、或写成「全部 pack」→ 评论说明并停止，不改文件。
 只读并遵循仓库里的 meta/skill-distill/SKILL.md，再读该 pack 的 meta/OWNERSHIP.pack.md 和现有 SKILL.md。禁止改其他 packs/*。
 覆盖协议默认：直接落地，允许新建积木。options 集合变了，或现有积木装不下时，可以新建积木；新建前在 Validate 里写明理由。
-外部检索只用 kimi-webbridge（本机 daemon，按该 skill 发 curl）。
-整次任务只用一个 session，名字用任务编号，例如 distill-<任务号>。
-同一 session 里同时处于打开状态的工作标签最多 10 个。
-满了就先读完、记下 URL 和摘录、关掉这批，再打开下一批。
-不要为每个网站换 session，也不要另开浏览器窗口。
-博客和面试文是原料不是权威。先写 packs/<pack>/docs/distill/ 的 Validate 表，然后直接改该 pack 的 skill。
+
+原料（可同时指定）：
+- 本地：读任务给出的 LOCAL_SOURCES / 附件路径 / 正文列出的文件与目录；按路径直接打开。不要用网络检索代替已给本地材料。路径不存在→评论并跳过或停止（按任务要求）。
+- 网络：外部检索只用 kimi-webbridge（本机 daemon，按该 skill 发 curl）。整次任务只用一个 session，名字用任务编号，例如 distill-<任务号>。同一 session 里同时打开的工作标签最多 10 个；满了就先读完、记下 URL 和摘录、关掉再开下一批。不要为每个网站换 session，也不要另开浏览器窗口。
+- 博客、面试文、内部草稿、本地笔记都是原料不是权威。
+
+先写 packs/<pack>/docs/distill/ 的 Validate 表（sources 里区分 local vs url），然后直接改该 pack 的 skill。
 不要等任务里再出现「直接落地」。协议里的「不提交 git」由下一步覆盖。
 
 落地后交接（强制）：正文 / ownership / 路由已落盘后，按 meta/skill-distill 的「落地后交接」续跑
