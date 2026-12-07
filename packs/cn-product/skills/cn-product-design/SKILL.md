@@ -27,9 +27,10 @@ decisions. **残壳 settled** → A restore / B greenfield.
 3. `cn-product-outcome-metrics`
 4. `cn-product-journey-priority` + `cn-product-mvp-cut`
 5. `cn-product-example-mapping` when an in-scope rule is still ambiguous
-6. `cn-product-handoff` when ready for architecture packs
-7. `cn-product-roadmap-evolution` when portfolio / phasing is in scope
-8. `cn-product-framing-diagram` when the framing settles
+6. `cn-product-gherkin` — **built-in** before handoff: formulat stable stories into declarative Feature blocks (As-a alone is not enough)
+7. `cn-product-handoff` when ready for architecture packs
+8. `cn-product-roadmap-evolution` when portfolio / phasing is in scope
+9. `cn-product-framing-diagram` when the framing settles
 
 ## Guardrails
 
@@ -48,7 +49,9 @@ decisions. **残壳 settled** → A restore / B greenfield.
   depth, not a hole in the path.
 - Contested rules: one capability per story; key examples are intent paths, not
   clicks (`cn-product-example-mapping`). Do not invent branches to fill a grid.
-  Do not default to Gherkin or UI scripts.
+  After the map stabilizes, **built-in** `cn-product-gherkin` Feature blocks are
+  required for in-scope stories — not optional prose. Do not write UI scripts,
+  step definitions, or selectors here.
 - Rates name numerator and denominator. Baselines without a source stay
   **初值待测**. Implementation specs may omit later work; this framing still
   lists named OOS.
@@ -78,6 +81,7 @@ Family Required chapters apply. Product-specific minimum:
 | 旅程优先级 | `cn-product-journey-priority` |
 | MVP 切刀 | `cn-product-mvp-cut` |
 | 关键例子 | `cn-product-example-mapping` |
+| 行为规格（Gherkin） | `cn-product-gherkin` |
 | Handoff | `cn-product-handoff` |
 | Stress / Pivot / Trade-offs / Weakest / delta | `cn-product-design` |
 
@@ -91,6 +95,7 @@ Family Required chapters apply. Product-specific minimum:
 | Journey order | `cn-product-journey-priority` |
 | MVP / refuse list | `cn-product-mvp-cut` |
 | Rules / key examples | `cn-product-example-mapping` |
+| Built-in Feature formulat | `cn-product-gherkin` |
 | Pass to cn-*-design | `cn-product-handoff` |
 | Later phases | `cn-product-roadmap-evolution` |
 | Diagram | `cn-product-framing-diagram` |

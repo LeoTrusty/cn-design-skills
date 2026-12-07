@@ -37,7 +37,7 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 
 ## Product
 
-问题陈述、假设登记、成功指标、旅程优先级、MVP 切刀、关键例子（非 Gherkin 套件）、具名拒做、向各 `cn-*-design` 的 handoff 归 `cn-product-*`（见 `packs/cn-product/meta/OWNERSHIP.pack.md`）。  
+问题陈述、假设登记、成功指标、旅程优先级、MVP 切刀、关键例子、**内置声明式 Gherkin Feature**（非 Cucumber/step 套件）、具名拒做、向各 `cn-*-design` 的 handoff 归 `cn-product-*`（见 `packs/cn-product/meta/OWNERSHIP.pack.md`）。  
 **薄 pack**：不写 UI 路由/BFF/QPS/流水线；那些分别归 frontend / backend / delivery / mobile / agent。各设计编排器的 Clarify 应能消费 product handoff，而不是在架构会话里默默发明产品范围。
 
 ## Distill

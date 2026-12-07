@@ -6,8 +6,8 @@
     "signals": [
       "solution-free problem + named OOS + journey empty|error|deny",
       "product outcome + numerator/denominator + 初值待测",
-      "story=so-that; login as condition; handoff keeps OOS; Stress/Pivot sections",
-      "cites cn-product-* skills"
+      "story=so-that; login as condition; built-in declarative Feature; handoff keeps OOS; Stress/Pivot sections",
+      "cites cn-product-* skills including cn-product-gherkin"
     ]
   },
   "weak": {
@@ -16,7 +16,7 @@
     "signals": [
       "jumps to screens, routes, or NPS without Decision table",
       "silence as scope; invented conversion baselines",
-      "stories split by login; every empty is a scenario; Gherkin as proof",
+      "stories split by login; every empty is a scenario; Cucumber/step suite as proof; As-a only with no Feature",
       "no skill composition; Stress/Pivot missing or fused"
     ]
   }

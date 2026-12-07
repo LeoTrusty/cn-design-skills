@@ -27,7 +27,8 @@ claude --plugin-dir ./packs/cn-product
 | `cn-product-outcome-metrics` | Method / quantify |
 | `cn-product-journey-priority` | Method |
 | `cn-product-mvp-cut` | Method |
-| `cn-product-example-mapping` | Method — rules / key examples; not a Gherkin suite |
+| `cn-product-example-mapping` | Method — rules / key examples (discovery) |
+| `cn-product-gherkin` | Method — built-in declarative Feature formulat |
 | `cn-product-handoff` | Method → `cn-*-design` |
 | `cn-product-roadmap-evolution` | Method |
 | `cn-product-framing-diagram` | Render |

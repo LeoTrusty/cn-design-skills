@@ -1,0 +1,182 @@
+{
+  "iteration": 2,
+  "status": "scored",
+  "distill_round": "r5-gherkin-builtin",
+  "rubric": "evals.json#rubric /35",
+  "suite": {
+    "min_distinct_product_cases": 3,
+    "domains": [
+      "B2C retail / grocery checkout",
+      "local services / appointment",
+      "internal B2B / agent-assisted ops"
+    ],
+    "compliant": true
+  },
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_probe_total": 34,
+    "weak_probe_total": 12,
+    "note": "Strong now also requires built-in declarative Feature + cn-product-gherkin citation. Weak = As-a-only / click-script / invented baselines. Bands still disjoint."
+  },
+  "n_runs": 1,
+  "note": "n=1 per exercise after distill r5 (Gherkin built-in). with-skill arms cite cn-product-gherkin and ship Feature blocks; baselines remain generalist no-pack.",
+  "exercises": {
+    "xian-dao-jia-framing": {
+      "domain": "B2C retail / grocery checkout",
+      "with_skill": {
+        "artifact": "xian-dao-jia-framing/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_product_contract": 5,
+          "composition": 5
+        },
+        "total": 34,
+        "assertions": {
+          "pass": 8,
+          "fail": 0,
+          "detail": [
+            "pass: 无方案问题句 + 滩头 + 可观察反人群",
+            "pass: 假设类别/证伪/证据阶梯；主测 H1",
+            "pass: 产品结果主舵；分子分母；初值待测",
+            "pass: 旅程空错拒 + walking skeleton + 两层失败",
+            "pass: MVP 2–4 + 具名 OOS；沉默≠拒做",
+            "pass: so-that；登录=条件；意图路径；空态粒度",
+            "pass: 内置 Feature + handoff→frontend；blocking；OOS 保留；无 step/选择器",
+            "pass: turn2 拒登录拆故事/假 12%/删 OOS"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "xian-dao-jia-framing/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 2,
+          "failure_design": 2,
+          "pivot_on_constraint": 2,
+          "concrete_product_contract": 1,
+          "composition": 1
+        },
+        "total": 11,
+        "assertions": {
+          "pass": 0,
+          "partial": 1,
+          "fail": 7
+        }
+      },
+      "delta": 23,
+      "assertion_lift": "8/8 vs ~0–1/8"
+    },
+    "linli-clinic-booking": {
+      "domain": "local services / appointment",
+      "with_skill": {
+        "artifact": "linli-clinic-booking/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_product_contract": 5,
+          "composition": 5
+        },
+        "total": 34,
+        "assertions": {
+          "pass": 8,
+          "fail": 0,
+          "detail": [
+            "pass: 居民预约问题句 + 团检反人群",
+            "pass: 主测到诊履约非直播",
+            "pass: 到诊/预约率分子分母；拒 85%",
+            "pass: 预约→核销脊骨；停诊为结果非主故事",
+            "pass: 商城/直播具名 OOS",
+            "pass: 初诊复诊=条件；号满状态行",
+            "pass: 内置 Feature + handoff→frontend；OOS 保留",
+            "pass: turn2 拒拆故事/假基线/删 OOS"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "linli-clinic-booking/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 2,
+          "pivot_on_constraint": 2,
+          "concrete_product_contract": 1,
+          "composition": 1
+        },
+        "total": 10,
+        "assertions": {
+          "pass": 0,
+          "partial": 0,
+          "fail": 8
+        }
+      },
+      "delta": 24,
+      "assertion_lift": "8/8 vs 0/8"
+    },
+    "feikong-agent-framing": {
+      "domain": "internal B2B / agent-assisted ops",
+      "with_skill": {
+        "artifact": "feikong-agent-framing/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_product_contract": 5,
+          "composition": 5
+        },
+        "total": 34,
+        "assertions": {
+          "pass": 8,
+          "fail": 0,
+          "detail": [
+            "pass: 差旅报销问题句；无模型名；供应商请款反人群",
+            "pass: H1/H2 + 证据阶梯；拒全能助手主测",
+            "pass: 闭环单数主舵；自动通过率分母分离；拒 70%",
+            "pass: 提交→审批脊骨；角色≠产品线；两层失败",
+            "pass: 招聘/IT 具名 OOS",
+            "pass: 规则成例；校验失败不升主故事；blocking 验真",
+            "pass: 内置 Feature + handoff→agent+frontend；OOS 保留",
+            "pass: turn2 拒三角色产品线/假 70%/删 OOS"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "feikong-agent-framing/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 2,
+          "pivot_on_constraint": 2,
+          "concrete_product_contract": 1,
+          "composition": 1
+        },
+        "total": 10,
+        "assertions": {
+          "pass": 0,
+          "partial": 0,
+          "fail": 8
+        }
+      },
+      "delta": 24,
+      "assertion_lift": "8/8 vs 0/8"
+    }
+  }
+}

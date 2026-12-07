@@ -3,15 +3,17 @@ name: cn-product-example-mapping
 description: >
   This skill should be used when a framed journey or MVP rule is still ambiguous
   and needs key examples, rules, and open questions before design handoff. Capture
-  specification-by-example at product altitude. Do not use it to write Cucumber,
-  step definitions, UI scripts, or a Gherkin-first feature file.
+  specification-by-example at product altitude. Do not use it as the place to ship
+  the built-in Gherkin Feature file — hand stable cards to cn-product-gherkin.
+  Do not write Cucumber step definitions, selectors, or UI scripts here.
 ---
 
 # Example mapping
 
 Turn one in-scope journey or rule into **rules + key examples + questions**.
-Shared understanding is the output. Gherkin is an optional later serialization,
-not this skill's job, and not the default during framing.
+Shared understanding is the output. Formal Feature syntax is **not** this skill's
+job — after the map stabilizes, **must** invoke `cn-product-gherkin` so handoff
+ships built-in declarative Features (As-a alone is not enough).
 
 ## When to / When NOT
 
@@ -19,8 +21,8 @@ not this skill's job, and not the default during framing.
 may check out, what “empty” means); before handoff if design would otherwise
 invent the rule. **Don't** run it on every slogan in framing — only on rules
 that can change MVP or acceptance. **Don't** open an IDE and type `Feature:`
-in the conversation. **Don't** write step definitions, selectors, or CI jobs
-(those belong to `cn-delivery-ci-gates` / design packs).
+in the discovery conversation. **Don't** write step definitions, selectors, or
+CI jobs (those belong to `cn-delivery-ci-gates` / design packs).
 
 ## Clarify first
 
@@ -69,18 +71,18 @@ Smooth UX is not one story. Multiple doors into the same capability: write the c
    - Many questions → not ready to pretend the rule is locked.
    - Many rules → slice the story; deferred rules become named OOS.
    - Many examples on one rule → split the rule (often validation vs happy use).
-10. **Formulation is optional and later.** Only stable rules + examples may be
-    written as declarative Given / When / Then. Same-direction extras use And;
-    exclusions use a negative (not a second hidden rule). Story cards and
-    question cards do **not** go into a feature file. No selectors or routes.
+10. **Formulat is built-in and next.** When rules + examples are stable, invoke
+    `cn-product-gherkin` and ship a full Feature block per in-scope story.
+    Story cards and question cards do **not** go into the Feature. No selectors
+    or routes in this skill either.
 
 ## Options
 
 | Shape | Use when |
 |-------|----------|
-| Rules + rough examples + questions (default) | Framing and handoff |
-| Declarative scenario for a stable rule | Design/QA asked for an executable reading; still no UI script |
-| No example | Rule is obvious to everyone in the room — say so; don't grind examples |
+| Rules + rough examples + questions (default here) | Framing / discovery workshop |
+| Map ready → hand to `cn-product-gherkin`（内置） | Rules stable; preparing handoff |
+| No example | Rule is obvious to everyone — say so; still usually need a minimal Feature unless gherkin Options explicitly waive |
 
 ## What fails the example
 
@@ -92,6 +94,8 @@ Smooth UX is not one story. Multiple doors into the same capability: write the c
 - A story per account state or per entry point to the same capability.
 - Imperative clicks, selectors, URLs, SQL, or “wait for” unless the product
   rule is genuinely about that mechanic.
+- Stopping at As-a / I want / So that and skipping `cn-product-gherkin` on an
+  in-scope contested story.
 
 ## Stress
 
@@ -100,17 +104,21 @@ Smooth UX is not one story. Multiple doors into the same capability: write the c
 - Example map with no product decision-maker — three builders inventing policy.
 - Treating a feature file as proof the hypothesis is true.
 - Inventing a skip or a combo so the branch table looks exhaustive.
+- Skipping formulat because “examples in prose are enough” when handoff needs
+  built-in Features.
 
 ## Dos and don'ts
 
-**Do:** One story at a time; domain words; defer surplus rules by name.  
-**Don't:** Create a `cn-product-gherkin` skill or a Cucumber suite here. Gherkin
-is a format inside the optional row above.
+**Do:** One story at a time; domain words; defer surplus rules by name; then
+call `cn-product-gherkin`.  
+**Don't:** Own the Feature format here, or write Cucumber suites. Automation
+stays in `cn-delivery-ci-gates`.
 
 ## Related
 
 - `cn-product-journey-priority` — *picks* which slice is worth examples
 - `cn-product-mvp-cut` — *receives* rules sliced out of a fat story
-- `cn-product-handoff` — *carries* key examples and unanswered questions
+- `cn-product-gherkin` — *formulates* stable maps into built-in Features
+- `cn-product-handoff` — *carries* Features and unanswered questions
 - `cn-product-hypothesis-register` — *owns* whether the bet is true; examples only illustrate rules
 - `cn-delivery-ci-gates` — *may* automate later; not specified here

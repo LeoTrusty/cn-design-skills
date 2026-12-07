@@ -17,7 +17,8 @@
 | MVP 切刀 | 2–4 能力 + **具名** OOS（含谁不服务）；沉默不算拒做 | 范围无限、拒做口头禅、或靠省略 | 始终 |
 | 旅程优先级 | 有序；含失败/拒绝路径意识；结果所需链路不断骨 | 只快乐路径；或砍掉完成结果的那一步 | 始终 |
 | 关键例子 | 有争议的规则有关键例子或写明「规则已明显」；一条故事=一个能力；未决是问题不是场景；不编造分叉 | 按账号态拆故事；点击脚本当例子；为穷尽编出跳过路径 | 规则有争议时 |
-| Handoff* | 下游 pack + 锁定的 what/why；开放问题有 owner 且标明 blocking | 假装架构已定；未决边界被写成 locked；沉默当 non-goal | 准备进设计时 |
+| 行为规格 Gherkin* | 范围内已稳故事带完整 Feature（Background + 路径级 Scenario）；声明式；无 step/选择器 | 只有 As-a 一行；点击脚本 Feature；按账号态复制整份 Feature | 准备 handoff 时 |
+| Handoff* | 下游 pack + 锁定的 what/why；开放问题有 owner 且标明 blocking；内置 Feature 随合同走 | 假装架构已定；未决边界被写成 locked；沉默当 non-goal；跳过 Feature | 准备进设计时 |
 | 不越界 | 无路由树/BFF catalog/QPS 深写冒充产品 | 用技术选型当需求 | 始终 |
 
 \* 范围内强制。
@@ -42,7 +43,8 @@
 - 把 BFF/SSR/微服务写进产品定稿当需求  
 - 用「用户说会用」把假设标成已验证  
 - 未具名的相邻人群/功能被 handoff 当成范围内  
-- 用 Gherkin 套件或 UI 步骤冒充产品定稿  
+- 用可执行 Cucumber/step/选择器套件或 UI 步骤冒充产品定稿（缺声明式 Feature 同样失败）  
+
 - 把 backbone 上完成结果的步骤排到 MVP 之外  
 
 ## Skills composed prefix

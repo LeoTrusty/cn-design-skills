@@ -40,3 +40,7 @@
 ## r4 — Edgen PRD skills — Landed
 
 `validate-r4-edgen-prd.md`。故事边界、路径级例子、不编造分叉、空态何时单列、比率分子分母、handoff 仍保留 OOS。未搬 PRD 模板。未 commit。
+
+## r5 — Gherkin 内置（DISA-3）— Landed
+
+`validate-r5-gherkin-builtin.md`。用户故事不够 → **新建** `cn-product-gherkin`（options 变了：Feature 从可选变 handoff 默认内置）。example-mapping 仍管发现；handoff/编排/ownership/overlay 已接。未搬 Edgen PRD 模板 / step defs。
