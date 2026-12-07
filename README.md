@@ -35,7 +35,7 @@
 | **frontend** | 预算逼架构：LCP/INP 有数字；状态三分；取数要目录+交互图；性能按测量修，不按 `memo` 墙纸 | [philosophy](./packs/cn-frontend/docs/philosophy.md) |
 | **backend** | 数字与失败模式：先把「高并发」换成 QPS/读写比；权衡三列；假定部件会坏；约束变了只重画一块 | [philosophy](./packs/cn-backend/docs/philosophy.md) |
 | **skillware** | 非玩具 skill 壳：脚本否决假完成；配置三分可升级；产物≠配置；宿主矩阵诚实 | [philosophy](./packs/cn-skillware/docs/philosophy.md) |
-| **ai-dev** | 人少介入改代码：可逆自治、不可逆人闸；瘦上下文；命令级证据；停在 ready-for-PR | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) |
+| **ai-dev** | 人少介入改代码：可逆自治、不可逆人闸；瘦上下文；命令级证据；停在 ready-for-PR。下一步：[扩展外围并落地](./packs/cn-ai-dev/docs/landing-roadmap.md) | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) |
 
 跨 pack 怎么串 → [组合用法](./docs/zh/composition.md)。mobile / agent / delivery 理念文待补；先看 [packs 一览](./docs/zh/packs.md) 与各 modules。
 

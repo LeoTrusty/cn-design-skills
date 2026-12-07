@@ -2,7 +2,7 @@
 
 [中文](../../../zh/modules/product/README.md) · [modules index](../README.md) · [advanced](./advanced.md) · [architecture](./architecture.md)
 
-**Thin** product discovery / scoping: problem, hypotheses, journeys, MVP, metrics → handoff. Do **not** write routes, BFF, QPS, or pipelines here.
+**Thin** product discovery / scoping: problem, hypotheses, journeys, MVP, metrics → handoff. Do **not** write routes, BFF, QPS, or pipelines here. Philosophy: [philosophy](../../../../packs/cn-product/docs/philosophy.md).
 
 ## Entry
 

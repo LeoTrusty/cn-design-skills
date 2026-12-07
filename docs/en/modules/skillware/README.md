@@ -4,6 +4,8 @@
 
 Production **Skillware** product shell: runtime surface, deterministic gates, artifact truth, config overlay, packaging. Not `skill-creator`, not meta distill, not `cn-agent` / `cn-ai-dev`.
 
+Philosophy: [philosophy](../../../../packs/cn-skillware/docs/philosophy.md).
+
 ## Entry
 
 `cn-skillware-design` · `/design-skillware` · [GUIDE](../../../../packs/cn-skillware/docs/GUIDE.md)

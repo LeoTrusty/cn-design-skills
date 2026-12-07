@@ -11,12 +11,13 @@ This repo **distills system-design / interview corpora into composable blocks** 
 | Install + prompts | [Getting started](./getting-started.md) |
 | Loop / contract / settled | [Concepts](./concepts.md) |
 | **Cross-pack composition** | [Composition](./composition.md) |
+| **Expert pack philosophies** | Root [README.en §Expert stance](../../README.en.md#expert-stance-pack-philosophies) · product / frontend / backend / skillware / ai-dev `docs/philosophy.md` |
 | Interview → senior path | [Senior path](./senior-path.md) |
 | Per-domain deep dive | [modules/](./modules/README.md) |
 | End-to-end journeys | [XianDaoJia](./journeys/xiandaojia.md) · [A-share Skillware](./journeys/ashare-skillware.md) |
 | Maintainers | [Maintainers](./maintainers.md) · [Multica](../multical.md) |
 
-`cn-ai-dev` has **no modules pages** — see [packs.md](./packs.md#cn-ai-dev) and [pack README](../../packs/cn-ai-dev/README.md).
+`cn-ai-dev` has **no modules pages** — see [packs.md](./packs.md#cn-ai-dev), [philosophy](../../packs/cn-ai-dev/docs/philosophy.md), [landing roadmap](../../packs/cn-ai-dev/docs/landing-roadmap.en.md), and [pack README](../../packs/cn-ai-dev/README.md).
 
 ## Modules at a glance
 

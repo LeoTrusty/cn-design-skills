@@ -35,7 +35,7 @@ Senior craft is testable force, not name-dropping. Packs with a philosophy note:
 | **frontend** | Budgets force architecture: CWV numbers; state triad; fetch catalog + interaction map; measure before memo wallpaper | [philosophy](./packs/cn-frontend/docs/philosophy.md) |
 | **backend** | Numbers + failure modes: turn “high traffic” into QPS/R:W; trade-off columns; assume breakage; redraw only the hit piece | [philosophy](./packs/cn-backend/docs/philosophy.md) |
 | **skillware** | Not toy SKILL.md: script veto for fake-complete; config layers survive upgrade; artifacts ≠ config; honest host matrix | [philosophy](./packs/cn-skillware/docs/philosophy.md) |
-| **ai-dev** | Sparse humans, long AI runs: reversible autonomy / irreversible gates; lean context; command evidence; stop at ready-for-PR | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) |
+| **ai-dev** | Sparse humans, long AI runs: reversible autonomy / irreversible gates; lean context; command evidence; stop at ready-for-PR. Next: [expand periphery & land](./packs/cn-ai-dev/docs/landing-roadmap.en.md) | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) |
 
 Cross-pack chains → [composition](./docs/en/composition.md). mobile / agent / delivery philosophy notes TBD — see [packs](./docs/en/packs.md).
 

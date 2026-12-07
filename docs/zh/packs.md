@@ -19,7 +19,7 @@
 
 ## cn-ai-dev（无子模块专页）
 
-路由 / 瘦上下文 / 自治续跑 / 实现环 / 验证证据——**改代码工作流**，不抢各域架构百科。理念见 [philosophy.md](../../packs/cn-ai-dev/docs/philosophy.md)；场景×配方见 [scenarios.md](../../packs/cn-ai-dev/docs/scenarios.md)。需要系统定稿时链对应 `cn-*-design`；需要 skill 产品壳时链 `cn-skillware`。
+路由 / 瘦上下文 / 自治续跑 / 实现环 / 验证证据——**改代码工作流**，不抢各域架构百科。理念见 [philosophy.md](../../packs/cn-ai-dev/docs/philosophy.md)；场景×配方见 [scenarios.md](../../packs/cn-ai-dev/docs/scenarios.md)；**落地路线**见 [landing-roadmap.md](../../packs/cn-ai-dev/docs/landing-roadmap.md)。需要系统定稿时链对应 `cn-*-design`；需要 skill 产品壳时链 `cn-skillware`。
 
 ## 怎么选
 

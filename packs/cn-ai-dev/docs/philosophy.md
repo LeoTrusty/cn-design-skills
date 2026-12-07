@@ -2,7 +2,7 @@
 
 > 「AI 最好自动执行，人很少参与；编程效率可以夸张地说是人的 100 倍。」  
 > 本文件说明 **怎么靠设计逼近这句话**——不是口号，而是可审的机制。  
-> 用法与配方见 [scenarios.md](./scenarios.md)；技能正文以各 `SKILL.md` 为准。
+> 用法与配方见 [scenarios.md](./scenarios.md)；**外围扩展与真实仓落地**见 [landing-roadmap.md](./landing-roadmap.md)；技能正文以各 `SKILL.md` 为准。
 
 ---
 

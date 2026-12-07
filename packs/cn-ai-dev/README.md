@@ -5,7 +5,8 @@
 **状态：** `0.1.0` + **R1–R6**：防飘读/写点、应用端+BE Surface、实现环、research/refactor/bootstrap、ready-for-PR、三事实/`WAITING`。
 
 **场景怎么用：** [docs/scenarios.md](./docs/scenarios.md)（八种类型配方 · 串行组合 · 外 pack · 提示词模板）。  
-**设计理念（人少介入 / 高自治怎么实现）：** [docs/philosophy.md](./docs/philosophy.md)。
+**设计理念（人少介入 / 高自治怎么实现）：** [docs/philosophy.md](./docs/philosophy.md)。  
+**落地路线（以 packs 为积木，扩展外围，进真实开发）：** [docs/landing-roadmap.md](./docs/landing-roadmap.md) · [EN](./docs/landing-roadmap.en.md)。
 
 ## Install
 

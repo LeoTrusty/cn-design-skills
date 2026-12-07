@@ -2,7 +2,7 @@
 
 [中文](../../../zh/modules/frontend/README.md) · [modules index](../README.md) · [advanced](./advanced.md) · [architecture](./architecture.md)
 
-Web frontend design. Shared principles in skills; React mapping in `providers/react.md`.
+Web frontend design. Shared principles in skills; React mapping in `providers/react.md`. Philosophy: [philosophy](../../../../packs/cn-frontend/docs/philosophy.md).
 
 ## Entry
 

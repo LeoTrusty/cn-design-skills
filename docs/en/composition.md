@@ -110,6 +110,8 @@ This pack **stops at ready-for-PR**; CI/canary/IaC → `cn-delivery-*`.
 
 **Code-only (brownfield):** existing handoff or explicit assumptions → `cn-ai-dev-design` → short-link domain design on hotspots → `cn-delivery` to ship.
 
+Recipes → [cn-ai-dev scenarios](../../packs/cn-ai-dev/docs/scenarios.md); autonomy philosophy → [philosophy](../../packs/cn-ai-dev/docs/philosophy.md); periphery landing → [landing-roadmap.en.md](../../packs/cn-ai-dev/docs/landing-roadmap.en.md).
+
 ## Minimal handoff fields
 
 Problem + metrics · named refusals / MVP(2–4) · journeys empty/error/deny · flow-id · **target pack**. Architecture packs must not invent product scope silently. `cn-ai-dev` binds impl-spec to flow-id; if product is fuzzy, stop and return to product.

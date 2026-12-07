@@ -2,7 +2,7 @@
 
 [中文](../../../zh/modules/backend/README.md) · [modules index](../README.md) · [advanced](./advanced.md) · [architecture](./architecture.md)
 
-Backend / distributed design. Deepest interview distillation — [study-path](../../../../packs/cn-backend/docs/study-path.md) · [GUIDE](../../../../packs/cn-backend/docs/GUIDE.md).
+Backend / distributed design. Deepest interview distillation — [study-path](../../../../packs/cn-backend/docs/study-path.md) · [GUIDE](../../../../packs/cn-backend/docs/GUIDE.md). Philosophy: [philosophy](../../../../packs/cn-backend/docs/philosophy.md).
 
 ## Entry
 
