@@ -42,3 +42,8 @@
 | https://jobstobedone.org/the-four-forces/ | push/pull/anxiety/habit | r3 |
 | https://getlaunchlist.com/blog/concierge-mvp-vs-wizard-of-oz | 礼宾 vs 绿野仙踪 | r3 |
 | https://ithelp.ithome.com.tw/articles/10374145 | 实例映射先不要 Gherkin | r3 |
+| https://cucumber.io/docs/bdd/better-gherkin/ | 声明式 what-not-how（复读） | r5 |
+| https://cucumber.io/blog/bdd/gherkin-rules/ | map 后再 formulat；Rule 关键字背景 | r5 |
+| https://gojko.net/2015/02/25/how-to-get-the-most-out-of-given-when-then/ | 勿把 GWT 写成操作手册（复读） | r5 |
+| file://edgen-product-docs/.codex/skills/prd-writer | Feature 内置骨架 / Background / Outline / But（格式） | r5 |
+| file://edgen-product-docs/V3.0/V3.0.6/PRD/*.md | 成品 Gherkin 输出格式样例（非业务内容） | r5 |

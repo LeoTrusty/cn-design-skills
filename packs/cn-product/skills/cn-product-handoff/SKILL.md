@@ -24,7 +24,7 @@ design. **Don't** claim architecture settled. **Don't** embed BFF/API/QPS/CI YAM
 | Open questions | See schema below — not a vague “TBD” pile |
 | Non-goals for design | Explicit refusals. **Silence is not a non-goal** (agents fill gaps) |
 | Hypothesis under test | Primary bet + falsifier + evidence rung (say vs behavior vs paid) |
-| Key examples | Only for contested in-scope rules: rule + a few examples. Questions stay in Open questions. No feature files, selectors, or step definitions |
+| Key examples / Gherkin | In-scope stories ship **built-in** declarative Feature blocks via `cn-product-gherkin` (Background + path-level Scenarios). Prose-only As-a is not enough when rules were contested. Questions stay in Open questions. No selectors, step definitions, or Cucumber runners |
 | Altitude | **What/why locked here.** How (routes, APIs, QPS, pipelines) stays in target packs. An implementation slice may describe only this period’s target behavior, but **this handoff still carries named OOS**. Do not delete refusals so the build doc “looks clean” |
 
 ## Method
@@ -46,7 +46,8 @@ design. **Don't** claim architecture settled. **Don't** embed BFF/API/QPS/CI YAM
 - “Architecture already decided” without Change-it triggers.
 - Handoff that omits OOS — design (and agents) will reintroduce refused scope.
 - Open question with no owner, or a blocking question smuggled in as “assume yes”.
-- A Gherkin file or click-script standing in for the product contract.
+- Click-scripts or Cucumber step/selector suites standing in for the product contract (declarative Feature blocks from `cn-product-gherkin` are required; automation is not).
+- Handoff that only has As-a / I want / So that for contested in-scope rules and skips built-in Features.
 - Stripping OOS from the only product document because an implementation spec “must not mention later”.
 - Weakest point that only discusses tech stack, never hypothesis/cut risk.
 
@@ -54,3 +55,4 @@ design. **Don't** claim architecture settled. **Don't** embed BFF/API/QPS/CI YAM
 
 - All `cn-*-design` orchestrators — *consume* this contract in Clarify
 - `cn-product-mvp-cut` · `cn-product-outcome-metrics` · `cn-product-journey-priority`
+- `cn-product-example-mapping` · `cn-product-gherkin` — examples then built-in Features

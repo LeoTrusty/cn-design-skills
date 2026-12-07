@@ -8,7 +8,8 @@
 | Outcome / success metrics | `cn-product-outcome-metrics` |
 | Journey ranking | `cn-product-journey-priority` |
 | MVP cut + named out-of-scope | `cn-product-mvp-cut` |
-| Rules / key examples / open questions (not Gherkin suites) | `cn-product-example-mapping` |
+| Rules / key examples / open questions (discovery map) | `cn-product-example-mapping` |
+| Built-in declarative Feature formulat (not Cucumber suites) | `cn-product-gherkin` |
 | Handoff contract to design packs | `cn-product-handoff` |
 | Roadmap / portfolio evolution | `cn-product-roadmap-evolution` |
 | Framing diagram | `cn-product-framing-diagram` |

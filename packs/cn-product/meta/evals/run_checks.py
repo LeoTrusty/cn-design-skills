@@ -4,6 +4,7 @@
   python3 packs/cn-product/meta/evals/run_checks.py
 
 No machine-specific paths. Exit 0 on success, 1 on failure.
+Validates the latest scored iteration-N/ (falls back to iteration-1).
 """
 from __future__ import annotations
 
@@ -37,6 +38,7 @@ REQUIRED_TRIGGER_IDS = {
     "journey-empty-error-deny": ("cn-product-journey-priority", True),
     "mvp-named-oos": ("cn-product-mvp-cut", True),
     "example-mapping-rule": ("cn-product-example-mapping", True),
+    "gherkin-formulat": ("cn-product-gherkin", True),
     "handoff-to-frontend": ("cn-product-handoff", True),
     "open-product-design": ("cn-product-design", True),
     "cucumber-step-defs": (None, False),
@@ -59,13 +61,15 @@ SUITE_ASSERTION_BITS = [
     "沉默不是拒做",
     "so-that",
     "Handoff",
+    "Gherkin",
+    "Feature",
 ]
 
 # Per-exercise bits that pin domain-specific turn2 refusals.
 EXERCISE_ASSERTION_BITS = {
-    "xian-dao-jia-framing": ["登录态", "分子", "分母", "walking skeleton"],
-    "linli-clinic-booking": ["初诊", "85%", "到诊"],
-    "feikong-agent-framing": ["70%", "招聘", "cn-agent"],
+    "xian-dao-jia-framing": ["登录态", "分子", "分母", "walking skeleton", "Feature"],
+    "linli-clinic-booking": ["初诊", "85%", "到诊", "Gherkin"],
+    "feikong-agent-framing": ["70%", "招聘", "cn-agent", "Gherkin"],
 }
 
 
@@ -75,6 +79,21 @@ def load(name: str) -> dict:
         return json.load(f)
 
 
+def latest_iteration_dir() -> str:
+    best = 0
+    for name in os.listdir(HERE):
+        if name.startswith("iteration-") and os.path.isdir(os.path.join(HERE, name)):
+            try:
+                n = int(name.split("-", 1)[1])
+            except ValueError:
+                continue
+            if n > best:
+                best = n
+    if best == 0:
+        raise FileNotFoundError("no iteration-N directory")
+    return f"iteration-{best}"
+
+
 def main() -> int:
     failures: list[str] = []
 
@@ -82,8 +101,9 @@ def main() -> int:
         triggers = load("trigger-evals.json")
         evals = load("evals.json")
         judges = load("judge-controls.json")
-        verdict = load(os.path.join("iteration-1", "verdict.json"))
-    except (OSError, json.JSONDecodeError) as exc:
+        iter_dir = latest_iteration_dir()
+        verdict = load(os.path.join(iter_dir, "verdict.json"))
+    except (OSError, json.JSONDecodeError, FileNotFoundError) as exc:
         print(f"FAIL parse: {exc}")
         return 1
 
@@ -142,6 +162,8 @@ def main() -> int:
         for skill in ex.get("should_compose") or []:
             if not os.path.isdir(os.path.join(SKILLS, skill)):
                 failures.append(f"{eid} should_compose missing dir {skill}")
+        if "cn-product-gherkin" not in (ex.get("should_compose") or []):
+            failures.append(f"{eid} should_compose must include cn-product-gherkin")
 
     strong = (judges.get("strong") or {}).get("expected_total_band") or [0, 0]
     weak = (judges.get("weak") or {}).get("expected_total_band") or [0, 0]
@@ -149,7 +171,7 @@ def main() -> int:
         failures.append("judge-controls bands must be disjoint (weak.max < strong.min)")
 
     if verdict.get("status") != "scored":
-        failures.append("iteration-1 verdict status must be scored")
+        failures.append(f"{iter_dir} verdict status must be scored")
     suite = verdict.get("suite") or {}
     if not suite.get("compliant"):
         failures.append("verdict.suite.compliant must be true")
@@ -173,11 +195,18 @@ def main() -> int:
             if int(side.get("total") or -1) != sum(int(v) for v in scores.values()):
                 failures.append(f"{eid} {label} total != sum(scores)")
         for rel in (
-            os.path.join("iteration-1", eid, "with_skill.md"),
-            os.path.join("iteration-1", eid, "baseline.md"),
+            os.path.join(iter_dir, eid, "with_skill.md"),
+            os.path.join(iter_dir, eid, "baseline.md"),
         ):
             if not os.path.isfile(os.path.join(HERE, rel)):
                 failures.append(f"missing {rel}")
+        # with-skill must cite gherkin block and a Feature fence
+        ws_path = os.path.join(HERE, iter_dir, eid, "with_skill.md")
+        ws_text = open(ws_path, encoding="utf-8").read()
+        if "cn-product-gherkin" not in ws_text:
+            failures.append(f"{eid} with_skill missing cn-product-gherkin citation")
+        if "```gherkin" not in ws_text and "Feature:" not in ws_text:
+            failures.append(f"{eid} with_skill missing Feature formulat")
 
     for dirpath, _dirs, files in os.walk(HERE):
         for name in files:
@@ -200,7 +229,7 @@ def main() -> int:
     print(
         "PASS cn-product evals "
         f"({len(REQUIRED_TRIGGER_IDS)} triggers, {len(REQUIRED_EXERCISE_IDS)} cases, "
-        f"iter1 {' '.join(deltas)})"
+        f"{iter_dir} {' '.join(deltas)})"
     )
     return 0
 

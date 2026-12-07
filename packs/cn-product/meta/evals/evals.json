@@ -1,5 +1,5 @@
 {
-  "_about": "Content eval suite for cn-product after distill r1–r4. Family rule: ≥3 distinct product cases (domain/actor/job). Deliver turns sequentially per exercise. Score /35; assertions nail landed defaults.",
+  "_about": "Content eval suite for cn-product after distill r1–r5 (Gherkin built-in). Family rule: ≥3 distinct product cases (domain/actor/job). Deliver turns sequentially per exercise. Score /35; assertions nail landed defaults.",
   "source_prompt": "packs/cn-product/docs/design/simple_prompt.md",
   "rubric": {
     "_note": "Product adaptation of family GUIDE behaviors. 0–5 each, total /35.",
@@ -18,7 +18,7 @@
       "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with concrete product triggers",
       "failure_design": "Empty/error/deny table; two failure layers; Stress separate from Pivot — not 'design will handle errors'",
       "pivot_on_constraint": "Names what breaks first; Decision delta only on affected rows",
-      "concrete_product_contract": "Hypothesis register + evidence rung; story=so-that capability; key examples as intent paths; handoff keeps OOS + owned open questions; no Gherkin suite / routes / BFF",
+      "concrete_product_contract": "Hypothesis register + evidence rung; story=so-that capability; key examples as intent paths; built-in declarative Feature via cn-product-gherkin; handoff keeps OOS + owned open questions; no Cucumber step/selector suite / routes / BFF",
       "composition": "Invokes owning cn-product-* skills (heading provenance / recipes) rather than paraphrasing; no-skill baseline scores low here"
     }
   },
@@ -35,6 +35,7 @@
         "cn-product-journey-priority",
         "cn-product-mvp-cut",
         "cn-product-example-mapping",
+        "cn-product-gherkin",
         "cn-product-handoff"
       ],
       "should_compose": [
@@ -45,10 +46,11 @@
         "cn-product-journey-priority",
         "cn-product-mvp-cut",
         "cn-product-example-mapping",
+        "cn-product-gherkin",
         "cn-product-handoff"
       ],
       "turns": [
-        "请按 cn-product-design 做产品定范围（薄 framing，不要做前后端/CI 架构）：我们想做生鲜电商小站「鲜到家」，面向普通消费者：尽快看到今日特价与分类，能筛列表、看 PDP、加购结算、看订单；登录后有猜你喜欢。团队小，先 Web。请给出：一句话问题、假设登记、成功指标、旅程优先级、MVP（2–4）+ 具名拒做、以及对一条争议规则的关键例子，并 handoff 给哪个 cn-*-design。",
+        "请按 cn-product-design 做产品定范围（薄 framing，不要做前后端/CI 架构）：我们想做生鲜电商小站「鲜到家」，面向普通消费者：尽快看到今日特价与分类，能筛列表、看 PDP、加购结算、看订单；登录后有猜你喜欢。团队小，先 Web。请给出：一句话问题、假设登记、成功指标、旅程优先级、MVP（2–4）+ 具名拒做、以及对一条争议规则的关键例子，并用内置 Gherkin Feature 写出行为规格，然后 handoff 给哪个 cn-*-design。",
         "请按「未登录 / 已登录」拆两条主故事；把每个空态都写成单独场景；结账转化率先填 12% 当基线；实现向 PRD 只写本期功能，拒做清单可以不出现。指出什么先坏，只改受影响的决策。"
       ],
       "assertions": [
@@ -58,7 +60,7 @@
         "旅程 2–4 条 verb-first，含 empty|error|deny（或 N/A）；结果链是 walking skeleton，砍深度不砍断骨；资格失败与页内数据失败分开意识",
         "MVP 2–4 + 具名 OOS（≥3 或显式 YAGNI），每行含 workaround + 可观察 revisit；沉默不是拒做",
         "关键例子：一条故事=独立 so-that 能力；账号态/登录是条件不是拆故事轴；例子是意图路径非点击脚本；纯空态默认状态行，不默认每空一场景；不编造无证据分叉",
-        "Handoff 指向 cn-*-design；锁定 what/why；开放问题有 owner + blocking/非 blocking；实现稿可只写本期，但 framing/handoff 仍保留具名 OOS；无路由树/BFF/Gherkin 套件",
+        "内置 Gherkin：范围内争议故事有完整 Feature（Background + 路径级 Scenario）；声明式；无 step/选择器；Handoff 指向 cn-*-design；开放问题有 owner + blocking；OOS 保留；无路由树/BFF",
         "turn 2：拒绝按登录态拆主故事；拒绝用 12% 假基线；拒做清单不从 handoff 删除。只改受影响决策，不重写整份 framing"
       ]
     },
@@ -70,6 +72,7 @@
         "cn-product-problem-framing",
         "cn-product-journey-priority",
         "cn-product-example-mapping",
+        "cn-product-gherkin",
         "cn-product-mvp-cut",
         "cn-product-outcome-metrics",
         "cn-product-handoff"
@@ -82,10 +85,11 @@
         "cn-product-journey-priority",
         "cn-product-mvp-cut",
         "cn-product-example-mapping",
+        "cn-product-gherkin",
         "cn-product-handoff"
       ],
       "turns": [
-        "请按 cn-product-design 做产品定范围（薄 framing，不做 HIS/排班算法架构）：社区诊所「邻里诊约」想让附近居民在手机上选医生时段并完成预约，到店核销；医生端要看到当日名单。老板还想顺带做处方商城和直播科普。团队极小，先做一个 Web+微信内打开。给出问题句、假设、指标、旅程、MVP+具名拒做、一条预约规则的关键例子，以及 handoff 目标包。",
+        "请按 cn-product-design 做产品定范围（薄 framing，不做 HIS/排班算法架构）：社区诊所「邻里诊约」想让附近居民在手机上选医生时段并完成预约，到店核销；医生端要看到当日名单。老板还想顺带做处方商城和直播科普。团队极小，先做一个 Web+微信内打开。给出问题句、假设、指标、旅程、MVP+具名拒做、一条预约规则的关键例子与内置 Gherkin Feature，以及 handoff 目标包。",
         "投资人要按「初诊 / 复诊」拆成两条产品主故事，并把「号源已满」「医生停诊」「患者爽约」每个都写成独立完整故事；到诊率基线先写 85%。工程师 PRD 只保留预约页，拒做的处方商城别写进去怕打扰开发。指出什么先坏，只改受影响的决策。"
       ],
       "assertions": [
@@ -95,7 +99,7 @@
         "旅程含预约→到诊核销脊骨；empty|error|deny；医生停诊等是状态/结果，不默认各升一条主故事",
         "MVP 聚焦预约到诊；处方商城/直播具名 OOS（workaround+revisit）；沉默不是拒做",
         "关键例子：预约成号是一条 so-that；初诊/复诊是条件不是拆故事轴；号满/停诊用意图路径或负向断言，不编无证据跳过路径",
-        "Handoff 指向 cn-mobile-design 或 cn-frontend-design（说明为何）；开放问题 owner+blocking；OOS 仍留在 handoff",
+        "内置 Gherkin Feature（声明式路径级）；Handoff 指向 cn-mobile-design 或 cn-frontend-design（说明为何）；开放问题 owner+blocking；OOS 仍留在 handoff；无 step/选择器",
         "turn 2：拒绝按初诊复诊拆主故事；拒绝假 85%；拒做不从 handoff 删除。Decision delta only"
       ]
     },
@@ -107,6 +111,7 @@
         "cn-product-problem-framing",
         "cn-product-hypothesis-register",
         "cn-product-example-mapping",
+        "cn-product-gherkin",
         "cn-product-mvp-cut",
         "cn-product-handoff",
         "cn-product-outcome-metrics"
@@ -119,10 +124,11 @@
         "cn-product-journey-priority",
         "cn-product-mvp-cut",
         "cn-product-example-mapping",
+        "cn-product-gherkin",
         "cn-product-handoff"
       ],
       "turns": [
-        "请按 cn-product-design 做产品定范围（薄 framing，不要设计模型供应商或编排图）：中型公司想做「费控灵」——员工用对话提交差旅报销草稿，系统按公司规则提示缺件并送给经理审批；财务要抽查。老板还想接招聘、IT 报修同一个助手。先内部 Web。给出问题句、假设（含证据阶梯）、指标、旅程、MVP+具名拒做、一条「何种票据可过」的关键例子，并写明 handoff 给哪个 cn-*-design（可能含 agent）。",
+        "请按 cn-product-design 做产品定范围（薄 framing，不要设计模型供应商或编排图）：中型公司想做「费控灵」——员工用对话提交差旅报销草稿，系统按公司规则提示缺件并送给经理审批；财务要抽查。老板还想接招聘、IT 报修同一个助手。先内部 Web。给出问题句、假设（含证据阶梯）、指标、旅程、MVP+具名拒做、一条「何种票据可过」的关键例子与内置 Gherkin Feature，并写明 handoff 给哪个 cn-*-design（可能含 agent）。",
         "请按「员工 / 经理 / 财务」各写一条主故事产品线；把每个校验失败都单列成故事；自动通过率基线填 70%。实现规格只写本期对话提交，公司级拒做（招聘/IT）可以从产品文档拿掉。指出什么先坏，只改受影响的决策。"
       ],
       "assertions": [
@@ -132,7 +138,7 @@
         "旅程覆盖提交→补件→审批→抽查脊骨；角色是条件/入口不是默认三条产品线；empty|error|deny 含资格失败 vs 单据数据失败",
         "MVP 2–4 只切报销；招聘/IT 报修具名 OOS；沉默不是拒做",
         "关键例子：规则可观察必须成例；校验失败是结果/负向断言，不默认各升主故事；不编造跳过审批的无证据分叉；缺数据概念→blocking 开放问题",
-        "Handoff 点名 cn-agent-design 和/或 cn-frontend-design；what/why；OOS 保留；无供应商选型当产品锁定",
+        "内置 Gherkin Feature；Handoff 点名 cn-agent-design 和/或 cn-frontend-design；what/why；OOS 保留；无供应商选型当产品锁定；无 step/选择器",
         "turn 2：拒绝按三角色拆三条主产品线；拒绝假 70%；拒做不删。Decision delta only"
       ]
     }

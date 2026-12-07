@@ -1,5 +1,5 @@
 {
-  "_about": "Minimal trigger/routing evals for cn-product after distill r1–r4. Oracle = ../OWNERSHIP.pack.md. Pairs disambiguate sibling near-misses; should_trigger=false is out of this pack.",
+  "_about": "Minimal trigger/routing evals for cn-product after distill r1–r5. Oracle = ../OWNERSHIP.pack.md. Pairs disambiguate sibling near-misses; should_trigger=false is out of this pack.",
   "queries": [
     {
       "id": "jtbd-one-sentence",
@@ -38,10 +38,17 @@
     },
     {
       "id": "example-mapping-rule",
-      "q": "退款窗口到底算不算一条独立故事，关键例子和开放问题怎么记，先别写 Gherkin",
+      "q": "退款窗口到底算不算一条独立故事，关键例子和开放问题怎么记，发现会上先别写 Feature 文件",
       "should_trigger": true,
       "route_to": "cn-product-example-mapping",
-      "why": "规则/关键例子/问题卡归 example-mapping，不是 Cucumber 技能"
+      "why": "规则/关键例子/问题卡归 example-mapping；发现会不写 Feature"
+    },
+    {
+      "id": "gherkin-formulat",
+      "q": "规则和关键例子已经稳了，给这条范围内故事写内置声明式 Gherkin Feature（不要 step definitions）",
+      "should_trigger": true,
+      "route_to": "cn-product-gherkin",
+      "why": "稳定后 formulat 内置 Feature 归 cn-product-gherkin"
     },
     {
       "id": "handoff-to-frontend",
@@ -62,7 +69,7 @@
       "q": "给这条用户故事写完整 Cucumber feature 和 step definitions，选择器用 data-testid",
       "should_trigger": false,
       "route_to": null,
-      "why": "Gherkin/step/选择器执行面不归 product；自动化链 delivery，产品层最多 example-mapping 拒写套件"
+      "why": "step/选择器执行面不归 product；自动化链 delivery。产品可写声明式 Feature（cn-product-gherkin），但不写可执行套件"
     },
     {
       "id": "react-rerender",
