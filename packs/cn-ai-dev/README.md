@@ -2,7 +2,10 @@
 
 **AI 驱动工程工作流** pack。把「人少介入」的变更跑成可审产物：变更类型路由 → 瘦上下文 → 决策/规格 → 实现环 → 证据 → 审阅 → 回写；**不**写产品 JTBD、系统架构百科、或 CI 平台拓扑。
 
-**状态：** `0.1.0` + **R1–R4**：防飘读/写点、应用端+BE Surface、实现环（spec/slice/loop+TDD）、research/refactor/bootstrap、ready-for-PR 薄交付衔接。
+**状态：** `0.1.0` + **R1–R6**：防飘读/写点、应用端+BE Surface、实现环、research/refactor/bootstrap、ready-for-PR、三事实/`WAITING`。
+
+**场景怎么用：** [docs/scenarios.md](./docs/scenarios.md)（八种类型配方 · 串行组合 · 外 pack · 提示词模板）。  
+**设计理念（人少介入 / 高自治怎么实现）：** [docs/philosophy.md](./docs/philosophy.md)。
 
 ## Install
 

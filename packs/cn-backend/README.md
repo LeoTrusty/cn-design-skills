@@ -2,6 +2,8 @@
 
 后端 / 分布式系统设计 pack。正文写**公共力**；云厂商映射在 `references/providers/`（`generic` + `aws` / `azure` / `gcp`，部分积木含 Temporal 等）。
 
+**设计理念（数量级与失败模式 / 高并发）：** [docs/philosophy.md](./docs/philosophy.md)。面试长文见 [docs/GUIDE.md](./docs/GUIDE.md)。
+
 迁入自平级仓库 `system-design-skills`，按本家族规范全部重命名为 `cn-backend-*`。
 
 ## Install

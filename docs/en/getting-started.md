@@ -2,54 +2,29 @@
 
 [中文](../zh/getting-started.md) · [EN index](./README.md)
 
-## 1. Install one pack
+## 1. Install a pack
 
 ```bash
-# From GitHub (recommended)
 npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-frontend
-
-# Or locally
-git clone git@github.com:LeoTrusty/cn-design-skills.git
-cd cn-design-skills
-npx skills add ./packs/cn-frontend
-```
-
-Claude Code:
-
-```bash
 claude --plugin-dir ./packs/cn-frontend
 ```
 
-Swap the path for other packs: `cn-product`, `cn-backend`, `cn-mobile`, `cn-agent`, `cn-delivery`.
+Swap path for: `cn-product` · `cn-backend` · `cn-mobile` · `cn-agent` · `cn-delivery` · `cn-skillware` · `cn-ai-dev`.
 
-## 2. Paste a prompt into your agent
+Compose installs: usually product + frontend + backend; skill products → skillware. See [composition](./composition.md).
 
-### Product framing
+## 2. Copy prompts (XianDaoJia)
 
-```text
-Use cn-product-design for product framing only (no UI/backend/CI architecture):
-Consumer grocery web app "XianDaoJia": deals + categories, filtered PLP, PDP, cart/checkout, orders; logged-in recommendations.
-Output: one-sentence problem, hypotheses, success metrics, journey priority, MVP (2–4) + named out-of-scope, handoff target pack.
-```
+Same Chinese prompts work as design inputs (domain language in settled docs is mostly Chinese today). Full prompts + artifacts → [XianDaoJia journey](./journeys/xiandaojia.md).
 
-### Frontend architecture
+**Product** — run `cn-product-design` for problem / MVP / refusals / handoff (no FE/BE/CI prose).
 
-```text
-Use cn-frontend-design for consumer web design (Next App Router OK):
-XianDaoJia: home deals+categories → filtered/sorted list → PDP → cart/checkout → orders.
-Constraints: list/PDP SEO-crawlable HTML; logged-in "guess you like"; one FE squad, no microfrontends.
-```
+**Frontend** — run `cn-frontend-design` for SEO list/PDP shop with checkout; one FE team, no microfrontends.
 
-### Backend trading path
+**Backend** — run `cn-backend-design` for browse/cart/order/pay/fulfill; anti-oversell; inventory, idempotency, state machines with solves/worsens/change-it-when.
 
-```text
-Use cn-backend-design for XianDaoJia trading path: browse/cart/order/pay webhook/fulfillment;
-prevent oversell; cover inventory, idempotency, state machine; every pick needs solves/worsens/change-it-when.
-```
+## 3. What good looks like
 
-## 3. What “good” looks like
+Assumptions & refusals · numeric budgets · decision table · failure table · Pivot · Weakest · Skills composed. Framework-name essays fail the contract.
 
-Expect: **assumptions + out-of-scope, numbers table, decision table, stress table, pivot list, weakest point**.  
-If you only get “use framework X” prose, ask the agent to satisfy the `cn-*-design` answer contract.
-
-Next: [Concepts](./concepts.md) · [XianDaoJia example](./examples/xiandaojia.md)
+Next: [concepts](./concepts.md) · [modules](./modules/README.md) · [senior path](./senior-path.md)

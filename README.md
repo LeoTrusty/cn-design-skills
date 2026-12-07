@@ -1,10 +1,10 @@
 # cn-design-skills
 
-**AI 编码代理用的可组合设计技能包** — 让 [Cursor](https://cursor.com) / [Claude Code](https://claude.ai/code) 等 Agent **按推理环做架构设计**，而不是背网红架构图。
+**AI 编码代理用的可组合设计技能包** — 蒸馏大量系统设计 / 面试题语料，让 [Cursor](https://cursor.com) / [Claude Code](https://claude.ai/code) 等 Agent **按资深工程师推理环出定稿**，而不是背网红架构图。
 
-覆盖：**产品定范围 → 前端 / 移动 / Agent / 后端 → 交付（CI/CD）→ AI 工程工作流（ai-dev）→ Skillware（生产级 skill 产品）**。
+覆盖：**产品定范围 → 前端 / 移动 / Agent / 后端 → 交付 → Skillware（生产级 skill 产品）**；另有 **ai-dev**（改代码工作流，无独立 modules 文档页）。
 
-> [English README](./README.en.md) · **[完整文档 / Docs](./docs/README.md)**（[中文](./docs/zh/README.md) · [English](./docs/en/README.md)）
+> [English README](./README.en.md) · **[完整文档](./docs/README.md)**（[中文](./docs/zh/README.md) · [English](./docs/en/README.md)）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Docs](https://img.shields.io/badge/docs-zh%20%7C%20en-informational)](./docs/README.md)
@@ -16,11 +16,28 @@
 
 | 你是… | 你会得到… |
 |--------|-----------|
-| 用 AI 写产品的人 | 一句话提示 → **可落盘定稿**（预算、接口表、故障表） |
-| 讨厌模板答案的人 | **澄清 → 量化 → 积木 → 权衡 → 压测 → 何时改** |
+| 用 AI 做产品 / 架构的人 | 一句话提示 → **可落盘定稿**（预算、接口表、故障表） |
+| 备系统设计面试 / 想练资深手感 | **[资深路径](./docs/zh/senior-path.md)** + 各 pack `docs/design/` 案例 |
+| 要串多个域 | **[组合用法](./docs/zh/composition.md)**（product handoff → FE/BE/…） |
 | 维护技能库的人 | 家族契约 + distill + 定稿审阅（防静默翻盘） |
 
-**不是** system-design 抄答案集。**是** 给 Agent 的方法 + 积木路由。
+**不是** system-design 抄答案集。**是** 方法 + 积木路由 + 可组合 pack。
+
+---
+
+## 专家级怎么写（各 pack 理念）
+
+每个域的「资深」不靠堆名词，靠可检验的力。已写理念的 pack：
+
+| Pack | 一句话 | 理念全文 |
+|------|--------|----------|
+| **product** | 薄 PRD：无方案问题句 + MVP 2–4 + 具名拒做 + 空/错/拒；handoff 给架构，不写路由/QPS | [philosophy](./packs/cn-product/docs/philosophy.md) |
+| **frontend** | 预算逼架构：LCP/INP 有数字；状态三分；取数要目录+交互图；性能按测量修，不按 `memo` 墙纸 | [philosophy](./packs/cn-frontend/docs/philosophy.md) |
+| **backend** | 数字与失败模式：先把「高并发」换成 QPS/读写比；权衡三列；假定部件会坏；约束变了只重画一块 | [philosophy](./packs/cn-backend/docs/philosophy.md) |
+| **skillware** | 非玩具 skill 壳：脚本否决假完成；配置三分可升级；产物≠配置；宿主矩阵诚实 | [philosophy](./packs/cn-skillware/docs/philosophy.md) |
+| **ai-dev** | 人少介入改代码：可逆自治、不可逆人闸；瘦上下文；命令级证据；停在 ready-for-PR | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) |
+
+跨 pack 怎么串 → [组合用法](./docs/zh/composition.md)。mobile / agent / delivery 理念文待补；先看 [packs 一览](./docs/zh/packs.md) 与各 modules。
 
 ---
 
@@ -28,7 +45,7 @@
 
 ```bash
 npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-frontend
-# 其他 pack：改 path 为 packs/cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery | cn-ai-dev | cn-skillware
+# 其他：packs/cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery | cn-skillware | cn-ai-dev
 ```
 
 ```bash
@@ -36,47 +53,49 @@ git clone git@github.com:LeoTrusty/cn-design-skills.git
 claude --plugin-dir ./packs/cn-frontend
 ```
 
-提示词与逐步说明 → **[快速开始](./docs/zh/getting-started.md)**  
-端到端案例 → **[鲜到家](./docs/zh/examples/xiandaojia.md)**
+- 提示词 → **[快速开始](./docs/zh/getting-started.md)**  
+- 跨 pack 故事 → **[鲜到家](./docs/zh/journeys/xiandaojia.md)** · **[A 股 Skillware](./docs/zh/journeys/ashare-skillware.md)**  
+- 子模块深读 → **[docs/zh/modules/](./docs/zh/modules/README.md)**
 
 ---
 
-## Packs
+## Packs → 子模块文档
 
-| Pack | 入口 skill | 文档 |
-|------|------------|------|
-| product | `cn-product-design` | [说明](./docs/zh/packs.md) · [pack README](./packs/cn-product/README.md) |
-| frontend | `cn-frontend-design` | 同上 · [pack README](./packs/cn-frontend/README.md) |
-| mobile | `cn-mobile-design` | [pack README](./packs/cn-mobile/README.md) |
-| agent | `cn-agent-design` | [pack README](./packs/cn-agent/README.md) |
-| backend | `cn-backend-design` | [pack README](./packs/cn-backend/README.md) |
-| delivery | `cn-delivery-design` | [pack README](./packs/cn-delivery/README.md) |
-| ai-dev | `cn-ai-dev-design` | [pack README](./packs/cn-ai-dev/README.md) |
-| skillware | `cn-skillware-design` | [pack README](./packs/cn-skillware/README.md) |
+| Pack | 入口 | 理念 | 文档 |
+|------|------|------|------|
+| product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/zh/modules/product/) |
+| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | [modules/frontend](./docs/zh/modules/frontend/) |
+| mobile | `cn-mobile-design` | — | [modules/mobile](./docs/zh/modules/mobile/) |
+| agent | `cn-agent-design` | — | [modules/agent](./docs/zh/modules/agent/) |
+| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | [modules/backend](./docs/zh/modules/backend/) |
+| delivery | `cn-delivery-design` | — | [modules/delivery](./docs/zh/modules/delivery/) |
+| skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | [modules/skillware](./docs/zh/modules/skillware/) |
+| ai-dev | `cn-ai-dev-design` | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md)（无 modules 专页） |
 
-概念（推理环 / Settled 守恒）→ [docs/zh/concepts.md](./docs/zh/concepts.md)
+一览表：[docs/zh/packs.md](./docs/zh/packs.md) · 概念：[concepts](./docs/zh/concepts.md)
 
 ---
 
 ## 仓库结构
 
 ```text
-meta/           家族契约（中文权威）：推理环、产出合同、distill、审阅
-docs/zh|en/     用户文档（双语成对）
-packs/cn-*      可独立安装的域技能包
-hosts/          Cursor 等宿主薄入口
+meta/                 家族契约（中文权威）
+docs/zh|en/           用户文档（双语）
+  modules/<pack>/     介绍 · 高级用法 · 架构图（除 ai-dev）
+  journeys/           跨 pack 故事
+packs/cn-*            可独立安装的域技能包（含 docs/design 定稿）
+simples/              落地样例（如 ashare-research）
+hosts/                Cursor 等宿主薄入口
 ```
 
 ---
 
 ## GitHub Topics / About
 
-仓库 About 已配置（维护对照）：
-
 `agent-skills` · `cursor` · `claude-code` · `system-design` · `software-architecture` · `frontend` · `backend` · `devops` · `ai-agents` · `react` · `nextjs`
 
 Description:  
-`Composable system design skills for AI coding agents (Cursor / Claude) — frontend, backend, agent, delivery, product framing, AI-dev workflow`
+`Composable system design skills for AI coding agents (Cursor / Claude) — interview-distilled blocks across product, frontend, backend, agent, delivery, skillware`
 
 ---
 

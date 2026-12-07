@@ -1,8 +1,8 @@
 # cn-design-skills
 
-**Composable design skills for AI coding agents** — so [Cursor](https://cursor.com) / [Claude Code](https://claude.ai/code) follow a **reasoning loop** for architecture, instead of memorizing viral diagrams.
+**Composable design skills for AI coding agents** — distilled from system-design / interview corpora so [Cursor](https://cursor.com) / [Claude Code](https://claude.ai/code) follow a **senior-engineer reasoning loop**, not viral diagrams.
 
-Domains: **product framing → frontend / mobile / agent / backend → delivery (CI/CD) → AI-dev engineering workflow → Skillware (production skill products)**.
+Domains: **product → frontend / mobile / agent / backend → delivery → Skillware**; plus **ai-dev** (coding workflow; no dedicated modules pages).
 
 > [中文 README](./README.md) · **[Full docs](./docs/README.md)** ([English](./docs/en/README.md) · [中文](./docs/zh/README.md))
 
@@ -16,70 +16,73 @@ Domains: **product framing → frontend / mobile / agent / backend → delivery 
 
 | You are… | You get… |
 |----------|----------|
-| Building with AI agents | One prompt → **persistable design doc** (budgets, API catalogs, failure tables) |
-| Tired of template answers | **Clarify → quantify → compose blocks → trade-offs → stress → when to change** |
-| Maintaining a skill library | Family contracts + distill + design-doc review (catch silent flips) |
+| Building with AI agents | One prompt → **persistable design doc** |
+| Interview prep / senior craft | **[Senior path](./docs/en/senior-path.md)** + pack `docs/design/` cases |
+| Crossing domains | **[Composition](./docs/en/composition.md)** (product handoff → FE/BE/…) |
+| Maintaining the library | Family contracts + distill + design-doc review |
 
-**Not** a system-design answer key. **Is** method + building-block routing for agents.
+**Not** an answer key. **Is** method + block routing + composable packs.
 
 ---
 
-## Install (copy-paste)
+## Expert stance (pack philosophies)
+
+Senior craft is testable force, not name-dropping. Packs with a philosophy note:
+
+| Pack | One-liner | Full note |
+|------|-----------|-----------|
+| **product** | Thin PRD: solution-free problem + MVP 2–4 + named refusals + empty/error/deny; handoff only — no routes/QPS | [philosophy](./packs/cn-product/docs/philosophy.md) |
+| **frontend** | Budgets force architecture: CWV numbers; state triad; fetch catalog + interaction map; measure before memo wallpaper | [philosophy](./packs/cn-frontend/docs/philosophy.md) |
+| **backend** | Numbers + failure modes: turn “high traffic” into QPS/R:W; trade-off columns; assume breakage; redraw only the hit piece | [philosophy](./packs/cn-backend/docs/philosophy.md) |
+| **skillware** | Not toy SKILL.md: script veto for fake-complete; config layers survive upgrade; artifacts ≠ config; honest host matrix | [philosophy](./packs/cn-skillware/docs/philosophy.md) |
+| **ai-dev** | Sparse humans, long AI runs: reversible autonomy / irreversible gates; lean context; command evidence; stop at ready-for-PR | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) |
+
+Cross-pack chains → [composition](./docs/en/composition.md). mobile / agent / delivery philosophy notes TBD — see [packs](./docs/en/packs.md).
+
+---
+
+## Install
 
 ```bash
 npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-frontend
-# Other packs: change path to packs/cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery | cn-ai-dev | cn-skillware
+# Also: cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery | cn-skillware | cn-ai-dev
 ```
 
-```bash
-git clone git@github.com:LeoTrusty/cn-design-skills.git
-claude --plugin-dir ./packs/cn-frontend
-```
-
-Prompts & steps → **[Getting started](./docs/en/getting-started.md)**  
-End-to-end story → **[XianDaoJia example](./docs/en/examples/xiandaojia.md)**
+- Prompts → **[Getting started](./docs/en/getting-started.md)**  
+- Journeys → **[XianDaoJia](./docs/en/journeys/xiandaojia.md)** · **[A-share Skillware](./docs/en/journeys/ashare-skillware.md)**  
+- Modules → **[docs/en/modules/](./docs/en/modules/README.md)**
 
 ---
 
-## Packs
+## Packs → module docs
 
-| Pack | Entry skill | Docs |
-|------|-------------|------|
-| product | `cn-product-design` | [overview](./docs/en/packs.md) · [pack README](./packs/cn-product/README.md) |
-| frontend | `cn-frontend-design` | same · [pack README](./packs/cn-frontend/README.md) |
-| mobile | `cn-mobile-design` | [pack README](./packs/cn-mobile/README.md) |
-| agent | `cn-agent-design` | [pack README](./packs/cn-agent/README.md) |
-| backend | `cn-backend-design` | [pack README](./packs/cn-backend/README.md) |
-| delivery | `cn-delivery-design` | [pack README](./packs/cn-delivery/README.md) |
-| ai-dev | `cn-ai-dev-design` | [pack README](./packs/cn-ai-dev/README.md) |
-| skillware | `cn-skillware-design` | [pack README](./packs/cn-skillware/README.md) |
-
-Concepts (loop / settled rules) → [docs/en/concepts.md](./docs/en/concepts.md)
+| Pack | Entry | Philosophy | Docs |
+|------|-------|------------|------|
+| product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/en/modules/product/) |
+| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | [modules/frontend](./docs/en/modules/frontend/) |
+| mobile | `cn-mobile-design` | — | [modules/mobile](./docs/en/modules/mobile/) |
+| agent | `cn-agent-design` | — | [modules/agent](./docs/en/modules/agent/) |
+| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | [modules/backend](./docs/en/modules/backend/) |
+| delivery | `cn-delivery-design` | — | [modules/delivery](./docs/en/modules/delivery/) |
+| skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | [modules/skillware](./docs/en/modules/skillware/) |
+| ai-dev | `cn-ai-dev-design` | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md) (no modules page) |
 
 ---
 
 ## Layout
 
 ```text
-meta/           family contracts (Chinese SoT): loop, design contract, distill, review
-docs/zh|en/     user docs (paired bilingual)
-packs/cn-*      installable domain packs
-hosts/          thin Cursor (etc.) adapters
+meta/                 family contracts (Chinese SoT)
+docs/zh|en/           user docs
+  modules/<pack>/     intro · advanced · architecture (except ai-dev)
+  journeys/           cross-pack stories
+packs/cn-*            installable packs (+ docs/design cases)
+simples/              runnable landings
+hosts/                thin host adapters
 ```
-
----
-
-## GitHub Topics / About
-
-Configured on the repository About (maintainer reference):
-
-`agent-skills` · `cursor` · `claude-code` · `system-design` · `software-architecture` · `frontend` · `backend` · `devops` · `ai-agents` · `react` · `nextjs`
-
-Description:  
-`Composable system design skills for AI coding agents (Cursor / Claude) — frontend, backend, agent, delivery, product framing`
 
 ---
 
 ## License
 
-[MIT](./LICENSE) · Maturity notes in [docs/en/packs.md](./docs/en/packs.md)
+[MIT](./LICENSE) · Maturity: [docs/en/packs.md](./docs/en/packs.md)

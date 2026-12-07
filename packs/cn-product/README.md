@@ -2,6 +2,8 @@
 
 **薄**产品发现 / 定范围 pack。把模糊意图收成可 handoff 的问题、假设、旅程优先级、MVP 切刀与成功指标；**不**写路由/BFF/QPS/流水线。
 
+**设计理念（薄 PRD / handoff）：** [docs/philosophy.md](./docs/philosophy.md)。
+
 **状态：** `0.1.0` scaffold — 编排器与少积木骨架已落；正文待 `cn-skill-distill` 加深。
 
 ## Install

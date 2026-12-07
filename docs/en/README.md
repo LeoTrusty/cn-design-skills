@@ -1,13 +1,31 @@
 # cn-design-skills docs (English)
 
-[中文](../zh/README.md) · [Docs hub](../README.md) · [Root README (中文)](../../README.md) · [Root README.en.md](../../README.en.md)
+[中文](../zh/README.md) · [Docs hub](../README.md) · [Root README](../../README.md) · [README.en.md](../../README.en.md)
 
-## Read in order
+This repo **distills system-design / interview corpora into composable blocks** so agents (or you) ship senior-engineer design docs—not viral diagram memorization.
 
-1. **[Getting started](./getting-started.md)** — install + copy-paste prompts  
-2. **[Concepts](./concepts.md)** — reasoning loop, blocks, design contract, settled rules  
-3. **[Packs](./packs.md)** — six domains and when to use each  
-4. **[Example: XianDaoJia](./examples/xiandaojia.md)** — product → frontend → backend  
-5. **[Maintainers](./maintainers.md)** — distill, review, bilingual upkeep  
+## Read next
 
-Settled design artifacts live under `packs/*/docs/design/` (mostly Chinese today; EN summaries can be added over time).
+| Goal | Doc |
+|------|-----|
+| Install + prompts | [Getting started](./getting-started.md) |
+| Loop / contract / settled | [Concepts](./concepts.md) |
+| **Cross-pack composition** | [Composition](./composition.md) |
+| Interview → senior path | [Senior path](./senior-path.md) |
+| Per-domain deep dive | [modules/](./modules/README.md) |
+| End-to-end journeys | [XianDaoJia](./journeys/xiandaojia.md) · [A-share Skillware](./journeys/ashare-skillware.md) |
+| Maintainers | [Maintainers](./maintainers.md) · [Multica](../multical.md) |
+
+`cn-ai-dev` has **no modules pages** — see [packs.md](./packs.md#cn-ai-dev) and [pack README](../../packs/cn-ai-dev/README.md).
+
+## Modules at a glance
+
+| Module | One-liner | Design cases |
+|--------|-----------|--------------|
+| [product](./modules/product/) | Problem / MVP / handoff | [`docs/design/`](../../packs/cn-product/docs/design/) |
+| [frontend](./modules/frontend/) | Web UI architecture | [XianDaoJia FE](../../packs/cn-frontend/docs/design/xiandaojia-consumer-shop.md) |
+| [mobile](./modules/mobile/) | App / offline / Hybrid | [feed](../../packs/cn-mobile/docs/design/smoke-consumer-feed.md) · [offline](../../packs/cn-mobile/docs/design/smoke-offline-notes.md) |
+| [agent](./modules/agent/) | Tools / memory / permissions / cost | (no settled sample yet; [GUIDE](../../packs/cn-agent/docs/GUIDE.md)) |
+| [backend](./modules/backend/) | Distributed backend | [trade](../../packs/cn-backend/docs/design/xiandaojia-trade.md) · [feed](../../packs/cn-backend/docs/design/social-news-feed.md) |
+| [delivery](./modules/delivery/) | CI/CD / release / rollback | [delivery eval](../../packs/cn-delivery/docs/design/xian-dao-jia-eval-r1.md) |
+| [skillware](./modules/skillware/) | Production skill product shell | [individual research](../../packs/cn-skillware/docs/design/a-share-individual-research.md) · [simple](../../simples/ashare-research/) |

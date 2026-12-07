@@ -22,6 +22,7 @@
 
 | 文档 | 读什么 |
 |------|--------|
+| [philosophy.md](./philosophy.md) | 为何可配置、脚本优先、和玩具级差在哪；docs 怎么分工 |
 | [guide/features.md](./guide/features.md) | 积木能力地图（`cn-sw-*`） |
 | [guide/config-overlay.md](./guide/config-overlay.md) | 可配置：三分目录、custom 幸存、Forbidden |
 | [guide/from-design-to-mvp.md](./guide/from-design-to-mvp.md) | 定稿 → MVP 落地（示例：ashare-research） |
@@ -29,7 +30,7 @@
 | [design/](./design/) | 定稿 SoT 与开口（过程产物） |
 | [distill/](./distill/) | 蒸馏校验（维护者） |
 
-仓级索引：[docs/zh/packs.md](../../../docs/zh/packs.md) · pack [README](../README.md)
+仓级索引：[docs/zh/modules/skillware](../../../docs/zh/modules/skillware/) · [packs.md](../../../docs/zh/packs.md) · pack [README](../README.md)
 
 ## 最小路径（骨架）
 

@@ -8,6 +8,8 @@
 
 ## Docs
 
+- **设计理念（非玩具 / 可配置 / 脚本优先）：** [docs/philosophy.md](./docs/philosophy.md)
+- 仓级子模块：[介绍 / 高级 / 架构](../../docs/zh/modules/skillware/) · [A 股旅程](../../docs/zh/journeys/ashare-skillware.md)
 - **[GUIDE](./docs/GUIDE.md)** — 特性 / 可配置 / 定稿→MVP / 高级用法  
   - [features](./docs/guide/features.md) · [config-overlay](./docs/guide/config-overlay.md) · [from-design-to-mvp](./docs/guide/from-design-to-mvp.md) · [advanced](./docs/guide/advanced.md)
 - 定稿与开口：`docs/design/` · 蒸馏校验：`docs/distill/`
