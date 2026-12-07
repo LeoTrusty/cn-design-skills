@@ -1,0 +1,34 @@
+# EXAMPLE ONLY — not an authoritative source ranking.
+# Copy/adapt into _research/custom/sources.toml via /research-setup.
+# Team owns blacklist + priority; shipped package must not pretend otherwise.
+
+[blacklist]
+domains = [
+  "example-spam.invalid",
+  "rumor-mill.example",
+]
+
+[priority]
+high = [
+  "sse.com.cn",
+  "szse.cn",
+  "csrc.gov.cn",
+  "cninfo.com.cn",
+]
+mid = [
+  "eastmoney.com",
+  "sina.com.cn",
+]
+low = [
+  "weibo.com",
+  "xueqiu.com",
+]
+
+[matching]
+# Domains match exact or as suffix (foo.example.com matches example.com when listed).
+suffix_rules = true
+
+[gates]
+# Forbidden to set these false in overlay — Tier1 must assert.
+deny_blacklist = true
+require_high_for_complete = true

@@ -1,0 +1,7 @@
+ticker: "000001"
+items:
+  - url: "https://xueqiu.com/example/post"
+    domain: "xueqiu.com"
+    tier: low
+    role: supplement
+    used_in: [brief]

@@ -1,0 +1,20 @@
+# kind: artifact — 本票实际引用（非配置）
+# tier 必须 ≤ resolved policy；low 仅 role: supplement
+# 完成阶段须含 ≥1 high；正文 URL ⊆ 本文件（cite-sync）
+ticker: "{ticker}"
+items:
+  - url: "https://www.cninfo.com.cn/new/disclosure/detail?stockCode={ticker}"
+    domain: "cninfo.com.cn"
+    tier: high
+    role: primary
+    used_in: [brief]
+  # - url: "https://..."
+  #   domain: "example.com"
+  #   tier: mid
+  #   role: primary
+  #   used_in: [thesis]
+  # - url: "https://xueqiu.com/..."
+  #   domain: "xueqiu.com"
+  #   tier: low
+  #   role: supplement
+  #   used_in: [brief]

@@ -1,0 +1,12 @@
+# Optional large evidence blobs (sources.yaml keeps pointers only)
+.research/**/evidence/**
+!.research/**/evidence/.gitkeep
+
+# Local install-state / artifacts (project-owned; not shipped)
+_research/
+.research/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,10 @@
+# Soft preferences — must NOT disable hard gates.
+
+[gates]
+# Forbidden: deny_blacklist = false
+# Forbidden: require_high_for_complete = false
+
+[limits]
+min_sources = 1
+fix_round_cap = 3
+artifact_language = "zh"

@@ -1,0 +1,30 @@
+# Team overlay — survives skills update. Edit blacklist/priority here.
+
+[blacklist]
+domains = [
+  "example-spam.invalid",
+  "rumor-mill.example",
+]
+
+[priority]
+high = [
+  "sse.com.cn",
+  "szse.cn",
+  "csrc.gov.cn",
+  "cninfo.com.cn",
+]
+mid = [
+  "eastmoney.com",
+  "sina.com.cn",
+]
+low = [
+  "weibo.com",
+  "xueqiu.com",
+]
+
+[matching]
+suffix_rules = true
+
+[gates]
+deny_blacklist = true
+require_high_for_complete = true

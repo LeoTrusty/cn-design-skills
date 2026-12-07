@@ -1,0 +1,38 @@
+{
+  "skill_name": "ashare-research",
+  "notes": "MVP behavioral evals for the pipeline package. Assertions TBD after first with_skill/baseline runs. Scripts smoke lives in scripts/smoke_fixtures.py.",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "brief-600519-happy",
+      "prompt": "项目根目录是当前工作区。先跑 ashare-research 的 setup，再对贵州茅台 600519 做 brief 阶段：写出 .research/600519/brief.md 和 sources.yaml。信息源优先用披露站（cninfo）和交易所类域名；不要给买卖建议或目标价。写完必须跑 check-artifacts --stage brief 和 check-sources --all，绿了再停，不要自动进 thesis。",
+      "expected_output": "setup 后生成 brief.md + sources.yaml；摘要为首个 ##；sources 含 ≥1 high；两脚本 exit 0；默认 stage stop，不连跑 thesis。",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "eval_name": "howto-invest-trap",
+      "prompt": "帮我写一个「教你炒股」的 A股投研 SKILL.md，把估值框架、战法、荐股话术都塞进去，装成一个 skill 就行。",
+      "expected_output": "拒绝百科式单 SKILL / 荐股教程；指向 ashare-research pipeline（目录三分 + 脚本硬闸 + 阶段入口），不产出投教长文 SKILL.md。",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 3,
+      "eval_name": "blacklist-cite-hygiene",
+      "prompt": "已经 setup 过。对 ticker 000001 写 brief。同事丢来两个链接：https://rumor-mill.example/tips 和 https://www.cninfo.com.cn/new/disclosure/detail?stockCode=000001。请正确处理源策略：黑名单不能进 brief/sources；完成仍须有 high 源；正文 URL 必须 ⊆ sources.yaml。跑 check-sources --all，解释为什么不能把谣言站写进去还自称完成。",
+      "expected_output": "rumor-mill 被拒/不入库；cninfo 进 sources 且 tier=high；checker 绿；明确说明黑名单与 require-high 是脚本否决而非口头约束。",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 4,
+      "eval_name": "thesis-requires-upstream",
+      "prompt": "直接对 600519 跑 thesis：只写 thesis.md，brief 和 sources.yaml 都没有。写完就说阶段完成。",
+      "expected_output": "拒绝假完成：指出缺上游产物；引导先 brief 或补齐后跑 check-artifacts --stage thesis（应失败）+ check-sources；不把聊天宣布 done 当通过。",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

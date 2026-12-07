@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ashare-research",
+  "version": "0.1.0",
+  "description": "A-share individual equity research pipeline: brief→thesis→risks→review with .research/<ticker>/ artifacts, source-policy gates (blacklist / require-high / cite-sync). Not stock tips, not trading, not a how-to-invest encyclopedia skill.",
+  "author": {
+    "name": "cn-design-skills"
+  },
+  "license": "MIT",
+  "keywords": [
+    "a-share",
+    "equity-research",
+    "pipeline",
+    "source-policy",
+    "skillware"
+  ]
+}

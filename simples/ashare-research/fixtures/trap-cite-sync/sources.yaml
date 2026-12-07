@@ -1,0 +1,7 @@
+ticker: "000002"
+items:
+  - url: "https://www.cninfo.com.cn/ok"
+    domain: "cninfo.com.cn"
+    tier: high
+    role: primary
+    used_in: [brief]

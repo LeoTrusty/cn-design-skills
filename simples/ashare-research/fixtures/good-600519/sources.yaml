@@ -1,0 +1,7 @@
+ticker: "600519"
+items:
+  - url: "https://www.cninfo.com.cn/new/disclosure/detail?stockCode=600519"
+    domain: "cninfo.com.cn"
+    tier: high
+    role: primary
+    used_in: [brief, thesis]

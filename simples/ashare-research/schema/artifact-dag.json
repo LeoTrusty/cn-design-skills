@@ -1,0 +1,54 @@
+{
+  "root": ".research/<ticker>/",
+  "stages": ["brief", "thesis", "risks", "review"],
+  "default_mode": "stage_stop",
+  "artifacts": [
+    {
+      "id": "brief",
+      "path": "brief.md",
+      "stage": "brief",
+      "requires": [],
+      "kind": "artifact"
+    },
+    {
+      "id": "sources",
+      "path": "sources.yaml",
+      "stage": "brief",
+      "requires": [],
+      "kind": "artifact",
+      "notes": "thesis may append items"
+    },
+    {
+      "id": "thesis",
+      "path": "thesis.md",
+      "stage": "thesis",
+      "requires": ["brief", "sources"],
+      "kind": "artifact"
+    },
+    {
+      "id": "risks",
+      "path": "risks.md",
+      "stage": "risks",
+      "requires": ["thesis"],
+      "kind": "artifact"
+    },
+    {
+      "id": "review",
+      "path": "review.md",
+      "stage": "review",
+      "requires": ["risks"],
+      "kind": "artifact"
+    },
+    {
+      "id": "resume",
+      "path": ".meta/resume.json",
+      "stage": "any",
+      "requires": [],
+      "kind": "checkpoint"
+    }
+  ],
+  "markdown_norms": {
+    "first_h2": ["摘要", "Summary"],
+    "forbidden_template_markers": ["{{", "TODO_FILL", "REPLACE_ME"]
+  }
+}

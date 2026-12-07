@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ashare-research/sources.schema.json",
+  "title": "sources.yaml artifact",
+  "type": "object",
+  "required": ["ticker", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "ticker": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A-share ticker, e.g. 600519 or SZ000001"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "domain", "tier", "role", "used_in"],
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string", "minLength": 1 },
+          "domain": {
+            "type": "string",
+            "description": "Normalized registrable domain; checker recomputes"
+          },
+          "tier": { "enum": ["high", "mid", "low"] },
+          "role": { "enum": ["primary", "supplement"] },
+          "used_in": {
+            "type": "array",
+            "items": { "enum": ["brief", "thesis", "risks", "review"] },
+            "minItems": 1
+          },
+          "evidence_ref": {
+            "type": "string",
+            "description": "Optional pointer under evidence/; v1 advanced"
+          }
+        }
+      }
+    }
+  }
+}

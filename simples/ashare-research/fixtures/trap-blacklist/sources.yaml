@@ -1,0 +1,12 @@
+ticker: "000000"
+items:
+  - url: "https://www.cninfo.com.cn/ok"
+    domain: "cninfo.com.cn"
+    tier: high
+    role: primary
+    used_in: [brief]
+  - url: "https://rumor-mill.example/fake-tip"
+    domain: "rumor-mill.example"
+    tier: low
+    role: supplement
+    used_in: [brief]

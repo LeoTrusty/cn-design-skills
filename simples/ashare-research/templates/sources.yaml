@@ -1,0 +1,8 @@
+# kind: artifact — 本票实际引用（非配置）
+ticker: "{ticker}"
+items:
+  - url: "https://www.cninfo.com.cn/example"
+    domain: "cninfo.com.cn"
+    tier: high
+    role: primary
+    used_in: [brief]
