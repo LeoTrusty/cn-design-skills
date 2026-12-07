@@ -1,0 +1,82 @@
+{
+  "_about": "Minimal trigger/routing evals for cn-product after distill r1–r4. Oracle = ../OWNERSHIP.pack.md. Pairs disambiguate sibling near-misses; should_trigger=false is out of this pack.",
+  "queries": [
+    {
+      "id": "jtbd-one-sentence",
+      "q": "帮我们把「想做个生鲜站」改写成一句无方案的问题陈述，并写清滩头和反人群",
+      "should_trigger": true,
+      "route_to": "cn-product-problem-framing",
+      "why": "问题/JTBD/滩头/反人群归 problem-framing"
+    },
+    {
+      "id": "hypothesis-rat",
+      "q": "这个 MVP 最可能错的假设是什么，怎么证伪，证据现在到哪一阶",
+      "should_trigger": true,
+      "route_to": "cn-product-hypothesis-register",
+      "why": "假设登记 / RAT / 证据阶梯归 hypothesis-register"
+    },
+    {
+      "id": "outcome-rate-definition",
+      "q": "定一个周活完单率：分子分母事件怎么写，空态会不会污染分母",
+      "should_trigger": true,
+      "route_to": "cn-product-outcome-metrics",
+      "why": "产品结果指标与比率口径归 outcome-metrics"
+    },
+    {
+      "id": "journey-empty-error-deny",
+      "q": "MVP 先排哪几条用户旅程，空态/错误/拒绝要不要进范围",
+      "should_trigger": true,
+      "route_to": "cn-product-journey-priority",
+      "why": "旅程排序与空错拒意识归 journey-priority"
+    },
+    {
+      "id": "mvp-named-oos",
+      "q": "砍到 3 个能力就上，具名列出本期不做的东西和什么时候再考虑",
+      "should_trigger": true,
+      "route_to": "cn-product-mvp-cut",
+      "why": "MVP 切刀与具名 OOS 归 mvp-cut"
+    },
+    {
+      "id": "example-mapping-rule",
+      "q": "退款窗口到底算不算一条独立故事，关键例子和开放问题怎么记，先别写 Gherkin",
+      "should_trigger": true,
+      "route_to": "cn-product-example-mapping",
+      "why": "规则/关键例子/问题卡归 example-mapping，不是 Cucumber 技能"
+    },
+    {
+      "id": "handoff-to-frontend",
+      "q": "范围定完了，打包给前端设计包，别让下游发明产品边界",
+      "should_trigger": true,
+      "route_to": "cn-product-handoff",
+      "why": "handoff 合同归 handoff"
+    },
+    {
+      "id": "open-product-design",
+      "q": "帮我们做产品定范围：问题、假设、指标、旅程、MVP 和 handoff",
+      "should_trigger": true,
+      "route_to": "cn-product-design",
+      "why": "开放式多积木 framing 走编排器"
+    },
+    {
+      "id": "cucumber-step-defs",
+      "q": "给这条用户故事写完整 Cucumber feature 和 step definitions，选择器用 data-testid",
+      "should_trigger": false,
+      "route_to": null,
+      "why": "Gherkin/step/选择器执行面不归 product；自动化链 delivery，产品层最多 example-mapping 拒写套件"
+    },
+    {
+      "id": "react-rerender",
+      "q": "这个 React 组件重渲染太多，怎么 memo",
+      "should_trigger": false,
+      "route_to": null,
+      "why": "前端渲染，不归 product"
+    },
+    {
+      "id": "canary-weights",
+      "q": "金丝雀按 5% 流量放量，错误率超阈就停量并回切权重",
+      "should_trigger": false,
+      "route_to": null,
+      "why": "发布渐进归 cn-delivery，不是产品定范围"
+    }
+  ]
+}

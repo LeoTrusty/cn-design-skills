@@ -12,4 +12,6 @@
 
 流程摘要：更新或新增 evals → judge 校准 → with-skill / baseline 打分 → 写 `iteration-N/` → 跑 `run_checks.py`（若有）。
 
+**硬闸：** 每个 pack 的 `evals.json` 内容练习须 **≥3 个不同产品案例**（不同领域/主演员/主工作；禁止同一品牌换皮凑数）。详见 `SKILL.md`。
+
 勿把本协议放进各 pack `skills/` 积木目录。

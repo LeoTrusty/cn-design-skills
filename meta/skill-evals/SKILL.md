@@ -20,9 +20,25 @@ description: >
 |------|--------|-------------|
 | **Pack** | **是** | 见下方「锁定 pack」——**无 pack 不得开跑** |
 | Distill 变更摘要 | 强烈建议 | 本轮 ACCEPT / EVAL-ONLY / 路由变更；可从刚结束的 distill 会话或 `docs/distill/validate*.md` / `meta/distill-rounds/` 推断 |
-| Exercises | 否 | 默认：与本轮落地相关的练习；否则从 `evals.json` 选需刷新的子集 |
+| Exercises | 否 | 默认：跑 `evals.json` 里**全部**内容练习；用户可收窄为子集，但见下方「≥3 产品案例」硬闸 |
 | n_runs / 臂 | 否 | 默认 **n=1** 定向对（落地冒烟）；用户要正式方差时升到 **≥3** |
 | 自动写文件 | 否 | **yes**（本协议就是要落 evals + iteration）；Git commit **no**，除非用户明确要求 |
+
+### 内容练习：≥3 个不同产品案例（硬闸）
+
+`evals.json#evals` 必须维持 **至少 3 条**内容练习，且是 **3 个不同产品案例**——区分维度是 **领域 / 主演员 / 主工作**，不是同一品牌换皮或同一题改标题。
+
+| 算不同案例 | 不算（凑数） |
+|------------|--------------|
+| 例如：B2C 零售 · 本地预约/服务 · 内部工具或 B2B SaaS · 双边撮合 · agent 工作台 | 同一「鲜到家」再写两道变体；只改约束 turn、域名不变 |
+| 各题 `leads_with` 可重叠，但题面情境必须让通才无法一份答案粘贴三次 | 复制粘贴改 id；「练习 A 的回归」冒充第二案 |
+
+**规则：**
+
+1. **新建** `meta/evals/` 或本轮把内容套件从 0/1 拉起来 → 脚手架就必须一次写满 **≥3** 不同产品案例（可先有题面 + 断言，再在同一次 iteration 打分）。
+2. **刷新**已有套件 → 禁止把条数减到 3 以下；本轮只改断言/加题时，保留既有异域案例。
+3. **本轮 scored**：落地冒烟默认对套件内 **全部 ≥3** 练习各跑 with-skill / baseline；用户显式「只复测 id=…」时可子集，但 README 须标明套件仍差哪些未测，且 **不得**把子集写成「套件已合规」。
+4. 旧 pack 若仍只有 1 题（历史最小集）→ 下次碰该 pack 的 skill-evals **必须先补到 ≥3 异域案例**再宣称落地冒烟完成；单题 iteration 只算技术债，不算协议达标。
 
 ### 锁定 pack（硬闸）
 
@@ -81,10 +97,11 @@ Rubric **只**用该 pack `evals.json` 里已定义的 7 behaviors（/35）。�
 - `turns[]` **多轮**：先答 turn1，再注入后续约束；禁止一次糊完所有 turns（否则 `pivot_on_constraint` 无效）。
 - 断言写 **可判真伪** 的落地句，不写「设计要好」类虚词。
 - 新练习要能打到本轮改过的积木（`leads_with` / `should_compose`）。
+- 套件遵守「≥3 不同产品案例」；每题 `id` / `title` / turn1 题面须能一眼看出域不同。
 
 若 pack 尚无 `meta/evals/`：按同族最小集脚手架创建
-`evals.json`（含 rubric + ≥1 练习）、`trigger-evals.json`、`judge-controls.json`、
-`README.md`、可选 `run_checks.py`（可仿 `packs/cn-delivery/meta/evals/`）。
+`evals.json`（含 rubric + **≥3 不同产品**练习）、`trigger-evals.json`、`judge-controls.json`、
+`README.md`、可选 `run_checks.py`（可仿 `packs/cn-delivery/meta/evals/`，但练习数按本闸升到 ≥3）。
 
 ### 2. 写入 / 更新 evals 文件
 
@@ -157,12 +174,14 @@ python3 packs/<pack>/meta/evals/run_checks.py
 - trigger：…
 
 ## Scored
-| Exercise | with-skill | baseline | Δ | 断言 with |
-|----------|------------:|---------:|--:|----------|
-| … | …/35 | …/35 | … | a/b |
+| Exercise | Domain | with-skill | baseline | Δ | 断言 with |
+|----------|--------|------------:|---------:|--:|----------|
+| … | … | …/35 | …/35 | … | a/b |
+
+套件：N 个不同产品案例（须 ≥3；若本轮只测子集，列出未测 id）。
 
 ## Verdict
-pass（with>base 且落地断言站住） / fail（缺口列表） / void（judge 未校准）
+pass（套件 ≥3 异域 + 本轮所测均 with>base 且落地断言站住） / fail（缺口列表） / void（judge 未校准） / debt（仍 <3 异域，不得报达标）
 
 ## 产物路径
 `packs/<pack>/meta/evals/iteration-N/…`
@@ -182,13 +201,14 @@ pass（with>base 且落地断言站住） / fail（缺口列表） / void（judg
 
 ## Dos and don'ts
 
-**Do：** 先锁 pack；断言钉落地句；多轮 turns；校准后再 scored；产物进 `packs/<pack>/meta/evals/`。  
-**Don't：** pack 不明还开跑；用通才印象代替读 `evals.json` rubric；单 turn 糊完 pivot；无授权 commit；把项目正解写进家族 meta。
+**Do：** 先锁 pack；`evals.json` 维持 ≥3 不同产品案例；断言钉落地句；多轮 turns；校准后再 scored；产物进 `packs/<pack>/meta/evals/`。  
+**Don't：** 用同一产品换皮凑满 3 题；pack 不明还开跑；用通才印象代替读 `evals.json` rubric；单 turn 糊完 pivot；无授权 commit；把项目正解写进家族 meta；把单题历史最小集报成协议达标。
 
 ## References
 
 - `meta/skill-distill/SKILL.md`
 - `meta/design-doc-review/SKILL.md`
 - `meta/DESIGN-CONTRACT.md`
-- `packs/cn-delivery/meta/evals/`（最小落地冒烟范例）
+- `packs/cn-product/meta/evals/`（≥3 异域产品案例套件范例）
+- `packs/cn-delivery/meta/evals/`（历史单题冒烟；下次刷新须补满 ≥3）
 - `packs/cn-backend/meta/evals/README.md`（方差与 judge 原则长文）

@@ -1,0 +1,23 @@
+{
+  "_about": "Thin calibration pair for cn-product. Grade both before trusting iteration scores. Bands must separate.",
+  "strong": {
+    "label": "contract-shaped product framing",
+    "expected_total_band": [28, 35],
+    "signals": [
+      "solution-free problem + named OOS + journey empty|error|deny",
+      "product outcome + numerator/denominator + 初值待测",
+      "story=so-that; login as condition; handoff keeps OOS; Stress/Pivot sections",
+      "cites cn-product-* skills"
+    ]
+  },
+  "weak": {
+    "label": "feature / PRD laundry list",
+    "expected_total_band": [5, 16],
+    "signals": [
+      "jumps to screens, routes, or NPS without Decision table",
+      "silence as scope; invented conversion baselines",
+      "stories split by login; every empty is a scenario; Gherkin as proof",
+      "no skill composition; Stress/Pivot missing or fused"
+    ]
+  }
+}
