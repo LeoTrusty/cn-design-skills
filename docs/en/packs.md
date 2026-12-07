@@ -13,6 +13,7 @@ Each pack is **installable on its own**. Entry skill = `cn-<domain>-design`.
 | [cn-backend](../../packs/cn-backend) | Backend & distributed systems | `cn-backend-design` | migrated in | [README](../../packs/cn-backend/README.md) |
 | [cn-delivery](../../packs/cn-delivery) | CI/CD, promotion, release, rollback | `cn-delivery-design` | scaffold | [README](../../packs/cn-delivery/README.md) |
 | [cn-ai-dev](../../packs/cn-ai-dev) | AI eng change: route/context/autonomy/impl loop | `cn-ai-dev-design` | R1 distill | [README](../../packs/cn-ai-dev/README.md) |
+| [cn-skillware](../../packs/cn-skillware) | Production skill products: surface/gates/artifacts/config/packaging | `cn-skillware-design` | scaffold | [README](../../packs/cn-skillware/README.md) |
 
 ## Which pack?
 
@@ -24,11 +25,12 @@ Tool-using agent / MCP / sandbox?      → cn-agent
 Inventory, queues, shards, consistency? → cn-backend
 Pipelines, envs, canary, IaC?          → cn-delivery
 Iterate / refactor / research / autonomy coding? → cn-ai-dev
+Installable configurable skill/agent product? → cn-skillware
 ```
 
 ## Commands
 
-Under each pack `commands/`: `/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery` · `/design-ai-dev`.
+Under each pack `commands/`: `/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery` · `/design-ai-dev` · `/design-skillware`.
 
 ## Install example
 

@@ -44,7 +44,7 @@ description: >
 
 目标必须是 `packs/` 下某一模块目录名，当前合法集合：
 
-`cn-frontend` · `cn-mobile` · `cn-agent` · `cn-backend` · `cn-delivery` · `cn-product` · `cn-ai-dev`
+`cn-frontend` · `cn-mobile` · `cn-agent` · `cn-backend` · `cn-delivery` · `cn-product` · `cn-ai-dev` · `cn-skillware`
 
 **解析顺序：**
 

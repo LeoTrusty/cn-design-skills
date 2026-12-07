@@ -2,13 +2,13 @@
 
 **Composable design skills for AI coding agents** — so [Cursor](https://cursor.com) / [Claude Code](https://claude.ai/code) follow a **reasoning loop** for architecture, instead of memorizing viral diagrams.
 
-Domains: **product framing → frontend / mobile / agent / backend → delivery (CI/CD) → AI-dev engineering workflow**.
+Domains: **product framing → frontend / mobile / agent / backend → delivery (CI/CD) → AI-dev engineering workflow → Skillware (production skill products)**.
 
 > [中文 README](./README.md) · **[Full docs](./docs/README.md)** ([English](./docs/en/README.md) · [中文](./docs/zh/README.md))
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Docs](https://img.shields.io/badge/docs-zh%20%7C%20en-informational)](./docs/README.md)
-[![Packs](https://img.shields.io/badge/packs-7-informational)](./docs/en/packs.md)
+[![Packs](https://img.shields.io/badge/packs-8-informational)](./docs/en/packs.md)
 
 ---
 
@@ -28,7 +28,7 @@ Domains: **product framing → frontend / mobile / agent / backend → delivery 
 
 ```bash
 npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-frontend
-# Other packs: change path to packs/cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery | cn-ai-dev
+# Other packs: change path to packs/cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery | cn-ai-dev | cn-skillware
 ```
 
 ```bash
@@ -52,6 +52,7 @@ End-to-end story → **[XianDaoJia example](./docs/en/examples/xiandaojia.md)**
 | backend | `cn-backend-design` | [pack README](./packs/cn-backend/README.md) |
 | delivery | `cn-delivery-design` | [pack README](./packs/cn-delivery/README.md) |
 | ai-dev | `cn-ai-dev-design` | [pack README](./packs/cn-ai-dev/README.md) |
+| skillware | `cn-skillware-design` | [pack README](./packs/cn-skillware/README.md) |
 
 Concepts (loop / settled rules) → [docs/en/concepts.md](./docs/en/concepts.md)
 

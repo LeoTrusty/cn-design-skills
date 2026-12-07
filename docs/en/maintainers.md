@@ -7,6 +7,7 @@
 | Situation | Use |
 |-----------|-----|
 | Design a product surface | `cn-*-design` orchestrators |
+| Design production skill/agent product shells | `cn-skillware-design` (≠ `skill-creator`, ≠ meta distill) |
 | Audit a design doc for flips/gaps | `cn-design-doc-review` + pack overlay |
 | Deepen / author building-block text | `cn-skill-distill` (explicit invoke) |
 

@@ -2,7 +2,7 @@
 name: cn-skill-distill
 description: >
   Maintainer-only: distill external knowledge into cn-design-skills packs
-  (frontend / mobile / agent / backend / delivery / product / ai-dev). Triage,
+  (frontend / mobile / agent / backend / delivery / product / ai-dev / skillware). Triage,
   validate, route by ownership, apply contract-shaped edits. Do NOT use for
   product/architecture design sessions — those use cn-*-design orchestrators.
   Explicit invocation only.

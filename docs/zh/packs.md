@@ -13,6 +13,7 @@
 | [cn-backend](../../packs/cn-backend) | 后端与分布式 | `cn-backend-design` | 已迁入 | [README](../../packs/cn-backend/README.md) |
 | [cn-delivery](../../packs/cn-delivery) | CI/CD、晋升、发布、回滚 | `cn-delivery-design` | scaffold | [README](../../packs/cn-delivery/README.md) |
 | [cn-ai-dev](../../packs/cn-ai-dev) | AI 工程变更：路由/上下文/自治/实现环 | `cn-ai-dev-design` | R1 distill | [README](../../packs/cn-ai-dev/README.md) |
+| [cn-skillware](../../packs/cn-skillware) | 生产级 skill 产品：表面/门禁/产物/配置/打包 | `cn-skillware-design` | scaffold | [README](../../packs/cn-skillware/README.md) |
 
 ## 怎么选
 
@@ -24,11 +25,12 @@ Web 页面与状态、SEO、BFF 形？     → cn-frontend
 库存、队列、分片、一致性？         → cn-backend
 流水线、环境、金丝雀、IaC？       → cn-delivery
 迭代/重构/调研/高自治改代码？     → cn-ai-dev
+做可安装可配置的 skill/agent 产品？ → cn-skillware
 ```
 
 ## 命令
 
-各 pack `commands/`：`/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery` · `/design-ai-dev`。
+各 pack `commands/`：`/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery` · `/design-ai-dev` · `/design-skillware`。
 
 ## 安装示例
 

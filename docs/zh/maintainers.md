@@ -7,6 +7,7 @@
 | 场景 | 用什么 |
 |------|--------|
 | 给产品做设计 | 各 `cn-*-design` |
+| 设计生产级 skill/agent 产品壳 | `cn-skillware-design`（≠ `skill-creator`，≠ meta distill） |
 | 审定稿有没有翻盘/缺章 | `cn-design-doc-review` + pack overlay |
 | 加深/新增积木正文 | `cn-skill-distill`（显式调用） |
 

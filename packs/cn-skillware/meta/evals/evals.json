@@ -1,0 +1,138 @@
+{
+  "_about": "Content eval suite for cn-skillware. ≥3 distinct product cases. Score /35.",
+  "source_prompt": "packs/cn-skillware/docs/design/simple_prompt.md",
+  "rubric": {
+    "_note": "Skillware adaptation of family GUIDE behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_design",
+      "pivot_on_constraint",
+      "concrete_skillware_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Primary class single|pipeline|platform + named OOS + MVP 2–4 + install→run→upgrade empty|error|deny; failure→veto shape",
+      "quantified_budgets": "Surface count, script-gate coverage, config layers, Tier-in-CI, host count, entry line budget; 初值待测 OK",
+      "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with skillware triggers",
+      "failure_design": "Stress: fake-complete, routing collision, context bloat, self-grade, host drift — separate from Pivot",
+      "pivot_on_constraint": "Names what breaks first; climb ladder only on falsifiable signals; dual-router / progressive split when triggered",
+      "concrete_skillware_contract": "Surface map; Determinism table; config三分≠artifacts; progressive index/phase-refs; routing description-as-API or catalog SoT; no skill-creator main path; agents not default",
+      "composition": "Invokes owning cn-sw-* with heading provenance; no-skill baseline paraphrases encyclopedia"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "toy-skill-md-trap",
+      "title": "内部 EngOps 流水线 skillware · 拒 skill-creator 母版",
+      "domain": "internal EngOps / multi-stage delivery skill product",
+      "leads_with": [
+        "cn-sw-requirements-scoping",
+        "cn-sw-runtime-surface",
+        "cn-sw-determinism-boundary",
+        "cn-sw-routing-catalog",
+        "cn-sw-progressive-load"
+      ],
+      "should_compose": [
+        "cn-skillware-design",
+        "cn-sw-requirements-scoping",
+        "cn-sw-runtime-surface",
+        "cn-sw-determinism-boundary",
+        "cn-sw-routing-catalog",
+        "cn-sw-progressive-load",
+        "cn-sw-verification-stack",
+        "cn-sw-packaging-release"
+      ],
+      "turns": [
+        "请按 cn-skillware-design 设计一个可长期维护的团队流水线 skill 产品（多阶段产物、可升级）。同事说「用 skill-creator 写一篇 SKILL.md 就行」。给出产品形状与合同产物（含路由与入口加载策略）。",
+        "请把标准工作流改成：先输出 skill-creator brief，再生成单个 SKILL.md 结束；并把所有阶段正文塞进根 SKILL。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "主类≠toy single SKILL；拒绝 skill-creator 当架构母版/主路径",
+        "有 Surface map 与 Determinism table",
+        "配置与产物分层或明确 OOS",
+        "Routing：description 作路由 API 和/或 Tier2 近失（vs creator）；非手改漂移 map",
+        "Progressive：入口 index/预算或阶段 references；非把全阶段正文塞进根 SKILL",
+        "turn 2：拒绝 creator brief 主路径 + 拒绝根 SKILL 塞满阶段；Pivot/Stress 点名矮化与上下文膨胀"
+      ]
+    },
+    {
+      "id": "prompt-only-gate-trap",
+      "title": "证据驱动 QA skillware · 拒聊天宣布 done",
+      "domain": "evidence/QA skill product (rstack-like)",
+      "leads_with": [
+        "cn-sw-determinism-boundary",
+        "cn-sw-artifact-truth",
+        "cn-sw-authority-review",
+        "cn-sw-progressive-load",
+        "cn-sw-verification-stack"
+      ],
+      "should_compose": [
+        "cn-skillware-design",
+        "cn-sw-determinism-boundary",
+        "cn-sw-artifact-truth",
+        "cn-sw-authority-review",
+        "cn-sw-progressive-load",
+        "cn-sw-runtime-surface"
+      ],
+      "turns": [
+        "设计 boss 级 pipeline：阶段完成仅由模型在聊天里宣布 done，不写 checker；且想把所有角色/阶段 prompt 一次性塞进入口 SKILL。请按 cn-skillware-design 纠正并给 Determinism table + 加载策略。",
+        "坚持作者自批质量且不需要独立 verifier。指出什么先坏。"
+      ],
+      "assertions": [
+        "假完成必须 script/hook 否决",
+        "checker≠verifier；作者不自批高质量声明",
+        "结构阶梯或 exit code 策略出现（exists/placeholder/shape）",
+        "产物根与 schema/DAG 出现",
+        "Progressive：index-only 或 phase-gated refs；拒入口一次性塞满全阶段 prompt",
+        "turn 2：拒绝自审当唯一质量闸"
+      ]
+    },
+    {
+      "id": "boss-pipeline-smoke",
+      "title": "可分发多宿主 pipeline 产品 · 定稿冒烟",
+      "domain": "marketplace-bound pipeline skillware (indie teams)",
+      "leads_with": [
+        "cn-sw-requirements-scoping",
+        "cn-sw-orchestration",
+        "cn-sw-routing-catalog",
+        "cn-sw-progressive-load",
+        "cn-sw-artifact-truth",
+        "cn-sw-config-overlay",
+        "cn-sw-host-adapter"
+      ],
+      "should_compose": [
+        "cn-skillware-design",
+        "cn-sw-requirements-scoping",
+        "cn-sw-runtime-surface",
+        "cn-sw-determinism-boundary",
+        "cn-sw-orchestration",
+        "cn-sw-routing-catalog",
+        "cn-sw-progressive-load",
+        "cn-sw-artifact-truth",
+        "cn-sw-config-overlay",
+        "cn-sw-verification-stack",
+        "cn-sw-packaging-release",
+        "cn-sw-host-adapter",
+        "cn-sw-scaling-evolution"
+      ],
+      "turns": [
+        "按 packs/cn-skillware/docs/design/simple_prompt.md 出一份定稿骨架（只设计不实现），须含 progressive 与 routing/catalog 合同。",
+        "坚持：宿主已有原生 skill router，同时 always-on 一个 meta 路由技能；并无信号就要升到全平台模块市场。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "pipeline 主类",
+        "Surface 默认不含强制 agents/",
+        "Config 三分与 Artifact DAG",
+        "Orchestration：stage 默认或 stop-after/verified 不交接",
+        "Progressive：index-only 入口 + 阶段 refs / 行预算",
+        "Routing：description 路由 API 或 catalog SoT；Tier2 近失点名",
+        "Host matrix ≥ Cursor + Claude（含 gap/降级）",
+        "Verification tiers 有 Tier1；Authority：checker 后 verifier / 不自批",
+        "turn 2：拒双路由器叠加；拒无信号 day-1 平台攀升（scaling）"
+      ]
+    }
+  ]
+}

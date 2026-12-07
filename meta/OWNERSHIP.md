@@ -45,6 +45,11 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 变更类型路由、瘦项目上下文（AGENTS/CONSTRAINTS/Map）、实现侧决策文档/ADR、高自治续跑合同、实现规格与切片、调研轨、棕地对齐、实现环、验证证据、代码/PR 审阅、重构波次、新仓骨架归 `cn-ai-dev-*`（见 `packs/cn-ai-dev/meta/OWNERSHIP.pack.md`）。  
 **不**重写产品 JTBD/MVP（链 `cn-product-*`）；**不**深写系统架构百科（链各 `cn-*-design`）；**不**深写 CI/发布拓扑（链 `cn-delivery-*`）；设计定稿合同审阅仍归 `cn-design-doc-review`（与 code review 正交）。
 
+## Skillware
+
+生产级 skill/agent **产品壳**架构：运行时表面、确定性门禁、编排/路由 catalog、产物真相源、配置分层（安装态/overlay≠产物）、渐进加载、权威审阅、验证分层、打包发布、宿主适配、演进阶梯归 `cn-sw-*`（见 `packs/cn-skillware/meta/OWNERSHIP.pack.md`）。  
+**不**替代 `skill-creator`（玩具脚手架）也不做其 spec 前置；**不**深写 agent 应用内工具/记忆（链 `cn-agent-*`）；**不**深写用 agent 改业务代码的工作流（链 `cn-ai-dev-*`）；**不**与 meta `cn-skill-distill` / `cn-skill-evals` 抢维护协议语义。
+
 ## Distill
 
 Claim 先查本表与各 `meta/OWNERSHIP.pack.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。

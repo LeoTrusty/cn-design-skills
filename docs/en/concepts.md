@@ -22,6 +22,7 @@ Canonical rules live in repo `meta/` (Chinese as single source of truth). This p
 | backend | QPS, storage, bandwidth, SLOs |
 | delivery | deploy frequency, lead time, change fail rate, MTTR |
 | ai-dev | human-gate count, retry cap, evidence level, blast-radius, irreversible list |
+| skillware | surface count, script-gate coverage, config three layers, tiers in CI, host matrix |
 
 ## Orchestrator vs building blocks
 

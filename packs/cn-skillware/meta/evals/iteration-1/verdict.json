@@ -1,0 +1,25 @@
+{
+  "iteration": 1,
+  "status": "scaffold-smoke",
+  "note": "Design-doc smoke present; live with_skill transcripts not yet scored.",
+  "cases": [
+    {
+      "id": "toy-skill-md-trap",
+      "baseline": null,
+      "with_skill": null,
+      "delta": null
+    },
+    {
+      "id": "prompt-only-gate-trap",
+      "baseline": null,
+      "with_skill": null,
+      "delta": null
+    },
+    {
+      "id": "boss-pipeline-smoke",
+      "artifact": "packs/cn-skillware/docs/design/boss-pipeline-smoke.md",
+      "contract_skeleton": true
+    }
+  ],
+  "mean_delta": null
+}

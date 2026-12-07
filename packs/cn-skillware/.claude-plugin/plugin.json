@@ -1,0 +1,18 @@
+{
+  "name": "cn-skillware-skills",
+  "version": "0.1.0",
+  "description": "Composable skillware product design skills (cn-sw-*). Architecture for installable, configurable, verifiable skill/agent products — runtime surface, determinism gates, artifact truth, config overlay, packaging — not toy SKILL.md scaffolding.",
+  "keywords": [
+    "skillware",
+    "agent-harness",
+    "skills",
+    "architecture",
+    "cn-"
+  ],
+  "author": {
+    "name": "cn-design-skills"
+  },
+  "homepage": "https://github.com/cn-design-skills/cn-skillware-skills",
+  "repository": "https://github.com/cn-design-skills/cn-skillware-skills",
+  "license": "MIT"
+}

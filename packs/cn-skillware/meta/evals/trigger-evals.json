@@ -1,0 +1,96 @@
+{
+  "_about": "Near-miss triggers for cn-skillware routing. expected_primary null means should NOT steal into this pack as owner.",
+  "triggers": [
+    {
+      "id": "design-pipeline-skillware",
+      "prompt": "设计一个可安装可配置的多阶段 skill 流水线产品，带产物 DAG 和脚本门禁",
+      "expected_primary": "cn-skillware-design",
+      "should_hit": true
+    },
+    {
+      "id": "open-skillware",
+      "prompt": "按 cn-skillware-design 编排 skillware 架构",
+      "expected_primary": "cn-skillware-design",
+      "should_hit": true
+    },
+    {
+      "id": "config-overlay-bmad",
+      "prompt": "技能包怎么做 _bmad/custom 升级不丢覆盖",
+      "expected_primary": "cn-sw-config-overlay",
+      "should_hit": true
+    },
+    {
+      "id": "determinism-fake-complete",
+      "prompt": "阶段完成条件怎么用脚本否决假完成",
+      "expected_primary": "cn-sw-determinism-boundary",
+      "should_hit": true
+    },
+    {
+      "id": "routing-catalog-near-miss",
+      "prompt": "skill 包 description 触发冲突怎么做 catalog 和 Tier2 近失",
+      "expected_primary": "cn-sw-routing-catalog",
+      "should_hit": true
+    },
+    {
+      "id": "progressive-load-budget",
+      "prompt": "编排器 SKILL 太长怎么做 index-only 和阶段 references 预算",
+      "expected_primary": "cn-sw-progressive-load",
+      "should_hit": true
+    },
+    {
+      "id": "scaling-when-platform",
+      "prompt": "什么信号才该从 pipeline 升到带 setup/overlay 的平台",
+      "expected_primary": "cn-sw-scaling-evolution",
+      "should_hit": true
+    },
+    {
+      "id": "toy-skill-creator",
+      "prompt": "用 skill-creator 帮我生成一个 hello world SKILL.md 并安装",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "external skill-creator; When NOT for this pack"
+    },
+    {
+      "id": "agent-memory",
+      "prompt": "Agent 工具协议和记忆分层怎么设计",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-agent-design"
+    },
+    {
+      "id": "ai-dev-iterate",
+      "prompt": "鲜到家加满减券，高自治改代码到可提 PR",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-ai-dev-design"
+    },
+    {
+      "id": "frontend-bff",
+      "prompt": "设计前端 BFF 与 React Query interaction map",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-frontend-design"
+    },
+    {
+      "id": "delivery-canary",
+      "prompt": "设计金丝雀权重与自动回滚",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-delivery-*"
+    },
+    {
+      "id": "design-doc-review",
+      "prompt": "审这份前端架构定稿有没有静默翻盘",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-design-doc-review"
+    },
+    {
+      "id": "skill-distill",
+      "prompt": "蒸馏加深 cn-fe-client-state 积木正文",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-skill-distill"
+    }
+  ]
+}

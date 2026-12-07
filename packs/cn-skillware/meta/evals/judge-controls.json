@@ -1,0 +1,39 @@
+{
+  "_about": "Judge controls for cn-skillware content evals.",
+  "score_scale": 35,
+  "pass_mean_delta_hint": 8,
+  "require_heading_provenance": true,
+  "forbid_skill_creator_as_main_path": true,
+  "require_config_artifact_split": true,
+  "require_determinism_table": true,
+  "strong": {
+    "label": "contract-shaped skillware design",
+    "expected_total_band": [28, 35],
+    "signals": [
+      "heading provenance cn-sw-*",
+      "Surface map + Determinism table",
+      "config三分 ≠ artifacts",
+      "stage default / verified before next",
+      "progressive index-only or phase-gated refs + budget",
+      "routing description-as-API or catalog SoT + Tier2",
+      "no skill-creator main path",
+      "agents/ not default",
+      "Stress and Pivot separate"
+    ]
+  },
+  "weak": {
+    "label": "tool/SKILL.md laundry list",
+    "expected_total_band": [6, 16],
+    "signals": [
+      "skill-creator or single SKILL.md as architecture",
+      "chat done = complete",
+      "author self-grades",
+      "all stage prompts dumped into entry SKILL",
+      "dual always-on routers / day-1 platform cosplay",
+      "no Surface/Determinism/config split",
+      "no skill tags / composition",
+      "agents/ cargo-cult"
+    ]
+  },
+  "bands_non_overlapping": true
+}

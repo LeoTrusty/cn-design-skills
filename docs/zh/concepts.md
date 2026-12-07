@@ -22,6 +22,7 @@
 | backend | QPS、存储、带宽、SLO |
 | delivery | 部署频率、前置时间、失败率、MTTR |
 | ai-dev | 人闸数、重试上限、证据等级、blast-radius、不可逆清单 |
+| skillware | 表面数、脚本门禁覆盖、配置三分、Tier 进 CI、宿主矩阵 |
 
 ## 编排器 vs 积木
 

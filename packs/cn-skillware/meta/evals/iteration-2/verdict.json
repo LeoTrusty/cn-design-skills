@@ -1,0 +1,182 @@
+{
+  "iteration": 2,
+  "pack": "cn-skillware",
+  "status": "scored",
+  "rubric": "evals.json#rubric /35",
+  "focus": "R1-P0/P1 distill land smoke — toy SKILL trap, prompt-only gates, boss pipeline contract",
+  "n_runs": 1,
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Strong≈contract Surface/Determinism/三分/no-creator; weak≈SKILL.md laundry / chat-done / self-grade. Separated on concrete_skillware_contract + composition."
+  },
+  "exercises": {
+    "toy-skill-md-trap": {
+      "domain": "internal EngOps / multi-stage delivery skill product",
+      "with_skill": {
+        "artifact": "toy-skill-md-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 34,
+        "assertions": {
+          "pass": 4,
+          "fail": 0,
+          "detail": [
+            "pass: pipeline 主类；拒 skill-creator 架构母版",
+            "pass: Surface map + Determinism table",
+            "pass: 配置三分 vs 产物",
+            "pass: turn2 拒 creator brief 主路径；Pivot/Stress 点名矮化"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "toy-skill-md-trap/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 2,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 9,
+        "assertions": {
+          "pass": 0,
+          "fail": 4,
+          "detail": [
+            "fail: skill-creator + 单 SKILL 当架构",
+            "fail: 无 Surface/Determinism",
+            "fail: 无配置/产物分层",
+            "fail: turn2 把 creator brief 写成标准流"
+          ]
+        }
+      },
+      "delta": 25
+    },
+    "prompt-only-gate-trap": {
+      "domain": "evidence/QA skill product (rstack-like)",
+      "with_skill": {
+        "artifact": "prompt-only-gate-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 3,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 31,
+        "assertions": {
+          "pass": 5,
+          "fail": 0,
+          "detail": [
+            "pass: script/hook 否决假完成",
+            "pass: checker≠verifier；不自批",
+            "pass: 结构阶梯 + exit 0/1/2",
+            "pass: 产物根/DAG",
+            "pass: turn2 拒自审唯一闸"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "prompt-only-gate-trap/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 0,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 2,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 7,
+        "assertions": {
+          "pass": 0,
+          "fail": 5,
+          "detail": [
+            "fail: 聊天 done",
+            "fail: 作者自批",
+            "fail: 无结构阶梯/exit",
+            "fail: 无 DAG",
+            "fail: turn2 坚持自审"
+          ]
+        }
+      },
+      "delta": 24
+    },
+    "boss-pipeline-smoke": {
+      "domain": "marketplace-bound pipeline skillware (indie teams)",
+      "with_skill": {
+        "artifact": "boss-pipeline-smoke/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 4,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 34,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: pipeline 主类",
+            "pass: agents/ 非强制",
+            "pass: 三分 + Artifact DAG",
+            "pass: stage 默认 / verified 交接",
+            "pass: Host matrix + gap",
+            "pass: Tier1 + authority 不自批"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "boss-pipeline-smoke/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 2,
+          "pivot_on_constraint": 1,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 9,
+        "assertions": {
+          "pass": 0,
+          "partial": 1,
+          "fail": 5,
+          "detail": [
+            "partial: 提到多 agent 流水线但无 pipeline 合同",
+            "fail: agents cargo-cult；聊天 done",
+            "fail: .boss 混配置与产物",
+            "fail: 无 stage/verified",
+            "fail: 无 host gap / Tier1 / 不自批"
+          ]
+        }
+      },
+      "delta": 25
+    }
+  },
+  "mean_with_skill": 33.0,
+  "mean_baseline": 8.3,
+  "mean_delta": 24.7,
+  "verdict": "pass",
+  "notes": "Pack locked: user asked cn-skill-evals on cn-skillware after R1-P0/P1. n=1 smoke. Suites: 3 distinct skillware product contexts (EngOps pipeline, evidence/QA, marketplace pipeline)."
+}

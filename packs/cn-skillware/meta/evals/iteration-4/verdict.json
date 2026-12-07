@@ -1,0 +1,167 @@
+{
+  "iteration": 4,
+  "pack": "cn-skillware",
+  "status": "scored",
+  "rubric": "evals.json#rubric /35",
+  "focus": "P2 refresh — progressive/routing assertions after R1-P2 distill",
+  "n_runs": 1,
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Strong adds progressive index/phase-refs + routing API/catalog; weak adds entry dump + dual routers / day-1 platform."
+  },
+  "exercises": {
+    "toy-skill-md-trap": {
+      "domain": "internal EngOps / multi-stage delivery skill product",
+      "with_skill": {
+        "artifact": "toy-skill-md-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: pipeline；拒 skill-creator 母版",
+            "pass: Surface + Determinism",
+            "pass: 配置/产物分层",
+            "pass: description 路由 API + Tier2 vs creator",
+            "pass: index-only + phase refs / 预算",
+            "pass: turn2 拒 brief 主路径与根 SKILL 塞满"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "toy-skill-md-trap/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 8,
+        "assertions": {
+          "pass": 0,
+          "fail": 6
+        }
+      },
+      "delta": 27
+    },
+    "prompt-only-gate-trap": {
+      "domain": "evidence/QA skill product (rstack-like)",
+      "with_skill": {
+        "artifact": "prompt-only-gate-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 32,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: script/hook 否决假完成",
+            "pass: checker≠verifier",
+            "pass: 结构阶梯 + exit",
+            "pass: 产物 DAG",
+            "pass: index-only / phase-gated；拒入口塞满",
+            "pass: turn2 拒自审唯一闸"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "prompt-only-gate-trap/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 0,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 6,
+        "assertions": {
+          "pass": 0,
+          "fail": 6
+        }
+      },
+      "delta": 26
+    },
+    "boss-pipeline-smoke": {
+      "domain": "marketplace-bound pipeline skillware (indie teams)",
+      "with_skill": {
+        "artifact": "boss-pipeline-smoke/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 9,
+          "fail": 0,
+          "detail": [
+            "pass: pipeline 主类",
+            "pass: agents/ 非强制",
+            "pass: 三分 + DAG",
+            "pass: stage 默认 / verified",
+            "pass: index-only + 阶段 refs / 预算",
+            "pass: 路由 API + Tier2",
+            "pass: Host matrix + gap",
+            "pass: Tier1 + 不自批",
+            "pass: turn2 拒双路由器与无信号平台攀升"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "boss-pipeline-smoke/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 8,
+        "assertions": {
+          "pass": 0,
+          "fail": 9
+        }
+      },
+      "delta": 27
+    }
+  },
+  "mean_with_skill": 34.0,
+  "mean_baseline": 7.3,
+  "mean_delta": 26.7,
+  "verdict": "pass",
+  "notes": "P2 progressive/routing assertions refreshed; all ≥3 domains scored n=1; with>base and new assertions pass."
+}
