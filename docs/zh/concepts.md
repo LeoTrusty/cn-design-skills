@@ -21,6 +21,7 @@
 | agent | 延迟、并发、token/成本、成功率 |
 | backend | QPS、存储、带宽、SLO |
 | delivery | 部署频率、前置时间、失败率、MTTR |
+| ai-dev | 人闸数、重试上限、证据等级、blast-radius、不可逆清单 |
 
 ## 编排器 vs 积木
 

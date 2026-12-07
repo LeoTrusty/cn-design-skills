@@ -1,0 +1,12 @@
+{
+  "iteration": 3,
+  "pack": "cn-ai-dev",
+  "focus": "R3-BE/Mobile",
+  "cases": [
+    {"id": "be-second-path-contract", "with_skill": 31, "baseline": 11, "delta": 20},
+    {"id": "mobile-deeplink-permission", "with_skill": 31, "baseline": 10, "delta": 21}
+  ],
+  "mean_with_skill": 31.0,
+  "mean_baseline": 10.5,
+  "mean_delta": 20.5
+}

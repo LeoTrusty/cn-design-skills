@@ -1,0 +1,18 @@
+{
+  "iteration": 2,
+  "pack": "cn-ai-dev",
+  "rubric_total": 35,
+  "focus": "R2-FE surface map / code-first / L0-Ln",
+  "cases": [
+    {
+      "id": "fe-surface-map",
+      "with_skill": 32,
+      "baseline": 10,
+      "delta": 22
+    }
+  ],
+  "mean_with_skill": 32.0,
+  "mean_baseline": 10.0,
+  "mean_delta": 22.0,
+  "notes": "Adds Surface≠route trap. Full 3+ domain re-score can extend later."
+}

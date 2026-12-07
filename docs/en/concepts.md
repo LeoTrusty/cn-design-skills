@@ -21,6 +21,7 @@ Canonical rules live in repo `meta/` (Chinese as single source of truth). This p
 | agent | latency, concurrency, token/cost, success rate |
 | backend | QPS, storage, bandwidth, SLOs |
 | delivery | deploy frequency, lead time, change fail rate, MTTR |
+| ai-dev | human-gate count, retry cap, evidence level, blast-radius, irreversible list |
 
 ## Orchestrator vs building blocks
 

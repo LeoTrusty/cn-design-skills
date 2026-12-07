@@ -2,13 +2,13 @@
 
 **AI 编码代理用的可组合设计技能包** — 让 [Cursor](https://cursor.com) / [Claude Code](https://claude.ai/code) 等 Agent **按推理环做架构设计**，而不是背网红架构图。
 
-覆盖：**产品定范围 → 前端 / 移动 / Agent / 后端 → 交付（CI/CD）**。
+覆盖：**产品定范围 → 前端 / 移动 / Agent / 后端 → 交付（CI/CD）→ AI 工程工作流（ai-dev）**。
 
 > [English README](./README.en.md) · **[完整文档 / Docs](./docs/README.md)**（[中文](./docs/zh/README.md) · [English](./docs/en/README.md)）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Docs](https://img.shields.io/badge/docs-zh%20%7C%20en-informational)](./docs/README.md)
-[![Packs](https://img.shields.io/badge/packs-6-informational)](./docs/zh/packs.md)
+[![Packs](https://img.shields.io/badge/packs-7-informational)](./docs/zh/packs.md)
 
 ---
 
@@ -28,7 +28,7 @@
 
 ```bash
 npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-frontend
-# 其他 pack：改 path 为 packs/cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery
+# 其他 pack：改 path 为 packs/cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery | cn-ai-dev
 ```
 
 ```bash
@@ -51,6 +51,7 @@ claude --plugin-dir ./packs/cn-frontend
 | agent | `cn-agent-design` | [pack README](./packs/cn-agent/README.md) |
 | backend | `cn-backend-design` | [pack README](./packs/cn-backend/README.md) |
 | delivery | `cn-delivery-design` | [pack README](./packs/cn-delivery/README.md) |
+| ai-dev | `cn-ai-dev-design` | [pack README](./packs/cn-ai-dev/README.md) |
 
 概念（推理环 / Settled 守恒）→ [docs/zh/concepts.md](./docs/zh/concepts.md)
 
@@ -74,7 +75,7 @@ hosts/          Cursor 等宿主薄入口
 `agent-skills` · `cursor` · `claude-code` · `system-design` · `software-architecture` · `frontend` · `backend` · `devops` · `ai-agents` · `react` · `nextjs`
 
 Description:  
-`Composable system design skills for AI coding agents (Cursor / Claude) — frontend, backend, agent, delivery, product framing`
+`Composable system design skills for AI coding agents (Cursor / Claude) — frontend, backend, agent, delivery, product framing, AI-dev workflow`
 
 ---
 

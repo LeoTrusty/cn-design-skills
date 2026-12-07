@@ -2,9 +2,10 @@
 name: cn-skill-distill
 description: >
   Maintainer-only: distill external knowledge into cn-design-skills packs
-  (frontend / mobile / agent). Triage, validate, route by ownership, apply
-  contract-shaped edits. Do NOT use for product design sessions — those use
-  cn-*-design orchestrators. Explicit invocation only.
+  (frontend / mobile / agent / backend / delivery / product / ai-dev). Triage,
+  validate, route by ownership, apply contract-shaped edits. Do NOT use for
+  product/architecture design sessions — those use cn-*-design orchestrators.
+  Explicit invocation only.
 ---
 
 # Skill distill（家族维护）
@@ -35,7 +36,7 @@ description: >
 
 1. Decision-changing（改选项、权衡触发、压力缓解、clarify 问题、或 provider 限额）
 2. 非冗余
-3. 落在 frontend / mobile / agent 设计推理范围内（非营销、非整页成品模板）
+3. 落在目标 pack 设计/工程推理范围内（非营销、非整页成品模板；ai-dev=工程工作流原则）
 
 **REJECT：** 背诵整站架构、百科填充、纯模型已知理论、重复已有归属、不稳定 trivia。
 

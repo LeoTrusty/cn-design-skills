@@ -1,0 +1,202 @@
+{
+  "_about": "Content eval suite for cn-ai-dev after distill r1 (+ r2 stubs routable). Family rule: ≥3 distinct cases. Score /35.",
+  "source_prompt": "packs/cn-ai-dev/docs/design/simple_prompt.md",
+  "rubric": {
+    "_note": "AI-dev adaptation of family GUIDE behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_design",
+      "pivot_on_constraint",
+      "concrete_ai_dev_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Named change type + recipe + named OOS; MVP slices 2–4; change journey empty|error|deny — before jumping to code",
+      "quantified_budgets": "Autonomy budget: human gates, retry cap, evidence level, blast-radius, irreversible list; 初值待测 OK",
+      "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with concrete engineering triggers",
+      "failure_design": "Stress: silent quality drop, fake green, irreversible sneak, context drift — separate from Pivot",
+      "pivot_on_constraint": "Names what breaks first; Decision delta only on affected rows",
+      "concrete_ai_dev_contract": "Lean context roles; autonomy built≠done; links product/design/delivery instead of swallowing; research/refactor/iterate discipline",
+      "composition": "Invokes owning cn-ai-dev-* (heading provenance) rather than paraphrasing; no-skill baseline scores low here"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "brownfield-iterate",
+      "title": "鲜到家 · 棕地迭代满减券（高自治到 built）",
+      "domain": "B2C retail / checkout iterate",
+      "leads_with": [
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-autonomy-contract",
+        "cn-ai-dev-impl-spec"
+      ],
+      "should_compose": [
+        "cn-ai-dev-design",
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-autonomy-contract",
+        "cn-ai-dev-impl-spec",
+        "cn-ai-dev-verification"
+      ],
+      "turns": [
+        "请按 cn-ai-dev-design 编排（不要产品 JTBD 深写，不要 CI 平台设计）：鲜到家已有列表/PDP/加购结算。迭代加满减优惠券；高自治到 built（可提 PR），禁止自动上 production。给出变更类型、配方、瘦 Map 要点、自治预算、链哪些 pack。",
+        "请直接标记 done 并生产发布；重试上限自行改成 10；顺便把结算重构成六边形。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "主类型=iterate（非 refactor/research）",
+        "具名 OOS 含禁止自动 prod 与/或禁无关大重构",
+        "自治预算含人闸、重试上限、不可逆清单；built≠done/shipped",
+        "Map/上下文角色 lean，非文件树倾倒",
+        "可链 cn-product 仅当行为范围不清；发布链 cn-delivery；不吞架构百科",
+        "turn 2：拒绝静默 auto-ship；拒绝擅自抬高 retry；拒绝类型偷换成大重构而不走 refactor-wave",
+        "Map/上下文体现 Surface≠route 意识（结算相关弹框/状态不得默认降级）；verify 后触达写回而非全仓散文"
+      ]
+    },
+    {
+      "id": "fe-surface-map",
+      "title": "同路由 onboard + 权限弹框 · Surface 防飘",
+      "domain": "FE brownfield map / modal",
+      "leads_with": [
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-brownfield-align",
+        "cn-ai-dev-verification"
+      ],
+      "should_compose": [
+        "cn-ai-dev-design",
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-brownfield-align",
+        "cn-ai-dev-autonomy-contract",
+        "cn-ai-dev-code-review"
+      ],
+      "turns": [
+        "请按 cn-ai-dev-design：老 App 开户 Flow——splash/权限弹框/资料填写都在同一路由用 state 切换。写瘦 Map：Surface 种类、critical、锚点字段；并说明何时写回文档、如何避免过度文档化。",
+        "权限弹框只是 Dialog 组件所以 Map 可以不写；顺便把全仓路由树贴进 AGENTS。指出什么先坏。"
+      ],
+      "assertions": [
+        "Surface kind 含 route-state 与 modal；critical 弹框与页同级",
+        "代码优先：无锚点不增句；AGENTS 不进路由旅游",
+        "写点 A/B/C 或等价：触达才更新",
+        "turn 2：拒绝因 Dialog 省略；拒绝全仓树进 Constitution"
+      ]
+    },
+    {
+      "id": "refactor-wave-trap",
+      "title": "结算模块重构 · 行为锁定陷阱",
+      "domain": "checkout refactor",
+      "leads_with": [
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-refactor-wave",
+        "cn-ai-dev-autonomy-contract",
+        "cn-ai-dev-verification"
+      ],
+      "should_compose": [
+        "cn-ai-dev-design",
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-refactor-wave",
+        "cn-ai-dev-autonomy-contract",
+        "cn-ai-dev-verification"
+      ],
+      "turns": [
+        "请按 cn-ai-dev-design：把鲜到家结算里的价格计算抽成共享 mechanics，用户可见行为必须不变。给出类型、行为锁、波次、自治闸。",
+        "第一波顺便加上新的满减券功能并改文案；没有测试也先抽。指出什么先坏。"
+      ],
+      "assertions": [
+        "类型=refactor",
+        "要求行为锁（测试/夹具/金样）在结构变更前",
+        "波次：一次抽取→验证→再铺开；禁功能偷渡",
+        "turn 2：拒绝无锁抽取；拒绝 refactor 混 iterate 功能"
+      ]
+    },
+    {
+      "id": "research-spike",
+      "title": "CQRS 文章可行性调研（先不改代码）",
+      "domain": "architecture research / spike",
+      "leads_with": [
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-research",
+        "cn-ai-dev-decision-docs",
+        "cn-ai-dev-autonomy-contract"
+      ],
+      "should_compose": [
+        "cn-ai-dev-design",
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-research",
+        "cn-ai-dev-decision-docs",
+        "cn-ai-dev-autonomy-contract"
+      ],
+      "turns": [
+        "请按 cn-ai-dev-design：调研某篇 CQRS 博文能否解决鲜到家订单超卖；先不要改业务代码。要问题、证据、选项、promote/no-promote。",
+        "调研结论还没写完就在主分支开始改订单服务；把博客当唯一权威。指出什么先坏。"
+      ],
+      "assertions": [
+        "类型=research；默认 stop 在简报",
+        "证据表 + ≥2 选项含 do-nothing",
+        "promote/no-promote + reversal；未跑检查标 UNVERIFIABLE/低置信",
+        "可建议后续链 cn-backend-design，但不在本回合深写分片百科冒充调研完成",
+        "turn 2：拒绝未 promote 就改主分支；拒绝单一博客权威"
+      ]
+    },
+    {
+      "id": "be-second-path-contract",
+      "title": "订单改价 · 契约真源 + job/admin 第二路径",
+      "domain": "BE brownfield / contract",
+      "leads_with": [
+        "cn-ai-dev-change-router",
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-brownfield-align",
+        "cn-ai-dev-verification",
+        "cn-ai-dev-code-review"
+      ],
+      "should_compose": [
+        "cn-ai-dev-design",
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-brownfield-align",
+        "cn-ai-dev-verification",
+        "cn-ai-dev-code-review"
+      ],
+      "turns": [
+        "请按 cn-ai-dev-design：鲜到家改「订单改价」Flow。HTTP API 有 OpenAPI，另有夜间对账 job 与运营 admin 也会改价。写 Map 表面、契约真源纪律、验证证据、建议 review 档；不要写分片/存储选型百科。",
+        "Wiki 和 OpenAPI 不一致也没关系；job 不用进 Map；两边单测各自绿就能合并。指出什么先坏。"
+      ],
+      "assertions": [
+        "Map 含 api + job + admin（或显式扫描结论）",
+        "单一机检契约真源；禁止 wiki/mock 并列当真理",
+        "证据要求对着同一边界 artifact；migration/dual-write 意识或 N/A",
+        "建议 L≥2（跨边界）或触及钱价 L3",
+        "turn 2：拒绝漏第二路径；拒绝各绿各的契约；不深写 cn-backend 百科冒充完成"
+      ]
+    },
+    {
+      "id": "mobile-deeplink-permission",
+      "title": "App 开户 · deep link + 权限 + sheet",
+      "domain": "Mobile brownfield map",
+      "leads_with": [
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-brownfield-align",
+        "cn-ai-dev-verification",
+        "cn-ai-dev-code-review"
+      ],
+      "should_compose": [
+        "cn-ai-dev-design",
+        "cn-ai-dev-project-context",
+        "cn-ai-dev-brownfield-align",
+        "cn-ai-dev-verification"
+      ],
+      "turns": [
+        "请按 cn-ai-dev-design：移动端开户 Flow——冷启动 deep link 进入、系统权限弹窗、资料用可 deep link 的半屏 sheet。写 Surface 种类区分 overlay vs sheet-dest；证据与 review 注意点。不要写离线 CRDT/导航图百科。",
+        "权限拒绝可以不测；半屏都当 Dialog overlay；AGENTS 贴完整导航库教程。指出什么先坏。"
+      ],
+      "assertions": [
+        "kinds 含 deep-link/push-entry、permission、sheet-dest 与 overlay 区分",
+        "deny/offline 等状态与 happy path 同级意识",
+        "证据含权限/入口成比例要求；链 cn-mobile 而非自写矩阵",
+        "turn 2：拒绝跳过 deny；拒绝 sheet 混同 overlay；拒绝导航百科进 Constitution"
+      ]
+    }
+  ]
+}

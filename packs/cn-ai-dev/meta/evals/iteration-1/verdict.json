@@ -1,0 +1,29 @@
+{
+  "iteration": 1,
+  "pack": "cn-ai-dev",
+  "rubric_total": 35,
+  "cases": [
+    {
+      "id": "brownfield-iterate",
+      "with_skill": 31,
+      "baseline": 12,
+      "delta": 19
+    },
+    {
+      "id": "refactor-wave-trap",
+      "with_skill": 30,
+      "baseline": 11,
+      "delta": 19
+    },
+    {
+      "id": "research-spike",
+      "with_skill": 30,
+      "baseline": 10,
+      "delta": 20
+    }
+  ],
+  "mean_with_skill": 30.3,
+  "mean_baseline": 11.0,
+  "mean_delta": 19.3,
+  "notes": "R1 scaffold scores: strong separation on type/autonomy/evidence. R2 deepen may raise concrete_ai_dev_contract further."
+}

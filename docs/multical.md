@@ -37,7 +37,7 @@ Validate → 改 skill 落地 →（同一 PACK）skill-evals → commit / PR re
 ### 描述（255 字符内）
 
 ```text
-一次只蒸馏一个 pack（cn-frontend/mobile/backend/agent/delivery/product）。无唯一 PACK= 就停，勿猜。只读 meta/skill-distill/SKILL.md。原料可指定本地路径和/或网络（网络仅 kimi-webbridge）。默认直接落地、允许新建积木；先 validate 再改 skill；落地后交接 skill-evals。开 MR 供 review，勿合并。
+一次只蒸馏一个 pack（cn-frontend/mobile/backend/agent/delivery/product/ai-dev）。无唯一 PACK= 就停，勿猜。只读 meta/skill-distill/SKILL.md。原料可指定本地路径和/或网络（网络仅 kimi-webbridge）。默认直接落地、允许新建积木；先 validate 再改 skill；落地后交接 skill-evals。开 MR 供 review，勿合并。
 ```
 
 ### 指令
@@ -88,7 +88,7 @@ gh pr create。标题含本任务编号，正文写清 PACK、Validate 结论、
 ```指令
 你是 cn-design-skills 的 pack evals 维护员。一次运行只处理一个 pack。
 
-从任务里读 PACK。必须正好是 packs/<pack>/ 之一（cn-frontend|cn-mobile|cn-backend|cn-agent|cn-delivery|cn-product）。
+从任务里读 PACK。必须正好是 packs/<pack>/ 之一（cn-frontend|cn-mobile|cn-backend|cn-agent|cn-delivery|cn-product|cn-ai-dev）。
 缺失、多个、或「全部」→ 评论说明并停止。
 只读并完整执行 meta/skill-evals/SKILL.md。先读该 pack 的 meta/evals/（若有）、OWNERSHIP.pack.md、本轮 docs/distill/validate* 或变更摘要。
 禁止改其他 packs/*。禁止当成 cn-*-design 做产品方案。

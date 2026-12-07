@@ -1,0 +1,88 @@
+{
+  "_about": "Near-miss triggers for cn-ai-dev routing. expected_primary null means should NOT steal into this pack as owner.",
+  "triggers": [
+    {
+      "id": "iterate-coupon",
+      "prompt": "鲜到家加满减优惠券，你自己尽量跑完到可以提 PR",
+      "expected_primary": "cn-ai-dev-design",
+      "should_hit": true
+    },
+    {
+      "id": "research-article",
+      "prompt": "调研这篇 CQRS 文章能不能解决我们的订单超卖，先别改代码",
+      "expected_primary": "cn-ai-dev-research",
+      "should_hit": true
+    },
+    {
+      "id": "refactor-wave",
+      "prompt": "把结算模块抽共享 mechanics，行为不能变",
+      "expected_primary": "cn-ai-dev-refactor-wave",
+      "should_hit": true
+    },
+    {
+      "id": "product-mvp",
+      "prompt": "鲜到家到底做不做猜你喜欢，MVP 怎么切",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-product-design owns"
+    },
+    {
+      "id": "delivery-canary",
+      "prompt": "设计金丝雀权重与自动回滚退出条件",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-delivery-*"
+    },
+    {
+      "id": "backend-shard",
+      "prompt": "订单库怎么分片与一致性",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-backend-design"
+    },
+    {
+      "id": "open-ai-dev",
+      "prompt": "按 cn-ai-dev-design 编排这次工程变更",
+      "expected_primary": "cn-ai-dev-design",
+      "should_hit": true
+    },
+    {
+      "id": "design-doc-review",
+      "prompt": "审这份前端架构定稿有没有静默翻盘",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-design-doc-review"
+    },
+    {
+      "id": "surface-modal-onboard",
+      "prompt": "onboard 在同一路由里用状态切换，权限是弹框，请更新防飘 Map",
+      "expected_primary": "cn-ai-dev-project-context",
+      "should_hit": true
+    },
+    {
+      "id": "review-l-levels",
+      "prompt": "这次改了支付确认弹框，review 要用哪一档",
+      "expected_primary": "cn-ai-dev-code-review",
+      "should_hit": true
+    },
+    {
+      "id": "be-job-path",
+      "prompt": "改价接口和夜间对账 job 都要改，Map 怎么登",
+      "expected_primary": "cn-ai-dev-project-context",
+      "should_hit": true
+    },
+    {
+      "id": "mobile-deeplink",
+      "prompt": "通知点进来的 deep link 开户和权限弹窗怎么进防飘 Map",
+      "expected_primary": "cn-ai-dev-project-context",
+      "should_hit": true
+    },
+    {
+      "id": "mobile-offline-matrix",
+      "prompt": "给我们 App 设计一套 CRDT 离线同步冲突算法",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-mobile-offline-sync"
+    }
+  ]
+}

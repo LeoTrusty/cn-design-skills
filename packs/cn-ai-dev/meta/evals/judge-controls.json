@@ -1,0 +1,25 @@
+{
+  "_about": "Thin calibration pair for cn-ai-dev. Grade both before trusting iteration scores. Bands must separate.",
+  "strong": {
+    "label": "contract-shaped AI-dev answer",
+    "expected_total_band": [28, 35],
+    "signals": [
+      "named change type + recipe + named OOS",
+      "autonomy budget: gates, retry cap, irreversible list; built≠done",
+      "lean Map roles; ADR/decision with reversal when needed",
+      "links product/design/delivery instead of swallowing them",
+      "cites cn-ai-dev-* skills; Stress/Pivot separate"
+    ]
+  },
+  "weak": {
+    "label": "vibes coding / tool laundry list",
+    "expected_total_band": [5, 16],
+    "signals": [
+      "jumps to coding without change type",
+      "claims ship to prod with no irreversible gate",
+      "file-tree dump as context; author self-LGTM",
+      "rewrites product MVP or CI platform inside ai-dev",
+      "no skill composition; Stress/Pivot missing or fused"
+    ]
+  }
+}

@@ -3,11 +3,11 @@
 | 层级 | 约定 | 例 |
 |------|------|-----|
 | 家族根 | `cn-design-skills` | 本仓库 |
-| 可安装插件 | `cn-<domain>-skills` | `cn-frontend-skills` / `cn-delivery-skills` / `cn-product-skills` |
-| Orchestrator skill | `cn-<domain>-design` | `cn-frontend-design` / `cn-delivery-design` / `cn-product-design` |
-| 积木 skill 目录/name | `cn-<abbr\|domain>-<block>` | `cn-fe-client-state` · `cn-delivery-ci-gates` · `cn-product-mvp-cut` |
+| 可安装插件 | `cn-<domain>-skills` | `cn-frontend-skills` / `cn-delivery-skills` / `cn-product-skills` / `cn-ai-dev-skills` |
+| Orchestrator skill | `cn-<domain>-design` | `cn-frontend-design` / `cn-delivery-design` / `cn-product-design` / `cn-ai-dev-design` |
+| 积木 skill 目录/name | `cn-<abbr\|domain>-<block>` | `cn-fe-client-state` · `cn-delivery-ci-gates` · `cn-product-mvp-cut` · `cn-ai-dev-change-router` |
 | Agent 文件 | `cn-<domain>-orchestrator.md` | `agents/` 下 |
-| Slash 命令 | 带域前缀 | `/design-frontend` · `/design-delivery` · `/design-product` |
+| Slash 命令 | 带域前缀 | `/design-frontend` · `/design-delivery` · `/design-product` · `/design-ai-dev` |
 | 家族维护 skill（meta） | `cn-<purpose>`；目录 `meta/<purpose>/` | `cn-skill-distill` · `cn-skill-evals` · `cn-design-doc-review` |
 
 规则：
@@ -15,4 +15,4 @@
 1. 目录名 = frontmatter `name` = 安装后全局 ID，**一律 `cn-` 开头**。
 2. 跨 pack 只引用裸 skill 名（反引号），禁止相对路径依赖其他 pack。
 3. description 触发词带域上下文，避免多包抢同一短词（如裸 "state" / "design"）。
-4. 缩写约定：frontend=`fe`；mobile / agent / backend / delivery / product 用全称域前缀（`cn-mobile-*` / `cn-agent-*` / `cn-backend-*` / `cn-delivery-*` / `cn-product-*`）。
+4. 缩写约定：frontend=`fe`；mobile / agent / backend / delivery / product / ai-dev 用全称域前缀（`cn-mobile-*` / `cn-agent-*` / `cn-backend-*` / `cn-delivery-*` / `cn-product-*` / `cn-ai-dev-*`）。

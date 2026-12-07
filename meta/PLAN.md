@@ -8,7 +8,7 @@
 ## Done
 
 - Family `meta/` (contract, loop, trade-offs, ownership, naming, distill)
-- Six installable packs: `cn-frontend` / `cn-mobile` / `cn-agent` / `cn-backend` / `cn-delivery` / `cn-product`（后两者=scaffold）
+- Seven installable packs: `cn-frontend` / `cn-mobile` / `cn-agent` / `cn-backend` / `cn-delivery` / `cn-product` / `cn-ai-dev`（delivery/product=scaffold；ai-dev=R1 distill）
 - Plugin manifests (Agent Plugins + Claude + Codex marketplace stubs)
 - Orchestrators, commands, agents, Cursor distill adapters
 - Providers: fe=`generic+react`; mobile=`generic+rn+flutter+kmp`; agent=`generic+server+local`; backend=`generic+aws+azure+gcp` (+ Temporal where present)
@@ -52,11 +52,18 @@
 - Command `/design-backend`, agent `cn-backend-orchestrator`, evals + `run_checks.py` ported
 - Family README / OWNERSHIP / NAMING updated — distributed concerns owned here
 
+## Done (ai-dev R1 2026-12)
+
+- `packs/cn-ai-dev` scaffold + R1 distill: change-router / project-context /
+  decision-docs / autonomy-contract + orchestrator; R2+ stubs routable
+- Overlay + OWNERSHIP wiring; `meta/evals` iteration-1 (≥3 cases)
+
 ## Still open
 
 1. `cn-mobile`: deepen `cn-mobile-runtime-perf`, `cn-mobile-offline-sync`, `cn-mobile-navigation` (+ evals)
 2. `cn-backend`: optional distill deepen for CN/self-hosted providers; smoke evals under new names
 3. `cn-delivery`: deepen building-block bodies via `cn-skill-distill`; add providers (GHA/GitLab/Argo/TF…) + smoke evals
 4. `cn-product`: deepen thin framing bodies via `cn-skill-distill`; smoke handoff → `cn-frontend-design` eval
-5. Pack release checklist when cutting a release
-6. Git commit / tag — only when explicitly requested
+5. `cn-ai-dev`: R2-FE + R3-BE/Mobile done; continue impl-spec / research / loop / refactor / bootstrap
+6. Pack release checklist when cutting a release
+7. Git commit / tag — only when explicitly requested

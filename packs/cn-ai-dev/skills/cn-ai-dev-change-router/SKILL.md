@@ -1,0 +1,74 @@
+---
+name: cn-ai-dev-change-router
+description: >
+  Classify an AI-engineering request into a change type (iterate, refactor,
+  research, greenfield, brownfield-align, hotfix, docs/ADR-only, dependency bump)
+  and pick the default recipe + human-gate density. Use when starting cn-ai-dev
+  work or when the user mixes multiple intents.
+---
+
+# Change router
+
+Pick **one primary change type** before coding. Mixed intents → sequence types,
+do not fuse into one unbounded run.
+
+## When
+
+- User gives rough intent ("加个优惠券", "调研一下这篇文章能不能用", "重构一下这块")
+- Orchestrator needs a recipe + stop points
+- Ambiguous whether this is product framing vs engineering change
+
+## Change types (default)
+
+| Type | Intent | Default recipe (order) | Human-gate density |
+|------|--------|------------------------|--------------------|
+| **iterate** | Add/change behavior in existing system | context → autonomy → impl-spec → slice → loop → verify → review → decision rewrite if needed | Low–medium: confirm AC if ambiguous; always confirm irreversible |
+| **hotfix** | Stop bleeding in prod/near-prod | narrow spec → tiny slice → verify → review; **ban** drive-by refactor | Medium: blast-radius confirm; prod ship → delivery + human |
+| **refactor** | Structure change, behavior locked | refactor-wave (behavior lock) → slice → loop → verify → review | Medium: approve wave plan; no scope creep |
+| **research** | Status quo / tech / article feasibility | research → (optional) decision-docs → stop or hand to iterate/product | Low until "promote to build" |
+| **brownfield-align** | Docs/specs must match existing code | brownfield-align → decision-docs / impl-spec refresh | Low; inventing greenfield PRD = fail |
+| **greenfield** | New repo / new vertical slice from near-zero | bootstrap → (product if scope fuzzy) → impl-spec → … | Medium: product/MVP confirm if value unclear |
+| **docs-adr** | Decision or map only | decision-docs / project-context; skip impl-loop | Low |
+| **dep-bump / security** | Upgrade or patch deps | slice → verify (compat) → review; link delivery if release | Medium if public API / data migration |
+
+If product "做不做 / MVP 切什么" is still open → **stop and invoke `cn-product-design`**
+(or require an existing handoff). Do not fake product framing inside this router.
+
+## Options
+
+| Option | Use when | Avoid when |
+|--------|----------|------------|
+| **Single-type run** (default) | One clear verb | User listed research + rewrite + ship as one breath |
+| **Sequenced types** | e.g. research → iterate | Treating sequence as parallel unbounded agents |
+| **Proposal-only stop** | User wants plan, not code | Claiming "done" without saying proposal-only |
+| **Proposal→ship continue** | Explicit high autonomy | Irreversible prod actions without confirm |
+
+## Required output
+
+1. **Primary type** + secondary (if any) with order  
+2. **Named OOS** for this run (≥3 or explicit YAGNI) — e.g. "no architecture redesign", "no dep major bump"  
+3. **Recipe skill list** (ordered)  
+4. **Human-gate checklist** preview (filled in detail by autonomy-contract)  
+5. **Escalation triggers** → which other pack to link (`cn-product-*`, `cn-*-design`, `cn-delivery-*`)
+
+## Decision shape
+
+| Decision | Solves | Worsens | Change it when… |
+|----------|--------|---------|-----------------|
+| Type = iterate not refactor | Ships behavior fast | Leaves debt | Same files touched 3× for structure-only pain |
+| Type = research first | Avoids wrong build | Delays code | Feasibility already proven in-repo |
+| Stop after proposal | Cheap alignment | No shipped value | User said continue / full pipeline |
+
+## Anti-patterns
+
+- Starting to code before type is named  
+- "顺便重构" inside hotfix/iterate without flipping type  
+- Using research run to silently rewrite production  
+- Greenfield bootstrap while beachhead MVP unknown — skip product  
+- Filing CI/canary design here instead of linking delivery  
+
+## Distill notes (sources → keep)
+
+- ECC orch / plan staging; Boss stage vs pipeline; BMAD fast lane vs full depth;
+  agent-skills DEFINE→…→SHIP; rstack Isolate→Ship — **KEEP** type→recipe idea.  
+- **REJECT** nine-persona branding, Greptile-required ship, ECC product runtime.

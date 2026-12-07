@@ -40,6 +40,11 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 问题陈述、假设登记、成功指标、旅程优先级、MVP 切刀、关键例子、**内置声明式 Gherkin Feature**（非 Cucumber/step 套件）、具名拒做、向各 `cn-*-design` 的 handoff 归 `cn-product-*`（见 `packs/cn-product/meta/OWNERSHIP.pack.md`）。  
 **薄 pack**：不写 UI 路由/BFF/QPS/流水线；那些分别归 frontend / backend / delivery / mobile / agent。各设计编排器的 Clarify 应能消费 product handoff，而不是在架构会话里默默发明产品范围。
 
+## AI-dev
+
+变更类型路由、瘦项目上下文（AGENTS/CONSTRAINTS/Map）、实现侧决策文档/ADR、高自治续跑合同、实现规格与切片、调研轨、棕地对齐、实现环、验证证据、代码/PR 审阅、重构波次、新仓骨架归 `cn-ai-dev-*`（见 `packs/cn-ai-dev/meta/OWNERSHIP.pack.md`）。  
+**不**重写产品 JTBD/MVP（链 `cn-product-*`）；**不**深写系统架构百科（链各 `cn-*-design`）；**不**深写 CI/发布拓扑（链 `cn-delivery-*`）；设计定稿合同审阅仍归 `cn-design-doc-review`（与 code review 正交）。
+
 ## Distill
 
 Claim 先查本表与各 `meta/OWNERSHIP.pack.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。

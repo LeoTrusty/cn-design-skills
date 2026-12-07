@@ -23,4 +23,5 @@
 | App RUM / product journeys | `cn-fe-observability` / `cn-mobile-observability` / `cn-backend-observability` |
 | In-app flag semantics | `cn-fe-feature-flags` / `cn-mobile-feature-flags` |
 | Service capacity / data plane | `cn-backend-scaling-evolution` / `cn-backend-resilience-failure` |
+| Local DoD / PR autonomy before pipeline | `cn-ai-dev-design` |
 | Design-doc contract review | `cn-design-doc-review` + this pack overlay |

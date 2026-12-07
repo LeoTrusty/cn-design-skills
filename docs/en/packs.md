@@ -12,6 +12,7 @@ Each pack is **installable on its own**. Entry skill = `cn-<domain>-design`.
 | [cn-agent](../../packs/cn-agent) | Agent tools/memory/permissions/cost | `cn-agent-design` | more mature | [README](../../packs/cn-agent/README.md) |
 | [cn-backend](../../packs/cn-backend) | Backend & distributed systems | `cn-backend-design` | migrated in | [README](../../packs/cn-backend/README.md) |
 | [cn-delivery](../../packs/cn-delivery) | CI/CD, promotion, release, rollback | `cn-delivery-design` | scaffold | [README](../../packs/cn-delivery/README.md) |
+| [cn-ai-dev](../../packs/cn-ai-dev) | AI eng change: route/context/autonomy/impl loop | `cn-ai-dev-design` | R1 distill | [README](../../packs/cn-ai-dev/README.md) |
 
 ## Which pack?
 
@@ -22,11 +23,12 @@ Native / cross-platform app?           → cn-mobile
 Tool-using agent / MCP / sandbox?      → cn-agent
 Inventory, queues, shards, consistency? → cn-backend
 Pipelines, envs, canary, IaC?          → cn-delivery
+Iterate / refactor / research / autonomy coding? → cn-ai-dev
 ```
 
 ## Commands
 
-Under each pack `commands/`: `/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery`.
+Under each pack `commands/`: `/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery` · `/design-ai-dev`.
 
 ## Install example
 

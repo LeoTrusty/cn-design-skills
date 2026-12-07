@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cn-ai-dev-skills",
+  "version": "0.1.0",
+  "description": "AI-driven engineering workflow skills (cn-*). Change routing, lean project context, decision docs, high-autonomy contracts, impl loop — not product JTBD, system architecture encyclopedias, or CI platform design.",
+  "author": {
+    "name": "cn-design-skills",
+    "url": "https://github.com/cn-design-skills"
+  },
+  "homepage": "https://github.com/cn-design-skills/cn-ai-dev-skills",
+  "repository": "https://github.com/cn-design-skills/cn-ai-dev-skills",
+  "license": "MIT",
+  "keywords": [
+    "ai-dev",
+    "spec-driven",
+    "agent-engineering",
+    "code-review",
+    "autonomy",
+    "cn-"
+  ]
+}

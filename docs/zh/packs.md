@@ -12,6 +12,7 @@
 | [cn-agent](../../packs/cn-agent) | Agent 工具/记忆/权限/成本 | `cn-agent-design` | 较成熟 | [README](../../packs/cn-agent/README.md) |
 | [cn-backend](../../packs/cn-backend) | 后端与分布式 | `cn-backend-design` | 已迁入 | [README](../../packs/cn-backend/README.md) |
 | [cn-delivery](../../packs/cn-delivery) | CI/CD、晋升、发布、回滚 | `cn-delivery-design` | scaffold | [README](../../packs/cn-delivery/README.md) |
+| [cn-ai-dev](../../packs/cn-ai-dev) | AI 工程变更：路由/上下文/自治/实现环 | `cn-ai-dev-design` | R1 distill | [README](../../packs/cn-ai-dev/README.md) |
 
 ## 怎么选
 
@@ -22,11 +23,12 @@ Web 页面与状态、SEO、BFF 形？     → cn-frontend
 工具型 Agent / MCP / 权限沙箱？   → cn-agent
 库存、队列、分片、一致性？         → cn-backend
 流水线、环境、金丝雀、IaC？       → cn-delivery
+迭代/重构/调研/高自治改代码？     → cn-ai-dev
 ```
 
 ## 命令
 
-各 pack `commands/`：`/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery`。
+各 pack `commands/`：`/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery` · `/design-ai-dev`。
 
 ## 安装示例
 
