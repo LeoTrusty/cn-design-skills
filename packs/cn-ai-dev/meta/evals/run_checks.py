@@ -117,6 +117,10 @@ def main() -> int:
         verdict4 = None
         if os.path.isfile(verdict4_path):
             verdict4 = load(os.path.join("iteration-4", "verdict.json"))
+        verdict5_path = os.path.join(HERE, "iteration-5", "verdict.json")
+        verdict5 = None
+        if os.path.isfile(verdict5_path):
+            verdict5 = load(os.path.join("iteration-5", "verdict.json"))
     except (OSError, json.JSONDecodeError) as exc:
         print(f"FAIL parse: {exc}")
         return 1
@@ -208,6 +212,18 @@ def main() -> int:
                 if not os.path.isfile(p):
                     failures.append(f"missing {p}")
 
+
+    if verdict5 is not None:
+        md5 = float(verdict5.get("mean_delta") or 0)
+        if md5 < 8:
+            failures.append(f"iteration-5 mean_delta too low: {md5}")
+        for case in verdict5.get("cases") or []:
+            cid = case.get("id")
+            for kind in ("with_skill", "baseline"):
+                p = os.path.join(HERE, "iteration-5", cid, f"{kind}.md")
+                if not os.path.isfile(p):
+                    failures.append(f"missing {p}")
+
     if failures:
         print("FAIL")
         for f in failures:
@@ -222,6 +238,8 @@ def main() -> int:
         print(f"  iteration-3 mean_delta={verdict3.get('mean_delta')}")
     if verdict4 is not None:
         print(f"  iteration-4 mean_delta={verdict4.get('mean_delta')}")
+    if verdict5 is not None:
+        print(f"  iteration-5 mean_delta={verdict5.get('mean_delta')}")
     return 0
 
 

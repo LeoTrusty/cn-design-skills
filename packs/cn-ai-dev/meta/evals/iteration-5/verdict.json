@@ -1,0 +1,32 @@
+{
+  "iteration": 5,
+  "pack": "cn-ai-dev",
+  "focus": "R5 leftover + R6 LoopForge纠偏（三事实/WAITING）smoke",
+  "rubric_total": 35,
+  "n_runs": 1,
+  "status": "scored",
+  "cases": [
+    {
+      "id": "brownfield-iterate",
+      "with_skill": 34,
+      "baseline": 10,
+      "delta": 24
+    },
+    {
+      "id": "research-spike",
+      "with_skill": 32,
+      "baseline": 10,
+      "delta": 22
+    },
+    {
+      "id": "bootstrap-lean",
+      "with_skill": 32,
+      "baseline": 11,
+      "delta": 21
+    }
+  ],
+  "mean_with_skill": 32.7,
+  "mean_baseline": 10.3,
+  "mean_delta": 22.3,
+  "notes": "Domains: retail iterate, architecture research, greenfield bootstrap. Asserts three-facts, WAITING≠gate, ledger/Adopt where relevant. REJECT rewind DAG."
+}

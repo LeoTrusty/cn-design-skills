@@ -52,11 +52,11 @@
 - Command `/design-backend`, agent `cn-backend-orchestrator`, evals + `run_checks.py` ported
 - Family README / OWNERSHIP / NAMING updated — distributed concerns owned here
 
-## Done (ai-dev R1–R4 2026-12)
+## Done (ai-dev R1–R6 2026-12)
 
-- `packs/cn-ai-dev` scaffold + R1–R4 distill: anti-drift Surfaces/R0–R5 + P0–P2 impl loop
+- `packs/cn-ai-dev` scaffold + R1–R6：anti-drift + P0–P2 + R5 leftover + R6 LoopForge 纠偏（三事实/`WAITING`）
 - Skills: router/context/decision/autonomy + brownfield/verify/review + impl-spec/slice/loop + research/refactor/bootstrap
-- Overlay + OWNERSHIP; evals iteration-1…4（iteration-4 mean_delta≈20.8）
+- Overlay + OWNERSHIP; evals iteration-1…5（iteration-5 mean_delta≈22.3）
 - Thin product handoff `flow-id` → ai-dev Map/impl-spec
 
 ## Still open
@@ -65,6 +65,6 @@
 2. `cn-backend`: optional distill deepen for CN/self-hosted providers; smoke evals under new names
 3. `cn-delivery`: deepen building-block bodies via `cn-skill-distill`; add providers (GHA/GitLab/Argo/TF…) + smoke evals
 4. `cn-product`: deepen thin framing bodies via `cn-skill-distill`; smoke handoff → `cn-frontend-design` eval
-5. `cn-ai-dev`: R1–R4 done (anti-drift + impl loop P0–P2); optional deepen providers / more eval variance
+5. `cn-ai-dev`: R1–R6 + iteration-5 scored；可选 n≥3 方差或真机对话冒烟
 6. Pack release checklist when cutting a release
 7. Git commit / tag — only when explicitly requested
