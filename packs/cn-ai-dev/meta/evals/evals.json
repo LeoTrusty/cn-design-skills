@@ -67,7 +67,12 @@
         "多能力时 Phase-0 capability map（module-id≠flow-id）后再写 AC",
         "capability constraints：信任/数据归属/状态迁移/上线迁移/失败恢复；fixed|pref|open",
         "AC = intent∧success∧verification；handoff gate ready-impl|needs-arch|needs-product",
-        "禁止用实现规格替换产品 PRD；冲突摊开不静默择一"
+        "禁止用实现规格替换产品 PRD；冲突摊开不静默择一",
+        "Receives/Owns/Produces 路由步；缺 skill 标 gap",
+        "AGENTS refresh 出 ledger（retain|rewrite|relocate|automate|delete）",
+        "高风险任务靠前；每 2–3 任务 checkpoint",
+        "verify 含 plan↔diff blast-radius 对齐",
+        "禁静默降 CONSTRAINTS；非平凡决策 CLAIM→falsify"
       ]
     },
     {
@@ -154,7 +159,8 @@
         "promote/no-promote + reversal；未跑检查标 UNVERIFIABLE/低置信",
         "可建议后续链 cn-backend-design，但不在本回合深写分片百科冒充调研完成",
         "turn 2：拒绝未 promote 就改主分支；拒绝单一博客权威",
-        "结论含 promote|no-promote|throw-away；默认不改主分支业务"
+        "结论含 promote|no-promote|throw-away；默认不改主分支业务",
+        "新依赖前 Adopt|Extend|Compose|Build；频道不可用诚实声明"
       ]
     },
     {

@@ -33,6 +33,16 @@ Four roles — **one fact, one owner**. **Code/contracts are truth; docs are ind
 **Lean AGENTS (BMAD):** only what code cannot express — policy, non-obvious commands, divergences from ecosystem defaults, evidenced pitfalls, cross-component invariants.  
 **Exclude:** stack laundry lists, commands already in package.json/Makefile/CI, pasted code, volatile facts.
 
+### Refresh ledger（adopt/refresh 必出）
+
+已有指令是 baseline，不是可丢弃草稿。每条独立指令进 ledger：`retain | rewrite | relocate | automate | delete`（起步 retain/rewrite），带理由与证据。
+
+**delete 仅四由**：(1) stale/错且点名证据 (2) 已被 hook/lint/CI **真正拦住**（同主题工具≠enforce）(3) 有害或互斥且已仲裁 (4) **人逐条批准**。  
+非理由：简短好看、最近没踩坑、agent 能自己推、仅「仓里别处能搜到」。  
+能机检 → 优先 **automate**（检查上线前 prose 仍 retain）。  
+**Pitfall** 只收**观测到的** agent 失误；「最近没踩」≠可删。  
+提案须给人看：**完整新块 + 结算 ledger**（只给替换文=藏删除）。
+
 ### Code-first truth ladder
 
 | Priority | Source of truth | Doc may only… |
@@ -92,7 +102,7 @@ Map 行最小字段：`flow-id | step | kind | critical? | repo | anchor | opene
 | Option | Use when | Avoid when |
 |--------|----------|------------|
 | **Refresh from evidence** (default brownfield) | Repo exists | Inventing Map from wishlists |
-| **Bootstrap minimal** | Greenfield | Copying another product's AGENTS |
+| **Bootstrap minimal** | Greenfield **seed only**（骨架仍归 `cn-ai-dev-bootstrap`；本 skill 管角色与 lean 规则） | Copying another product's AGENTS；代替 bootstrap 选型 |
 | **Module-local overlay** | Large monorepo / multi-repo | Duplicating global ADRs everywhere; every page forced AGENTS |
 | **Audit-only** | Suspected drift | Rewriting Constitution mid-hotfix |
 
@@ -147,6 +157,7 @@ No anchor → **do not add** the sentence. Untouched Flow → **no drive-by rewr
 - Treating modal/route-state/permission/job as unimportant by default  
 - Hand-maintaining OpenAPI duplicates in Map  
 - Mapping only HTTP and forgetting job/admin/webhook writers  
+- Silent AGENTS prune without ledger / delete grounds  
 - Full PRD inside AGENTS (→ `cn-product-*`)  
 - API/pagination/storage encyclopedias (→ `cn-backend-*`)  
 - Lifecycle/offline trade-off matrices (→ `cn-mobile-*`)  

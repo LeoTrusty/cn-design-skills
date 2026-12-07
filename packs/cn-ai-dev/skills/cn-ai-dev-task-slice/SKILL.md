@@ -19,16 +19,19 @@ Vertical slices beat horizontal layers. Each task: **do → verify → (then nex
 
 1. **Atomic** — one coherent outcome; prefer S/M (~handful of files)  
 2. **Dependency order** — list blockers; parallel only if write-sets disjoint  
-3. **Write-set** — files/packages expected; overlap ⇒ serialize  
-4. **Per-task Verify** — concrete command or check (not “test later”)  
-5. **Map surfaces** — each task names surface ids it may touch (R2)  
-6. **Out of scope** — notice-but-don’t-touch list  
+3. **Risk-first** — 高风险 / 未知数靠前（fail-fast）；勿把迁移/鉴权/契约砸到队尾  
+4. **Write-set** — files/packages expected; overlap ⇒ serialize  
+5. **Per-task Verify** — concrete command or check (not “test later”)  
+6. **Checkpoint** — 每 2–3 任务设可验收闸（人闸或脚本）；写入任务表  
+7. **Map surfaces** — each task names surface ids it may touch (R2)  
+8. **Out of scope** — notice-but-don’t-touch list  
 
 ## Required output
 
-1. Ordered task table: `id | intent | depends-on | write-set | verify | surfaces`  
-2. Parallelization notes (or “none”)  
-3. Stop conditions → escalate to autonomy / human  
+1. Ordered task table: `id | intent | depends-on | write-set | verify | surfaces | risk?`  
+2. Checkpoint rows（每 2–3 任务）  
+3. Parallelization notes (or “none”)  
+4. Stop conditions → escalate to autonomy / human  
 
 ## Anti-patterns
 

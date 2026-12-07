@@ -20,16 +20,18 @@ do not fuse into one unbounded run.
 
 ## Change types (default)
 
-| Type | Intent | Default recipe (order) | Human-gate density |
-|------|--------|------------------------|--------------------|
-| **iterate** | Add/change behavior in existing system | context → autonomy → impl-spec → slice → loop → verify → review → decision rewrite if needed | Low–medium: confirm AC if ambiguous; always confirm irreversible |
-| **hotfix** | Stop bleeding in prod/near-prod | narrow spec → tiny slice → verify → review; **ban** drive-by refactor | Medium: blast-radius confirm; prod ship → delivery + human |
-| **refactor** | Structure change, behavior locked | refactor-wave (behavior lock) → slice → loop → verify → review | Medium: approve wave plan; no scope creep |
+**公共前缀（凡要动代码 / 宣称 built）**：`project-context`（**R0**）→ `autonomy-contract`。下表从类型特有步骤起写；**不得**跳过前缀（docs-adr / 纯 research 停在简报除外——research 仍建议薄 R0）。
+
+| Type | Intent | Default recipe (after prefix) | Human-gate density |
+|------|--------|-------------------------------|--------------------|
+| **iterate** | Add/change behavior in existing system | impl-spec → slice → loop → verify → review → decision rewrite if needed | Low–medium: confirm AC if ambiguous; always confirm irreversible |
+| **hotfix** | Stop bleeding in prod/near-prod | **narrow** impl-spec → tiny slice → **impl-loop**（最小 isolate+RED 若可；禁顺手重构）→ verify → review | Medium: blast-radius confirm; prod ship → delivery + human |
+| **refactor** | Structure change, behavior locked | refactor-wave (behavior lock) → slice → loop → verify → review → decision if hard-to-reverse | Medium: approve wave plan; no scope creep |
 | **research** | Status quo / tech / article feasibility | research → (optional) decision-docs → stop or hand to iterate/product | Low until "promote to build" |
 | **brownfield-align** | Docs/specs must match existing code | brownfield-align → decision-docs / impl-spec refresh | Low; inventing greenfield PRD = fail |
 | **greenfield** | New repo / new vertical slice from near-zero | bootstrap → (product if scope fuzzy) → impl-spec → … | Medium: product/MVP confirm if value unclear |
 | **docs-adr** | Decision or map only | decision-docs / project-context; skip impl-loop | Low |
-| **dep-bump / security** | Upgrade or patch deps | slice → verify (compat) → review; link delivery if release | Medium if public API / data migration |
+| **dep-bump / security** | Upgrade or patch deps | tiny slice → loop（compat RED）→ verify → review; link delivery if release | Medium if public API / data migration |
 
 If product "做不做 / MVP 切什么" is still open → **stop and invoke `cn-product-design`**
 (or require an existing handoff). Do not fake product framing inside this router.
@@ -49,9 +51,12 @@ If product "做不做 / MVP 切什么" is still open → **stop and invoke `cn-p
 
 1. **Primary type** + secondary (if any) with order  
 2. **Named OOS** for this run (≥3 or explicit YAGNI) — e.g. "no architecture redesign", "no dep major bump"  
-3. **Recipe skill list** (ordered)  
-4. **Human-gate checklist** preview (filled in detail by autonomy-contract)  
-5. **Escalation triggers** → which other pack to link (`cn-product-*`, `cn-*-design`, `cn-delivery-*`)
+3. **Recipe skill list** (ordered) — each step as **Receives / Owns / Produces**（路由描述后续，不假装已做功）  
+4. **Surface split** — 一 surface / 一 owner；缺装 skill 标 **gap**，不代答域百科  
+5. **Human-gate checklist** preview (filled in detail by autonomy-contract)  
+6. **Escalation triggers** → which other pack to link (`cn-product-*`, `cn-*-design`, `cn-delivery-*`)
+
+**路由 ≠ 做功**：未点名 Inspect/Change/Verify 时只交路由；需要继续执行由编排器显式进入下一步。
 
 ## Decision shape
 

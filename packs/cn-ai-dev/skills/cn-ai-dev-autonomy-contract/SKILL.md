@@ -30,6 +30,8 @@ Goal: **most mechanical flow by AI; humans at sparse gates** — not zero-human 
 | `built` vs `done` | Agent may mark **built**; **done/shipped** needs human or explicit auto-ship policy |
 | Doc write-back | After verify PASS, refresh **touched Flow** Map rows only (write-point A) |
 | Over-documentation | No anchor → no new Map sentence; untouched Flows → no rewrite |
+| Quality bar | **禁静默降 CONSTRAINTS**：新增 `@ts-ignore`/eslint-disable、skip/删测、抽掉断言、空 stub 当绿、下调阈值 — 须命名 waive 或修回 |
+| In-flight doubt | 非平凡决策站稳前：`CLAIM → EXTRACT(artifact+contract) → FALSIFY → RECONCILE`（≠合并审）；审方**不收 CLAIM 结论** |
 
 ## Self-maintain write points（防飘文档何时写）
 
@@ -111,6 +113,14 @@ Code/contracts remain SoT; Map is derived index. See `cn-ai-dev-project-context`
 | Doc novel after every PR | Enforce write-point A scope + code-first ladder |
 | Skip R0 and code from chat memory | Hard require project-context before impl |
 | Downgrade L3 money path to L0 | Level raise rules hard |
+| Quiet bar-drop to get green | Diff watch + named waive only |
+| Standing claim without doubt | Force CLAIM/falsify on non-trivial |
+
+### Non-trivial → doubt（飞行中，≠ `/review`）
+
+触发：跨模块边界、类型系统验不了的性质、不可逆 blast、或自信断言「安全/可扩展/符合 spec」。  
+机械改名/格式化/明确用户指令 → 跳过。  
+循环封顶（默认与 retry 共用预算）；**REJECT** 强制双模型议会 / 嵌套 persona 召唤。
 
 ## Anti-patterns
 
@@ -118,6 +128,7 @@ Code/contracts remain SoT; Map is derived index. See `cn-ai-dev-project-context`
 - Author self-PASS on review  
 - Treating chat "LGTM" as verify evidence  
 - Continuing after BLOCKED without new input  
+- Silent CONSTRAINTS weaken to pass CI  
 - Encoding Boss/ECC product runtimes as required dependency  
 - Maintaining dual prose when OpenAPI/tests already express the fact  
 
@@ -125,5 +136,5 @@ Code/contracts remain SoT; Map is derived index. See `cn-ai-dev-project-context`
 
 - Boss continuation-chain / verifier / never-block-on-human-for-reversible;
   rstack bounded greploop honesty; BMAD built≠done; ArcForge AI score ≠ approval;
-  ECC living-docs update triggers — **KEEP**.  
+  ECC living-docs update triggers; agent-skills doubt + constraint bar — **KEEP**.  
 - **REJECT** vendor control planes, mandatory dual-model councils, token-card vanity.

@@ -36,13 +36,26 @@ Fail closed on CRITICAL constraints. Tools (Playwright, Pact, emulator…) are a
 
 Before/after: match viewport/start state; do not assume current UI is "after" without baseline.
 
+## Plan ↔ diff alignment（实现后）
+
+对照 impl-spec / slice / 冲击声明：
+
+1. 是否解决原问题  
+2. **实际 diff 是否超出声明 blast-radius**（超额须授权并回写范围）  
+3. 证据是否覆盖 success，而非「命令跑过」  
+4. 回滚/兼容/不可逆项是否仍缺失（高风险缺一项 = blocker）  
+5. Map/Status/ADR/契约触达是否与 diff 对齐  
+
 ## Required output
 
 1. DoD checklist (touched Flows/Surfaces named, incl. second BE paths if any)  
 2. Evidence rows: `check | status | citation`  
 3. Overall `PASS` \| `FAIL` \| `UNVERIFIABLE`  
-4. Write-point **A** due? (`project-context` / autonomy)  
-5. **Ship thin status** (P2): `not-ready` | `ready-for-PR` | `ready-for-review` — never “shipped/prod” unless autonomy + delivery gates say so  
+4. **Scope alignment**: in-plan / authorized-extra / **drift**  
+5. Write-point **A** due? (`project-context` / autonomy)  
+6. **Ship thin status** (P2): `not-ready` | `ready-for-PR` | `ready-for-review` — never “shipped/prod” unless autonomy + delivery gates say so  
+
+**词表对齐**：stage `DONE` ≠ agent **`built`** ≠ **`ready-for-PR`** ≠ autonomy **`merge-ready` / `done` / `shipped`**（后二者要人闸或 delivery）。`ready-for-review` = 证据齐、待独立 review。
 
 ## Thin delivery handoff（P2 — 不写 CI 拓扑）
 
@@ -64,6 +77,7 @@ Local green ≠ production acceptance. Staging/target results reported separatel
 - Fake green when checks unrun  
 - Requiring device recording for every typo PR  
 - Declaring “已上线” from local DoD alone  
+- Claiming PASS while diff silently exceeds planned blast-radius  
 - Designing Jenkins/Argo/canary weights inside this skill  
 
 ## Distill notes

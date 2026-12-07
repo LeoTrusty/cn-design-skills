@@ -26,7 +26,8 @@ description: >
 | **plan** | How do we sequence work? | Plan with dependencies |
 | **tasks** | Which files/tests change? | Task list (→ `cn-ai-dev-task-slice`) |
 
-Do not jump to tasks while review-stage alternatives are unnamed.
+Do not jump to tasks while review-stage alternatives are unnamed.  
+Hard-to-reverse / high-confidence claims：站稳前走 autonomy **doubt**（CLAIM→falsify→reconcile），再写入 ADR。
 
 ## ADR minimum fields
 

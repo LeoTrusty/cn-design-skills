@@ -38,19 +38,26 @@ Author ≠ reviewer. AI score **cannot** waive critical blockers.
 
 Axes: correctness · readability · boundaries · security · tests/evidence · **surface coverage** (client overlays **and** BE job/admin/webhook · mobile permission/deep-link).
 
+**Approve standard：** 整体健康明确提升即可批——不要求写成你会写的完美版。  
+结构问题须给 **具名补救**（抽模型/dispatcher、删抽象、拆编排、拆大文件…），优先「减少读者须持概念数」而非同复杂度搬家。  
+**禁同 PR** 夹带无关重构（小 rename 除外）；feature+refactor = 两次变更。
+
 ## Required output
 
 1. Suggested **L** + justification  
 2. Findings by severity (unified triage)  
-3. Triage: must-fix / defer / decision-needed  
+3. Triage: must-fix / defer / decision-needed — 结构项附 **named remedy**  
 4. Explicit check: second-path / contract SoT / mobile entry states considered?  
 5. Freshness bound to revision; bounded repair  
+6. Verdict lean：**approve if health↑** / request-changes / block  
 
 ## Anti-patterns
 
 - Modal/permission/job diffs treated as nit by default  
 - "Both CI green" while FE and BE use different contract copies  
 - Greptile/score vanity as sole gate  
+- Blocking solely because style ≠ reviewer’s preferred rewrite  
+- Naming smells without a structural remedy  
 - Confusing with `cn-design-doc-review`  
 - Re-litigating API style guides that belong in `cn-backend-api-design`  
 
