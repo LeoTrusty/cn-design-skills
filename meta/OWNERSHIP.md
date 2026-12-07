@@ -44,6 +44,17 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 
 Claim 先查本表与各 `meta/OWNERSHIP.pack.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。
 
+## Skill evals（落地后）
+
+蒸馏落地后的 **evals 更新/新增 + with-skill/baseline 打分** 归家族协议
+`meta/skill-evals`（`cn-skill-evals`），产物写在
+`packs/<pack>/meta/evals/`，不放入各 pack 积木目录。
+
+- **Family core：** `meta/skill-evals/SKILL.md`
+- **Pack 产物：** `evals.json` / `trigger-evals.json` / `judge-controls.json` / `iteration-N/`
+- **硬闸：** 必须指定 `packs/` 下目标模块；上下文不明则提示选择
+- 改积木长文仍走 `cn-skill-distill`；本协议只负责可测性与 lift 量测
+
 ## Design doc review
 
 定稿/设计回复的 **合同回归审阅** 归家族协议 `meta/design-doc-review`（`cn-design-doc-review`），不放入各 pack 积木目录。

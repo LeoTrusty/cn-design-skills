@@ -1,0 +1,1647 @@
+[
+  {
+    "url": "https://www.cnblogs.com/Bookcict/articles/18975534",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "www.cnblogs.com"
+  },
+  {
+    "url": "https://blog.csdn.net/gitblog_00145/article/details/160525326",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "blog.csdn.net"
+  },
+  {
+    "url": "https://github.com/apachecn/edureka-blog-zh/blob/master/docs/0013.md",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "github.com"
+  },
+  {
+    "url": "https://cn.linkedin.com/pulse/cicd-pipeline-interview-questions-answers-baliram-kumar-yadav-3a9uc?tl=zh",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "cn.linkedin.com"
+  },
+  {
+    "url": "https://www.datacamp.com/zh/blog/devops-interview-questions",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "www.datacamp.com"
+  },
+  {
+    "url": "https://offergo.site/articles/devops-engineer-interview-guide",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "offergo.site"
+  },
+  {
+    "url": "https://juejin.cn/post/7238259557989990459",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://www.51cto.com/article/808131.html",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "www.51cto.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/661006149",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://bbs.csdn.net/weixin_42529366/article/details/100645405",
+    "from": "https://www.google.com.hk/search?q=DevOps+CI%2FCD+%E9%9D%A2%E8%AF%95%E9%A2%98+%E5%8F%91%E5%B8%83+%E5%9B%9E%E6%BB%9A&num=20",
+    "host": "bbs.csdn.net"
+  },
+  {
+    "url": "https://www.archyl.com/zh/blog/dora-metrics-measure-engineering-performance",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "www.archyl.com"
+  },
+  {
+    "url": "https://www.merico.cn/blog/dora",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "www.merico.cn"
+  },
+  {
+    "url": "https://www.find.org.tw/wind/browse/836046f75d299e20a75e994535f411d0",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "www.find.org.tw"
+  },
+  {
+    "url": "https://dora.dev/guides/dora-metrics/",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "dora.dev"
+  },
+  {
+    "url": "https://devlake.apache.org/zh/docs/v0.21/Metrics/CFR/",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "devlake.apache.org"
+  },
+  {
+    "url": "https://github.com/mchittineni/ultimate-platform-engineering-guide/blob/main/developer-experience/what-are-the-dora-metrics-and-what-do-they-measure.md",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "github.com"
+  },
+  {
+    "url": "https://www.ibm.com/think/topics/dora-metrics",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "www.ibm.com"
+  },
+  {
+    "url": "https://pandev-metrics.com/docs/blog/deployment-frequency-metrika",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "pandev-metrics.com"
+  },
+  {
+    "url": "https://codeclimate.com/legacy/change-failure-rate",
+    "from": "https://www.google.com.hk/search?q=DORA+metrics+change+fail+rate+deployment+frequency+%E5%AE%9E%E8%B7%B5",
+    "host": "codeclimate.com"
+  },
+  {
+    "url": "https://javaup.chat/link-flow/features/deployments-blue-green-canary-rolling/",
+    "from": "https://www.google.com.hk/search?q=canary+blue+green+rolling+update+%E9%9D%A2%E8%AF%95+%E7%BB%8F%E9%AA%8C",
+    "host": "javaup.chat"
+  },
+  {
+    "url": "https://dongdonggcp.com/2026/12/05/blue-green-canary-rolling-deployment/",
+    "from": "https://www.google.com.hk/search?q=canary+blue+green+rolling+update+%E9%9D%A2%E8%AF%95+%E7%BB%8F%E9%AA%8C",
+    "host": "dongdonggcp.com"
+  },
+  {
+    "url": "https://interviewasssistant.com/zh/interview-questions/devops-blue-green-canary",
+    "from": "https://www.google.com.hk/search?q=canary+blue+green+rolling+update+%E9%9D%A2%E8%AF%95+%E7%BB%8F%E9%AA%8C",
+    "host": "interviewasssistant.com"
+  },
+  {
+    "url": "https://medium.com/@fenaravindhan/deployment-strategies-rolling-blue-green-canary-and-feature-flags-c0ef27c6fd63",
+    "from": "https://www.google.com.hk/search?q=canary+blue+green+rolling+update+%E9%9D%A2%E8%AF%95+%E7%BB%8F%E9%AA%8C",
+    "host": "medium.com"
+  },
+  {
+    "url": "https://www.cnblogs.com/crazymakercircle/p/17262045.html",
+    "from": "https://www.google.com.hk/search?q=canary+blue+green+rolling+update+%E9%9D%A2%E8%AF%95+%E7%BB%8F%E9%AA%8C",
+    "host": "www.cnblogs.com"
+  },
+  {
+    "url": "https://blog.csdn.net/samsung_samsung/article/details/163638274",
+    "from": "https://www.google.com.hk/search?q=canary+blue+green+rolling+update+%E9%9D%A2%E8%AF%95+%E7%BB%8F%E9%AA%8C",
+    "host": "blog.csdn.net"
+  },
+  {
+    "url": "https://whyalwaysme.lol/2026/06/09/2026-06-09-kubernetes-interview-deep/",
+    "from": "https://www.google.com.hk/search?q=canary+blue+green+rolling+update+%E9%9D%A2%E8%AF%95+%E7%BB%8F%E9%AA%8C",
+    "host": "whyalwaysme.lol"
+  },
+  {
+    "url": "https://ithelp.ithome.com.tw/articles/10348066",
+    "from": "https://www.google.com.hk/search?q=canary+blue+green+rolling+update+%E9%9D%A2%E8%AF%95+%E7%BB%8F%E9%AA%8C",
+    "host": "ithelp.ithome.com.tw"
+  },
+  {
+    "url": "https://juejin.cn/post/7678988101557174278",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7491614879813074981",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6896151951545729031",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7202149834363977785",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7338698541286834203",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7002764771330097189",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7134644436192985095",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7616542595251454002",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7599630795805524014",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6993676240603316231",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7022092455528890399",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7130132628694368264",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7306783965532831796",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7401415643982184502",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7031857903870935076",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7535385647948201999",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7140109666356297735",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844903907718610952",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7033451819204345870",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7282949699178364947",
+    "from": "https://juejin.cn/search?query=CI%2FCD%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1976252412051355270",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/646207468",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2024857787906171021",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/472212840",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2024894384865388278",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2100218208657711143",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/652012521",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1962552026908046284",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2096742543081977298",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1999640028805083616",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/662400757/answer/3611404135",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/682246934",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/645032865",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2048067972154111888",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2060330759370576966/answer/2060890119201108364",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2059773247013512508",
+    "from": "https://www.zhihu.com/search?type=content&q=DevOps%20%E9%9D%A2%E8%AF%95%20CI%20CD",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2095441933321749516",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2047644085352241105",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/688457630",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/18553627686",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/1982512240482619481/answer/2111915205152216122",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2074194078401675278",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2094144370186385242",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1980394544697730079",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2019725359050945369",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2065365014865826886",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2024894497549554534",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2103441005903139441",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2048320259074085510",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/335832790/answer/2101712174787961572",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/20584476/answer/2092873177919656782",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1997343247266244153",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2112521058586775835/answer/2112894835321585989",
+    "from": "https://www.zhihu.com/search?type=content&q=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A%20%E7%BB%8F%E9%AA%8C",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://github.com/chassing/linux-sysadmin-interview-questions",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/bregman-arie/devops-exercises",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/devops-interviews/devops-interview-questions",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/rohitg00/devops-interview-questions",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/contact/report-abuse",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/DeekshithSN/Devops_interview_questions",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/iam-veeramalla/aws-devops-zero-to-hero",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/iam-veeramalla/devops-interview-preparation-guide",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/Divinreddy/Interview-Questions",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/jakshi/devops-interview-questions",
+    "from": "https://github.com/search?q=devops+interview+questions&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://devops.com/mastering-the-blast-radius-deployment-without-fear-progressive-delivery-in-modern-devops",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "devops.com"
+  },
+  {
+    "url": "https://devops.com/maintaining-progressive-delivery-quality-with-feature-flags/",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "devops.com"
+  },
+  {
+    "url": "https://devops.com/from-automated-cloud-deployment-to-progressive-delivery",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "devops.com"
+  },
+  {
+    "url": "https://devops.com/progressive-delivery-patterns-for-continuous-deployment-on-aws",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "devops.com"
+  },
+  {
+    "url": "https://dora.dev/capabilities/continuous-delivery/",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "dora.dev"
+  },
+  {
+    "url": "https://webinars.devops.com/progressive-canary-delivery-for-reliable-deployments-a-panel-discussion-with-netflix-snap-aws-and-playstation",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "webinars.devops.com"
+  },
+  {
+    "url": "https://devops.com/category/continuous-delivery",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "devops.com"
+  },
+  {
+    "url": "https://devops.com/author/savi-grover",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "devops.com"
+  },
+  {
+    "url": "https://devops.com/continuous-delivery-without-exception/",
+    "from": "https://www.google.com.hk/search?q=site%3Adevops.com+OR+site%3Adora.dev+OR+site%3Aargo.projecd.io+progressive+delivery",
+    "host": "devops.com"
+  },
+  {
+    "url": "https://blog.csdn.net/weixin_39660059/article/details/147385972",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "blog.csdn.net"
+  },
+  {
+    "url": "https://www.datacamp.com/zh/blog/terraform-interview-questions",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "www.datacamp.com"
+  },
+  {
+    "url": "https://www.mianshiya.com/tag/Terraform",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "www.mianshiya.com"
+  },
+  {
+    "url": "https://www.aicampus.in/blog/terraform-and-iac-devops-interview-questions-2026",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "www.aicampus.in"
+  },
+  {
+    "url": "https://medium.com/@sainathmitalakar/i-once-asked-this-in-a-terraform-iac-interview-18f0bb64945b",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "medium.com"
+  },
+  {
+    "url": "https://www.theknowledgeacademy.com/blog/terraform-interview-questions/",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "www.theknowledgeacademy.com"
+  },
+  {
+    "url": "https://www.techinterview.net/questions/terraform-infrastructure-as-code-interview-questions",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "www.techinterview.net"
+  },
+  {
+    "url": "https://jiangren.com.au/wiki/devops/135dd76b576d802ea328ca8345f0109e",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "jiangren.com.au"
+  },
+  {
+    "url": "https://www.cnblogs.com/peteremperor/p/19703246",
+    "from": "https://www.google.com.hk/search?q=Terraform+IaC+%E9%9D%A2%E8%AF%95%E9%A2%98+desired+state&num=20",
+    "host": "www.cnblogs.com"
+  },
+  {
+    "url": "https://bbs.csdn.net/weixin_28837817/article/details/100843364",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "bbs.csdn.net"
+  },
+  {
+    "url": "https://www.cms365.cn/question/tgx1dp76p85bcr2uezj06ivm",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "www.cms365.cn"
+  },
+  {
+    "url": "https://deer404.com/notes/react/15-engineering-and-architecture/04-cicd-and-quality-gates",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "deer404.com"
+  },
+  {
+    "url": "https://www.cnbugs.com/post-8198.html",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "www.cnbugs.com"
+  },
+  {
+    "url": "https://blog.csdn.net/Aaron_dw/article/details/159630779",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "blog.csdn.net"
+  },
+  {
+    "url": "https://www.qualibooth.com/zh/resources/accessibility-testing-in-ci-cd/",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "www.qualibooth.com"
+  },
+  {
+    "url": "https://juejin.cn/post/7088115569085382669",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://www.upcv.tech/mianshi/xuanpai-position-cmks8fqqz00099kgqo1ofr6p6/q-cmscl9x18024l9kok2gbz00t9.html",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "www.upcv.tech"
+  },
+  {
+    "url": "https://mdnice.com/writing/e8d1d01ee0ed476aa19a4ccd534b61d9",
+    "from": "https://www.google.com.hk/search?q=GitLab+CI+pipeline+gates+%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81+%E9%9D%A2%E8%AF%95&num=20",
+    "host": "mdnice.com"
+  },
+  {
+    "url": "https://juejin.cn/post/7530190203498135603",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://help.aliyun.com/zh/ack/serverless-kubernetes/security-and-compliance/use-vault-as-a-key-management-service",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "help.aliyun.com"
+  },
+  {
+    "url": "https://blog.csdn.net/cn_lyg/article/details/148194263",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "blog.csdn.net"
+  },
+  {
+    "url": "https://cloud.tencent.com/developer/article/1782769",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "cloud.tencent.com"
+  },
+  {
+    "url": "https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-tutorial-vault-kubernetes-secrets-vso&locale=zh-CN",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "cloud.ibm.com"
+  },
+  {
+    "url": "https://www.alibabacloud.com/help/tc/ack/ack-edge/security-and-compliance/use-vault-as-a-key-management-service",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "www.alibabacloud.com"
+  },
+  {
+    "url": "https://www.volcengine.com/article/2949854",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "www.volcengine.com"
+  },
+  {
+    "url": "https://blog.csdn.net/qq_45239623/article/details/163862780",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "blog.csdn.net"
+  },
+  {
+    "url": "https://developer.aliyun.com/article/941652",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "developer.aliyun.com"
+  },
+  {
+    "url": "https://docs.uipath.com/zh-CN/automation-suite/automation-suite/2.2610/installation-guide-managed-k8s/configuring-hashicorp-vault-as-a-secretstore",
+    "from": "https://www.google.com.hk/search?q=%E7%A7%98%E9%92%A5%E7%AE%A1%E7%90%86+Vault+K8s+Secret+%E5%8F%91%E5%B8%83+%E9%85%8D%E7%BD%AE%E5%8D%87%E7%BA%A7&num=20",
+    "host": "docs.uipath.com"
+  },
+  {
+    "url": "https://github.com/librefang/librefang-registry/blob/main/hands/devops/HAND.toml",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "github.com"
+  },
+  {
+    "url": "https://www.csdn.net/detail/webblog_25283568/138348",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "www.csdn.net"
+  },
+  {
+    "url": "https://juejin.cn/post/7691270105431343139",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://www.skillsdirectory.com/skills/findscripter-sre-incident-responder",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "www.skillsdirectory.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2051436608226956570",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://github.com/cuihairu/croupier/blob/main/todo.md",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "github.com"
+  },
+  {
+    "url": "https://ones.cn/blog/knowledge/devops-feedback-loop-diagnosis-a7ae53bcb2069edc",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "ones.cn"
+  },
+  {
+    "url": "https://www.coddykit.com/zh/courses/devops_bootcamp/rollbacks-and-disaster-recovery-1346951",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "www.coddykit.com"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/zh_cn/wellarchitected/latest/framework/ops03-bp03.html",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "docs.aws.amazon.com"
+  },
+  {
+    "url": "https://learn.microsoft.com/zh-cn/azure/devops/release-notes/features-timeline-released",
+    "from": "https://www.google.com.hk/search?q=stop+the+line+%E5%9B%9E%E6%BB%9A+%E5%8F%91%E5%B8%83%E6%95%85%E9%9A%9C+incident+DevOps&num=20",
+    "host": "learn.microsoft.com"
+  },
+  {
+    "url": "https://juejin.cn/post/7315461029474664485",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7504964930245165090",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7207228091990048826",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7712438711713136674",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7488321730764603402",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7697154717734207522",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7511150244576837684",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844903969110622222",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7089248020763508750",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7667386123950784558",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7505989880285397032",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7552052268896829481",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7318224345792806912",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844904150539436040",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7349002962867896320",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7343138804473970723",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7621441879985422346",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7210688516916658213",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7088209938278776845",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7088147514733363237",
+    "from": "https://juejin.cn/search?query=%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%20%E5%9B%9E%E6%BB%9A&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7444766313261875209",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7314975854170931235",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7335721246931107875",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7335458600150745140",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7154267233101807623",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7331135154210357263",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7402058032651354166",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7233567341945602107",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7137955848701575182",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7355012708582440979",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7288269425983733818",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7152823391257378829",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7232187022398603322",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7336155029935685673",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7323883238895927315",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7278873580124815375",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7150229404349071396",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7300460850010357814",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7057056707452600334",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7272730352711335951",
+    "from": "https://juejin.cn/search?query=DORA%20%E6%8C%87%E6%A0%87%20DevOps&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2039408511604483793",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2045181859513030028",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2091562911097533736",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2093738230172668339",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2060856704573691811",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1963662461967249783",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2064356639063401042",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/604494173",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1969419485002826377",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/556395815",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2022715736355796180",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2040128729888847242",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/144227339",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/671096046",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/48664958/answer/2078966732539143790",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2029877197729702477",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/691491273",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/719279475",
+    "from": "https://www.zhihu.com/search?type=content&q=Argo%20CD%20%E6%B8%90%E8%BF%9B%E5%BC%8F%E4%BA%A4%E4%BB%98",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2109444383380657116",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2104008122486604791",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2102714083602650460",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2086117201648554213",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2064110339382305973",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2111533338703967627",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2063638679151699934",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2057615045333358395",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2093111303875334313",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2037789204164424614",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2064281302556315653",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2079173032539641525",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/658303376/answer/2064361022916392075",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/1996214081452009106/answer/2036553309612413466",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1921223321304954456",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2046522962908648109/answer/2046734147490730315",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2094239068095602796/answer/2098135062927651628",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%20%E9%97%A8%E7%A6%81%20%E7%8E%AF%E5%A2%83%E6%8E%A8%E8%BF%9B%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://github.com/saqib-parwez/-devops-exercises-",
+    "from": "https://github.com/search?q=devops+exercises+ci+cd+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/abhinavpadige4/devops-interview-prep-complete",
+    "from": "https://github.com/search?q=devops+exercises+ci+cd+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/abhinavpadige4/devops-engineer-interview-prep-15days",
+    "from": "https://github.com/search?q=devops+exercises+ci+cd+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/abhinavpadige4/devops-interview-prep-15-days",
+    "from": "https://github.com/search?q=devops+exercises+ci+cd+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/abhinavpadige4/devops-15-day-interview-prep-2024",
+    "from": "https://github.com/search?q=devops+exercises+ci+cd+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/abhinavpadige4/devops-15day-interview-prep-2026",
+    "from": "https://github.com/search?q=devops+exercises+ci+cd+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/ajazbeig-21/devops-zero-to-hero",
+    "from": "https://github.com/search?q=devops+exercises+ci+cd+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "argo-rollouts.readthedocs.io"
+  },
+  {
+    "url": "https://github.com/argoproj/argo-rollouts/blob/master/examples/analysis-templates.yaml",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "github.com"
+  },
+  {
+    "url": "https://aloknecessary.in/blogs/argo-rollouts-progressive-delivery/",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "aloknecessary.in"
+  },
+  {
+    "url": "https://oneuptime.com/blog/post/2026-02-09-argo-rollouts-progressive-delivery-analysis/view",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "oneuptime.com"
+  },
+  {
+    "url": "https://dev.to/aloknecessary/progressive-delivery-with-argo-rollouts-canary-blue-green-and-analysistemplates-that-actually-560c",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "dev.to"
+  },
+  {
+    "url": "https://github.com/KuchikiRenji/argocd-k8s-rollout-patterns",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "github.com"
+  },
+  {
+    "url": "https://medium.com/@salwan.mohamed/getting-started-with-argo-rollouts-a-complete-guide-to-progressive-delivery-in-kubernetes-part-5-7-496dcf675168",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "medium.com"
+  },
+  {
+    "url": "https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/1.14/html/argo_rollouts/argo-rollouts-overview",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "docs.redhat.com"
+  },
+  {
+    "url": "https://www.intuit.com/blog/innovative-thinking/progressive-delivery-debugging-kubernetes-operations/",
+    "from": "https://www.google.com.hk/search?q=Argo+Rollouts+progressive+delivery+analysis+template&num=20",
+    "host": "www.intuit.com"
+  },
+  {
+    "url": "https://github.com/argoproj-labs/gitops-promoter/blob/main/docs/index.md",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "github.com"
+  },
+  {
+    "url": "https://akuity.io/blog/how-kargo-fixes-gitops-with-promotion",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "akuity.io"
+  },
+  {
+    "url": "https://gitops-promoter.readthedocs.io/en/latest/tool-comparison/",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "gitops-promoter.readthedocs.io"
+  },
+  {
+    "url": "https://octopus.com/devops/gitops/gitops-environments/",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "octopus.com"
+  },
+  {
+    "url": "https://architectinterview.theferg.app/q/cloud-infra-06/",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "architectinterview.theferg.app"
+  },
+  {
+    "url": "https://www.datadoghq.com/blog/gitops-principles-and-components/",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "www.datadoghq.com"
+  },
+  {
+    "url": "https://kubezilla.io/gitops-dev-to-prod-promotion/",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "kubezilla.io"
+  },
+  {
+    "url": "https://github.com/jaiswaladi246/DevOps-Cloud-Interview-Preparation-by-DevOps-Shack/blob/main/17-gitops-argocd/concepts.md",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "github.com"
+  },
+  {
+    "url": "https://developers.redhat.com/articles/2026/11/17/gitops-promoter-technology-preview",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "developers.redhat.com"
+  },
+  {
+    "url": "https://docs.gitops.weaveworks.org/docs/pipelines/promoting-applications/",
+    "from": "https://www.google.com.hk/search?q=GitOps+desired+state+%E9%9D%A2%E8%AF%95+promotion+policy&num=20",
+    "host": "docs.gitops.weaveworks.org"
+  },
+  {
+    "url": "https://juejin.cn/post/7356525427562922018",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7395946284319866914",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6894983330912174087",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844903863607099400",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844903843482992654",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7345821800880324671",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7351321244124676106",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7273682292538933306",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7332411241435267081",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844903928442667015",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7026947170683076621",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7316349850855211046",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6996841019094335519",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7267737437953720359",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844904084374290446",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6930897845369356295",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844904127059738631",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7368156123990327347",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844904125709156359",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844903993374670855",
+    "from": "https://juejin.cn/search?query=Terraform%20IaC%20%E9%9D%A2%E8%AF%95&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7175396418679472187",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7051613045776187429",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7488168037675958282",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7566905588786774058",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7637823184209494051",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6952331691524358174",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7499317287725940787",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/6844903943051411469",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7592069432228102153",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7350971114971168787",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7657709044954710050",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7224149297951195193",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7637754131331973155",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7208910021970952252",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7440477979752808500",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7252586674580275237",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7269644241013375035",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7634089716552499210",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://juejin.cn/post/7292323577210404915",
+    "from": "https://juejin.cn/search?query=%E5%AF%86%E9%92%A5%20Vault%20K8s%20%E5%8F%91%E5%B8%83&type=0",
+    "host": "juejin.cn"
+  },
+  {
+    "url": "https://www.zhihu.com/question/519986818/answer/2017628651227723230",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1929218386073724121",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2044384409336407592/answer/2106321109863887388",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/476177372",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2046520320740398658",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/556169938/answer/3402758883",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/611332495",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/519986818/answer/3322453208",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/362405363",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1953074245996359768",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/23690540647",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2044384409336407592/answer/2059187283195180643",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/19757305308",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/637826745",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2044384409336407592/answer/2111379394732241087",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/590823506",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/513281693",
+    "from": "https://www.zhihu.com/search?type=content&q=Kubernetes%20%E5%8F%91%E5%B8%83%E7%AD%96%E7%95%A5%20%E9%9D%A2%E8%AF%95",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2111765579061380039",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2065902294659512172",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2082781850448172435",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2057828588595033663",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2049972276192453983",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2023082527649179469",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/1995508747804627458",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2082917621884793408",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/191427427",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2081487905500012907",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2104249956596967178",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2092216434000712701/answer/2094890210152788791",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://zhuanlan.zhihu.com/p/2082146633320493966",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "zhuanlan.zhihu.com"
+  },
+  {
+    "url": "https://www.zhihu.com/question/2019079285802029382/answer/2039991588877771397",
+    "from": "https://www.zhihu.com/search?type=content&q=CI%2FCD%20%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%20%E7%BB%8F%E9%AA%8C",
+    "host": "www.zhihu.com"
+  },
+  {
+    "url": "https://github.com/sindresorhus/awesome",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/rkm-ravi94/awesome-devops-interview",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/junfanz1/Awesome-Senior-Engineer-Algorithms-Review",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/binhnguyennus/awesome-scalability",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/ErdemOzgen/Data-Engineering-Roadmap",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/MrM8BRH/Interview-Questions",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/NisargPipaliya/TechTitans",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/spikehq/awesome-sre-interviews",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/Rishabh-rishu/awesome-devops-cloud-interview-scenarios",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/devyanit05/awesome-sdet-to-devops",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/Awesome-Prep/awesome-prep.github.io",
+    "from": "https://github.com/search?q=awesome+devops+interview&type=repositories",
+    "host": "github.com"
+  },
+  {
+    "url": "https://www.cncf.io/online-programs/delivering-progressive-delivery-with-service-mesh/",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "www.cncf.io"
+  },
+  {
+    "url": "https://stategraph.com/blog/progressive-delivery-best-practices",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "stategraph.com"
+  },
+  {
+    "url": "https://configcat.com/blog/progressive-delivery/",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "configcat.com"
+  },
+  {
+    "url": "https://institute.sfeir.com/en/kubernetes-training/canary-deployment-kubernetes-deployment-progressive/",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "institute.sfeir.com"
+  },
+  {
+    "url": "https://gist.github.com/MangaD/9a56784c885d1173d236a7f287abc501",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "gist.github.com"
+  },
+  {
+    "url": "https://argo-rollouts.readthedocs.io/en/stable/features/canary/",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "argo-rollouts.readthedocs.io"
+  },
+  {
+    "url": "https://medium.com/devops-ai-decoded/deployment-strategies-explained-rolling-blue-green-canary-and-more-e0282e63209a",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "medium.com"
+  },
+  {
+    "url": "https://www.cleanstart.com/knowledge-hub/canary-progressive-delivery",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "www.cleanstart.com"
+  },
+  {
+    "url": "https://www.devopstribune.com/articles/deployment-reliability-and-canary-releases/",
+    "from": "https://www.google.com.hk/search?q=CNCF+progressive+delivery+best+practices+canary&num=20",
+    "host": "www.devopstribune.com"
+  }
+]

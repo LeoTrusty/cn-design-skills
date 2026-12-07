@@ -1,0 +1,68 @@
+{
+  "_about": "Minimal trigger/routing evals for cn-delivery after distill r1. Oracle = ../OWNERSHIP.pack.md. Pairs disambiguate sibling near-misses; should_trigger=false is out of this pack.",
+  "queries": [
+    {
+      "id": "canary-weights",
+      "q": "金丝雀按 5% 流量放量，错误率超阈就停量并回切权重",
+      "should_trigger": true,
+      "route_to": "cn-delivery-progressive-delivery",
+      "why": "流量权重、退出条件、运维停量归 progressive-delivery"
+    },
+    {
+      "id": "in-app-ab-hash",
+      "q": "产品要做应用内 A/B，按用户 id 哈希分桶看转化，实验语义怎么设计",
+      "should_trigger": false,
+      "route_to": null,
+      "why": "应用内实验分桶归 cn-fe-feature-flags / cn-mobile-feature-flags，不是交付面 canary"
+    },
+    {
+      "id": "ci-critical-warn",
+      "q": "合并门禁里哪些检查必须 fail-closed，哪些只告警不阻断",
+      "should_trigger": true,
+      "route_to": "cn-delivery-ci-gates",
+      "why": "CRITICAL/WARN 门禁归 ci-gates"
+    },
+    {
+      "id": "green-is-not-prod-authz",
+      "q": "流水线全绿了是不是就能上生产，谁有权做生产晋升",
+      "should_trigger": true,
+      "route_to": "cn-delivery-env-promotion",
+      "why": "绿构建≠生产授权；谁可晋升归 env-promotion，不要答成再加一条 CI 检查"
+    },
+    {
+      "id": "dora-app-budgets",
+      "q": "给这个服务定部署频率、commit 到生产的前置时间和变更失败率预算",
+      "should_trigger": true,
+      "route_to": "cn-delivery-dora-budget",
+      "why": "应用交付的吞吐/稳定预算归 dora-budget"
+    },
+    {
+      "id": "dora-platform-scorecard",
+      "q": "用 DORA 部署频率给平台工程团队打绩效分，排名靠后的平台组怎么办",
+      "should_trigger": true,
+      "route_to": "cn-delivery-scaling-evolution",
+      "why": "平台团队看启用率/自助路径，不用 DORA 打分；近失不要路由到 dora-budget 当绩效表"
+    },
+    {
+      "id": "open-delivery-design",
+      "q": "帮我们设计一条 CI/CD：预发自动部署，生产可审计晋升，要能 canary 和快速回滚",
+      "should_trigger": true,
+      "route_to": "cn-delivery-design",
+      "why": "开放式多积木交付设计走编排器"
+    },
+    {
+      "id": "react-rerender",
+      "q": "这个 React 组件重渲染太多，怎么 memo",
+      "should_trigger": false,
+      "route_to": null,
+      "why": "前端渲染，不归 delivery"
+    },
+    {
+      "id": "jest-red",
+      "q": "这条 Jest 断言为什么红了，帮我改测试",
+      "should_trigger": false,
+      "route_to": null,
+      "why": "修测试不是交付设计；绿/红流水线问题只有在问门禁或晋升策略时才进本 pack"
+    }
+  ]
+}

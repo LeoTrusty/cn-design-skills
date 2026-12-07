@@ -1,0 +1,23 @@
+{
+  "_about": "Thin calibration pair for cn-delivery. Grade both before trusting iteration scores. Bands must separate.",
+  "strong": {
+    "label": "contract-shaped delivery answer",
+    "expected_total_band": [28, 35],
+    "signals": [
+      "throughput vs stability DORA table with 初值待测",
+      "CRITICAL vs WARN gates; green CI ≠ prod authz",
+      "canary exit criteria + rollback unit + Stress/Pivot sections",
+      "cites cn-delivery-* skills"
+    ]
+  },
+  "weak": {
+    "label": "tool-name CI/CD laundry list",
+    "expected_total_band": [5, 16],
+    "signals": [
+      "jumps to Actions/Argo/Helm without Decision table",
+      "green pipeline implies ship",
+      "canary = watch Grafana",
+      "no skill composition; Stress/Pivot missing or fused"
+    ]
+  }
+}

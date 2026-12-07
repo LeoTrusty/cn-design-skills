@@ -6,4 +6,5 @@
 - [ ] Orchestrator 路由表只列本 pack 内 skill
 - [ ] 跨 pack 引用仅为裸名 + OWNERSHIP 关系，无相对路径
 - [ ] `meta/evals/trigger-evals.json` 覆盖 orchestrator vs 单块近邻
+- [ ] 蒸馏落地后已跑 `cn-skill-evals`（evals 更新 + with-skill/baseline scored，或显式记跳过理由）
 - [ ] README 安装说明可用

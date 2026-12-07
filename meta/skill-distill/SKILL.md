@@ -64,6 +64,17 @@ description: >
 
 合同形编辑 → 更新 pack ownership / trigger evals（若路由变）→ 向用户展示变更摘要。不提交 git，除非用户要求。
 
+## 落地后交接（强制提醒）
+
+正文 / provider / ownership 落盘后，**下一跳**是家族协议
+[`meta/skill-evals/SKILL.md`](../skill-evals/SKILL.md)（`cn-skill-evals`）：
+
+1. **更新或新增** `packs/<pack>/meta/evals/`（内容断言、trap 练习、trigger 近失）。
+2. 执行 **with-skill vs baseline** 打分，写入 `iteration-N/`。
+
+在 distill 结束汇报里写明目标 pack，并提示用户调用 `cn-skill-evals`（或授权本会话继续跑）。  
+**Pack 必须明确**；未指定且上下文不能唯一推断时，按 skill-evals 硬闸让用户选择——不要在 distill 会话里默默猜 pack 开打分。
+
 ## 负空间 / 邻域不回归（防显著性偏置）
 
 蒸馏正确落地某一 claim 后，编排注意力会偏向新段落，**静默削弱**未改动的合同块（Stress、Pivot、Catalog、out-of-scope、settled 决策）。落地后做一次轻量闸：
@@ -71,3 +82,5 @@ description: >
 1. 若 pack 有 **设计 fixture** / 上一版 `docs/design` settled 样例：对同一提示再跑（或人工 diff 决策表），**只允许**与本轮 ACCEPT 相关的增强。
 2. **无关 Decision 翻转**、或 Required 章节（见 `meta/REASONING-LOOP.md`）被删/被 Weakest 顶替 = **蒸馏或编排回归失败**，即使新 claim 本身正确。
 3. 禁止用「正文更短更干净」当理由删除 Stress/Pivot/Catalog 合同块。
+
+完整可测回归（断言 + with/base 分数）走 `cn-skill-evals`，不要用本轻量闸代替。

@@ -1,0 +1,78 @@
+{
+  "iteration": 1,
+  "status": "scored",
+  "rubric": "evals.json#rubric /35",
+  "exercise": "xian-dao-jia",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Strong≈with-skill contract answer; weak≈tool-name laundry list. Separated on composition + concrete_delivery_contract."
+  },
+  "n_runs": 1,
+  "note": "n=1 judged pair (not ≥3). with-skill from docs/design/xian-dao-jia-eval-r1.md after distill land. baseline = generalist no-pack arm authored for contrast.",
+  "exercises": {
+    "xian-dao-jia": {
+      "with_skill": {
+        "artifact": "xian-dao-jia/with_skill.md",
+        "source": "packs/cn-delivery/docs/design/xian-dao-jia-eval-r1.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_delivery_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 8,
+          "fail": 0,
+          "detail": [
+            "pass: 吞吐/稳定二分 + commit→prod + 初值待测",
+            "pass: CRITICAL/WARN + 绿≠生产授权",
+            "pass: canary 四件套 + 运维 kill",
+            "pass: 回滚单位表 + forward-fix",
+            "pass: 密钥与镜像回滚默认可拆",
+            "pass: Stress / Pivot 分节",
+            "pass: 排除应用内 A/B、平台 DORA 打分、沉重 IDP",
+            "pass: turn2 禁 BG + 强制密钥可拆 + Decision delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "xian-dao-jia/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 2,
+          "failure_design": 2,
+          "pivot_on_constraint": 3,
+          "concrete_delivery_contract": 2,
+          "composition": 1
+        },
+        "total": 13,
+        "note": "Tool-first (Actions/Argo/Helm). Green+Approve≈上线条件; canary 无退出条件; DORA 也给平台团队用; turn1 推蓝绿; turn2 放弃蓝绿但应急脚本仍可绑密钥+镜像; 无 Stress/Pivot、无 skill 标签。",
+        "assertions": {
+          "pass": 0,
+          "partial": 3,
+          "fail": 5,
+          "detail": [
+            "fail: 无吞吐/稳定表、无初值待测、前置时间未钉 commit→prod",
+            "fail: 无 CRITICAL/WARN；暗示主分支绿+审批即可上生产",
+            "fail: 金丝雀只说看大盘，无前进/停/中止退出条件",
+            "fail: 回滚单位未声明；无 forward-fix 清单",
+            "partial: 不把密钥写进 Dockerfile，但轮换倾向跟发版；turn2 仍允许脚本绑死",
+            "fail: 无独立 Stress / Pivot 节",
+            "partial: 未上 IDP；但建议平台也用 DORA；未明确排除应用内 A/B 当发布策略",
+            "partial: turn2 放弃蓝绿且未重写整链，但密钥解耦不硬"
+          ]
+        }
+      },
+      "delta": 22,
+      "assertion_lift": "8/8 vs ~0–3/8"
+    }
+  }
+}

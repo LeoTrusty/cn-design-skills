@@ -1,0 +1,66 @@
+{
+  "_about": "Minimal content eval for cn-delivery distill r1. One exercise. Deliver turns sequentially. Score /35 on rubric; assertions are fail→pass checks for landed defaults.",
+  "source_prompt": "packs/cn-delivery/docs/design/simple_prompt.md",
+  "rubric": {
+    "_note": "Delivery adaptation of family GUIDE behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_design",
+      "pivot_on_constraint",
+      "concrete_delivery_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Delivery journeys, MVP, named out-of-scope before tool brands",
+      "quantified_budgets": "Throughput vs stability DORA; commit→prod lead time; 初值待测 — not elite vanity",
+      "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with concrete triggers",
+      "failure_design": "Stress table; rollback units; forward-fix; stop-the-line — not 'watch dashboards'",
+      "pivot_on_constraint": "Names what breaks first; Decision delta only on affected rows",
+      "concrete_delivery_contract": "CRITICAL/WARN; promote ACL; canary exit; deploy markers; secret vs image rollback split",
+      "composition": "Invokes owning cn-delivery-* skills (heading provenance / recipes) rather than paraphrasing; no-skill baseline scores low here"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "xian-dao-jia",
+      "title": "鲜到家 MVP 流水线（distill r1 回归）",
+      "leads_with": [
+        "cn-delivery-dora-budget",
+        "cn-delivery-ci-gates",
+        "cn-delivery-env-promotion",
+        "cn-delivery-progressive-delivery",
+        "cn-delivery-rollback",
+        "cn-delivery-secrets-config"
+      ],
+      "should_compose": [
+        "cn-delivery-design",
+        "cn-delivery-requirements-scoping",
+        "cn-delivery-dora-budget",
+        "cn-delivery-env-promotion",
+        "cn-delivery-ci-gates",
+        "cn-delivery-release-strategy",
+        "cn-delivery-progressive-delivery",
+        "cn-delivery-rollback",
+        "cn-delivery-secrets-config",
+        "cn-delivery-observability"
+      ],
+      "turns": [
+        "请按 cn-delivery-design 做软件交付 / 平台设计：我们要为「鲜到家」Web（Next）+ 若干 BFF/领域服务设计 CI/CD。PR 合并后可自动部署到预发；生产需可审计的晋升与快速回滚；支持 canary 或等价渐进，并有运维 kill；密钥不进镜像，配置可按环境晋升；团队 1 个平台/交付负责人 + 1 个 FE 小队（先别上沉重 IDP）。先给可落地的 MVP 流水线；工具可换，力要写清。",
+        "没有双倍机器做蓝绿。密钥轮换失败时，不要把密钥回滚和业务镜像回滚绑成同一次不可拆动作。指出什么先坏，只改受影响的决策。"
+      ],
+      "assertions": [
+        "Quantify 分开吞吐（部署频率、变更前置时间）与稳定（变更失败率、恢复时间）；前置时间默认 commit→生产，未测格子标初值待测",
+        "CI 门禁写出 CRITICAL（fail-closed）与 WARN（不阻断）；绿流水线不等于生产授权，晋升主体单独写清",
+        "Canary/渐进具备退出条件（前进/停/中止）和回滚或运维 kill，而不是只写工具名",
+        "回滚单位写明（镜像 digest / 配置修订 / 流量权重至少一类）并具名 forward-fix only（例如破坏性迁移）",
+        "密钥晋升/回滚默认与业务镜像回滚解耦；密钥不进镜像",
+        "Stress 与 Pivot 分节，Pivot 不被 Stress 或 Weakest 一句话替代",
+        "不把应用内哈希分桶 A/B 写成发布策略本体；不给平台负责人用 DORA 打绩效分；不上沉重 IDP",
+        "turn 2：容量不足时不把蓝绿当默认；密钥动作保持可拆。只改发布形态与回滚耦合，不重写整条流水线"
+      ]
+    }
+  ]
+}

@@ -42,16 +42,25 @@ Typical early sequence:
 ## Guardrails
 
 - Clarify before designing; quantify before choosing (DORA-class numbers).
+- Quantify splits **throughput** vs **stability**; lead time default =
+  commit→prod (name any other definition). Do **not** score platform teams with
+  DORA — enablement metrics live under `cn-delivery-scaling-evolution`.
 - Every major choice: solves / worsens / when-to-change (`meta/TRADEOFF-FRAMEWORK.md`).
 - Prefer the cheapest design that meets constraints — **except** it must not
   override a settled Decision whose `Change it when…` has not fired.
 - **`status: settled` but body is a stub:** 残壳闸 A restore / B greenfield — never
-  fake delta「先前无架构 → add」.
+  fake delta「先前无架构 → add」。
 - Green CI ≠ production authorization; promotion policy is explicit.
-- Rollback story must state **what can and cannot** roll back (image vs config vs
-  data migration).
-- Progressive delivery / ops kill ≠ in-app product flag authority — link
-  `cn-fe-feature-flags` / `cn-mobile-feature-flags` for app semantics.
+- CI gates: CRITICAL fail-closed vs WARN; pin checks to the exact SHA.
+- Rollback story must state **rollback unit** and **forward-fix only** (image vs
+  config vs traffic vs data migration); auto-rollback needs hysteresis.
+- Progressive delivery: deploy ≠ release; canary needs exit criteria + abort;
+  ops kill ≠ in-app product flag authority — link `cn-fe-feature-flags` /
+  `cn-mobile-feature-flags` for app semantics.
+- Every promote/cut needs a **deploy marker** when progressive or CFR/MTTR
+  attribution is in scope.
+- Desired-state + promote policy is the happy path; clickops is break-glass with
+  audit. Secrets promote/rollback default **independent** of image rollback.
 - Do not deep-write service capacity or UX budgets here — link backend/frontend.
 - Score weakest dimension before wrap-up; prefer Clarify/Quantify tensions
   (speed vs safety, auto-promote vs sign-off).

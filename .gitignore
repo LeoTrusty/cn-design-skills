@@ -9,3 +9,4 @@ __pycache__/
 !**/assets/**/*.html
 docs/design/
 .claude/settings.local.json
+docs/multical.md

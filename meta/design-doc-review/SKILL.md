@@ -200,6 +200,7 @@ overlay 项失败 = 合同失败（与 core 同级），报告中标注来源 `o
 | `cn-*-design` | 产出被审对象 |
 | pack `design-doc-review.overlay.md` | 域特化评分卡 |
 | `cn-skill-distill` | 改积木；本 skill 可建议不代劳 |
+| `cn-skill-evals` | 蒸馏落地后更新 evals + with/base 打分；与本 skill 审定稿正交 |
 | `REASONING-LOOP` / `DESIGN-CONTRACT` | 家族评分标准 |
 
 ## References
