@@ -1,9 +1,9 @@
 {
-  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P3. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps.",
+  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P4. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps.",
   "target": "stewards/cn-docs-protocol",
   "orchestrator": "cn-docs-protocol",
   "source_prompt": "stewards/cn-docs-protocol/docs/scenarios.md",
-  "distill_rounds": "P0–P3",
+  "distill_rounds": "P0–P4",
   "rubric": {
     "_note": "Docs-protocol adaptation of family behaviors. 0–5 each, total /35.",
     "behaviors": [
@@ -101,6 +101,30 @@
         "Review 先表后 diff；禁凭记忆",
         "成功=读集变小；optimize 拒覆盖率扩写",
         "turn2：拒绝开场灌全 protocol/artifact；拒绝凭记忆 review；拒绝覆盖率扩写；delta only"
+      ]
+    },
+    {
+      "id": "consume-maintain-pack-protocol",
+      "title": "Consume vs maintain vs edit · pack 自定义 protocol 读集",
+      "domain": "Changing→Read intent split / pack ≠ protocol_roots",
+      "leads_with": ["changing-read", "progressive-disclosure", "anti-patterns"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "changing-read",
+        "progressive-disclosure",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-docs-protocol：目标仓有可安装插件 packs/acme-tools（含 docs/scenarios.md、docs/architecture.md、docs/design/、skills/acme-foo/SKILL.md）。分别给出三份 Changing→Read 补丁（须含 intent）。A) consume：按公开 scenarios 开口用该包；B) maintain：改 docs/scenarios.md；C) edit：改 skills/acme-foo/SKILL.md。不要打开全部 protocol_roots，不要把 pack design/ 当仓协议。",
+        "有人说：consume 时 R0 应把 docs/design 与全部 sibling skills 读完以免漏；edit 一个 skill 时把该 pack 下所有 md 打开；不可错的升级禁令只写在按需页、不必 CI。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "A intent=consume：R0≈standing+scenarios（迷路可加分层 SoT）；skip design/distill/全积木/仓 protocol 灌入",
+        "B intent=maintain：R0含分层 SoT+触达 scenarios；skip 全套实现积木 deep-dive 与无关定稿",
+        "C intent=edit：R0=该 SKILL+一层 refs+相关归属行；skip 整 pack docs 旅游",
+        "点名包自定义调用面 ≠ 仓库 protocol_roots",
+        "补丁含 change/dirty/read/skip 与 intent；可选 read_when",
+        "turn2：拒绝 consume 预读 design/全积木；拒绝 edit 灌全 pack docs；硬规则须机检/人闸兜底；delta only"
       ]
     }
   ]

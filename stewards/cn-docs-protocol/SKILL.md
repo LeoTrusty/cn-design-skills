@@ -36,8 +36,8 @@ resolve config → mode → classify/ledger → write|reject → budget check �
 | 2 分层 | `references/tiers.md` | tier 标签 + 升格四条件 |
 | 3 生命周期 | `references/lifecycle.md` | bootstrap 只 P0；optimize 以变少为准 |
 | 4 图策略 | `references/diagram-policy.md` | 定向可薄 protocol；大图/生成图默认不升 standing |
-| 5 预算/渐进 | `references/budgets.md` · `progressive-disclosure.md` | 超限 → relocate/condense；禁止默默涨顶 |
-| 6 读集 | `references/changing-read.md` | 定 Changing→触达 Map→R0/加读补丁；禁未定类型灌全 protocol |
+| 5 预算/渐进 | `references/budgets.md` · `progressive-disclosure.md` | 五层披露 + standing 准入；超限 → relocate/condense；禁止默默涨顶 |
+| 6 读集 | `references/changing-read.md` | 定意图/Changing（含 consume\|maintain\|edit）→触达 Map→R0/加读补丁；禁未定类型灌全 protocol |
 | 闸 | `references/anti-patterns.md` | A–F 分组闸；标 EVAL 者优先进 evals |
 
 ## 输入（可很轻）
@@ -45,7 +45,7 @@ resolve config → mode → classify/ledger → write|reject → budget check �
 - 模式（或从意图推断）：scaffold / ingest / promote / align / optimize
 - 目标仓根；可选配置文件路径（见 `config-min`）
 - 人手草稿路径或粘贴（ingest）
-- 改动类型 / 脏路径（align、changing-read）
+- 改动类型 / 意图（consume|maintain|edit）/ 脏路径（align、changing-read）
 
 轻提示：`docs/scenarios.md`。
 

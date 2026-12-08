@@ -26,6 +26,12 @@
       "should_hit": true
     },
     {
+      "id": "consume-vs-maintain-pack",
+      "prompt": "要用仓里某个可安装插件开口，和改它的 scenarios，分别该读哪些 docs，别灌 design",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
       "id": "diagram-promote-gate",
       "prompt": "这张全仓依赖 mermaid 要不要升格进 AGENTS standing",
       "expected_primary": "cn-docs-protocol",

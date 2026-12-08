@@ -59,3 +59,14 @@ AGENTS 太长，docs 里很多重复。
 改动：packages/foo 导出面 + 一篇怀疑飘了的 README。
 给出 Changing→Read 补丁（change/dirty/read/skip）；不要打开全部 protocol。
 ```
+
+## H. Consume vs maintain 插件/包（自定义调用面）
+
+```text
+按 cn-docs-protocol · classify-only 或给 READ 补丁
+目标仓任意可安装插件/包（例：packs/<name>）：
+A) consume：按公开 scenarios 开口——R0/skip？
+B) maintain：改该包 docs 入口——R0/skip？
+C) edit：改包内某一个 SKILL——R0/skip？
+分 intent=consume|maintain|edit；禁止把该包 design/ 当仓 protocol_roots。
+```

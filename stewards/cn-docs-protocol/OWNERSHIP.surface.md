@@ -7,9 +7,9 @@
 | 最小路径配置 | `references/config-min.md` |
 | scaffold→promote→align/optimize | `references/lifecycle.md` |
 | 字数/行预算与涨顶流程 | `references/budgets.md` |
-| 入口短 / 按需读下一层 | `references/progressive-disclosure.md` |
+| 五层披露 / standing 准入 / JIT 边界（非宿主 compaction） | `references/progressive-disclosure.md` |
 | 架构图是否升格 | `references/diagram-policy.md` |
-| Changing→Read / 模块类型读集 | `references/changing-read.md` |
+| Changing→Read / consume·maintain·edit / read when | `references/changing-read.md` |
 | 模式定义 | `references/modes.md` |
 | 反模式 / 边界闸 | `references/anti-patterns.md` |
 

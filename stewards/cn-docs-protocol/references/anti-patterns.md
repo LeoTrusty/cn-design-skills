@@ -37,8 +37,13 @@
 | 未定 Changing 打开全部 protocol `EVAL` | 读集爆炸 | 先定脏层；按 `changing-read` 命中 |
 | Review 凭记忆、不经读表 | 漏 owning 页 | 先表后 diff（deepseek 同构） |
 | 开场灌 artifact 定稿「方便全面」`EVAL` | 渐进失败 | R0 = standing + 触达 Map |
+| **Consume** pack 却预读 `docs/design` / 全积木 `EVAL` | 用读集污染 | scenarios（+迷路 architecture）；skip artifact/distill |
+| **Edit** 单 skill 却灌整 pack docs `EVAL` | maintain/edit 未分 | 只读该 SKILL+一层 refs+OWNERSHIP 行 |
 | 无锚点编造 Map 行凑完整 | 假地图 | 空表或转 align/补壳 |
+| Map 无 **read when** / 描述含糊导致乱开 | 路由合同失效 | beachhead 一行 read when；先改描述 |
 | Map 登「每个微服务/全仓目录游」 | 索引变百科 | 1–3 beachhead；子孙链 owning |
+| 仅靠文档路由保证安全/预算 Forbidden | 软控制可漏 | 层 0 机检/hooks/人闸兜底（`progressive-disclosure`） |
+| 为用/改建 `docs/read` 与 `docs/write` 双树 | 双写 | Changing 意图列分流 |
 
 ## E. 配置 / 预算 / 结构
 
