@@ -123,12 +123,14 @@
 | 文件 | 写什么 | 不写什么 |
 |------|--------|----------|
 | **本文件 `philosophy.md`** | 为何脚本优先、为何可配置、和玩具级的差别 | 逐步安装命令、每个积木的字段表 |
+| [architecture.md](./architecture.md) | pack 用法/文档分层总图；输入≠定稿 | 某产品 Surface 细节 |
+| [scenarios.md](./scenarios.md) | **调用说明书**：轻开口可粘贴块 | 定稿六块全文 |
 | [GUIDE.md](./GUIDE.md) | 入口、最小路径、失败信号、文档地图 | 重复理念长文 |
 | [guide/features.md](./guide/features.md) | 何时点哪块 `cn-sw-*` | 把 SKILL.md 全文抄进来 |
 | [guide/config-overlay.md](./guide/config-overlay.md) | 三分目录、custom 幸存、Forbidden | 产物 DAG 细节 |
 | [guide/from-design-to-mvp.md](./guide/from-design-to-mvp.md) | 定稿 → 可跑包怎么落地 | 新的架构决策 |
 | [guide/advanced.md](./guide/advanced.md) | continuum、宿主差、Tier 进阶 | 入门定义 |
-| `docs/design/` | 某产品的定稿 SoT（六块都要能指到） | 蒸馏笔记 |
+| `docs/design/` | 某产品的定稿 SoT（六块都要能指到） | 日常轻开口集（已迁 scenarios） |
 | `docs/distill/` | 维护者校验 | 用户用法 |
 
 写一份新定稿时：先有失败代价和 OOS，再填六块；脚本门禁和配置三分写具体路径与否决条件，不写「请模型自行检查」。细节以各 `skills/cn-sw-*/SKILL.md` 为准，指南只做地图。

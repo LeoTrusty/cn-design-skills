@@ -1,6 +1,31 @@
 # Skillware design — sample prompts
 
-## A. 通用 boss pipeline（域无关）
+**分工：** 你给**需求级开口** → `cn-skillware-design` 产出**设计定稿**（MVP / OOS / 六块合同由 skill 补全）。
+
+| 文档 | 用途 |
+|------|------|
+| **[../scenarios.md](../scenarios.md)** | **主入口**：多场景「这种输入就够了」 |
+| **[../architecture.md](../architecture.md)** | 用法架构图 / 文档分层 |
+| **本文件 A** | 一条通用轻开口（与 scenarios §2 同级；评测常用） |
+| **本文件 B** | A股投研**重开口**（目录/门禁已写死，少追问） |
+
+日常新产品：**优先打开 scenarios**，不必先写满本文件 B。
+
+---
+
+## A. 通用 boss pipeline（轻开口 · 域无关）
+
+```text
+/design-skillware
+
+想做一个多阶段 skill 流水线：需求 → 设计 → 任务 → 验收。
+产物要落盘，断了能续跑；别只靠聊天说 done。
+团队要能改模板，升级别把改动冲掉。
+先 Cursor + Claude Code。
+不做行情下单，不做 agent 工具/记忆深写，不做 CI 金丝雀拓扑。
+```
+
+等价长写法（评测/严格复现可用）：
 
 请按 `cn-skillware-design` 编排（不要写玩具 SKILL.md 脚手架，不要做 agent 应用工具/记忆深写，不要做业务代码变更计划）：
 
@@ -8,9 +33,13 @@
 
 给出：产品形状、Surface map、Determinism table、配置三分、Artifact DAG、Verification tiers、Host matrix、Stress/Pivot。
 
+定稿对照：[boss-pipeline-smoke.md](./boss-pipeline-smoke.md)
+
 ---
 
-## B. A股投研 · 外围总开口（原 1–10 合并）
+## B. A股投研 · 外围总开口（重开口 · 原 1–10 合并）
+
+> 已把三分路径、源策略闸、宿主降级写进开口；适合少追问、对齐既有定稿。日常新产品优先用 [scenarios](../scenarios.md) 或本文件 A。
 
 ```text
 /design-skillware

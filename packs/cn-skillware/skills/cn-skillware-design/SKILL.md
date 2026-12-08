@@ -26,6 +26,11 @@ Load this skill fully, then drive `../../../../meta/REASONING-LOOP.md` and
 paraphrase from memory. Prefer **两遍 Compose**; never silently flip settled
 decisions. **残壳 settled** → A restore / B greenfield.
 
+**输入约定（本 pack 自定义）：** 用户开口可以很轻——需求 / 怕什么假完成 / 宿主即可。
+可粘贴样例见 `docs/scenarios.md`；用法架构见 `docs/architecture.md`。
+**MVP / 具名 OOS / 六块合同写在定稿里**，不要要求用户开口前先交设计级 PRD。
+意图为空时先指向 `docs/scenarios.md` 再追问。
+
 ## Routing
 
 Typical early sequence:

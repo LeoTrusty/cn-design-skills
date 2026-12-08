@@ -6,14 +6,27 @@
 
 **状态：** `0.1.0` + **R1-P0/P1/P2 distill** + **evals i2/i3/i4**（i4 P2 progressive/routing mean Δ≈+26.7）。
 
+## 第一次用（30 秒）
+
+1. 打开 **[docs/scenarios.md](./docs/scenarios.md)** → 复制一条「这种输入就够了」  
+2. 跑 `/design-skillware` 或技能 `cn-skillware-design`  
+3. 定稿写入 `docs/design/`（MVP/OOS 由定稿产出，不必开口先写满）  
+4. 迷路看 **[docs/architecture.md](./docs/architecture.md)** 总图  
+
 ## Docs
 
-- **设计理念（非玩具 / 可配置 / 脚本优先）：** [docs/philosophy.md](./docs/philosophy.md)
-- 仓级子模块：[介绍 / 高级 / 架构](../../docs/zh/modules/skillware/) · [A 股旅程](../../docs/zh/journeys/ashare-skillware.md)
-- **[GUIDE](./docs/GUIDE.md)** — 特性 / 可配置 / 定稿→MVP / 高级用法  
-  - [features](./docs/guide/features.md) · [config-overlay](./docs/guide/config-overlay.md) · [from-design-to-mvp](./docs/guide/from-design-to-mvp.md) · [advanced](./docs/guide/advanced.md)
-- 定稿与开口：`docs/design/` · 蒸馏校验：`docs/distill/`
-- 落地样例：[`simples/ashare-research`](../../simples/ashare-research/)（[usage](../../simples/ashare-research/docs/usage.md)）
+| 文档 | 用途 |
+|------|------|
+| **[scenarios.md](./docs/scenarios.md)** | **调用说明书** · 轻开口场景（别人最该找） |
+| **[architecture.md](./docs/architecture.md)** | 用法/文档分层架构图 |
+| [philosophy.md](./docs/philosophy.md) | 理念：可配置 / 脚本优先 |
+| **[GUIDE](./docs/GUIDE.md)** | 特性 / 配置 / 定稿→MVP / 高级 |
+| [guide/](./docs/guide/) | features · config-overlay · from-design-to-mvp · advanced |
+| [design/](./docs/design/) | **定稿 SoT**（产出）；重开口样例 [simple_prompt](./docs/design/simple_prompt.md) |
+| [distill/](./docs/distill/) | 维护者校验 |
+
+仓级子模块：[介绍 / 高级 / 架构](../../docs/zh/modules/skillware/) · [A 股旅程](../../docs/zh/journeys/ashare-skillware.md)  
+落地样例：[`simples/ashare-research`](../../simples/ashare-research/)（[usage](../../simples/ashare-research/docs/usage.md)）
 
 ## Install
 
@@ -27,6 +40,8 @@ claude --plugin-dir ./packs/cn-skillware
 - Skill: `cn-skillware-design`
 - Command: `/design-skillware`
 - Agent: `cn-skillware-orchestrator`
+
+空意图时：先指向 `docs/scenarios.md`，再追问产品形状 / 失败代价。
 
 ## Building blocks
 

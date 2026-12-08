@@ -6,6 +6,7 @@
 
 | 阶段 | 工具 | 产出 |
 |------|------|------|
+| 开口 | 复制 [scenarios.md](../scenarios.md)（架构见 [architecture.md](../architecture.md)） | 需求级输入 |
 | 设计 | `cn-skillware` / `/design-skillware` | `docs/design/*.md` 定稿 |
 | 实现 scaffold | 按定稿手工或脚本落地（**不必**走 skill-creator 主路径） | 出厂包目录树 |
 | 试用 / 评测 | fixtures、evals、真人开口 | smoke + usage |

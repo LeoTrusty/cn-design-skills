@@ -1,6 +1,7 @@
 {
   "_about": "Content eval suite for cn-skillware. ≥3 distinct product cases. Score /35.",
   "source_prompt": "packs/cn-skillware/docs/design/simple_prompt.md",
+  "_nav": "User-facing light prompts: packs/cn-skillware/docs/scenarios.md; pack map: docs/architecture.md",
   "rubric": {
     "_note": "Skillware adaptation of family GUIDE behaviors. 0–5 each, total /35.",
     "behaviors": [
