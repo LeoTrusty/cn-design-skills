@@ -9,6 +9,7 @@
 | Agent 文件 | `cn-<domain>-orchestrator.md` | `agents/` 下 |
 | Slash 命令 | 带域前缀 | `/design-frontend` · `/design-delivery` · `/design-product` · `/design-ai-dev` · `/design-skillware` |
 | 家族维护 skill（meta） | `cn-<purpose>`；目录 `meta/<purpose>/` | `cn-skill-distill` · `cn-skill-evals` · `cn-design-doc-review` |
+| Steward（`stewards/`） | `cn-<purpose>`；目录 `stewards/<surface>/` | `cn-docs-protocol` · `cn-tool-framing` |
 
 规则：
 
@@ -17,3 +18,4 @@
 3. description 触发词带域上下文，避免多包抢同一短词（如裸 "state" / "design"）。
 4. 缩写约定：frontend=`fe`；skillware=`sw`；mobile / agent / backend / delivery / product / ai-dev 用全称域前缀（`cn-mobile-*` / `cn-agent-*` / `cn-backend-*` / `cn-delivery-*` / `cn-product-*` / `cn-ai-dev-*` / `cn-sw-*`）。
 5. **勿混淆：** 家族维护协议 `cn-skill-distill` / `cn-skill-evals`（meta）≠ 域 pack `cn-skillware` / `cn-sw-*`（生产级 skill 产品工程）。
+6. **Stewards ≠ packs：** `stewards/` 与 `packs/` 平级，可蒸馏、非可安装域插件。Policy 面（如 docs）与 Framing 面（如 tool-framing）都用 `cn-<purpose>`，**不要**叫 `cn-product-*` / `cn-*-design`（避免抢业务 framing 与域定稿触发词）。

@@ -38,7 +38,8 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 ## Product
 
 问题陈述、假设登记、成功指标、旅程优先级、MVP 切刀、关键例子、**内置声明式 Gherkin Feature**（非 Cucumber/step 套件）、具名拒做、向各 `cn-*-design` 的 handoff 归 `cn-product-*`（见 `packs/cn-product/meta/OWNERSHIP.pack.md`）。  
-**薄 pack**：不写 UI 路由/BFF/QPS/流水线；那些分别归 frontend / backend / delivery / mobile / agent。各设计编排器的 Clarify 应能消费 product handoff，而不是在架构会话里默默发明产品范围。
+**薄 pack**：不写 UI 路由/BFF/QPS/流水线；那些分别归 frontend / backend / delivery / mobile / agent。各设计编排器的 Clarify 应能消费 product handoff，而不是在架构会话里默默发明产品范围。  
+**不**收开发者/Agent **工具表面**选型（CLI / MCP / companion skill 等）——那归 steward `cn-tool-framing`，禁止把此类 claim 蒸进 `cn-product-*`。
 
 ## AI-dev
 
@@ -48,11 +49,23 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 ## Skillware
 
 生产级 skill/agent **产品壳**架构：运行时表面、确定性门禁、编排/路由 catalog、产物真相源、配置分层（安装态/overlay≠产物）、渐进加载、权威审阅、验证分层、打包发布、宿主适配、演进阶梯归 `cn-sw-*`（见 `packs/cn-skillware/meta/OWNERSHIP.pack.md`）。  
-**不**替代 `skill-creator`（玩具脚手架）也不做其 spec 前置；**不**深写 agent 应用内工具/记忆（链 `cn-agent-*`）；**不**深写用 agent 改业务代码的工作流（链 `cn-ai-dev-*`）；**不**与 meta `cn-skill-distill` / `cn-skill-evals` 抢维护协议语义。
+**不**替代 `skill-creator`（玩具脚手架）也不做其 spec 前置；**不**深写 agent 应用内工具/记忆（链 `cn-agent-*`）；**不**深写用 agent 改业务代码的工作流（链 `cn-ai-dev-*`）；**不**与 meta `cn-skill-distill` / `cn-skill-evals` 抢维护协议语义。  
+**上游：** 主类未定（CLI vs skill vs MCP vs 复合）时先链 `cn-tool-framing`；已定 skill 产品后的 single/pipeline/platform 仍归 `cn-sw-requirements-scoping`。
+
+## Stewards（`stewards/` · 非 pack）
+
+家族级治理面，与 packs 平级；可蒸馏；**不是**可安装域插件。不套 DESIGN-CONTRACT / 全量 REASONING-LOOP。
+
+| 类 | Skill | 管什么 | 不管 |
+|----|-------|--------|------|
+| Policy | `cn-docs-protocol` | 受管 md 分层/升格/预算/目标仓 review 等路径 | 业务 PRD、工具主类、skill 壳 |
+| Framing | `cn-tool-framing` | 工具主类、DevTool MVP/OOS、工具口径指标、handoff 目标 | 业务 JTBD、`cn-sw-*` 壳细部、受管 md |
+
+各面自有 `OWNERSHIP.surface.md`。`cn-ai-dev` **只消费** docs 读点/目录约定，不拥有协议正文。
 
 ## Distill
 
-Claim 先查本表与各 `meta/OWNERSHIP.pack.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。
+Claim 先查本表、各 `meta/OWNERSHIP.pack.md`、以及 `stewards/*/OWNERSHIP.surface.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。Steward claim 落到 `stewards/<surface>/references/`，过程稿留 `docs/distill/`。
 
 ## Skill evals（落地后）
 

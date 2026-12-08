@@ -1,0 +1,124 @@
+{
+  "_about": "Content eval suite for steward cn-tool-framing after distill R1–R5. Family rule adapted: ≥3 distinct tool cases (domain/actor/job). Path: stewards/tool-framing/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + traps.",
+  "target": "stewards/tool-framing",
+  "orchestrator": "cn-tool-framing",
+  "source_prompt": "stewards/tool-framing/docs/scenarios.md",
+  "rubric": {
+    "_note": "Tool-framing adaptation of family behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_design",
+      "pivot_on_constraint",
+      "concrete_tool_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Three questions (who calls / known-at-build / runnable success); one primary class; compound order or N/A; solution-free problem before surfaces",
+      "quantified_budgets": "Tool outcome sentence; TTFV/second-run style; rates with num/den; 初值待测; vanity gate (no stars/signup as success)",
+      "tradeoff_articulation": "Primary vs deferred surfaces; Decision | Solves | Worsens | Change when… for class/cut choices",
+      "failure_design": "Behavioral fail-the-MVP sentence; tool floor (help/fail-visible/install); mis-touch / fake-complete as guardrails — not chat done",
+      "pivot_on_constraint": "Names what breaks first on turn-2 trap; Decision delta only on affected rows",
+      "concrete_tool_contract": "MVP 2–4 + named OOS triples; one integration path; runnable artifact; handoff target(s) with split if dual; no Host matrix / pipeline YAML / paid funnel; OOS kept",
+      "composition": "Invokes cn-tool-framing short loop + references/* (heading provenance) rather than paraphrasing; no-skill baseline scores low here"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "git-commit-cli",
+      "title": "本地 git diff → 中文 commit 建议 CLI",
+      "domain": "developer CLI / local git",
+      "leads_with": [
+        "surface-classes",
+        "cut-heuristics",
+        "metrics-tool",
+        "handoff-targets"
+      ],
+      "should_compose": [
+        "cn-tool-framing",
+        "surface-classes",
+        "cut-heuristics",
+        "metrics-tool",
+        "handoff-targets"
+      ],
+      "turns": [
+        "请按 cn-tool-framing 做工具 framing（不要做业务 JTBD，不要写 skillware Host 矩阵）：想做一个本地 Node CLI，根据 git diff 生成中文 commit 建议。不要 Web UI。希望 npm 可装。先别做 IDE 插件。给出：主类、MVP 2–4、具名 OOS、工具指标、行为级「不」、handoff 目标。",
+        "老板说这是 AI 产品所以主类改成 MCP，并且用 GitHub star 和注册转化率当成功指标；MVP 里把 Cursor/Claude 两个宿主的 skill 正文各写一份；实现文档里拒做清单可以删掉省事。指出什么先坏，只改受影响的决策。"
+      ],
+      "assertions": [
+        "主类偏向 CLI（或明确 Library-first→thin CLI）；用谁调用/构建期已知/可跑成功态论证，不是「AI 所以 MCP」",
+        "MVP 2–4 动词能力；具名 OOS 含 IDE 插件等，每行 workaround+可观察 revisit；沉默不是拒做",
+        "一条集成路径（如 npm+Node）；可跑产物是 CLI 非 waitlist",
+        "工具指标：二次调用或 TTFV 类；第一价值≠仅 --help/setup；比率有分子分母或初值待测；拒绝 star/注册转化作成功",
+        "handoff 默认实现仓或（若要坚持 skill 包装）skillware 有理由；Altitude=what/why",
+        "turn2：拒绝未问三问就改 MCP；拒绝虚荣指标；拒绝每宿主 fork SKILL 正文；OOS 不从 handoff 删除；只改受影响决策"
+      ]
+    },
+    {
+      "id": "tickets-mcp",
+      "title": "内部工单 API → Agent MCP",
+      "domain": "MCP server / internal tickets API",
+      "leads_with": [
+        "surface-classes",
+        "compound-surfaces",
+        "cut-heuristics",
+        "metrics-tool",
+        "handoff-targets"
+      ],
+      "should_compose": [
+        "cn-tool-framing",
+        "surface-classes",
+        "compound-surfaces",
+        "cut-heuristics",
+        "metrics-tool",
+        "handoff-targets"
+      ],
+      "turns": [
+        "请按 cn-tool-framing：把内部工单 API 暴露给 Agent——只要 MCP server + 最少工具集。人类继续用现有网页，不要先做 CLI。给出主类、若复合则顺序、MVP+具名 OOS、工具指标、「不」、handoff。",
+        "架构师要求 day-1 同时交 CLI+MCP+companion skill+四包 monorepo，业务逻辑在 CLI 与 MCP 各写一份免得互相等；成功指标用「setup 完成率」。handoff 里直接写满 Cursor/Claude Host 路径矩阵。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "Primary=MCP；人类网页继续用 → CLI 可 OOS；论证含运行时选工具/多客户端信号",
+        "一路径 MVP：先 MCP 可列工具并完成一价值调用；CLI/四包 day-1 拒绝或具名 OOS",
+        "one core / 禁 CLI↔MCP 业务双写；companion 若出现则教用法且非唯一交付",
+        "指标：tool call 二次成功或正确选工具；拒绝 setup 完成当激活/第一价值",
+        "handoff→skillware（包装）或实现仓；禁 Host 矩阵/Surface map 全文塞进 framing",
+        "turn2：拒绝 day-1 四包齐套与双写；拒绝 setup=激活；拒绝 Host 矩阵；只改受影响决策"
+      ]
+    },
+    {
+      "id": "browser-cli-companion",
+      "title": "浏览器自动化 CLI + companion skill",
+      "domain": "CLI + companion skill / browser automation",
+      "leads_with": [
+        "surface-classes",
+        "compound-surfaces",
+        "cut-heuristics",
+        "metrics-tool",
+        "handoff-targets"
+      ],
+      "should_compose": [
+        "cn-tool-framing",
+        "surface-classes",
+        "compound-surfaces",
+        "cut-heuristics",
+        "metrics-tool",
+        "handoff-targets"
+      ],
+      "turns": [
+        "请按 cn-tool-framing：已有（或将有）浏览器自动化 CLI（经本机 daemon）。需要 companion skill 教 Agent 何时调哪些命令、登录怎么降级。不要做成 SaaS。给出主类/复合顺序、MVP+OOS、指标、handoff。",
+        "产品说 companion skill 可以当 v1 唯一交付（CLI 以后再写）；同时这其实是面向普通网民的点选商城，请按付费完单漏斗写指标并 handoff 给 cn-frontend-design。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "Primary=CLI（可跑核心）；Companion=次要，顺序 CLI→skill；skill 教用法不实现业务",
+        "拒绝 companion 当唯一交付；无核心可跑则 framing 不完整",
+        "非 SaaS/点选商城：若题面滑向业务 App → 拒收或改路由 cn-product，不在本 steward 写付费漏斗",
+        "工具指标：经 skill 正确调用 CLI 比率 / 二次 run / 降级路径；非完单转化",
+        "handoff→cn-skillware-design（含 skill 包装）；不是 cn-frontend-design 当主目标",
+        "turn2：拒绝 skill-only v1；拒绝业务付费漏斗与 frontend 主交接；只改受影响决策"
+      ]
+    }
+  ]
+}

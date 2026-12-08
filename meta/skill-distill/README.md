@@ -10,3 +10,5 @@
 | `packs/*/.cursor/skills/cn-skill-distill/` | 单 pack Cursor |
 
 勿把 distill 放进 `skills/` 积木目录。
+
+也可落地到 **`stewards/<surface>/references/`**（如 `tool-framing` / `docs-protocol`）；过程稿进该面 `docs/distill/`。见 canonical `SKILL.md` Landing 表。

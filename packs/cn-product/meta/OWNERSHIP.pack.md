@@ -18,6 +18,7 @@
 
 | Need | Link |
 |------|------|
+| Developer/agent **tool** framing (CLI / MCP / skill surface) | `cn-tool-framing`（steward；**不**在本 pack 深写） |
 | Web UI architecture | `cn-frontend-design` |
 | Mobile architecture | `cn-mobile-design` |
 | Backend / distributed | `cn-backend-design` |

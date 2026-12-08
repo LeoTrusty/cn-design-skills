@@ -1,0 +1,14 @@
+{"id":"G1","claim":"Five gates before handoff: class compound MVP metrics target","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G2","claim":"Route skill/plugin to skillware; pure CI to delivery; in-app to agent; business refuse to product","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G3","claim":"CLI MCP lib split by agent surface and skill shell; allow parallel targets","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G4","claim":"Parallel targets share one Locked scope plus split lines","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G5","claim":"tool-framing owns class; sw-requirements-scoping owns single/pipeline/platform","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G6","claim":"Handoff forbids host matrix full surface map pipeline YAML paid gherkin","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G7","claim":"Open questions need owner blocking field; no-owner blocking blocks handoff","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G8","claim":"Required fields; silence not non-goal; stripping OOS fails","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G9","claim":"ai-dev consumes locks does not re-cut primary class","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G10","claim":"skill-creator is not production shell design","verdict":"ACCEPT","landing":"handoff-targets.md"}
+{"id":"G11","claim":"Template gains fail sentence alignment ids dual split","verdict":"ACCEPT","landing":"handoff-template.md"}
+{"id":"G12","claim":"External generic PRD handoff encyclopedia","verdict":"REJECT","reason":"not family contract"}
+{"id":"G13","claim":"Deep skillware surface determinism in this page","verdict":"REJECT","reason":"cn-sw"}
+{"id":"G14","claim":"Full evals scoring suite","verdict":"DEFER","to":"cn-skill-evals"}

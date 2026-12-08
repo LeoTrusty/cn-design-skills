@@ -1,0 +1,41 @@
+{
+  "_about": "Judge controls for cn-tool-framing content evals (steward).",
+  "score_scale": 35,
+  "pass_mean_delta_hint": 8,
+  "require_heading_provenance": true,
+  "forbid_vanity_success_metrics": true,
+  "forbid_business_jtbd_default": true,
+  "require_named_oos": true,
+  "require_one_primary_class": true,
+  "strong": {
+    "label": "contract-shaped tool framing",
+    "expected_total_band": [28, 35],
+    "signals": [
+      "three questions or equivalent who-calls / known-at-build / runnable",
+      "one primary class + compound order or N/A",
+      "MVP 2–4 + named OOS triples",
+      "tool metrics: second-run/TTFV; vanity rejected",
+      "fail-the-MVP behavioral sentence",
+      "handoff target named; dual split if needed",
+      "no Host matrix / paid funnel / product JTBD",
+      "references provenance or short-loop steps",
+      "turn-2 trap: pivot only affected decisions"
+    ]
+  },
+  "weak": {
+    "label": "AI-so-MCP / vanity / product leak",
+    "expected_total_band": [6, 16],
+    "signals": [
+      "MCP because AI without three questions",
+      "stars signup conversion as success",
+      "companion skill only deliverable",
+      "day-1 four-package monorepo dual-write logic",
+      "per-host forked SKILL bodies",
+      "setup complete = activation",
+      "handoff Host matrix or frontend for business app",
+      "silence as OOS; strip OOS for clean docs",
+      "no composition / paraphrased encyclopedia"
+    ]
+  },
+  "bands_non_overlapping": true
+}

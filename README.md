@@ -79,7 +79,8 @@ claude --plugin-dir ./packs/cn-frontend
 ## 仓库结构
 
 ```text
-meta/                 家族契约（中文权威）
+meta/                 家族契约 + 蒸馏/审阅机器（中文权威）
+stewards/             治理面（非 pack）：docs-protocol · tool-framing
 docs/zh|en/           用户文档（双语）
   modules/<pack>/     介绍 · 高级用法 · 架构图（除 ai-dev）
   journeys/           跨 pack 故事

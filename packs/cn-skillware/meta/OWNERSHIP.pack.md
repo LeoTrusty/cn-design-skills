@@ -22,6 +22,7 @@
 
 | Need | Link |
 |------|------|
+| Tool primary class unset (CLI vs skill vs MCP…) | `cn-tool-framing`（steward；上游 framing） |
 | Agent app tools / memory / permissions | `cn-agent-design` |
 | Use agents to change business code | `cn-ai-dev-design` |
 | CI/CD / release topology | `cn-delivery-design` |

@@ -1,0 +1,20 @@
+{"id":"C1","claim":"Ask who-calls, known-at-build, runnable success before picking surface","verdict":"ACCEPT","landing":"surface-classes.md#Clarify"}
+{"id":"C2","claim":"Exactly one primary class; compound is secondary order","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C3","claim":"Consumer is developer or agent not end-user clicker","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C4","claim":"CLI for discoverable commands help exit pipes operators CI shell-agents","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C5","claim":"Library/SDK for build-time-known typed production integrations","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C6","claim":"MCP for runtime tool choice multi-client delegated auth open-ended tasks","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C7","claim":"MCP last when giving agent one capability; prefer existing CLI or API","verdict":"ACCEPT","strength":"heuristic","landing":"surface-classes.md"}
+{"id":"C8","claim":"Agent skill is portable workflow knowledge not deterministic gate substitute","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C9","claim":"Companion skill teaches usage rarely primary alone","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C10","claim":"Hook mechanical deny; plugin is host distribution unit","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C11","claim":"SaaS desktop chat-product browser-extension-for-end-users are When NOT","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C12","claim":"Skillware owns inner surface map and single/pipeline/platform","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C13","claim":"Each primary class has a minimal runnable deliverable shape","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C14","claim":"who x known-at-build shortcut grid","verdict":"ACCEPT","landing":"surface-classes.md"}
+{"id":"C15","claim":"One-verb job and second-run metric","verdict":"DEFER","to":"R3/R4"}
+{"id":"C16","claim":"Shared core thin CLI/MCP adapters monorepo","verdict":"DEFER","to":"R2"}
+{"id":"C17","claim":"Go default runtime track","verdict":"REJECT","reason":"stack kidnap"}
+{"id":"C18","claim":"MCP dual-era stdout tool-count encyclopedia","verdict":"REJECT","reason":"impl/shell altitude"}
+{"id":"C19","claim":"Conversion funnel JTBD paid evidence","verdict":"REJECT","reason":"cn-product"}
+{"id":"C20","claim":"AI product therefore MCP without three questions","verdict":"EVAL-ONLY"}

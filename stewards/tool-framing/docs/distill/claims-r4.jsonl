@@ -1,0 +1,17 @@
+{"id":"F1","claim":"Tool metrics force cuts; not paid DAU signup defaults","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F2","claim":"Layers outcome leading guardrail optional lagging","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F3","claim":"First value != setup; TTFV install/invoke to first value","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F4","claim":"Second successful run as default CLI-like outcome shape","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F5","claim":"Per primary-class default metric cards","verdict":"ACCEPT","strength":"heuristic","landing":"metrics-tool.md"}
+{"id":"F6","claim":"Outcome sentence; rate num/den; 初值待测; one primary bet","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F7","claim":"Vanity gate rejects forever-rising counts","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F8","claim":"Mini funnel diagnostic not mandatory AARRR","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F9","claim":"Guardrails mis-touch fake-complete host degrade","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F10","claim":"Proxy observation ok without full telemetry","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F11","claim":"Align with R3 fail-the-MVP sentence","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F12","claim":"Handoff metric fields table","verdict":"ACCEPT","landing":"metrics-tool.md"}
+{"id":"F13","claim":"Project-specific percent targets as family defaults","verdict":"REJECT","reason":"kidnap"}
+{"id":"F14","claim":"Paid conversion NPS as tool framing defaults","verdict":"REJECT","reason":"cn-product"}
+{"id":"F15","claim":"Full telemetry pipeline encyclopedia","verdict":"REJECT","reason":"impl"}
+{"id":"F16","claim":"Determinism checker deep table","verdict":"DEFER","to":"cn-sw-determinism-boundary"}
+{"id":"F17","claim":"Handoff orchestrator routing","verdict":"DEFER","to":"R5"}

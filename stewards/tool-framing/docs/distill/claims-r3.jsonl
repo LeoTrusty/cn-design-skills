@@ -1,0 +1,18 @@
+{"id":"E1","claim":"One-sentence one-verb pitch; paragraph means too wide","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E2","claim":"Anchor riskiest hypothesis; MVP falsifies it not fewest features","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E3","claim":"One core flow; off-flow features are OOS candidates","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E4","claim":"MVP is 2-4 verb capabilities","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E5","claim":"Named OOS triple; silence is not exclusion","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E6","claim":"One integration path host runtime caller","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E7","claim":"Runnable artifact required; waitlist invalid; fake door needs executable","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E8","claim":"Cut ladder manual buy defaults defer second surface","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E9","claim":"Appetite fixed time variable scope; not family default sprint length","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E10","claim":"Write behavioral no before capability list","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E11","claim":"Tool floor help fail-visible install path danger confirm no secrets","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E12","claim":"Vertical demoable slice beats horizontal unfinished layers","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E13","claim":"MoSCoW RICE not default cutter","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E14","claim":"Handoff output block table","verdict":"ACCEPT","landing":"cut-heuristics.md"}
+{"id":"E15","claim":"Business journey paid evidence cuts","verdict":"REJECT","reason":"cn-product"}
+{"id":"E16","claim":"Shape Up six-week encyclopedia","verdict":"REJECT","reason":"build altitude"}
+{"id":"E17","claim":"Second-run metric card details","verdict":"DEFER","to":"R4"}
+{"id":"E18","claim":"single pipeline platform cut","verdict":"REJECT","reason":"cn-sw-requirements-scoping"}

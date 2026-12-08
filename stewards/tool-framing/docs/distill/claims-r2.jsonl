@@ -1,0 +1,20 @@
+{"id":"D1","claim":"Logic validation rules only in testable core; CLI MCP App thin adapters","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D2","claim":"Same names limits defaults error semantics across surfaces","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D3","claim":"MVP one path to value; second surface OOS or phase-2","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D4","claim":"Duplicating business logic in CLI and MCP is a defect","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D5","claim":"CLI then companion skill; skill teaches usage not logic","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D6","claim":"Library-first thin CLI default; CLI-first later MCP when CLI is product","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D7","claim":"MCP alone insufficient; companion skill holds sequence defaults good output","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D8","claim":"Plugin is packaging unit not third logic copy","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D9","claim":"Skill dotted-line to core; no import no business copy","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D10","claim":"One canonical multi-host projection; no forked skill bodies","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D11","claim":"Every surface exposing core needs a named owner","verdict":"ACCEPT","strength":"heuristic","landing":"compound-surfaces.md"}
+{"id":"D12","claim":"Day-1 full monorepo four packages plus remote MCP is scope bloat","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D13","claim":"Skill judgment vs scripts hooks mechanical; event names to skillware","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D14","claim":"Core excludes process.exit MCP SDK TTY","verdict":"ACCEPT","landing":"compound-surfaces.md"}
+{"id":"D15","claim":"Local shell agents often shortest as CLI plus skill; MCP when expected","verdict":"ACCEPT","strength":"heuristic","landing":"compound-surfaces.md"}
+{"id":"D16","claim":"stdio vs daemon MCP Apps OAuth details","verdict":"REJECT","reason":"impl altitude"}
+{"id":"D17","claim":"Install merge uninstall host path encyclopedia","verdict":"REJECT","reason":"projection"}
+{"id":"D18","claim":"npm tsup scaffold cookbook","verdict":"REJECT","reason":"impl"}
+{"id":"D19","claim":"Narrow job second-run metrics","verdict":"DEFER","to":"R3/R4"}
+{"id":"D20","claim":"Concrete cross-surface CI gate assertions","verdict":"DEFER","to":"skillware/delivery"}

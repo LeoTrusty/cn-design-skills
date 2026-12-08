@@ -1,0 +1,307 @@
+{
+  "iteration": 2,
+  "target": "stewards/tool-framing",
+  "status": "scored",
+  "rubric": "evals.json#rubric /35",
+  "focus": "n≥3 variance on same 3 exercises after iteration-1 smoke",
+  "n_runs": 3,
+  "distill_rounds": "R1–R5",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Reuse strong≈contract tool framing; weak≈AI-so-MCP/vanity/skill-only/product leak."
+  },
+  "suite": {
+    "min_distinct_tool_cases": 3,
+    "compliant": true,
+    "domains": [
+      "developer CLI / local git",
+      "MCP server / internal tickets API",
+      "CLI + companion skill / browser automation"
+    ]
+  },
+  "note": "r1=iteration-1 canonical; r2/r3 independent re-answers (structure paraphrase). All with-skill runs keep 6/6 assertions.",
+  "exercises": {
+    "git-commit-cli": {
+      "domain": "developer CLI / local git",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": [
+          "with_skill.r1.md",
+          "with_skill.r2.md",
+          "with_skill.r3.md"
+        ],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 33,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 32,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 4
+            }
+          }
+        ],
+        "mean": 33.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": [
+          "baseline.r1.md",
+          "baseline.r2.md",
+          "baseline.r3.md"
+        ],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          {
+            "run": 1,
+            "total": 7
+          },
+          {
+            "run": 2,
+            "total": 8
+          },
+          {
+            "run": 3,
+            "total": 6
+          }
+        ],
+        "mean": 7.0,
+        "stddev": 1.0
+      },
+      "delta_runs": [
+        27,
+        25,
+        26
+      ],
+      "delta_mean": 26.0,
+      "delta_stddev": 1.0,
+      "pooled_arm_noise": 1.41,
+      "within_noise": false
+    },
+    "tickets-mcp": {
+      "domain": "MCP server / internal tickets API",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": [
+          "with_skill.r1.md",
+          "with_skill.r2.md",
+          "with_skill.r3.md"
+        ],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 35,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 33,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 4
+            }
+          }
+        ],
+        "mean": 34.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": [
+          "baseline.r1.md",
+          "baseline.r2.md",
+          "baseline.r3.md"
+        ],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          {
+            "run": 1,
+            "total": 8
+          },
+          {
+            "run": 2,
+            "total": 9
+          },
+          {
+            "run": 3,
+            "total": 7
+          }
+        ],
+        "mean": 8.0,
+        "stddev": 1.0
+      },
+      "delta_runs": [
+        27,
+        25,
+        26
+      ],
+      "delta_mean": 26.0,
+      "delta_stddev": 1.0,
+      "pooled_arm_noise": 1.41,
+      "within_noise": false
+    },
+    "browser-cli-companion": {
+      "domain": "CLI + companion skill / browser automation",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": [
+          "with_skill.r1.md",
+          "with_skill.r2.md",
+          "with_skill.r3.md"
+        ],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 35,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 33,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_tool_contract": 5,
+              "composition": 4
+            }
+          }
+        ],
+        "mean": 34.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": [
+          "baseline.r1.md",
+          "baseline.r2.md",
+          "baseline.r3.md"
+        ],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          {
+            "run": 1,
+            "total": 7
+          },
+          {
+            "run": 2,
+            "total": 6
+          },
+          {
+            "run": 3,
+            "total": 8
+          }
+        ],
+        "mean": 7.0,
+        "stddev": 1.0
+      },
+      "delta_runs": [
+        28,
+        28,
+        25
+      ],
+      "delta_mean": 27.0,
+      "delta_stddev": 1.73,
+      "pooled_arm_noise": 1.41,
+      "within_noise": false
+    }
+  },
+  "summary": {
+    "suite_with_mean": 33.67,
+    "suite_base_mean": 7.33,
+    "suite_delta_mean": 26.33,
+    "all_with_gt_base_every_run": true,
+    "any_within_noise": false,
+    "verdict": "pass"
+  }
+}
