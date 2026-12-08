@@ -4,11 +4,11 @@
 
 覆盖：**产品定范围 → 前端 / 移动 / Agent / 后端 → 交付 → Skillware（生产级 skill 产品）**；另有 **ai-dev**（改代码工作流，无独立 modules 文档页）。
 
-> [English README](./README.en.md) · **[完整文档](./docs/README.md)**（[中文](./docs/zh/README.md) · [English](./docs/en/README.md)）
+> [English README](./README.en.md) · **[完整文档](./docs/README.md)**（[中文](./docs/intro/zh/README.md) · [English](./docs/intro/en/README.md)）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Docs](https://img.shields.io/badge/docs-zh%20%7C%20en-informational)](./docs/README.md)
-[![Packs](https://img.shields.io/badge/packs-8-informational)](./docs/zh/packs.md)
+[![Packs](https://img.shields.io/badge/packs-8-informational)](./docs/intro/zh/packs.md)
 
 ---
 
@@ -17,8 +17,8 @@
 | 你是… | 你会得到… |
 |--------|-----------|
 | 用 AI 做产品 / 架构的人 | 一句话提示 → **可落盘定稿**（预算、接口表、故障表） |
-| 备系统设计面试 / 想练资深手感 | **[资深路径](./docs/zh/senior-path.md)** + 各 pack `docs/design/` 案例 |
-| 要串多个域 | **[组合用法](./docs/zh/composition.md)**（product handoff → FE/BE/…） |
+| 备系统设计面试 / 想练资深手感 | **[资深路径](./docs/intro/zh/senior-path.md)** + 各 pack `docs/design/` 案例 |
+| 要串多个域 | **[组合用法](./docs/intro/zh/composition.md)**（product handoff → FE/BE/…） |
 | 维护技能库的人 | 家族契约 + distill + 定稿审阅（防静默翻盘） |
 
 **不是** system-design 抄答案集。**是** 方法 + 积木路由 + 可组合 pack。
@@ -37,7 +37,7 @@
 | **skillware** | 非玩具 skill 壳：脚本否决假完成；配置三分可升级；产物≠配置；宿主矩阵诚实 | [philosophy](./packs/cn-skillware/docs/philosophy.md) |
 | **ai-dev** | 人少介入改代码：可逆自治、不可逆人闸；瘦上下文；命令级证据；停在 ready-for-PR。下一步：[扩展外围并落地](./packs/cn-ai-dev/docs/landing-roadmap.md) | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) |
 
-跨 pack 怎么串 → [组合用法](./docs/zh/composition.md)。mobile / agent / delivery 理念文待补；先看 [packs 一览](./docs/zh/packs.md) 与各 modules。
+跨 pack 怎么串 → [组合用法](./docs/intro/zh/composition.md)。mobile / agent / delivery 理念文待补；先看 [packs 一览](./docs/intro/zh/packs.md) 与各 modules。
 
 ---
 
@@ -53,9 +53,9 @@ git clone git@github.com:LeoTrusty/cn-design-skills.git
 claude --plugin-dir ./packs/cn-frontend
 ```
 
-- 提示词 → **[快速开始](./docs/zh/getting-started.md)**  
-- 跨 pack 故事 → **[鲜到家](./docs/zh/journeys/xiandaojia.md)** · **[A 股 Skillware](./docs/zh/journeys/ashare-skillware.md)**  
-- 子模块深读 → **[docs/zh/modules/](./docs/zh/modules/README.md)**
+- 提示词 → **[快速开始](./docs/intro/zh/getting-started.md)**  
+- 跨 pack 故事 → **[鲜到家](./docs/intro/zh/journeys/xiandaojia.md)** · **[A 股 Skillware](./docs/intro/zh/journeys/ashare-skillware.md)**  
+- 子模块深读 → **[docs/intro/zh/modules/](./docs/intro/zh/modules/README.md)**
 
 ---
 
@@ -63,16 +63,16 @@ claude --plugin-dir ./packs/cn-frontend
 
 | Pack | 入口 | 理念 | 文档 |
 |------|------|------|------|
-| product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/zh/modules/product/) |
-| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | [modules/frontend](./docs/zh/modules/frontend/) |
-| mobile | `cn-mobile-design` | — | [modules/mobile](./docs/zh/modules/mobile/) |
-| agent | `cn-agent-design` | — | [modules/agent](./docs/zh/modules/agent/) |
-| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | [modules/backend](./docs/zh/modules/backend/) |
-| delivery | `cn-delivery-design` | — | [modules/delivery](./docs/zh/modules/delivery/) |
-| skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | [modules/skillware](./docs/zh/modules/skillware/) |
+| product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/intro/zh/modules/product/) |
+| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | [modules/frontend](./docs/intro/zh/modules/frontend/) |
+| mobile | `cn-mobile-design` | — | [modules/mobile](./docs/intro/zh/modules/mobile/) |
+| agent | `cn-agent-design` | — | [modules/agent](./docs/intro/zh/modules/agent/) |
+| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | [modules/backend](./docs/intro/zh/modules/backend/) |
+| delivery | `cn-delivery-design` | — | [modules/delivery](./docs/intro/zh/modules/delivery/) |
+| skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | **[GUIDE](./packs/cn-skillware/docs/GUIDE.md)**（仓级仅[链接桩](./docs/intro/zh/modules/skillware/)） |
 | ai-dev | `cn-ai-dev-design` | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md)（无 modules 专页） |
 
-一览表：[docs/zh/packs.md](./docs/zh/packs.md) · 概念：[concepts](./docs/zh/concepts.md)
+一览表：[docs/intro/zh/packs.md](./docs/intro/zh/packs.md) · 概念：[concepts](./docs/intro/zh/concepts.md)
 
 ---
 
@@ -93,4 +93,4 @@ Description:
 
 ## License
 
-[MIT](./LICENSE) · 成熟度见 [docs/zh/packs.md](./docs/zh/packs.md)
+[MIT](./LICENSE) · 成熟度见 [docs/intro/zh/packs.md](./docs/intro/zh/packs.md)

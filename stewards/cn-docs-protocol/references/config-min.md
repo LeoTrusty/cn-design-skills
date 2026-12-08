@@ -1,6 +1,8 @@
 # 最小路径配置（目标仓）
 
-Skill **只读一份 resolve 结果**；缺文件则用下表默认。每个键是 **兼容承诺**（须同时：跨仓会变、是 skill **消费的输入**、藏起来会逼 fork）。布尔功能开关默认 **不加**。
+Skill **只读一份 resolve 结果**；缺文件则用下表默认——但 **空 `.steward/` / 缺 toml 必须报 Scaffold gap**，不得静默当成「已 scaffold」。机检：`scripts/resolve_docs_config.py` · `check_scaffold_p0.py`。
+
+每个键是 **兼容承诺**（须同时：跨仓会变、是 skill **消费的输入**、藏起来会逼 fork）。布尔功能开关默认 **不加**。
 
 ## 必配（最小集 · 默认）
 
@@ -13,7 +15,7 @@ Skill **只读一份 resolve 结果**；缺文件则用下表默认。每个键�
 | `index.status` | Status | `STATUS.md` |
 | `artifact_root` | 定稿/阶段产物 | `docs/design` |
 | `generated_root` | 生成物（禁手改） | `docs/generated` |
-| `unmanaged_globs` | 明确不管 | `["**/notes/**","**/distill/**","**/CHAT*"]` |
+| `unmanaged_globs` | 明确不管 | `["**/notes/**","**/distill/**","**/CHAT*"]`；家族仓常加 `docs/intro/**` |
 
 `review_root` 用 **标量路径**（一主根）；需要多根时用数组但须声明 **主根**（Agent 默认写入主根）。
 
@@ -46,9 +48,10 @@ Skill **只读一份 resolve 结果**；缺文件则用下表默认。每个键�
 - **一份** resolve；Agent **不**手并 TOML、**不**私写 override 文件（除 documented first-run scaffold）。  
 - Merge：shipped defaults ← project `.steward/docs.toml` ← user overlay（若有）。  
 - 标量覆盖；数组默认替换（不作静默 append，除非键注释声明 append）。  
-- **零覆盖可跑**（defaults work）。  
-- 域 pack 公开面（如 `packs/.../docs/scenarios.md`）**不是**本表替代；本表只定仓库级根与闸。  
-- Declare-in-config 但 skill 硬编码忽略 = **dead key 缺陷**。
+- **零覆盖可跑**（defaults work）≠ **已 scaffold**：defaults 仅应急；目标仓应落 `.steward/docs.toml` + P0 文件。  
+- 域 pack 公开面（如 `packs/.../docs/scenarios.md`）**不是**本表替代；与 `protocol_roots` **分表**。  
+- Declare-in-config 但 skill 硬编码忽略 = **dead key 缺陷**。  
+- Resolve 后若存在空 `.steward/` 或目录在而 toml 无 → **强制 Scaffold gap**（见 `checkers.md`）。
 
 ## 配置片段
 

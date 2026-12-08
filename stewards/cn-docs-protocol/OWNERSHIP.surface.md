@@ -12,6 +12,7 @@
 | Changing→Read / consume·maintain·edit / read when | `references/changing-read.md` |
 | 模式定义 | `references/modes.md` |
 | 反模式 / 边界闸 | `references/anti-patterns.md` |
+| Tier1 checkers / Determinism 表 | `references/checkers.md` · `scripts/` |
 
 ## Link out（不深写）
 
@@ -20,6 +21,7 @@
 | 实现环读点 R0–R5、写点 A/B、瘦 Map 写法 | `cn-ai-dev-project-context` · `cn-ai-dev-autonomy-contract`（**消费**本面路径与 Read map，不拥有治理正文） |
 | 域 pack 公开调用面正文（如 skillware scenarios） | 各 `packs/cn-*`；本面只定「算不算 protocol / 如何升格」 |
 | Skill 产品壳三分 / overlay 键设计 | `cn-sw-config-overlay`（可借鉴「键即承诺」；不跑全套 skillware-design） |
+| 假完成否决 / 校验分层（借鉴，不抄全壳） | `cn-sw-determinism-boundary` · `cn-sw-verification-stack` |
 | 工具主类 framing | `cn-tool-framing` |
 | 业务 JTBD | `cn-product-*` |
 | 定稿合同审阅 | `cn-design-doc-review` |

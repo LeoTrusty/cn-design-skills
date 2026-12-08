@@ -176,7 +176,7 @@
 | `cn-ai-dev-autonomy-contract` | 续跑 / 人闸 / 读写点 |
 | `cn-ai-dev-change-router` | 类型 → 配方 |
 | `cn-ai-dev-verification` | 三事实与证据 |
-| [docs/zh/composition.md](../../../docs/zh/composition.md) | 与其他 pack 怎么总串 |
+| [docs/intro/zh/composition.md](../../../docs/intro/zh/composition.md) | 与其他 pack 怎么总串 |
 | `meta/OWNERSHIP.pack.md` | 深写归属与链出 |
 
 ---

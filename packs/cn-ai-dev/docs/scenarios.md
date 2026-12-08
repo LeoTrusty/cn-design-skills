@@ -364,4 +364,4 @@
 
 - 本 pack 的 `README.md`、`meta/OWNERSHIP.pack.md`
 - `skills/cn-ai-dev-change-router/SKILL.md`、`skills/cn-ai-dev-design/SKILL.md`
-- 家族怎么组合 pack：[docs/zh/composition.md](../../../docs/zh/composition.md)、[docs/zh/packs.md](../../../docs/zh/packs.md)
+- 家族怎么组合 pack：[docs/intro/zh/composition.md](../../../docs/intro/zh/composition.md)、[docs/intro/zh/packs.md](../../../docs/intro/zh/packs.md)

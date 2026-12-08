@@ -1,13 +1,19 @@
 # Example target-repo config — copy to .steward/docs.toml and edit.
 # Keys are compatibility promises. See references/config-min.md.
 # protocol_roots = candidate zones; path ≠ automatic promote.
+# packs/*/docs (GUIDE/scenarios) are NOT protocol_roots — separate table.
 
 standing_paths = ["AGENTS.md"]
 protocol_roots = ["docs/protocol"]
 review_root = "docs/review"
 artifact_root = "docs/design"
 generated_root = "docs/generated"
-unmanaged_globs = ["**/notes/**", "**/distill/**"]
+unmanaged_globs = [
+  "**/notes/**",
+  "**/distill/**",
+  "**/CHAT*",
+  # "docs/intro/**",  # family / bilingual intro trees
+]
 read_map_path = "docs/protocol/READ-MAP.md"
 budget_profile = "default"
 promote_requires_human = true

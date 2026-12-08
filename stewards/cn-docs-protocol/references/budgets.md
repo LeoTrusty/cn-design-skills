@@ -30,4 +30,5 @@ Ceilings are **guardrails, not reduction targets**（对齐 deepseek `verify-doc
 
 ## 与机检
 
-能 hook/lint 的不写进预算散文；预算管的是 **Agent 必读散文体积**。有 `verify-doc-budgets` 类脚本时：红 = 未通过，不得标 optimize done。
+能 hook/lint 的不写进预算散文；预算管的是 **Agent 必读散文体积**。  
+本面脚本：`scripts/verify_doc_budgets.py` —— **红 = 未通过，不得标 optimize done**（exit 2 = usage，不当软通过）。

@@ -1,0 +1,32 @@
+# cn-design-skills docs (English)
+
+[中文](../zh/README.md) · [Docs hub](../../README.md) · [Root README](../../../README.md) · [README.en.md](../../../README.en.md)
+
+This repo **distills system-design / interview corpora into composable blocks** so agents (or you) ship senior-engineer design docs—not viral diagram memorization.
+
+## Read next
+
+| Goal | Doc |
+|------|-----|
+| Install + prompts | [Getting started](./getting-started.md) |
+| Loop / contract / settled | [Concepts](./concepts.md) |
+| **Cross-pack composition** | [Composition](./composition.md) |
+| **Expert pack philosophies** | Root [README.en §Expert stance](../../../README.en.md#expert-stance-pack-philosophies) · product / frontend / backend / skillware / ai-dev `docs/philosophy.md` |
+| Interview → senior path | [Senior path](./senior-path.md) |
+| Per-domain deep dive | [modules/](./modules/README.md) |
+| End-to-end journeys | [XianDaoJia](./journeys/xiandaojia.md) · [A-share Skillware](./journeys/ashare-skillware.md) |
+| Maintainers | [Maintainers](./maintainers.md) · [Multica](../../multical.md) |
+
+`cn-ai-dev` has **no modules pages** — see [packs.md](./packs.md#cn-ai-dev), [philosophy](../../../packs/cn-ai-dev/docs/philosophy.md), [landing roadmap](../../../packs/cn-ai-dev/docs/landing-roadmap.en.md), and [pack README](../../../packs/cn-ai-dev/README.md).
+
+## Modules at a glance
+
+| Module | One-liner | Design cases |
+|--------|-----------|--------------|
+| [product](./modules/product/) | Problem / MVP / handoff | [`docs/design/`](../../../packs/cn-product/docs/design/) |
+| [frontend](./modules/frontend/) | Web UI architecture | [XianDaoJia FE](../../../packs/cn-frontend/docs/design/xiandaojia-consumer-shop.md) |
+| [mobile](./modules/mobile/) | App / offline / Hybrid | [feed](../../../packs/cn-mobile/docs/design/smoke-consumer-feed.md) · [offline](../../../packs/cn-mobile/docs/design/smoke-offline-notes.md) |
+| [agent](./modules/agent/) | Tools / memory / permissions / cost | (no settled sample yet; [GUIDE](../../../packs/cn-agent/docs/GUIDE.md)) |
+| [backend](./modules/backend/) | Distributed backend | [trade](../../../packs/cn-backend/docs/design/xiandaojia-trade.md) · [feed](../../../packs/cn-backend/docs/design/social-news-feed.md) |
+| [delivery](./modules/delivery/) | CI/CD / release / rollback | [delivery eval](../../../packs/cn-delivery/docs/design/xian-dao-jia-eval-r1.md) |
+| [skillware](./modules/skillware/) | Production skill shell → **[GUIDE](../../../packs/cn-skillware/docs/GUIDE.md)** | [individual research](../../../packs/cn-skillware/docs/design/a-share-individual-research.md) · [simple](../../../simples/ashare-research/) |

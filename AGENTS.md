@@ -1,6 +1,8 @@
 # AGENTS.md（本仓宪法 · 瘦）
 
-改本仓行为前先读此文件。长文理念 / 安装 / 卖点 → 根 [README.md](./README.md) 与 `docs/`。真源冲突时：**代码与 `meta/` 合同优先于散文**。
+改本仓行为前先读此文件。长文理念 / 安装 / 卖点 → 根 [README.md](./README.md) 与 `docs/intro/`。真源冲突时：**代码与 `meta/` 合同优先于散文**。
+
+**读下一层：** 触达索引 → [`docs/MAP.md`](./docs/MAP.md)；改动类型 → [`docs/protocol/READ-MAP.md`](./docs/protocol/READ-MAP.md)；路径闸 → [`.steward/docs.toml`](./.steward/docs.toml)。用可安装 pack（如 skillware）→ 该包 **GUIDE / scenarios**，勿灌仓 `docs/protocol`。Docs 机检：`python3 stewards/cn-docs-protocol/scripts/check_scaffold_p0.py`。
 
 ## 布局（只记边界）
 
@@ -9,7 +11,7 @@
 | `packs/cn-*` | 可安装域插件 | steward / meta 维护协议 |
 | `stewards/cn-*` | 家族治理面（可蒸馏、非 pack） | 业务 JTBD；skill 产品壳 |
 | `meta/` | 家族契约 + distill / evals / design-doc-review | 域定稿正文 |
-| `docs/zh\|en/` | 给人看的用户文档 | claim 归属真源 |
+| `docs/intro/{zh,en}/` | 给人看的仓级介绍（双语） | claim 归属真源；pack 对外面 |
 | `hosts/` | 宿主薄入口 | 积木深写 |
 
 现有 steward：`cn-tool-framing`（工具 framing）、`cn-docs-protocol`（受管 docs / 路径配置）。Product steward **未建** → 勿假装已有、勿发明平行面。

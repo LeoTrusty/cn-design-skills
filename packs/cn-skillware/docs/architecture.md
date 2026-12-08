@@ -47,6 +47,34 @@ flowchart LR
   Design --> MVP
 ```
 
+### 产品壳积木（编排器组合面）
+
+```mermaid
+flowchart TB
+  O[cn-skillware-design]
+  O --> Req[requirements-scoping / scaling-evolution]
+  O --> Sur[runtime-surface]
+  O --> Det[determinism-boundary]
+  O --> Or[orchestration / routing-catalog]
+  O --> Art[artifact-truth / config-overlay]
+  O --> Prog[progressive-load]
+  O --> Auth[authority-review]
+  O --> Ver[verification-stack]
+  O --> Pkg[packaging-release / host-adapter]
+  O --> A[architecture-diagram]
+```
+
+### 与相邻 pack 的位置
+
+```mermaid
+flowchart LR
+  SW[cn-skillware<br/>可安装产品壳] -.-> AG[cn-agent<br/>应用内协议]
+  SW -.-> AID[cn-ai-dev<br/>改代码工作流]
+  SW --> Simple[simples/ashare-research<br/>落地样例]
+```
+
+定稿级 Surface / Disk 图仍 invoke `cn-sw-architecture-diagram`；工作定稿见 [design/](./design/)。
+
 ## 3. 文档分层（别找错目录）
 
 ```text
@@ -95,7 +123,7 @@ flowchart TB
 ```
 
 - **自定义在本 pack：** 开口约定、场景表、定稿落点、`update→setup` 叙事——以 `scenarios` + `GUIDE` + `design` 为准。  
-- **不是**根 `docs/protocols/`；仓级只做 modules 索引外链即可。
+- **不是**仓级 `docs/protocol/`；仓级 `docs/intro/*/modules/skillware/` 只做**链接桩**，禁止在此复述正文。
 
 ## 5. 别人「找不到」时的硬入口（按优先级）
 

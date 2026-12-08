@@ -8,6 +8,7 @@
 按 cn-docs-protocol · mode=scaffold
 目标仓：.
 只要 P0：瘦 AGENTS、默认 .steward/docs.toml、空 MAP/STATUS。
+跑 scripts/check_scaffold_p0.py；红则不得标 scaffold done。
 不要生成全仓架构百科，不要把图放进 standing。
 ```
 
@@ -32,7 +33,8 @@
 ```text
 按 cn-docs-protocol · mode=optimize
 AGENTS 太长，docs 里很多重复。
-以变少为准：ledger + 预算报告；不要扩写。
+以变少为准：ledger + 预算报告；跑 scripts/verify_doc_budgets.py；红不得标 optimize done。
+不要扩写。
 ```
 
 ## E. AI 自建后调优

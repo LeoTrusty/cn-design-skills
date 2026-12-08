@@ -1,7 +1,7 @@
 # cn-ai-dev landing roadmap: packs as blocks, expand the periphery, ship in real repos
 
 > **What we will build:** not more encyclopedias. Use existing `packs/cn-*` blocks as the base, keep **cn-ai-dev as the kernel**, expand an outer **periphery** that installs into real repos and runs sparse-human coding changes, then prove it on real projects.  
-> Chinese SoT: [landing-roadmap.md](./landing-roadmap.md) · Philosophy → [philosophy.md](./philosophy.md) · Recipes → [scenarios.md](./scenarios.md) · Composition → [docs/en/composition.md](../../../docs/en/composition.md).
+> Chinese SoT: [landing-roadmap.md](./landing-roadmap.md) · Philosophy → [philosophy.md](./philosophy.md) · Recipes → [scenarios.md](./scenarios.md) · Composition → [docs/intro/en/composition.md](../../../docs/intro/en/composition.md).
 
 ---
 
@@ -102,4 +102,4 @@ Success: continuous impl loop; command/artifact evidence for “built”; missin
 | [landing-roadmap.md](./landing-roadmap.md) | Chinese SoT |
 | [philosophy.md](./philosophy.md) | Why sparse humans |
 | [scenarios.md](./scenarios.md) | Eight recipes |
-| [composition](../../../docs/en/composition.md) | Family big picture |
+| [composition](../../../docs/intro/en/composition.md) | Family big picture |

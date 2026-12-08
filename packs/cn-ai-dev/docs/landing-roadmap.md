@@ -1,7 +1,7 @@
 # cn-ai-dev 落地路线：以 packs 为积木，扩展外围，进真实开发
 
 > **将要实现的方向：** 不以再堆百科为目标；以现有 `packs/cn-*` 积木为底座，把 **cn-ai-dev 当内核**，向外扩一层「能装进真实仓库、能少人介入地改代码」的外围，再在实际项目里落地验证。  
-> English → [landing-roadmap.en.md](./landing-roadmap.en.md)。理念 → [philosophy.md](./philosophy.md)；场景配方 → [scenarios.md](./scenarios.md)；跨 pack 总串 → [docs/zh/composition.md](../../../docs/zh/composition.md)。
+> English → [landing-roadmap.en.md](./landing-roadmap.en.md)。理念 → [philosophy.md](./philosophy.md)；场景配方 → [scenarios.md](./scenarios.md)；跨 pack 总串 → [docs/intro/zh/composition.md](../../../docs/intro/zh/composition.md)。
 
 ---
 
@@ -144,5 +144,5 @@ Ownership 仍以 `meta/OWNERSHIP.pack.md` 为准：产品 → `cn-product-*`；�
 | [philosophy.md](./philosophy.md) | 为何人少介入 |
 | [scenarios.md](./scenarios.md) | 八种场景怎么串 |
 | [pack README](../README.md) | 安装与积木表 |
-| [composition](../../../docs/zh/composition.md) | 家族总串图 |
+| [composition](../../../docs/intro/zh/composition.md) | 家族总串图 |
 | [skillware philosophy](../../cn-skillware/docs/philosophy.md) | P2 外壳可参考的机制 |

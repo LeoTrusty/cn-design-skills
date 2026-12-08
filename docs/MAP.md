@@ -1,0 +1,16 @@
+# Map（仓级触达索引）
+
+> scaffold 骨架。只登 **beachhead**；禁止目录旅游。  
+> `read when:` 写给分类器。pack 公开面与 `docs/protocol` **分表**。
+
+| Beachhead | Anchor | read when |
+|-----------|--------|-----------|
+| 仓站立 | `AGENTS.md` | 改本仓行为 / 布局边界 |
+| 归属真源 | `meta/OWNERSHIP.md` | 新 claim / 跨 pack 归属 |
+| 命名 | `meta/NAMING.md` | 新 skill / 目录名 |
+| Docs 治理 | `stewards/cn-docs-protocol/SKILL.md` | 受管 md / 升格 / 预算 / review 根 |
+| Docs 配置 | `.steward/docs.toml` | 改路径根或闸 |
+| Changing→Read | `docs/protocol/READ-MAP.md` | 定改动类型后组 R0 |
+| Skillware 对外 | `packs/cn-skillware/docs/GUIDE.md` | consume skillware（公开入口） |
+| Skillware 开口 | `packs/cn-skillware/docs/scenarios.md` | 按场景粘贴开口 |
+| Tool framing | `stewards/cn-tool-framing/SKILL.md` | CLI/MCP/companion 主类未定 |

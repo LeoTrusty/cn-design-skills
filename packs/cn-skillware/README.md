@@ -25,7 +25,7 @@
 | [design/](./docs/design/) | **定稿 SoT**（产出）；重开口样例 [simple_prompt](./docs/design/simple_prompt.md) |
 | [distill/](./docs/distill/) | 维护者校验 |
 
-仓级子模块：[介绍 / 高级 / 架构](../../docs/zh/modules/skillware/) · [A 股旅程](../../docs/zh/journeys/ashare-skillware.md)  
+仓级索引（链接桩）：[modules/skillware](../../docs/intro/zh/modules/skillware/) · [A 股旅程](../../docs/intro/zh/journeys/ashare-skillware.md)  
 落地样例：[`simples/ashare-research`](../../simples/ashare-research/)（[usage](../../simples/ashare-research/docs/usage.md)）
 
 ## Install

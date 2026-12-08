@@ -7,5 +7,5 @@
 - https://buildwithfern.com/post/sdk-vs-cli-vs-mcp-choosing-interface
 - https://echosift.io/blog/minimum-viable-product-for-developer-tools/
 - https://docs.claudekit.cc/docs/engineer/skills/agentize/
-- https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
-- https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+- https://platform.claude.com/docs/intro/en/agents-and-tools/agent-skills/overview
+- https://platform.claude.com/docs/intro/en/agents-and-tools/agent-skills/best-practices

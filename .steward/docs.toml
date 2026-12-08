@@ -1,0 +1,23 @@
+# cn-design-skills · docs protocol config
+# Resolve: stewards/cn-docs-protocol/scripts/resolve_docs_config.py
+# protocol_roots = candidate zones; path ≠ automatic promote.
+# packs/*/docs public surfaces (GUIDE/scenarios) are NOT protocol_roots — separate table.
+
+standing_paths = ["AGENTS.md"]
+protocol_roots = ["docs/protocol"]
+review_root = "docs/review"
+artifact_root = "docs/design"
+generated_root = "docs/generated"
+unmanaged_globs = [
+  "**/notes/**",
+  "**/distill/**",
+  "**/CHAT*",
+  "docs/intro/**",
+]
+read_map_path = "docs/protocol/READ-MAP.md"
+budget_profile = "default"
+promote_requires_human = true
+
+[index]
+map = "docs/MAP.md"
+status = "STATUS.md"

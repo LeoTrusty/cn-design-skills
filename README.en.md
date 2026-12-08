@@ -4,11 +4,11 @@
 
 Domains: **product → frontend / mobile / agent / backend → delivery → Skillware**; plus **ai-dev** (coding workflow; no dedicated modules pages).
 
-> [中文 README](./README.md) · **[Full docs](./docs/README.md)** ([English](./docs/en/README.md) · [中文](./docs/zh/README.md))
+> [中文 README](./README.md) · **[Full docs](./docs/README.md)** ([English](./docs/intro/en/README.md) · [中文](./docs/intro/zh/README.md))
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Docs](https://img.shields.io/badge/docs-zh%20%7C%20en-informational)](./docs/README.md)
-[![Packs](https://img.shields.io/badge/packs-8-informational)](./docs/en/packs.md)
+[![Packs](https://img.shields.io/badge/packs-8-informational)](./docs/intro/en/packs.md)
 
 ---
 
@@ -17,8 +17,8 @@ Domains: **product → frontend / mobile / agent / backend → delivery → Skil
 | You are… | You get… |
 |----------|----------|
 | Building with AI agents | One prompt → **persistable design doc** |
-| Interview prep / senior craft | **[Senior path](./docs/en/senior-path.md)** + pack `docs/design/` cases |
-| Crossing domains | **[Composition](./docs/en/composition.md)** (product handoff → FE/BE/…) |
+| Interview prep / senior craft | **[Senior path](./docs/intro/en/senior-path.md)** + pack `docs/design/` cases |
+| Crossing domains | **[Composition](./docs/intro/en/composition.md)** (product handoff → FE/BE/…) |
 | Maintaining the library | Family contracts + distill + design-doc review |
 
 **Not** an answer key. **Is** method + block routing + composable packs.
@@ -37,7 +37,7 @@ Senior craft is testable force, not name-dropping. Packs with a philosophy note:
 | **skillware** | Not toy SKILL.md: script veto for fake-complete; config layers survive upgrade; artifacts ≠ config; honest host matrix | [philosophy](./packs/cn-skillware/docs/philosophy.md) |
 | **ai-dev** | Sparse humans, long AI runs: reversible autonomy / irreversible gates; lean context; command evidence; stop at ready-for-PR. Next: [expand periphery & land](./packs/cn-ai-dev/docs/landing-roadmap.en.md) | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) |
 
-Cross-pack chains → [composition](./docs/en/composition.md). mobile / agent / delivery philosophy notes TBD — see [packs](./docs/en/packs.md).
+Cross-pack chains → [composition](./docs/intro/en/composition.md). mobile / agent / delivery philosophy notes TBD — see [packs](./docs/intro/en/packs.md).
 
 ---
 
@@ -48,9 +48,9 @@ npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-fro
 # Also: cn-product | cn-backend | cn-mobile | cn-agent | cn-delivery | cn-skillware | cn-ai-dev
 ```
 
-- Prompts → **[Getting started](./docs/en/getting-started.md)**  
-- Journeys → **[XianDaoJia](./docs/en/journeys/xiandaojia.md)** · **[A-share Skillware](./docs/en/journeys/ashare-skillware.md)**  
-- Modules → **[docs/en/modules/](./docs/en/modules/README.md)**
+- Prompts → **[Getting started](./docs/intro/en/getting-started.md)**  
+- Journeys → **[XianDaoJia](./docs/intro/en/journeys/xiandaojia.md)** · **[A-share Skillware](./docs/intro/en/journeys/ashare-skillware.md)**  
+- Modules → **[docs/intro/en/modules/](./docs/intro/en/modules/README.md)**
 
 ---
 
@@ -58,13 +58,13 @@ npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-fro
 
 | Pack | Entry | Philosophy | Docs |
 |------|-------|------------|------|
-| product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/en/modules/product/) |
-| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | [modules/frontend](./docs/en/modules/frontend/) |
-| mobile | `cn-mobile-design` | — | [modules/mobile](./docs/en/modules/mobile/) |
-| agent | `cn-agent-design` | — | [modules/agent](./docs/en/modules/agent/) |
-| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | [modules/backend](./docs/en/modules/backend/) |
-| delivery | `cn-delivery-design` | — | [modules/delivery](./docs/en/modules/delivery/) |
-| skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | [modules/skillware](./docs/en/modules/skillware/) |
+| product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/intro/en/modules/product/) |
+| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | [modules/frontend](./docs/intro/en/modules/frontend/) |
+| mobile | `cn-mobile-design` | — | [modules/mobile](./docs/intro/en/modules/mobile/) |
+| agent | `cn-agent-design` | — | [modules/agent](./docs/intro/en/modules/agent/) |
+| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | [modules/backend](./docs/intro/en/modules/backend/) |
+| delivery | `cn-delivery-design` | — | [modules/delivery](./docs/intro/en/modules/delivery/) |
+| skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | **[GUIDE](./packs/cn-skillware/docs/GUIDE.md)** (repo [stub](./docs/intro/en/modules/skillware/) only) |
 | ai-dev | `cn-ai-dev-design` | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md) (no modules page) |
 
 ---
@@ -77,4 +77,4 @@ Agents editing this repo: start with **[AGENTS.md](./AGENTS.md)** (boundaries + 
 
 ## License
 
-[MIT](./LICENSE) · Maturity: [docs/en/packs.md](./docs/en/packs.md)
+[MIT](./LICENSE) · Maturity: [docs/intro/en/packs.md](./docs/intro/en/packs.md)

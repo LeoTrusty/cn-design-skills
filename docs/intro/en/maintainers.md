@@ -1,0 +1,20 @@
+# Maintainers
+
+[中文](../zh/maintainers.md) · [EN index](./README.md)
+
+| Scenario | Use |
+|----------|-----|
+| Product design | `cn-*-design` ([modules](./modules/README.md)) |
+| Skillware shell | `cn-skillware-design` |
+| Design-doc review | `cn-design-doc-review` + overlay |
+| Deepen blocks | `cn-skill-distill` → hand off `cn-skill-evals` |
+
+Task templates: [docs/multical.md](../../multical.md)
+
+## Bilingual
+
+`docs/intro/zh/*` ↔ `docs/intro/en/*` (including `modules/`, `journeys/`). Root `README.md` ↔ `README.en.md`. `meta/` stays Chinese SoT.
+
+## New pack / modules page
+
+Wire pack + overlays + family meta. Prefer pack-owned public surface (`GUIDE` / `scenarios` / `architecture`); keep `docs/intro/*/modules/<name>/` as **link stubs** only—no duplicated longform. Legacy domains without a pack GUIDE may keep the intro modules triad temporarily.

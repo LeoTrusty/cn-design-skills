@@ -37,7 +37,7 @@
 | [design/](./design/) | **定稿 SoT**；重开口 [simple_prompt.md](./design/simple_prompt.md) |
 | [distill/](./distill/) | 蒸馏校验（维护者） |
 
-仓级索引：[docs/zh/modules/skillware](../../../docs/zh/modules/skillware/) · [packs.md](../../../docs/zh/packs.md) · pack [README](../README.md)
+仓级索引（链接桩）：[docs/intro/zh/modules/skillware](../../../docs/intro/zh/modules/skillware/) · [packs.md](../../../docs/intro/zh/packs.md) · pack [README](../README.md)
 
 ## 最小路径（骨架）
 
