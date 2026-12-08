@@ -1,0 +1,5 @@
+{"id":"C1","claim":"one home per fact per tier","verdict":"ACCEPT","landing":"tiers.md"}
+{"id":"C4","claim":"path under protocol_roots != promoted","verdict":"ACCEPT","landing":"modes.md ingest"}
+{"id":"C6","claim":"delete standing only four reasons","verdict":"ACCEPT","landing":"tiers.md"}
+{"id":"C10","claim":"ingest seven-step + proposition ledger","verdict":"ACCEPT","landing":"modes.md"}
+{"id":"C12","claim":"README writing encyclopedia","verdict":"REJECT","landing":null}

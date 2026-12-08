@@ -8,6 +8,8 @@
 | DevTool MVP 切刀 / 具名不做 | `references/cut-heuristics.md` |
 | 工具口径指标 | `references/metrics-tool.md` |
 | Handoff 路由 | `references/handoff-targets.md` |
+| 人读决策摘要（双件套①） | `assets/decision-brief.md` |
+| 下游 handoff 表（双件套②） | `assets/handoff-template.md` |
 | 反模式 / 边界闸 | `references/anti-patterns.md` |
 
 ## Link out（不深写）
@@ -19,7 +21,7 @@
 | 已定 skill 后的 class：single/pipeline/platform | `cn-sw-requirements-scoping` |
 | Agent 应用内 tool/memory | `cn-agent-*` |
 | CI/发布拓扑 | `cn-delivery-*` |
-| 受管文档协议 | **未建** Policy steward；本面拒收，不深写 |
+| 受管文档协议 / 路径配置 | `cn-docs-protocol`（本面拒收，不深写） |
 | 蒸馏 / 评测机器 | `cn-skill-distill` · `cn-skill-evals` |
 
 ## Distill landing

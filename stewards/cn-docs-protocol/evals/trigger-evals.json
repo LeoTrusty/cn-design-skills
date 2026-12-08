@@ -1,0 +1,77 @@
+{
+  "_about": "Near-miss triggers for cn-docs-protocol. expected_primary null = should NOT own. Oracle: ../OWNERSHIP.surface.md + meta/OWNERSHIP.md Stewards.",
+  "triggers": [
+    {
+      "id": "scaffold-new-repo-docs",
+      "prompt": "新仓 AI init 完了，按 docs 协议只做 P0 scaffold，不要百科",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
+      "id": "ingest-human-md",
+      "prompt": "人手丢了一份 md，要判定能否升格进受管协议并做预算审计",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
+      "id": "review-root-config",
+      "prompt": "二次开发 ai-dev，review 产物要放到自定义 .review/out/，给最小 docs 路径配置",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
+      "id": "changing-read-patch",
+      "prompt": "改了包导出面，给我 Changing→Read 读集补丁，别打开全部 protocol",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
+      "id": "diagram-promote-gate",
+      "prompt": "这张全仓依赖 mermaid 要不要升格进 AGENTS standing",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
+      "id": "business-app-jtbd",
+      "prompt": "鲜到家生鲜电商：无方案问题句、完单率、旅程空错拒",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-product-design"
+    },
+    {
+      "id": "tool-cli-vs-mcp",
+      "prompt": "纠结做成 Node CLI 还是 MCP，帮我定主类和 MVP",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-tool-framing"
+    },
+    {
+      "id": "skillware-surface-map",
+      "prompt": "skill 流水线产品：画 Surface map 和 Host 矩阵定稿",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-skillware-design"
+    },
+    {
+      "id": "ai-dev-impl-loop",
+      "prompt": "协议面已够，高自治改业务代码到可提 PR",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-ai-dev-design — 消费读点，不拥有 docs 政策"
+    },
+    {
+      "id": "domain-fe-architecture",
+      "prompt": "给前端包做域架构定稿：Surface≠route、证据阶梯",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-frontend-design / cn-*-design"
+    },
+    {
+      "id": "toy-skill-creator",
+      "prompt": "用 skill-creator 生成 hello world SKILL.md",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "external skill-creator"
+    }
+  ]
+}

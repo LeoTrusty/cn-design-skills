@@ -28,3 +28,7 @@
 | 两 target 各写一版 MVP | 双真源 | 单 Locked 表 + 分工句 |
 | handoff 塞 Host 矩阵 / 流水线 YAML | 抢壳与 delivery | 只锁 what/why + 对齐清单 |
 | 业务 App 走 tool-framing 交接 | 错 steward | 拒收 → `cn-product-design` |
+| 在此发明受管 md / review 根政策 | 抢 Policy steward | `cn-docs-protocol` |
+| 默认只交 handoff 字段表 | 人对合同腔读不动，反馈「看不懂」 | 双件套：先 `decision-brief` 后人读对齐的表 |
+| 摘要与表 MVP/OOS/「不」不一致 | 双真源，下游或人各采一面 | 同改；冲突以 handoff 表为准 |
+| 把摘要做成 cn-product 业务 PRD 百科 | 抢 product；蒸馏已拒「通用 PRD handoff」 | 摘要只复述工具 Locked（主类/切刀/指标/Target） |

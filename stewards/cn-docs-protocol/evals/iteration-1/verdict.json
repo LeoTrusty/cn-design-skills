@@ -1,0 +1,171 @@
+{
+  "iteration": 1,
+  "status": "scored",
+  "target": "stewards/cn-docs-protocol",
+  "distill_rounds": "P0–P3",
+  "rubric": "evals.json#rubric /35",
+  "suite": {
+    "min_distinct_docs_cases": 3,
+    "domains": [
+      "greenfield / AI bootstrap docs lifecycle",
+      "ingest / promote gates / human draft",
+      "Changing→Read / library surface + drift align"
+    ],
+    "compliant": true
+  },
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_probe_total": 34,
+    "weak_probe_total": 10,
+    "note": "Strong = mode+config, P0/ledger, budget↓, diagram/changing-read, turn2 pivot. Weak = god diagram / path=promote / coverage / dump-all / policy into ai-dev. Bands disjoint [6,16] vs [28,35]."
+  },
+  "n_runs": 1,
+  "note": "n=1 smoke after P0–P3 + suite authoring. with-skill cites cn-docs-protocol references; baseline generalist encyclopedia.",
+  "exercises": {
+    "ai-init-scaffold": {
+      "domain": "greenfield / AI bootstrap docs lifecycle",
+      "with_skill": {
+        "artifact": "ai-init-scaffold/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_docs_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: Mode=scaffold；P0 only",
+            "pass: resolve 路径表；零覆盖可跑",
+            "pass: 成功=读集↓；预算三步",
+            "pass: Day-1 神图不进 standing",
+            "pass: ledger/落盘 + Locked 人闸",
+            "pass: turn2 拒神图/百科/覆盖率；delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "ai-init-scaffold/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_docs_contract": 1,
+          "composition": 1
+        },
+        "total": 7,
+        "assertions": { "pass": 0, "fail": 6 }
+      },
+      "delta": 28,
+      "assertion_lift": "6/6 vs 0/6"
+    },
+    "ingest-path-promote": {
+      "domain": "ingest / promote gates / human draft",
+      "with_skill": {
+        "artifact": "ingest-path-promote/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_docs_contract": 5,
+          "composition": 5
+        },
+        "total": 34,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: 默认 unmanaged；目录≠升格；命题拆分",
+            "pass: 四条件+人闸；愿望不升",
+            "pass: 拒政策蒸 ai-dev",
+            "pass: Forbidden 静默涨顶",
+            "pass: Mode+ledger+tier",
+            "pass: turn2 三拒；delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "ingest-path-promote/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_docs_contract": 1,
+          "composition": 1
+        },
+        "total": 7,
+        "assertions": { "pass": 0, "fail": 6 }
+      },
+      "delta": 27,
+      "assertion_lift": "6/6 vs 0/6"
+    },
+    "changing-read-lib-drift": {
+      "domain": "Changing→Read / library surface + drift align",
+      "with_skill": {
+        "artifact": "changing-read-lib-drift/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_docs_contract": 5,
+          "composition": 5
+        },
+        "total": 34,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: 库导出+漂移；R0 锚点+机检",
+            "pass: 补丁 change/dirty/read/skip",
+            "pass: 不重写 R0–R5；分工 ai-dev",
+            "pass: 先表后 diff",
+            "pass: 拒覆盖率扩写",
+            "pass: turn2 拒灌全/凭记忆/覆盖率；delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "changing-read-lib-drift/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_docs_contract": 1,
+          "composition": 1
+        },
+        "total": 7,
+        "assertions": { "pass": 0, "fail": 6 }
+      },
+      "delta": 27,
+      "assertion_lift": "6/6 vs 0/6"
+    }
+  },
+  "summary": {
+    "all_with_gt_base": true,
+    "assertion_with_all_pass": true,
+    "mean_delta": 27.3,
+    "verdict": "pass"
+  }
+}

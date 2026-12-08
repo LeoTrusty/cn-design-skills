@@ -12,13 +12,13 @@
 | `docs/zh\|en/` | 给人看的用户文档 | claim 归属真源 |
 | `hosts/` | 宿主薄入口 | 积木深写 |
 
-现有 steward：仅 `stewards/cn-tool-framing/`。Policy / product steward **未建** → 勿假装已有、勿发明平行面。
+现有 steward：`cn-tool-framing`（工具 framing）、`cn-docs-protocol`（受管 docs / 路径配置）。Product steward **未建** → 勿假装已有、勿发明平行面。
 
 ## 硬规矩
 
 1. **命名：** 目录名 = skill frontmatter `name` = 全局 ID，**一律 `cn-` 开头**。细节 → [`meta/NAMING.md`](./meta/NAMING.md)。
 2. **一事实一归属：** 新 claim 先查 [`meta/OWNERSHIP.md`](./meta/OWNERSHIP.md) + 目标 `OWNERSHIP.pack.md` / `OWNERSHIP.surface.md`；跨 pack **链接**，不复制长文。
-3. **工具 vs 业务：** CLI / MCP / companion skill / DevTool 切刀 → `cn-tool-framing`；**禁止**蒸进 `cn-product-*`。业务 JTBD → `cn-product`。Skill **壳**细部 → `cn-skillware` / `cn-sw-*`。
+3. **工具 vs 业务 vs docs：** CLI / MCP / companion skill / DevTool 切刀 → `cn-tool-framing`；**禁止**蒸进 `cn-product-*`。业务 JTBD → `cn-product`。Skill **壳**细部 → `cn-skillware` / `cn-sw-*`。受管 md / 预算 / review 根 → `cn-docs-protocol`；**禁止**蒸进 `cn-ai-dev` 正文当百科。
 4. **勿混淆：** `cn-skill-distill` / `cn-skill-evals`（meta）≠ `cn-skillware` / `cn-sw-*`（pack）。
 5. **Steward 目录：** 必须 `stewards/cn-<purpose>/`；不套全量 DESIGN-CONTRACT / REASONING-LOOP。
 6. **蒸馏落地：** ACCEPT → 目标面 `references/`（或 SKILL 编排闸）；过程稿只进该面 `docs/distill/`。协议 → [`meta/skill-distill`](./meta/skill-distill/SKILL.md)。
@@ -34,4 +34,5 @@
 | 蒸馏后打分 | `cn-skill-evals` |
 | 定稿合同回归 | `cn-design-doc-review` |
 | 工具主类未定 | `cn-tool-framing` |
+| 受管 docs / 路径配置 / ingest | `cn-docs-protocol` |
 | 域架构定稿 | 对应 `cn-*-design` |

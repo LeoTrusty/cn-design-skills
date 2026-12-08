@@ -15,7 +15,8 @@
 4. 主工具指标句可填（`metrics-tool`；可初值待测）  
 5. 目标编排器能从路由表唯一（或并列）点名  
 
-缺任一条 → 留在本 steward 补齐；**不要**用「先定稿再补范围」糊弄。
+缺任一条 → 留在本 steward 补齐；**不要**用「先定稿再补范围」糊弄。  
+事实齐后默认仍输出 **双件套**（见下）；五闸管能否交接，双件套管对人/对下游是否可读可消费。
 
 ## 路由表（primary → 默认目标）
 
@@ -61,9 +62,19 @@
 未决边界保持 open，**不要**因无人反对就标 locked。  
 无 owner 的 blocking 问题 = **不可交接**。
 
+## 双件套（默认）
+
+| 件 | 资产 | 读者 | 作用 |
+|----|------|------|------|
+| ① 决策摘要 | `assets/decision-brief.md` | 人 | 口语扫读；映射 Locked，**不是**业务 PRD 百科 |
+| ② handoff 表 | `assets/handoff-template.md` | 下游编排器 / Agent | 防发明范围的真源字段表 |
+
+顺序：**先 ① 后 ②**。事实必须对齐；冲突以 ② 为准。  
+只交 ②（合同腔表）= 对人失败；只交 ① 且漏 OOS/「不」/Target = 对下游失败。
+
 ## Handoff 必带
 
-以 `assets/handoff-template.md` 为准，最少包括：
+以 `assets/handoff-template.md` 为准（并用人读摘要复述同一事实），最少包括：
 
 - Target orchestrator(s)（含并列分工一句）  
 - Primary + compound 顺序  
@@ -83,10 +94,13 @@
 | 两 target 各扩一版 MVP | 单 Locked 表 + 分工句 |
 | handoff 塞满 hooks 事件名 | 删；留「需要机械否决」约束给 skillware |
 | 纯 CLI 却开全套 skillware 定稿 | 路由表：无 Agent 表面 → 实现仓；需要再并列 |
+| 只丢 Locked 表、人读不懂 | 先 `decision-brief` 再表；勿改成 product PRD |
+| 摘要与表各写一版 MVP/OOS | 双真源；以表为准并两处同改 |
 
 ## Don't
 
 - 无 OOS / 无目标编排器名的「软交接」。  
 - 把本 steward 当成 `cn-skillware-design` 执行器。  
 - 用 `skill-creator` 冒充生产壳定稿。  
-- 在 ai-dev 会话里重切 primary class。
+- 在 ai-dev 会话里重切 primary class。  
+- 用「通用业务 PRD 模板」替换双件套（已拒百科；摘要只服务工具 framing 可读性）。

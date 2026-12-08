@@ -1,0 +1,32 @@
+# cn-docs-protocol ownership（steward surface）
+
+| Concern | Owner |
+|---------|--------|
+| Orchestration / 短环 / 模式 | `cn-docs-protocol`（本 SKILL） |
+| Tier 与升格四条件 | `references/tiers.md` |
+| 最小路径配置 | `references/config-min.md` |
+| scaffold→promote→align/optimize | `references/lifecycle.md` |
+| 字数/行预算与涨顶流程 | `references/budgets.md` |
+| 入口短 / 按需读下一层 | `references/progressive-disclosure.md` |
+| 架构图是否升格 | `references/diagram-policy.md` |
+| Changing→Read / 模块类型读集 | `references/changing-read.md` |
+| 模式定义 | `references/modes.md` |
+| 反模式 / 边界闸 | `references/anti-patterns.md` |
+
+## Link out（不深写）
+
+| Need | Link |
+|------|------|
+| 实现环读点 R0–R5、写点 A/B、瘦 Map 写法 | `cn-ai-dev-project-context` · `cn-ai-dev-autonomy-contract`（**消费**本面路径与 Read map，不拥有治理正文） |
+| 域 pack 公开调用面正文（如 skillware scenarios） | 各 `packs/cn-*`；本面只定「算不算 protocol / 如何升格」 |
+| Skill 产品壳三分 / overlay 键设计 | `cn-sw-config-overlay`（可借鉴「键即承诺」；不跑全套 skillware-design） |
+| 工具主类 framing | `cn-tool-framing` |
+| 业务 JTBD | `cn-product-*` |
+| 定稿合同审阅 | `cn-design-doc-review` |
+| 蒸馏 / 评测机器 | `cn-skill-distill` · `cn-skill-evals` |
+
+## Distill landing
+
+ACCEPT → `stewards/cn-docs-protocol/references/<file>.md`（或 SKILL 编排闸）。  
+过程 → `docs/distill/` only。  
+**禁止**蒸进 `cn-ai-dev` 正文当文档百科；**禁止**蒸进各域 pack 抢仓库级治理闸。

@@ -1,9 +1,12 @@
 # Tool framing → design handoff（模板）
 
+> **下游真源。** 默认与 `decision-brief.md` 成双件套：会话里 **先摘要、后本表**。  
+> 两件同一套 Locked；冲突以本表为准，改范围须同步改摘要。
+
 复制下列块；空白不删行——沉默会被下游发明范围。
 
 ```markdown
-## Tool framing handoff
+## Tool framing handoff（下游）
 
 | Field | Content |
 |-------|---------|

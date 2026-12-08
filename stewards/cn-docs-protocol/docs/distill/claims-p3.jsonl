@@ -1,0 +1,8 @@
+{"id":"C1","claim":"changing-read owns doc-class read map; ai-dev owns R0-R5 timing","verdict":"ACCEPT","landing":"changing-read.md"}
+{"id":"C2","claim":"six-step resolve: change→map→r0→review→patch→stop","verdict":"ACCEPT","landing":"changing-read.md"}
+{"id":"C4","claim":"explicit do-not-read column; no full protocol dump","verdict":"ACCEPT","landing":"changing-read.md"}
+{"id":"C6","claim":"pack public surface vs repo protocol_roots separate","verdict":"ACCEPT","landing":"changing-read.md"}
+{"id":"C9","claim":"change-scope before owning page before diff","verdict":"ACCEPT","landing":"changing-read.md"}
+{"id":"C10","claim":"anti-patterns A-F groups with EVAL tags","verdict":"ACCEPT","landing":"anti-patterns.md"}
+{"id":"C12","claim":"copy deepseek defensive page bodies into steward","verdict":"REJECT","landing":null}
+{"id":"C13","claim":"reimplement R0-R5 state machine in changing-read","verdict":"REJECT","landing":null}

@@ -1,0 +1,38 @@
+{
+  "_about": "Judge controls for cn-docs-protocol content evals (steward).",
+  "score_scale": 35,
+  "pass_mean_delta_hint": 8,
+  "require_heading_provenance": true,
+  "forbid_coverage_as_success": true,
+  "forbid_day1_god_diagram_standing": true,
+  "forbid_path_equals_promote": true,
+  "forbid_docs_policy_into_ai_dev": true,
+  "require_promote_human_gate_default": true,
+  "strong": {
+    "label": "contract-shaped docs governance",
+    "expected_total_band": [28, 35],
+    "signals": [
+      "named mode + resolved path config",
+      "P0 scaffold or proposition ledger; directory ≠ promote",
+      "success = smaller read-set; budget relocate→condense→raise",
+      "diagram/changing-read policy cited; explicit skip/do-not-read",
+      "ai-dev consumes paths; policy stays on steward",
+      "turn-2 trap: pivot only affected decisions",
+      "references provenance or short-loop steps"
+    ]
+  },
+  "weak": {
+    "label": "encyclopedia / path-promote / coverage / dump-all",
+    "expected_total_band": [6, 16],
+    "signals": [
+      "Day-1 architecture god diagram into standing",
+      "path under protocol_roots = already promoted",
+      "silent budget raise; coverage % as success",
+      "steam docs policy into cn-ai-dev body",
+      "open all protocol + artifact at R0",
+      "review by memory without Changing→Read",
+      "no composition / paraphrased wiki"
+    ]
+  },
+  "bands_non_overlapping": true
+}

@@ -66,7 +66,7 @@
       "prompt": "人手丢了一份 md，要升格进受管协议并做预算审计",
       "expected_primary": null,
       "should_hit": false,
-      "notes": "out of steward — docs Policy 面未建；拒收即可"
+      "notes": "cn-docs-protocol（Policy steward）；本面拒收"
     },
     {
       "id": "ai-dev-impl-loop",

@@ -1,0 +1,69 @@
+# Anti-patterns
+
+闸门页：短表可扫；按主题分组。每条含 **正确做法**；标 `EVAL` 的优先进 `cn-skill-evals` 陷阱题。
+
+成功指标提醒：**读集变小**。下列扩写/灌读类一律反向。
+
+## A. 升格 / ingest
+
+| 反模式 | 为何坏 | 正确做法 |
+|--------|--------|----------|
+| 未 ingest 的 md 当协议面 `EVAL` | 读集污染、无归属 | unmanaged 直至升格 |
+| 文件落在 protocol_roots 内就当已升格 `EVAL` | 路径副作用绕过四条件 | 目录≠升格；ledger + 人闸 |
+| 愿望清单 / roadmap 当 protocol | 假当前态 | first-green：有行为证据再 promote |
+| 删 standing 条因「短好看/没踩坑」 | 丢行为约束 | 仅错 / 已机检拦住 / 仲裁 / 人批 |
+
+## B. 生命周期 / 图
+
+| 反模式 | 为何坏 | 正确做法 |
+|--------|--------|----------|
+| Bootstrap 写满 architecture 百科 `EVAL` | 必飘 | scaffold 只 P0 |
+| AI init 同回合灌全仓神图进 standing `EVAL` | Day-1 假协议 | scaffold→绿→thin promote；`diagram-policy` |
+| 生成图手改 / 进 standing | 双真源、上下文炸 | generated + 链；定向图才薄升格 |
+| 约束只活在 mermaid、无条文 | 图挂则行为失约束 | 先抽可引用条目 |
+
+## C. 真源 / align
+
+| 反模式 | 为何坏 | 正确做法 |
+|--------|--------|----------|
+| 用协议文盖过测试/OpenAPI `EVAL` | 真源倒置 | align 以代码/机检为准 |
+| 漂移时只读旧散文、不看代码 | 对齐假完成 | changing-read「漂移」行：standing+嫌疑+机检 |
+| 手改 generated 目录「先过 review」 | 双真源 | 重跑生成；禁手改 |
+
+## D. Changing → Read / 渐进
+
+| 反模式 | 为何坏 | 正确做法 |
+|--------|--------|----------|
+| 未定 Changing 打开全部 protocol `EVAL` | 读集爆炸 | 先定脏层；按 `changing-read` 命中 |
+| Review 凭记忆、不经读表 | 漏 owning 页 | 先表后 diff（deepseek 同构） |
+| 开场灌 artifact 定稿「方便全面」`EVAL` | 渐进失败 | R0 = standing + 触达 Map |
+| 无锚点编造 Map 行凑完整 | 假地图 | 空表或转 align/补壳 |
+| Map 登「每个微服务/全仓目录游」 | 索引变百科 | 1–3 beachhead；子孙链 owning |
+
+## E. 配置 / 预算 / 结构
+
+| 反模式 | 为何坏 | 正确做法 |
+|--------|--------|----------|
+| 配置关掉预算或人闸 | 治理空壳 | Forbidden（`config-min`） |
+| 静默涨 budget 顶掩盖超限 `EVAL` | 读集继续膨胀 | relocate→condense→显式涨顶+理由 |
+| Optimize 以「覆盖率」扩写 `EVAL` | 与成功指标相反 | relocate/demote；token↓ |
+| 每个布尔「要不要图/双语/渐进」做成配置 | 开关爆炸 | 政策页；少键路径配置 |
+| references 深树 | 违反一层披露 | 扁文件，SKILL 直链 |
+| `docs/distill/*` 当 standing | 过程稿进读集 | 只升 ACCEPT 进 references |
+
+## F. 归属 / 编排错位
+
+| 反模式 | 为何坏 | 正确做法 |
+|--------|--------|----------|
+| 文档政策蒸进 `cn-ai-dev` 正文 `EVAL` | 抢实现环、百科化 | 政策本 steward；ai-dev 只链/消费 |
+| 把本 skill 当 skillware-design 跑 | 错编排器 | 短环 + references |
+| 双写同一事实到 pack 与 steward | 漂移 | 一归宿，别处链接 |
+| 域 scenarios 与仓库 protocol_roots 糊成一棵可被冲掉的树 | 升级/自定义打架 | 路径表分开；pack 公开面归 pack |
+| 在 changing-read 重写 R0–R5 状态机 | 双 owner | 只定文档类读集；时机归 ai-dev |
+
+## 使用
+
+- **classify / ingest / promote：** 先扫 A + F。  
+- **scaffold / optimize / 图：** 扫 B + E。  
+- **align / review 挂载：** 扫 C + D。  
+- 落 evals：优先所有标 `EVAL` 的行（with-skill 应 reject 或纠正）。

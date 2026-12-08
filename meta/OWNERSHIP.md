@@ -44,7 +44,8 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 ## AI-dev
 
 变更类型路由、瘦项目上下文（AGENTS/CONSTRAINTS/Map）、实现侧决策文档/ADR、高自治续跑合同、实现规格与切片、调研轨、棕地对齐、实现环、验证证据、代码/PR 审阅、重构波次、新仓骨架归 `cn-ai-dev-*`（见 `packs/cn-ai-dev/meta/OWNERSHIP.pack.md`）。  
-**不**重写产品 JTBD/MVP（链 `cn-product-*`）；**不**深写系统架构百科（链各 `cn-*-design`）；**不**深写 CI/发布拓扑（链 `cn-delivery-*`）；设计定稿合同审阅仍归 `cn-design-doc-review`（与 code review 正交）。
+**不**重写产品 JTBD/MVP（链 `cn-product-*`）；**不**深写系统架构百科（链各 `cn-*-design`）；**不**深写 CI/发布拓扑（链 `cn-delivery-*`）；设计定稿合同审阅仍归 `cn-design-doc-review`（与 code review 正交）。  
+**不**拥有仓库级受管 md 分层/升格/预算政策（链 `cn-docs-protocol`）；实现环可 **配置/引用** review 根与读点，不复制治理长文。
 
 ## Skillware
 
@@ -59,8 +60,9 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 | 类 | Skill | 管什么 | 不管 |
 |----|-------|--------|------|
 | Framing | `cn-tool-framing` | 工具主类、DevTool MVP/OOS、工具口径指标、handoff 目标 | 业务 JTBD、`cn-sw-*` 壳细部、受管 md 协议正文 |
+| Policy | `cn-docs-protocol` | 受管 md 分层/升格/预算/渐进；最小路径配置（standing/protocol/review/map/artifact/generated）；图升格政策；Changing→Read | 域架构百科、业务 JTBD、skill 壳定稿、ai-dev 实现环正文（ai-dev **消费**读点与路径） |
 
-各面自有 `OWNERSHIP.surface.md`。Policy（docs 分层/升格等）与 product steward **未建目录前**不要假装已有归属面。
+各面自有 `OWNERSHIP.surface.md`。Product steward **未建目录前**不要假装已有归属面。
 
 ## Distill
 

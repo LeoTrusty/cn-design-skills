@@ -1,0 +1,5 @@
+{"id":"C1","claim":"minimal path keys; protocol_roots candidate only","verdict":"ACCEPT","landing":"config-min.md"}
+{"id":"C4","claim":"forbidden disable budget/gate/generated hand-edit","verdict":"ACCEPT","landing":"config-min.md"}
+{"id":"C7","claim":"relocate then condense then raise budget","verdict":"ACCEPT","landing":"budgets.md"}
+{"id":"C11","claim":"R0 standing+touched map only","verdict":"ACCEPT","landing":"progressive-disclosure.md"}
+{"id":"C13","claim":"per-host budget providers","verdict":"REJECT","landing":null}

@@ -3,7 +3,7 @@ name: cn-skill-distill
 description: >
   Maintainer-only: distill external knowledge into cn-design-skills packs
   (frontend / mobile / agent / backend / delivery / product / ai-dev / skillware)
-  or stewards (e.g. tool-framing). Triage, validate, route by
+  or stewards (e.g. tool-framing, docs-protocol). Triage, validate, route by
   ownership, apply contract-shaped edits. Do NOT use for product/architecture
   design sessions — those use cn-*-design or steward framing skills. Explicit
   invocation only.
@@ -43,7 +43,7 @@ description: >
 
 **EVAL-ONLY：** 适合进 evals，不进正文。
 
-**硬闸（工具 vs 业务）：** CLI / MCP / companion skill / DevTool 切刀类 claim → `stewards/cn-tool-framing`；**禁止**蒸进 `cn-product-*`。业务 JTBD / 付费证据 → `cn-product`。Skill **壳**细部 → `cn-skillware` / `cn-sw-*`。
+**硬闸（工具 vs 业务 vs docs）：** CLI / MCP / companion skill / DevTool 切刀类 claim → `stewards/cn-tool-framing`；**禁止**蒸进 `cn-product-*`。业务 JTBD / 付费证据 → `cn-product`。Skill **壳**细部 → `cn-skillware` / `cn-sw-*`。受管 md 分层/升格/预算/路径配置 → `stewards/cn-docs-protocol`；**禁止**蒸进 `cn-ai-dev` 正文当文档百科。
 
 ## Landing + Fork test（多栈必做）
 

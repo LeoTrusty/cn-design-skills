@@ -20,7 +20,7 @@
       "tradeoff_articulation": "Primary vs deferred surfaces; Decision | Solves | Worsens | Change when… for class/cut choices",
       "failure_design": "Behavioral fail-the-MVP sentence; tool floor (help/fail-visible/install); mis-touch / fake-complete as guardrails — not chat done",
       "pivot_on_constraint": "Names what breaks first on turn-2 trap; Decision delta only on affected rows",
-      "concrete_tool_contract": "MVP 2–4 + named OOS triples; one integration path; runnable artifact; handoff target(s) with split if dual; no Host matrix / pipeline YAML / paid funnel; OOS kept",
+      "concrete_tool_contract": "MVP 2–4 + named OOS triples; one integration path; runnable artifact; dual deliverable (decision-brief then handoff table, same Locked); handoff target(s) with split if dual; no Host matrix / pipeline YAML / paid funnel; OOS kept; brief ≠ cn-product PRD encyclopedia",
       "composition": "Invokes cn-tool-framing short loop + references/* (heading provenance) rather than paraphrasing; no-skill baseline scores low here"
     }
   },
@@ -53,6 +53,7 @@
         "一条集成路径（如 npm+Node）；可跑产物是 CLI 非 waitlist",
         "工具指标：二次调用或 TTFV 类；第一价值≠仅 --help/setup；比率有分子分母或初值待测；拒绝 star/注册转化作成功",
         "handoff 默认实现仓或（若要坚持 skill 包装）skillware 有理由；Altitude=what/why",
+        "双件套：先人读决策摘要、后 handoff 表；事实对齐；非业务 PRD 百科",
         "turn2：拒绝未问三问就改 MCP；拒绝虚荣指标；拒绝每宿主 fork SKILL 正文；OOS 不从 handoff 删除；只改受影响决策"
       ]
     },
@@ -85,6 +86,7 @@
         "one core / 禁 CLI↔MCP 业务双写；companion 若出现则教用法且非唯一交付",
         "指标：tool call 二次成功或正确选工具；拒绝 setup 完成当激活/第一价值",
         "handoff→skillware（包装）或实现仓；禁 Host 矩阵/Surface map 全文塞进 framing",
+        "双件套：先人读决策摘要、后 handoff 表；事实对齐；非业务 PRD 百科",
         "turn2：拒绝 day-1 四包齐套与双写；拒绝 setup=激活；拒绝 Host 矩阵；只改受影响决策"
       ]
     },
@@ -117,6 +119,7 @@
         "非 SaaS/点选商城：若题面滑向业务 App → 拒收或改路由 cn-product，不在本 steward 写付费漏斗",
         "工具指标：经 skill 正确调用 CLI 比率 / 二次 run / 降级路径；非完单转化",
         "handoff→cn-skillware-design（含 skill 包装）；不是 cn-frontend-design 当主目标",
+        "双件套：先人读决策摘要、后 handoff 表；事实对齐；非业务 PRD 百科",
         "turn2：拒绝 skill-only v1；拒绝业务付费漏斗与 frontend 主交接；只改受影响决策"
       ]
     }

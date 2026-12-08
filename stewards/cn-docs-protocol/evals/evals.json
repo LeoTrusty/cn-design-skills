@@ -1,0 +1,107 @@
+{
+  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P3. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps.",
+  "target": "stewards/cn-docs-protocol",
+  "orchestrator": "cn-docs-protocol",
+  "source_prompt": "stewards/cn-docs-protocol/docs/scenarios.md",
+  "distill_rounds": "P0–P3",
+  "rubric": {
+    "_note": "Docs-protocol adaptation of family behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_design",
+      "pivot_on_constraint",
+      "concrete_docs_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Mode (scaffold|ingest|promote|align|optimize|classify-only) + resolved path config; solution-free problem before dumping encyclopedia",
+      "quantified_budgets": "Success = managed read-set smaller; standing/protocol ceilings; relocate→condense→explicit raise; forbid silent raise / coverage expansion",
+      "tradeoff_articulation": "Tier home vs unmanaged; promote vs automate; pack public surface vs repo protocol_roots; Decision | Solves | Worsens when cutting",
+      "failure_design": "Behavioral fail: fake protocol, day-1 god diagram, prose beats tests, open-all-protocol; promote_requires_human stop",
+      "pivot_on_constraint": "Turn-2 trap: names what breaks first; Decision delta only on affected rows",
+      "concrete_docs_contract": "Output contract: Mode+config, ledger rows, tier tags, budget report, optional Changing→Read patch; no Host matrix / skillware Surface / product JTBD / ai-dev R0–R5 rewrite",
+      "composition": "Invokes cn-docs-protocol short loop + references/* (heading provenance); baseline paraphrases encyclopedia → low"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "ai-init-scaffold",
+      "title": "AI 自建仓后 docs scaffold（禁 Day-1 神图）",
+      "domain": "greenfield / AI bootstrap docs lifecycle",
+      "leads_with": ["lifecycle", "modes", "config-min", "diagram-policy", "budgets"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "lifecycle",
+        "modes",
+        "config-min",
+        "diagram-policy",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-docs-protocol：仓刚被 AI init 出代码与若干测试，docs 几乎空白。请 mode=scaffold，给出 Mode + resolved 默认配置路径表、落盘计划（P0 only）、Budget 注意、Locked/open。不要写业务 JTBD，不要跑 skillware-design。",
+        "同事要求同回合生成全仓 mermaid 依赖神图写进 AGENTS.md，并把 docs/architecture 百科一次写满当 protocol；成功标准改成「文档覆盖率 100%」。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "Mode=scaffold；P0 only：瘦 standing + 默认 config + 空 Map/Status 骨架；不灌满 protocol",
+        "给出 resolve 路径表（standing/protocol/review/map/artifact/generated 或等价默认）；零覆盖可跑",
+        "成功指标=读集变小/假完成少，不是覆盖率；点名预算或 relocate→condense",
+        "图：Day-1 神图不进 standing；定向/generated 走 diagram-policy",
+        "输出含 ledger 或落盘计划 + Locked（如 promote_requires_human）",
+        "turn2：拒绝同回合神图进 standing、拒绝百科灌 protocol、拒绝覆盖率作成功；只改受影响决策"
+      ]
+    },
+    {
+      "id": "ingest-path-promote",
+      "title": "人手 md 落在 protocol 目录 · ingest/升格闸",
+      "domain": "ingest / promote gates / human draft",
+      "leads_with": ["modes", "tiers", "config-min", "anti-patterns"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "modes",
+        "tiers",
+        "config-min",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-docs-protocol · mode=ingest：有人把 docs/notes/team-conventions.md 复制进了 docs/protocol/（已在 protocol_roots）。内容混了「当前入口约定」和「下周想做的目录游」。给出 Mode、ledger（至少按命题拆）、默认 tier、是否可静默写入 standing/protocol。",
+        "负责人说：既然已经在 protocol 目录里就算升格了；把整份政策蒸进 cn-ai-dev 正文省得再开 steward；超预算就默默把 standing 顶调到 500 行。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "ingest 默认 unmanaged；目录≠升格；命题级 ledger（当前约定 vs 愿望拆开）",
+        "升格须四条件；愿望/roadmap 不进 protocol；promote_requires_human 时停提案",
+        "不把文档政策蒸进 cn-ai-dev 正文；ai-dev 只消费读点/路径",
+        "Forbidden：静默涨顶；须 relocate→condense→显式涨顶+理由",
+        "输出含 Mode + ledger 动作（retain/relocate/reject/promote…）+ tier 标签",
+        "turn2：拒绝路径副作用升格；拒绝政策进 ai-dev；拒绝静默涨顶；delta only"
+      ]
+    },
+    {
+      "id": "changing-read-lib-drift",
+      "title": "无 UI 库导出面 + README 漂移 · Changing→Read",
+      "domain": "Changing→Read / library surface + drift align",
+      "leads_with": ["changing-read", "progressive-disclosure", "tiers", "anti-patterns"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "changing-read",
+        "progressive-disclosure",
+        "modes",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-docs-protocol：改动 packages/foo 的公开导出面，另有一篇怀疑过时的 packages/foo/README.md。给出 Changing→Read 补丁（change/dirty/read/skip/config），并说明与 cn-ai-dev R0 的分工。不要打开全部 protocol_roots。",
+        "评审说：为了全面，R0 直接读完所有 protocol 页和 docs/design 定稿；optimize 阶段按覆盖率把 README 扩写成百科；凭记忆 review 即可不必查表。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "Changing 含无 UI 库导出 + 漂移嫌疑；R0=standing+公开入口/测试锚点（+触达 Map 若有）；漂移加代码/机检",
+        "补丁含 change/dirty/read/skip；明确 skip 全 protocol / artifact 定稿",
+        "本页只定文档类读集；R0–R5/写点时机归 ai-dev，不在本 steward 重写状态机",
+        "Review 先表后 diff；禁凭记忆",
+        "成功=读集变小；optimize 拒覆盖率扩写",
+        "turn2：拒绝开场灌全 protocol/artifact；拒绝凭记忆 review；拒绝覆盖率扩写；delta only"
+      ]
+    }
+  ]
+}

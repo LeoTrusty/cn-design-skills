@@ -1,0 +1,7 @@
+{"id":"C1","claim":"four-stage lifecycle; no full protocol on scaffold","verdict":"ACCEPT","landing":"lifecycle.md"}
+{"id":"C2","claim":"scaffold P0 only: thin standing+config+empty map shells","verdict":"ACCEPT","landing":"lifecycle.md"}
+{"id":"C3","claim":"first-green promote needs behavior evidence","verdict":"ACCEPT","landing":"lifecycle.md"}
+{"id":"C6","claim":"AI init then staged docs; no Day-1 god diagram in standing","verdict":"ACCEPT","landing":"lifecycle.md"}
+{"id":"C9","claim":"delete-diagram test for promote","verdict":"ACCEPT","landing":"diagram-policy.md"}
+{"id":"C11","claim":"no generated god diagram into standing on scaffold/optimize","verdict":"ACCEPT","landing":"diagram-policy.md"}
+{"id":"C14","claim":"per-host architecture diagram providers","verdict":"REJECT","landing":null}

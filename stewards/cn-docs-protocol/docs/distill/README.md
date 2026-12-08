@@ -1,0 +1,14 @@
+# Distill rounds（cn-docs-protocol）
+
+过程稿只放本目录。ACCEPT 正文进 `../../references/`。
+
+| 轮次 | 加强 | 状态 |
+|------|------|------|
+| **P0** | tiers + 升格/删除纪律 + ingest | **done** → `validate-p0-tiers-ingest.md` |
+| **P1** | config-min + budgets + progressive-disclosure | **done** → `validate-p1-config-budgets.md` |
+| **P2** | lifecycle + diagram-policy | **done** → `validate-p2-lifecycle-diagram.md` |
+| **P3** | changing-read + anti-patterns 加固 | **done** → `validate-p3-changing-read-anti.md` |
+| **evals** | 陷阱套件 + iteration-1 冒烟 | **done** → `../../evals/`（`cn-skill-evals`） |
+| 之后 | 可选 n≥3 方差；verify-doc-budgets 脚本 | 待做 |
+
+机器：`cn-skill-distill` → `cn-skill-evals`（产物 `stewards/cn-docs-protocol/evals/`）。

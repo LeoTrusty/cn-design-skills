@@ -1,0 +1,61 @@
+# cn-docs-protocol · 轻开口
+
+复制一块即可；不必先写满 tier 表。
+
+## A. 新仓 scaffold
+
+```text
+按 cn-docs-protocol · mode=scaffold
+目标仓：.
+只要 P0：瘦 AGENTS、默认 .steward/docs.toml、空 MAP/STATUS。
+不要生成全仓架构百科，不要把图放进 standing。
+```
+
+## B. 人手 md ingest
+
+```text
+按 cn-docs-protocol · mode=ingest
+草稿：docs/notes/foo.md
+判定能否升格；默认 unmanaged；要升 protocol 先给 ledger 等人确认。
+```
+
+## C. 自定义 review 目录
+
+```text
+按 cn-docs-protocol
+我们二次开发 ai-dev，review 产物要放 .review/out/。
+给出最小配置补丁（resolve 后路径表）+ Forbidden。
+```
+
+## D. optimize 读集
+
+```text
+按 cn-docs-protocol · mode=optimize
+AGENTS 太长，docs 里很多重复。
+以变少为准：ledger + 预算报告；不要扩写。
+```
+
+## E. AI 自建后调优
+
+```text
+按 cn-docs-protocol
+仓已由 AI init 出代码与测；docs 还乱。
+先确认已 scaffold；有绿测的边界再 mode=promote；漂移 align；胖了再 optimize。
+不要同回合灌全仓神图进 standing。
+```
+
+## F. 架构图要不要进协议
+
+```text
+按 cn-docs-protocol · classify-only
+这张 mermaid 依赖全图 / 定向读集图，能否升 protocol？
+按 diagram-policy 删图判定 + tier；不要默认进 standing。
+```
+
+## G. Changing → Read 补丁
+
+```text
+按 cn-docs-protocol
+改动：packages/foo 导出面 + 一篇怀疑飘了的 README。
+给出 Changing→Read 补丁（change/dirty/read/skip）；不要打开全部 protocol。
+```
