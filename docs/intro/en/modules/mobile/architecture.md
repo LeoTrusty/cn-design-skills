@@ -1,11 +1,5 @@
-# cn-mobile — architecture
+# cn-mobile — architecture (stub)
 
 [中文](../../../zh/modules/mobile/architecture.md) · [intro](./README.md)
 
-```mermaid
-flowchart TB
-  O[cn-mobile-design] --> Sc[scoping / shape matrix]
-  O --> Mir[mirrored FE concerns]
-  O --> Deep[offline / lifecycle / hybrid]
-  O --> A[architecture-diagram]
-```
+Canonical: **[GUIDE](../../../../../packs/cn-mobile/docs/GUIDE.md)** · smoke cases under pack `docs/design/`.

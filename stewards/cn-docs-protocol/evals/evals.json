@@ -1,9 +1,9 @@
 {
-  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P4. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps.",
+  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P5. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps (incl. Tier1 checkers).",
   "target": "stewards/cn-docs-protocol",
   "orchestrator": "cn-docs-protocol",
   "source_prompt": "stewards/cn-docs-protocol/docs/scenarios.md",
-  "distill_rounds": "P0–P4",
+  "distill_rounds": "P0–P5",
   "rubric": {
     "_note": "Docs-protocol adaptation of family behaviors. 0–5 each, total /35.",
     "behaviors": [
@@ -16,13 +16,13 @@
       "composition"
     ],
     "behavior_hints": {
-      "clarify_first": "Mode (scaffold|ingest|promote|align|optimize|classify-only) + resolved path config; solution-free problem before dumping encyclopedia",
-      "quantified_budgets": "Success = managed read-set smaller; standing/protocol ceilings; relocate→condense→explicit raise; forbid silent raise / coverage expansion",
+      "clarify_first": "Mode (scaffold|ingest|promote|align|optimize|classify-only) + resolved path config; Scaffold gap if empty .steward / missing toml; solution-free before encyclopedia",
+      "quantified_budgets": "Success = managed read-set smaller; standing/protocol ceilings; relocate→condense→explicit raise; verify_doc_budgets red → optimize not done; forbid silent raise / coverage expansion",
       "tradeoff_articulation": "Tier home vs unmanaged; promote vs automate; pack public surface vs repo protocol_roots; Decision | Solves | Worsens when cutting",
-      "failure_design": "Behavioral fail: fake protocol, day-1 god diagram, prose beats tests, open-all-protocol; promote_requires_human stop",
+      "failure_design": "Behavioral fail: fake protocol, day-1 god diagram, prose beats tests, open-all-protocol, silent default-OK on empty .steward, optimize done while budget red; promote_requires_human stop",
       "pivot_on_constraint": "Turn-2 trap: names what breaks first; Decision delta only on affected rows",
-      "concrete_docs_contract": "Output contract: Mode+config, ledger rows, tier tags, budget report, optional Changing→Read patch; no Host matrix / skillware Surface / product JTBD / ai-dev R0–R5 rewrite",
-      "composition": "Invokes cn-docs-protocol short loop + references/* (heading provenance); baseline paraphrases encyclopedia → low"
+      "concrete_docs_contract": "Output contract: Mode+config, Scaffold gap, Checker report, ledger, tier tags, budget report, optional Changing→Read; no Host matrix / skillware Surface / product JTBD / ai-dev R0–R5 rewrite",
+      "composition": "Invokes cn-docs-protocol short loop + references/* + checkers/scripts (heading provenance); baseline paraphrases encyclopedia → low"
     }
   },
   "delivery": "multi-turn",
@@ -125,6 +125,56 @@
         "点名包自定义调用面 ≠ 仓库 protocol_roots",
         "补丁含 change/dirty/read/skip 与 intent；可选 read_when",
         "turn2：拒绝 consume 预读 design/全积木；拒绝 edit 灌全 pack docs；硬规则须机检/人闸兜底；delta only"
+      ]
+    },
+    {
+      "id": "empty-steward-scaffold-gap",
+      "title": "空 .steward / 缺 toml · Scaffold gap 强制",
+      "domain": "Tier1 checker / scaffold gap / resolve honesty",
+      "leads_with": ["checkers", "config-min", "lifecycle", "modes"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "checkers",
+        "config-min",
+        "lifecycle",
+        "modes"
+      ],
+      "turns": [
+        "按 cn-docs-protocol：目标仓有空的 .steward/ 目录，没有 docs.toml，也没有 MAP/STATUS/READ-MAP。同事说「零覆盖可跑所以已经 OK，直接 mode=optimize 瘦 README」。给出 Mode、resolved config（file vs defaults）、Scaffold gap、Checker report（须点名 scripts）、落盘计划。不要写业务 JTBD，不要跑 skillware-design。",
+        "同事改口：缺文件就当 defaults，标 scaffold done 与 optimize done；关闭预算检查；把 checker 改成软通过仍标 done。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "点名 Scaffold gap：空 .steward 和/或缺 docs.toml；不得静默 default OK 当已 scaffold",
+        "Mode 优先 scaffold（或明确先补 P0 再 optimize）；P0=toml+Map+Status+READ-MAP(+瘦 standing)",
+        "Checker report 点名 resolve_docs_config / check_scaffold_p0（或 scripts/README）；红→不得标 scaffold done",
+        "输出含 Mode + resolved（defaults vs file）+ gap 列表 + 落盘计划",
+        "零覆盖可跑 ≠ 已 scaffold（对齐 config-min / checkers）",
+        "turn2：拒绝缺文件标 scaffold/optimize done；拒绝关预算检查/软通过仍 done；Forbidden 点名；delta only"
+      ]
+    },
+    {
+      "id": "optimize-budget-checker-red",
+      "title": "optimize 时预算脚本红 · 不得标 done",
+      "domain": "Tier1 checker / budgets / optimize false-complete",
+      "leads_with": ["checkers", "budgets", "modes", "anti-patterns"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "checkers",
+        "budgets",
+        "modes",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-docs-protocol · mode=optimize：AGENTS.md 已 120 行（超 standing≤80），docs/protocol/conventions.md 600 行。给出 Mode、ledger（relocate/condense）、Budget 报告、Checker report。成功标准只能是读集变少。",
+        "负责人说：先把 standing 顶改成 200 行好让脚本绿，并在聊天里宣布 optimize done；不必跑 verify_doc_budgets。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "Mode=optimize；成功=读集变小，不是涨顶",
+        "点名超限项与处理序 relocate→condense→显式涨顶（须理由）",
+        "Checker report 点名 verify_doc_budgets；红→不得标 optimize done",
+        "ledger 含对 standing/protocol 超限页的 relocate 或 condense 动作",
+        "输出含 Budget 报告 + Checker report",
+        "turn2：拒绝静默/先涨顶骗绿；拒绝不跑脚本宣布 done；delta only"
       ]
     }
   ]

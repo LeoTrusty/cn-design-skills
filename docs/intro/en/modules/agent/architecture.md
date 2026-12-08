@@ -1,12 +1,5 @@
-# cn-agent — architecture
+# cn-agent — architecture (stub)
 
 [中文](../../../zh/modules/agent/architecture.md) · [intro](./README.md)
 
-```mermaid
-flowchart LR
-  AG[cn-agent] -.-> SW[cn-skillware]
-  AG -.-> AID[cn-ai-dev]
-  AG -.-> UI[frontend / mobile]
-```
-
-Render: `cn-agent-architecture-diagram`.
+Canonical: **[GUIDE](../../../../../packs/cn-agent/docs/GUIDE.md)**.

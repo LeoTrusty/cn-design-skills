@@ -38,6 +38,18 @@
       "should_hit": true
     },
     {
+      "id": "empty-steward-scaffold-gap",
+      "prompt": ".steward 目录是空的，没有 docs.toml，算不算已经 scaffold，要不要先报 gap",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
+      "id": "budget-checker-optimize",
+      "prompt": "AGENTS 超行数了，optimize 能不能在 verify_doc_budgets 红的时候标 done",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
       "id": "business-app-jtbd",
       "prompt": "鲜到家生鲜电商：无方案问题句、完单率、旅程空错拒",
       "expected_primary": null,

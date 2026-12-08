@@ -1,16 +1,15 @@
-# cn-frontend — intro
+# cn-frontend
 
-[中文](../../../zh/modules/frontend/README.md) · [modules index](../README.md) · [advanced](./advanced.md) · [architecture](./architecture.md)
+[中文](../../../zh/modules/frontend/README.md) · [modules index](../README.md)
 
-Web frontend design. Shared principles in skills; React mapping in `providers/react.md`. Philosophy: [philosophy](../../../../../packs/cn-frontend/docs/philosophy.md).
+> **Canonical docs live in the pack**, not here. Link stub only.
 
-## Entry
-
-`cn-frontend-design` · `/design-frontend` · [README](../../../../../packs/cn-frontend/README.md) · [GUIDE](../../../../../packs/cn-frontend/docs/GUIDE.md)
-
-## Design cases
-
-| Item | Path |
+| Read | Path |
 |------|------|
-| **XianDaoJia settled** | [xiandaojia-consumer-shop.md](../../../../../packs/cn-frontend/docs/design/xiandaojia-consumer-shop.md) |
-| Prompt | [xian-dao-jia-prompt.md](../../../../../packs/cn-frontend/docs/design/xian-dao-jia-prompt.md) |
+| **Entry** | [GUIDE.md](../../../../../packs/cn-frontend/docs/GUIDE.md) |
+| Philosophy | [philosophy.md](../../../../../packs/cn-frontend/docs/philosophy.md) |
+| Pack README | [cn-frontend](../../../../../packs/cn-frontend/README.md) |
+| Design cases | [docs/design/](../../../../../packs/cn-frontend/docs/design/) |
+| Journey | [XianDaoJia](../../journeys/xiandaojia.md) |
+
+Skill: `cn-frontend-design` · `/design-frontend`

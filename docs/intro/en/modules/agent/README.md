@@ -1,13 +1,14 @@
-# cn-agent — intro
+# cn-agent
 
-[中文](../../../zh/modules/agent/README.md) · [modules index](../README.md) · [advanced](./advanced.md) · [architecture](./architecture.md)
+[中文](../../../zh/modules/agent/README.md) · [modules index](../README.md)
 
-Agent systems (server + local). Tools, memory, permissions, retrieval, cost — not Skillware shells (`cn-skillware`) and not coding loops (`cn-ai-dev`).
+> **Canonical docs live in the pack**, not here. Link stub only.  
+> Installable skill **product shell** → [skillware](../skillware/), not this pack.
 
-## Entry
+| Read | Path |
+|------|------|
+| **Entry** | [GUIDE.md](../../../../../packs/cn-agent/docs/GUIDE.md) |
+| Pack README | [cn-agent](../../../../../packs/cn-agent/README.md) |
+| Evals | [meta/evals](../../../../../packs/cn-agent/meta/evals/) (if present) |
 
-`cn-agent-design` · [README](../../../../../packs/cn-agent/README.md) · [GUIDE](../../../../../packs/cn-agent/docs/GUIDE.md)
-
-## Design cases
-
-No settled sample under `docs/design/` yet — use GUIDE + `meta/evals/`. For installable skill products see [skillware](../skillware/) and [a-share-individual-research.md](../../../../../packs/cn-skillware/docs/design/a-share-individual-research.md).
+Skill: `cn-agent-design` · `/design-agent`

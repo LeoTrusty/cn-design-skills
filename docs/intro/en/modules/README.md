@@ -14,10 +14,10 @@ Domains with a pack-owned public surface (e.g. skillware) keep **link stubs only
 | Module | Intro | Advanced | Architecture |
 |--------|-------|----------|--------------|
 | product | [intro](./product/) | [adv](./product/advanced.md) | [arch](./product/architecture.md) |
-| frontend | [intro](./frontend/) | [adv](./frontend/advanced.md) | [arch](./frontend/architecture.md) |
-| mobile | [intro](./mobile/) | [adv](./mobile/advanced.md) | [arch](./mobile/architecture.md) |
-| agent | [intro](./agent/) | [adv](./agent/advanced.md) | [arch](./agent/architecture.md) |
-| backend | [intro](./backend/) | [adv](./backend/advanced.md) | [arch](./backend/architecture.md) |
+| frontend | [intro→GUIDE stub](./frontend/) | [adv stub](./frontend/advanced.md) | [arch stub](./frontend/architecture.md) |
+| mobile | [intro→GUIDE stub](./mobile/) | [adv stub](./mobile/advanced.md) | [arch stub](./mobile/architecture.md) |
+| agent | [intro→GUIDE stub](./agent/) | [adv stub](./agent/advanced.md) | [arch stub](./agent/architecture.md) |
+| backend | [intro→GUIDE stub](./backend/) | [adv stub](./backend/advanced.md) | [arch stub](./backend/architecture.md) |
 | delivery | [intro](./delivery/) | [adv](./delivery/advanced.md) | [arch](./delivery/architecture.md) |
 | skillware | [intro→GUIDE stub](./skillware/) | [adv stub](./skillware/advanced.md) | [arch stub](./skillware/architecture.md) |
 

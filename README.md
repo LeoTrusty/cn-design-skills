@@ -64,10 +64,10 @@ claude --plugin-dir ./packs/cn-frontend
 | Pack | 入口 | 理念 | 文档 |
 |------|------|------|------|
 | product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/intro/zh/modules/product/) |
-| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | [modules/frontend](./docs/intro/zh/modules/frontend/) |
-| mobile | `cn-mobile-design` | — | [modules/mobile](./docs/intro/zh/modules/mobile/) |
-| agent | `cn-agent-design` | — | [modules/agent](./docs/intro/zh/modules/agent/) |
-| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | [modules/backend](./docs/intro/zh/modules/backend/) |
+| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | **[GUIDE](./packs/cn-frontend/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/frontend/)） |
+| mobile | `cn-mobile-design` | — | **[GUIDE](./packs/cn-mobile/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/mobile/)） |
+| agent | `cn-agent-design` | — | **[GUIDE](./packs/cn-agent/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/agent/)） |
+| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | **[GUIDE](./packs/cn-backend/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/backend/)） |
 | delivery | `cn-delivery-design` | — | [modules/delivery](./docs/intro/zh/modules/delivery/) |
 | skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | **[GUIDE](./packs/cn-skillware/docs/GUIDE.md)**（仓级仅[链接桩](./docs/intro/zh/modules/skillware/)） |
 | ai-dev | `cn-ai-dev-design` | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md)（无 modules 专页） |

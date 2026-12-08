@@ -1,5 +1,5 @@
-# cn-agent — advanced
+# cn-agent — advanced (stub)
 
 [中文](../../../zh/modules/agent/advanced.md) · [intro](./README.md)
 
-In-app protocol → this pack; product shell → skillware; coding workflow → ai-dev; console UI → FE/Mobile. Quantify latency/concurrency/token cost. Hard gates → skillware determinism-boundary, not prompt theater.
+See **[GUIDE](../../../../../packs/cn-agent/docs/GUIDE.md)** · [composition](../../composition.md). Skill product shell → [skillware](../skillware/).

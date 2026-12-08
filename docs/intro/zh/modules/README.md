@@ -14,10 +14,10 @@
 | 模块 | 介绍 | 高级 | 架构 |
 |------|------|------|------|
 | product | [介绍](./product/) | [高级](./product/advanced.md) | [架构](./product/architecture.md) |
-| frontend | [介绍](./frontend/) | [高级](./frontend/advanced.md) | [架构](./frontend/architecture.md) |
-| mobile | [介绍](./mobile/) | [高级](./mobile/advanced.md) | [架构](./mobile/architecture.md) |
-| agent | [介绍](./agent/) | [高级](./agent/advanced.md) | [架构](./agent/architecture.md) |
-| backend | [介绍](./backend/) | [高级](./backend/advanced.md) | [架构](./backend/architecture.md) |
+| frontend | [介绍→GUIDE 桩](./frontend/) | [高级桩](./frontend/advanced.md) | [架构桩](./frontend/architecture.md) |
+| mobile | [介绍→GUIDE 桩](./mobile/) | [高级桩](./mobile/advanced.md) | [架构桩](./mobile/architecture.md) |
+| agent | [介绍→GUIDE 桩](./agent/) | [高级桩](./agent/advanced.md) | [架构桩](./agent/architecture.md) |
+| backend | [介绍→GUIDE 桩](./backend/) | [高级桩](./backend/advanced.md) | [架构桩](./backend/architecture.md) |
 | delivery | [介绍](./delivery/) | [高级](./delivery/advanced.md) | [架构](./delivery/architecture.md) |
 | skillware | [介绍→GUIDE 桩](./skillware/) | [高级桩](./skillware/advanced.md) | [架构桩](./skillware/architecture.md) |
 

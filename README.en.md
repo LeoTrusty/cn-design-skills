@@ -59,10 +59,10 @@ npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-fro
 | Pack | Entry | Philosophy | Docs |
 |------|-------|------------|------|
 | product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/intro/en/modules/product/) |
-| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | [modules/frontend](./docs/intro/en/modules/frontend/) |
-| mobile | `cn-mobile-design` | — | [modules/mobile](./docs/intro/en/modules/mobile/) |
-| agent | `cn-agent-design` | — | [modules/agent](./docs/intro/en/modules/agent/) |
-| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | [modules/backend](./docs/intro/en/modules/backend/) |
+| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | **[GUIDE](./packs/cn-frontend/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/frontend/)) |
+| mobile | `cn-mobile-design` | — | **[GUIDE](./packs/cn-mobile/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/mobile/)) |
+| agent | `cn-agent-design` | — | **[GUIDE](./packs/cn-agent/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/agent/)) |
+| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | **[GUIDE](./packs/cn-backend/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/backend/)) |
 | delivery | `cn-delivery-design` | — | [modules/delivery](./docs/intro/en/modules/delivery/) |
 | skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | **[GUIDE](./packs/cn-skillware/docs/GUIDE.md)** (repo [stub](./docs/intro/en/modules/skillware/) only) |
 | ai-dev | `cn-ai-dev-design` | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md) (no modules page) |

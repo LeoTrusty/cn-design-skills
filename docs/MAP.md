@@ -13,4 +13,9 @@
 | Changing→Read | `docs/protocol/READ-MAP.md` | 定改动类型后组 R0 |
 | Skillware 对外 | `packs/cn-skillware/docs/GUIDE.md` | consume skillware（公开入口） |
 | Skillware 开口 | `packs/cn-skillware/docs/scenarios.md` | 按场景粘贴开口 |
+| Frontend 对外 | `packs/cn-frontend/docs/GUIDE.md` | consume frontend |
+| Backend 对外 | `packs/cn-backend/docs/GUIDE.md` | consume backend |
+| Mobile 对外 | `packs/cn-mobile/docs/GUIDE.md` | consume mobile |
+| Agent 对外 | `packs/cn-agent/docs/GUIDE.md` | consume agent（应用内协议；非 skillware） |
+| AI-dev 开口 | `packs/cn-ai-dev/docs/scenarios.md` | consume ai-dev 改代码工作流 |
 | Tool framing | `stewards/cn-tool-framing/SKILL.md` | CLI/MCP/companion 主类未定 |

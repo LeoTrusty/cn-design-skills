@@ -7,10 +7,10 @@ Installable alone; prefer story composition ([composition.md](./composition.md) 
 | Pack | Solves | Entry | Docs |
 |------|--------|-------|------|
 | [cn-product](../../../packs/cn-product) | Problem, MVP, handoff | `cn-product-design` | [philosophy](../../../packs/cn-product/docs/philosophy.md) · [modules/product](./modules/product/) |
-| [cn-frontend](../../../packs/cn-frontend) | Web UI | `cn-frontend-design` | [philosophy](../../../packs/cn-frontend/docs/philosophy.md) · [modules/frontend](./modules/frontend/) |
-| [cn-mobile](../../../packs/cn-mobile) | App / offline / Hybrid | `cn-mobile-design` | [modules/mobile](./modules/mobile/) |
-| [cn-agent](../../../packs/cn-agent) | Tools/memory/permissions/cost | `cn-agent-design` | [modules/agent](./modules/agent/) |
-| [cn-backend](../../../packs/cn-backend) | Backend & distributed | `cn-backend-design` | [philosophy](../../../packs/cn-backend/docs/philosophy.md) · [modules/backend](./modules/backend/) |
+| [cn-frontend](../../../packs/cn-frontend) | Web UI | `cn-frontend-design` | **[GUIDE](../../../packs/cn-frontend/docs/GUIDE.md)** · [repo stub](./modules/frontend/) |
+| [cn-mobile](../../../packs/cn-mobile) | App / offline / Hybrid | `cn-mobile-design` | **[GUIDE](../../../packs/cn-mobile/docs/GUIDE.md)** · [repo stub](./modules/mobile/) |
+| [cn-agent](../../../packs/cn-agent) | Tools/memory/permissions/cost | `cn-agent-design` | **[GUIDE](../../../packs/cn-agent/docs/GUIDE.md)** · [repo stub](./modules/agent/) |
+| [cn-backend](../../../packs/cn-backend) | Backend & distributed | `cn-backend-design` | **[GUIDE](../../../packs/cn-backend/docs/GUIDE.md)** · [repo stub](./modules/backend/) |
 | [cn-delivery](../../../packs/cn-delivery) | CI/CD, release, rollback | `cn-delivery-design` | [modules/delivery](./modules/delivery/) |
 | [cn-skillware](../../../packs/cn-skillware) | Production skill shell (**external module**) | `cn-skillware-design` | **[GUIDE](../../../packs/cn-skillware/docs/GUIDE.md)** · [scenarios](../../../packs/cn-skillware/docs/scenarios.md) · [repo stub](./modules/skillware/) |
 | [cn-ai-dev](../../../packs/cn-ai-dev) | AI eng change workflow | `cn-ai-dev-design` | [philosophy](../../../packs/cn-ai-dev/docs/philosophy.md) · [scenarios](../../../packs/cn-ai-dev/docs/scenarios.md) · [pack README](../../../packs/cn-ai-dev/README.md) |

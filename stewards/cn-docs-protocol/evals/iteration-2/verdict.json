@@ -1,0 +1,10 @@
+{
+  "iteration": 2,
+  "target": "stewards/cn-docs-protocol",
+  "focus": ["empty-steward-scaffold-gap", "optimize-budget-checker-red"],
+  "distill": "P5 Tier1 checkers",
+  "n_runs": 1,
+  "method": "handwritten with-skill vs baseline exemplars (smoke)",
+  "result": "pass_smoke",
+  "notes": "Full /35 LLM scoring optional; shape gate via run_checks.py. Assertions nail scaffold gap + budget-red ≠ optimize done."
+}

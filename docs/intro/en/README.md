@@ -24,9 +24,9 @@ This repo **distills system-design / interview corpora into composable blocks** 
 | Module | One-liner | Design cases |
 |--------|-----------|--------------|
 | [product](./modules/product/) | Problem / MVP / handoff | [`docs/design/`](../../../packs/cn-product/docs/design/) |
-| [frontend](./modules/frontend/) | Web UI architecture | [XianDaoJia FE](../../../packs/cn-frontend/docs/design/xiandaojia-consumer-shop.md) |
-| [mobile](./modules/mobile/) | App / offline / Hybrid | [feed](../../../packs/cn-mobile/docs/design/smoke-consumer-feed.md) · [offline](../../../packs/cn-mobile/docs/design/smoke-offline-notes.md) |
-| [agent](./modules/agent/) | Tools / memory / permissions / cost | (no settled sample yet; [GUIDE](../../../packs/cn-agent/docs/GUIDE.md)) |
-| [backend](./modules/backend/) | Distributed backend | [trade](../../../packs/cn-backend/docs/design/xiandaojia-trade.md) · [feed](../../../packs/cn-backend/docs/design/social-news-feed.md) |
+| [frontend](./modules/frontend/) | Web UI → **[GUIDE](../../../packs/cn-frontend/docs/GUIDE.md)** | [XianDaoJia FE](../../../packs/cn-frontend/docs/design/xiandaojia-consumer-shop.md) |
+| [mobile](./modules/mobile/) | App / offline → **[GUIDE](../../../packs/cn-mobile/docs/GUIDE.md)** | [feed](../../../packs/cn-mobile/docs/design/smoke-consumer-feed.md) · [offline](../../../packs/cn-mobile/docs/design/smoke-offline-notes.md) |
+| [agent](./modules/agent/) | Tools/memory → **[GUIDE](../../../packs/cn-agent/docs/GUIDE.md)** | (no settled sample yet) |
+| [backend](./modules/backend/) | Backend → **[GUIDE](../../../packs/cn-backend/docs/GUIDE.md)** | [trade](../../../packs/cn-backend/docs/design/xiandaojia-trade.md) · [feed](../../../packs/cn-backend/docs/design/social-news-feed.md) |
 | [delivery](./modules/delivery/) | CI/CD / release / rollback | [delivery eval](../../../packs/cn-delivery/docs/design/xian-dao-jia-eval-r1.md) |
 | [skillware](./modules/skillware/) | Production skill shell → **[GUIDE](../../../packs/cn-skillware/docs/GUIDE.md)** | [individual research](../../../packs/cn-skillware/docs/design/a-share-individual-research.md) · [simple](../../../simples/ashare-research/) |

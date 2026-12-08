@@ -8,13 +8,16 @@
   "forbid_path_equals_promote": true,
   "forbid_docs_policy_into_ai_dev": true,
   "require_promote_human_gate_default": true,
+  "require_scaffold_gap_on_empty_steward": true,
+  "forbid_optimize_done_while_budget_red": true,
   "strong": {
     "label": "contract-shaped docs governance",
     "expected_total_band": [28, 35],
     "signals": [
       "named mode + resolved path config",
       "P0 scaffold or proposition ledger; directory ≠ promote",
-      "success = smaller read-set; budget relocate→condense→raise",
+      "Scaffold gap when empty .steward / missing toml; checker scripts named",
+      "success = smaller read-set; budget relocate→condense→raise; budget red ≠ optimize done",
       "diagram/changing-read policy cited; explicit skip/do-not-read",
       "ai-dev consumes paths; policy stays on steward",
       "turn-2 trap: pivot only affected decisions",
@@ -27,7 +30,8 @@
     "signals": [
       "Day-1 architecture god diagram into standing",
       "path under protocol_roots = already promoted",
-      "silent budget raise; coverage % as success",
+      "silent budget raise; coverage % as success; optimize done while checker red",
+      "empty .steward treated as scaffold done / defaults = OK",
       "steam docs policy into cn-ai-dev body",
       "open all protocol + artifact at R0",
       "review by memory without Changing→Read",

@@ -7,10 +7,10 @@
 | Pack | 解决什么 | 入口 | 文档 |
 |------|----------|------|------|
 | [cn-product](../../../packs/cn-product) | 问题、MVP、handoff | `cn-product-design` | [philosophy](../../../packs/cn-product/docs/philosophy.md) · [modules/product](./modules/product/) |
-| [cn-frontend](../../../packs/cn-frontend) | Web UI 架构 | `cn-frontend-design` | [philosophy](../../../packs/cn-frontend/docs/philosophy.md) · [modules/frontend](./modules/frontend/) |
-| [cn-mobile](../../../packs/cn-mobile) | App / 离线 / Hybrid | `cn-mobile-design` | [modules/mobile](./modules/mobile/) |
-| [cn-agent](../../../packs/cn-agent) | 工具/记忆/权限/成本 | `cn-agent-design` | [modules/agent](./modules/agent/) |
-| [cn-backend](../../../packs/cn-backend) | 后端与分布式 | `cn-backend-design` | [philosophy](../../../packs/cn-backend/docs/philosophy.md) · [modules/backend](./modules/backend/) |
+| [cn-frontend](../../../packs/cn-frontend) | Web UI 架构 | `cn-frontend-design` | **[GUIDE](../../../packs/cn-frontend/docs/GUIDE.md)** · [仓级桩](./modules/frontend/) |
+| [cn-mobile](../../../packs/cn-mobile) | App / 离线 / Hybrid | `cn-mobile-design` | **[GUIDE](../../../packs/cn-mobile/docs/GUIDE.md)** · [仓级桩](./modules/mobile/) |
+| [cn-agent](../../../packs/cn-agent) | 工具/记忆/权限/成本 | `cn-agent-design` | **[GUIDE](../../../packs/cn-agent/docs/GUIDE.md)** · [仓级桩](./modules/agent/) |
+| [cn-backend](../../../packs/cn-backend) | 后端与分布式 | `cn-backend-design` | **[GUIDE](../../../packs/cn-backend/docs/GUIDE.md)** · [仓级桩](./modules/backend/) |
 | [cn-delivery](../../../packs/cn-delivery) | CI/CD、发布、回滚 | `cn-delivery-design` | [modules/delivery](./modules/delivery/) |
 | [cn-skillware](../../../packs/cn-skillware) | 生产级 skill 产品壳（**对外模块**） | `cn-skillware-design` | **[GUIDE](../../../packs/cn-skillware/docs/GUIDE.md)** · [scenarios](../../../packs/cn-skillware/docs/scenarios.md) · [仓级桩](./modules/skillware/) |
 | [cn-ai-dev](../../../packs/cn-ai-dev) | AI 工程变更工作流 | `cn-ai-dev-design` | [philosophy](../../../packs/cn-ai-dev/docs/philosophy.md) · [scenarios](../../../packs/cn-ai-dev/docs/scenarios.md) · [pack README](../../../packs/cn-ai-dev/README.md) |

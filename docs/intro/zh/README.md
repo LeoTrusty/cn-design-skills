@@ -24,9 +24,9 @@
 | 模块 | 一句话 | 定稿案例 |
 |------|--------|----------|
 | [product](./modules/product/) | 问题 / MVP / handoff | [`docs/design/`](../../../packs/cn-product/docs/design/) |
-| [frontend](./modules/frontend/) | Web UI 架构 | [鲜到家前端定稿](../../../packs/cn-frontend/docs/design/xiandaojia-consumer-shop.md) |
-| [mobile](./modules/mobile/) | App / 离线 / Hybrid | [feed](../../../packs/cn-mobile/docs/design/smoke-consumer-feed.md) · [离线笔记](../../../packs/cn-mobile/docs/design/smoke-offline-notes.md) |
-| [agent](./modules/agent/) | 工具 / 记忆 / 权限 / 成本 | （样例定稿待补；先看 [GUIDE](../../../packs/cn-agent/docs/GUIDE.md)） |
-| [backend](./modules/backend/) | 分布式后端 | [交易](../../../packs/cn-backend/docs/design/xiandaojia-trade.md) · [信息流](../../../packs/cn-backend/docs/design/social-news-feed.md) |
+| [frontend](./modules/frontend/) | Web UI → **[GUIDE](../../../packs/cn-frontend/docs/GUIDE.md)** | [鲜到家前端定稿](../../../packs/cn-frontend/docs/design/xiandaojia-consumer-shop.md) |
+| [mobile](./modules/mobile/) | App / 离线 → **[GUIDE](../../../packs/cn-mobile/docs/GUIDE.md)** | [feed](../../../packs/cn-mobile/docs/design/smoke-consumer-feed.md) · [离线笔记](../../../packs/cn-mobile/docs/design/smoke-offline-notes.md) |
+| [agent](./modules/agent/) | 工具/记忆 → **[GUIDE](../../../packs/cn-agent/docs/GUIDE.md)** | （定稿待补） |
+| [backend](./modules/backend/) | 分布式后端 → **[GUIDE](../../../packs/cn-backend/docs/GUIDE.md)** | [交易](../../../packs/cn-backend/docs/design/xiandaojia-trade.md) · [信息流](../../../packs/cn-backend/docs/design/social-news-feed.md) |
 | [delivery](./modules/delivery/) | CI/CD / 发布 / 回滚 | [鲜到家交付评测](../../../packs/cn-delivery/docs/design/xian-dao-jia-eval-r1.md) |
 | [skillware](./modules/skillware/) | 生产级 skill 产品壳 → **[GUIDE](../../../packs/cn-skillware/docs/GUIDE.md)** | [个股研究](../../../packs/cn-skillware/docs/design/a-share-individual-research.md) · [落地样例](../../../simples/ashare-research/) |
