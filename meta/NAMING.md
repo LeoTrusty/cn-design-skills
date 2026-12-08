@@ -9,7 +9,7 @@
 | Agent 文件 | `cn-<domain>-orchestrator.md` | `agents/` 下 |
 | Slash 命令 | 带域前缀 | `/design-frontend` · `/design-delivery` · `/design-product` · `/design-ai-dev` · `/design-skillware` |
 | 家族维护 skill（meta） | `cn-<purpose>`；目录 `meta/<purpose>/` | `cn-skill-distill` · `cn-skill-evals` · `cn-design-doc-review` |
-| Steward（`stewards/`） | `cn-<purpose>`；目录 `stewards/<surface>/` | `cn-docs-protocol` · `cn-tool-framing` |
+| Steward（`stewards/`） | `cn-<purpose>`；目录 `stewards/cn-<purpose>/` | `cn-tool-framing`（现有） |
 
 规则：
 

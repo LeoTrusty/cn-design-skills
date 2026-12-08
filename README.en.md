@@ -71,15 +71,7 @@ npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-fro
 
 ## Layout
 
-```text
-meta/                 family contracts (Chinese SoT)
-docs/zh|en/           user docs
-  modules/<pack>/     intro · advanced · architecture (except ai-dev)
-  journeys/           cross-pack stories
-packs/cn-*            installable packs (+ docs/design cases)
-simples/              runnable landings
-hosts/                thin host adapters
-```
+Agents editing this repo: start with **[AGENTS.md](./AGENTS.md)** (boundaries + hard rules). The layout table there is the SoT for folder roles.
 
 ---
 

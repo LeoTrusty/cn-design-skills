@@ -1,0 +1,37 @@
+# AGENTS.md（本仓宪法 · 瘦）
+
+改本仓行为前先读此文件。长文理念 / 安装 / 卖点 → 根 [README.md](./README.md) 与 `docs/`。真源冲突时：**代码与 `meta/` 合同优先于散文**。
+
+## 布局（只记边界）
+
+| 路径 | 是什么 | 不是 |
+|------|--------|------|
+| `packs/cn-*` | 可安装域插件 | steward / meta 维护协议 |
+| `stewards/cn-*` | 家族治理面（可蒸馏、非 pack） | 业务 JTBD；skill 产品壳 |
+| `meta/` | 家族契约 + distill / evals / design-doc-review | 域定稿正文 |
+| `docs/zh\|en/` | 给人看的用户文档 | claim 归属真源 |
+| `hosts/` | 宿主薄入口 | 积木深写 |
+
+现有 steward：仅 `stewards/cn-tool-framing/`。Policy / product steward **未建** → 勿假装已有、勿发明平行面。
+
+## 硬规矩
+
+1. **命名：** 目录名 = skill frontmatter `name` = 全局 ID，**一律 `cn-` 开头**。细节 → [`meta/NAMING.md`](./meta/NAMING.md)。
+2. **一事实一归属：** 新 claim 先查 [`meta/OWNERSHIP.md`](./meta/OWNERSHIP.md) + 目标 `OWNERSHIP.pack.md` / `OWNERSHIP.surface.md`；跨 pack **链接**，不复制长文。
+3. **工具 vs 业务：** CLI / MCP / companion skill / DevTool 切刀 → `cn-tool-framing`；**禁止**蒸进 `cn-product-*`。业务 JTBD → `cn-product`。Skill **壳**细部 → `cn-skillware` / `cn-sw-*`。
+4. **勿混淆：** `cn-skill-distill` / `cn-skill-evals`（meta）≠ `cn-skillware` / `cn-sw-*`（pack）。
+5. **Steward 目录：** 必须 `stewards/cn-<purpose>/`；不套全量 DESIGN-CONTRACT / REASONING-LOOP。
+6. **蒸馏落地：** ACCEPT → 目标面 `references/`（或 SKILL 编排闸）；过程稿只进该面 `docs/distill/`。协议 → [`meta/skill-distill`](./meta/skill-distill/SKILL.md)。
+7. **落地后评测：** 更新 evals + with/baseline → [`meta/skill-evals`](./meta/skill-evals/SKILL.md)；目标不明则停问，禁止猜。
+8. **跨 pack 依赖：** 只引用裸 skill 名；禁止相对路径依赖其他 pack。
+9. **Git：** 未明确要求则不 commit / 不 push。
+
+## 默认下一步
+
+| 意图 | 去哪 |
+|------|------|
+| 加深 pack / steward 正文 | `cn-skill-distill` |
+| 蒸馏后打分 | `cn-skill-evals` |
+| 定稿合同回归 | `cn-design-doc-review` |
+| 工具主类未定 | `cn-tool-framing` |
+| 域架构定稿 | 对应 `cn-*-design` |

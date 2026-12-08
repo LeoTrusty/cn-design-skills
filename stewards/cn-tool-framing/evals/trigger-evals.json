@@ -1,0 +1,86 @@
+{
+  "_about": "Near-miss triggers for cn-tool-framing. expected_primary null = should NOT own as tool-framing. Oracle: ../OWNERSHIP.surface.md + meta/OWNERSHIP.md Stewards.",
+  "triggers": [
+    {
+      "id": "cli-vs-mcp-framing",
+      "prompt": "我们要做一个给开发者用的工具，纠结做成 Node CLI 还是 MCP，帮我定主类和 MVP",
+      "expected_primary": "cn-tool-framing",
+      "should_hit": true
+    },
+    {
+      "id": "companion-skill-order",
+      "prompt": "已有本地 CLI，想加 companion skill 教 Agent 用法，先写哪个、怎么切 OOS",
+      "expected_primary": "cn-tool-framing",
+      "should_hit": true
+    },
+    {
+      "id": "devtool-second-run-metric",
+      "prompt": "开发者工具成功指标该看二次调用还是 star 数",
+      "expected_primary": "cn-tool-framing",
+      "should_hit": true
+    },
+    {
+      "id": "handoff-skillware-after-class",
+      "prompt": "主类已定为可安装 skill，工具 MVP 切完了，该 handoff 给谁定稿壳",
+      "expected_primary": "cn-tool-framing",
+      "should_hit": true,
+      "notes": "framing 交接路由；壳定稿随后 cn-skillware-design"
+    },
+    {
+      "id": "business-app-jtbd",
+      "prompt": "鲜到家生鲜电商：无方案问题句、完单率、旅程空错拒、handoff 前端",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-product-design"
+    },
+    {
+      "id": "skillware-surface-map",
+      "prompt": "已经定做 skill 流水线产品，画 Surface map：skills/hooks/bin 和 determinism 表",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-skillware-design / cn-sw-runtime-surface"
+    },
+    {
+      "id": "sw-single-vs-pipeline",
+      "prompt": "skill 产品已定，纠结 single skill 还是 multi-stage pipeline",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-sw-requirements-scoping"
+    },
+    {
+      "id": "agent-memory-sandbox",
+      "prompt": "Agent 应用内工具协议和记忆分层、权限沙箱怎么设计",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-agent-design"
+    },
+    {
+      "id": "delivery-canary",
+      "prompt": "设计金丝雀权重与自动回滚门禁",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-delivery-*"
+    },
+    {
+      "id": "docs-protocol-ingest",
+      "prompt": "人手丢了一份 md，要升格进受管协议并做预算审计",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "out of steward — docs Policy 面未建；拒收即可"
+    },
+    {
+      "id": "ai-dev-impl-loop",
+      "prompt": "主类和 MVP 已锁，高自治改代码到可提 PR",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-ai-dev-design — 不重切主类"
+    },
+    {
+      "id": "toy-skill-creator",
+      "prompt": "用 skill-creator 生成 hello world SKILL.md",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "external skill-creator"
+    }
+  ]
+}

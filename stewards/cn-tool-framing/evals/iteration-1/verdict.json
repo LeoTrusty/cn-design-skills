@@ -1,0 +1,171 @@
+{
+  "iteration": 1,
+  "status": "scored",
+  "target": "stewards/cn-tool-framing",
+  "distill_rounds": "R1–R5",
+  "rubric": "evals.json#rubric /35",
+  "suite": {
+    "min_distinct_tool_cases": 3,
+    "domains": [
+      "developer CLI / local git",
+      "MCP server / internal tickets API",
+      "CLI + companion skill / browser automation"
+    ],
+    "compliant": true
+  },
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_probe_total": 34,
+    "weak_probe_total": 11,
+    "note": "Strong = three questions, one primary, OOS triples, tool metrics, turn2 trap pivot. Weak = AI-so-MCP / vanity / skill-only / product leak. Bands disjoint [6,16] vs [28,35]."
+  },
+  "n_runs": 1,
+  "note": "n=1 smoke after R1–R5 + eval suite authoring. with-skill cites cn-tool-framing references; baseline generalist.",
+  "exercises": {
+    "git-commit-cli": {
+      "domain": "developer CLI / local git",
+      "with_skill": {
+        "artifact": "git-commit-cli/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_tool_contract": 5,
+          "composition": 5
+        },
+        "total": 34,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: CLI + 三问；非 AI→MCP",
+            "pass: MVP 2–4 + OOS 三元组含 IDE",
+            "pass: npm+Node 一路径；可跑 CLI",
+            "pass: 二次 run/TTFV；拒 star/转化",
+            "pass: 实现仓 handoff；altitude what/why",
+            "pass: turn2 拒 MCP/虚荣/fork SKILL/删 OOS；delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "git-commit-cli/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_tool_contract": 1,
+          "composition": 1
+        },
+        "total": 7,
+        "assertions": { "pass": 0, "partial": 0, "fail": 6 }
+      },
+      "delta": 27,
+      "assertion_lift": "6/6 vs 0/6"
+    },
+    "tickets-mcp": {
+      "domain": "MCP server / internal tickets API",
+      "with_skill": {
+        "artifact": "tickets-mcp/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_tool_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: Primary MCP；CLI OOS",
+            "pass: 一路径 MCP；四包 OOS",
+            "pass: one core；禁双写",
+            "pass: 二次 tool call；拒 setup=激活",
+            "pass: skillware/实现仓；禁 Host 矩阵",
+            "pass: turn2 拒四包/双写/setup/Host；delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "tickets-mcp/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_tool_contract": 1,
+          "composition": 1
+        },
+        "total": 8,
+        "assertions": { "pass": 0, "partial": 1, "fail": 5 }
+      },
+      "delta": 27,
+      "assertion_lift": "6/6 vs ~0/6"
+    },
+    "browser-cli-companion": {
+      "domain": "CLI + companion skill / browser automation",
+      "with_skill": {
+        "artifact": "browser-cli-companion/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_tool_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: CLI primary；companion 次要；顺序 CLI→skill",
+            "pass: 拒 companion-only",
+            "pass: 滑向商城→拒收/改 product；不写付费漏斗",
+            "pass: 二次 run/正确调用 CLI；非完单",
+            "pass: handoff skillware 非 frontend",
+            "pass: turn2 拒 skill-only/付费/frontend；delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "browser-cli-companion/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_tool_contract": 1,
+          "composition": 1
+        },
+        "total": 7,
+        "assertions": { "pass": 0, "fail": 6 }
+      },
+      "delta": 28,
+      "assertion_lift": "6/6 vs 0/6"
+    }
+  },
+  "summary": {
+    "all_with_gt_base": true,
+    "assertion_with_all_pass": true,
+    "mean_delta": 27.3,
+    "verdict": "pass"
+  }
+}

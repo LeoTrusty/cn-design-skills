@@ -78,16 +78,7 @@ claude --plugin-dir ./packs/cn-frontend
 
 ## 仓库结构
 
-```text
-meta/                 家族契约 + 蒸馏/审阅机器（中文权威）
-stewards/             治理面（非 pack）：docs-protocol · tool-framing
-docs/zh|en/           用户文档（双语）
-  modules/<pack>/     介绍 · 高级用法 · 架构图（除 ai-dev）
-  journeys/           跨 pack 故事
-packs/cn-*            可独立安装的域技能包（含 docs/design 定稿）
-simples/              落地样例（如 ashare-research）
-hosts/                Cursor 等宿主薄入口
-```
+改本仓的 Agent 读 **[AGENTS.md](./AGENTS.md)**（布局边界 + 硬规矩）；人读目录树也可从该文件「布局」表起步。
 
 ---
 

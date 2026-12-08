@@ -3,7 +3,7 @@ name: cn-skill-distill
 description: >
   Maintainer-only: distill external knowledge into cn-design-skills packs
   (frontend / mobile / agent / backend / delivery / product / ai-dev / skillware)
-  or stewards (docs-protocol / tool-framing). Triage, validate, route by
+  or stewards (e.g. tool-framing). Triage, validate, route by
   ownership, apply contract-shaped edits. Do NOT use for product/architecture
   design sessions — those use cn-*-design or steward framing skills. Explicit
   invocation only.
@@ -14,7 +14,7 @@ description: >
 把外部知识变成 **改变决策** 的 pack / steward 更新，或明确拒绝。先读：
 
 1. `meta/DESIGN-CONTRACT.md`（域定稿合同；steward 正文不套全量合同，仍可作「别写成定稿章节」参照）
-2. `meta/OWNERSHIP.md` + 目标 `packs/<pack>/meta/OWNERSHIP.pack.md` **或** `stewards/<surface>/OWNERSHIP.surface.md`
+2. `meta/OWNERSHIP.md` + 目标 `packs/<pack>/meta/OWNERSHIP.pack.md` **或** `stewards/cn-<purpose>/OWNERSHIP.surface.md`
 3. 目标 skill 现有 `SKILL.md` / `references/`（禁止盲追加）
 
 ## 输入
@@ -43,7 +43,7 @@ description: >
 
 **EVAL-ONLY：** 适合进 evals，不进正文。
 
-**硬闸（工具 vs 业务）：** CLI / MCP / companion skill / DevTool 切刀类 claim → `stewards/tool-framing`；**禁止**蒸进 `cn-product-*`。业务 JTBD / 付费证据 → `cn-product`。Skill **壳**细部 → `cn-skillware` / `cn-sw-*`。
+**硬闸（工具 vs 业务）：** CLI / MCP / companion skill / DevTool 切刀类 claim → `stewards/cn-tool-framing`；**禁止**蒸进 `cn-product-*`。业务 JTBD / 付费证据 → `cn-product`。Skill **壳**细部 → `cn-skillware` / `cn-sw-*`。
 
 ## Landing + Fork test（多栈必做）
 
@@ -51,8 +51,8 @@ description: >
 |---------|------|
 | `packs/.../SKILL.md` / 正文 generic 层 | 去掉栈名词后仍改变决策 |
 | `packs/.../references/providers/<platform>.md` | 仅该平台映射/限额/API |
-| **`stewards/<surface>/references/<file>.md`** | steward 决策知识（扁一层；过程稿不放这） |
-| **`stewards/<surface>/SKILL.md`** | 仅改编排闸 / When NOT；不堆百科 |
+| **`stewards/cn-<purpose>/references/<file>.md`** | steward 决策知识（扁一层；过程稿不放这） |
+| **`stewards/cn-<purpose>/SKILL.md`** | 仅改编排闸 / When NOT；不堆百科 |
 | `new-block-proposal` | options 集合都变；或 allow-new-block |
 
 过程文件（`claims-*.jsonl`、`validate-*.md`、`_*`）只进目标面的 `docs/distill/`，**不得**升格为 standing references。
@@ -77,7 +77,7 @@ description: >
 正文 / provider / ownership 落盘后，**下一跳**是家族协议
 [`meta/skill-evals/SKILL.md`](../skill-evals/SKILL.md)（`cn-skill-evals`）：
 
-1. **更新或新增** evals：pack → `packs/<pack>/meta/evals/`；steward → `stewards/<surface>/evals/`。
+1. **更新或新增** evals：pack → `packs/<pack>/meta/evals/`；steward → `stewards/cn-<purpose>/evals/`。
 2. 执行 **with-skill vs baseline** 打分，写入 `iteration-N/`（若该面已启用）。
 
 在 distill 结束汇报里写明目标 pack **或** steward，并提示用户调用 `cn-skill-evals`（或授权本会话继续跑）。  

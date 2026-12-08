@@ -58,14 +58,13 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 
 | 类 | Skill | 管什么 | 不管 |
 |----|-------|--------|------|
-| Policy | `cn-docs-protocol` | 受管 md 分层/升格/预算/目标仓 review 等路径 | 业务 PRD、工具主类、skill 壳 |
-| Framing | `cn-tool-framing` | 工具主类、DevTool MVP/OOS、工具口径指标、handoff 目标 | 业务 JTBD、`cn-sw-*` 壳细部、受管 md |
+| Framing | `cn-tool-framing` | 工具主类、DevTool MVP/OOS、工具口径指标、handoff 目标 | 业务 JTBD、`cn-sw-*` 壳细部、受管 md 协议正文 |
 
-各面自有 `OWNERSHIP.surface.md`。`cn-ai-dev` **只消费** docs 读点/目录约定，不拥有协议正文。
+各面自有 `OWNERSHIP.surface.md`。Policy（docs 分层/升格等）与 product steward **未建目录前**不要假装已有归属面。
 
 ## Distill
 
-Claim 先查本表、各 `meta/OWNERSHIP.pack.md`、以及 `stewards/*/OWNERSHIP.surface.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。Steward claim 落到 `stewards/<surface>/references/`，过程稿留 `docs/distill/`。
+Claim 先查本表、各 `meta/OWNERSHIP.pack.md`、以及 `stewards/*/OWNERSHIP.surface.md`。跨包概念默认写入深写归属；镜像包只加平台触发与差异行。Steward claim 落到 `stewards/cn-<purpose>/references/`，过程稿留 `docs/distill/`。
 
 ## Skill evals（落地后）
 
