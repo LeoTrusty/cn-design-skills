@@ -15,5 +15,6 @@
 11. 把 React Query 结果同步进 Zustand「方便全局读」  
 12. 用运行时微前端去「优化 LCP」  
 13. 答完没有 Decision 表 / 未点名最弱点  
+14. 有远程 IO 却无 Edge API catalog / Interaction map（只写「用 Query / BFF」散文）  
 
 成功：澄清 → 预算 → 组合积木 → 权衡 → 压测 → 可转向。
