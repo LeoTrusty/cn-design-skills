@@ -2,7 +2,8 @@
 
 改本仓行为前先读此文件。长文理念 / 安装 / 卖点 → 根 [README.md](./README.md) 与 `docs/intro/`。真源冲突时：**代码与 `meta/` 合同优先于散文**。
 
-**读下一层：** 触达索引 → [`docs/MAP.md`](./docs/MAP.md)；改动类型 → [`docs/protocol/READ-MAP.md`](./docs/protocol/READ-MAP.md)；路径闸 → [`.steward/docs.toml`](./.steward/docs.toml)。用可安装 pack（如 skillware）→ 该包 **GUIDE / scenarios**，勿灌仓 `docs/protocol`。Docs 机检：`python3 stewards/cn-docs-protocol/scripts/check_scaffold_p0.py`。
+**读下一层：** 触达索引 → [`docs/MAP.md`](./docs/MAP.md)；改动类型 → [`docs/protocol/READ-MAP.md`](./docs/protocol/READ-MAP.md)；路径闸 → [`.steward/docs.toml`](./.steward/docs.toml)。用可安装 pack（如 skillware）→ 该包 **GUIDE / scenarios**，勿灌仓 `docs/protocol`。Docs 机检：`python3 stewards/cn-docs-protocol/scripts/check_scaffold_p0.py`。  
+**术语冲突** → [`docs/protocol/glossary.md`](./docs/protocol/glossary.md)（禁在此贴全表）。
 
 ## 布局（只记边界）
 

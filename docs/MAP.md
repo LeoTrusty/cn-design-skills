@@ -11,6 +11,7 @@
 | Docs 治理 | `stewards/cn-docs-protocol/SKILL.md` | 受管 md / 升格 / 预算 / review 根 |
 | Docs 配置 | `.steward/docs.toml` | 改路径根或闸 |
 | Changing→Read | `docs/protocol/READ-MAP.md` | 定改动类型后组 R0 |
+| 规范术语 | `docs/protocol/glossary.md` | 命名冲突 / pack·steward·meta·蒸馏 仲裁 |
 | Skillware 对外 | `packs/cn-skillware/docs/GUIDE.md` | consume skillware（公开入口） |
 | Skillware 开口 | `packs/cn-skillware/docs/scenarios.md` | 按场景粘贴开口 |
 | Frontend 对外 | `packs/cn-frontend/docs/GUIDE.md` | consume frontend |

@@ -16,6 +16,7 @@ unmanaged_globs = [
 ]
 read_map_path = "docs/protocol/READ-MAP.md"
 budget_profile = "default"
+term_canon_path = "docs/protocol/glossary.md"
 promote_requires_human = true
 
 [index]
