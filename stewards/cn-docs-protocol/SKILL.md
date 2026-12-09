@@ -3,11 +3,12 @@ name: cn-docs-protocol
 description: >
   Steward managed docs for AI-coding repos: classify tiers, ingest human drafts,
   promote/align/optimize protocol surfaces, enforce budgets and progressive
-  disclosure, resolve minimal path config (standing/protocol/review/map/artifact/
-  generated), run Tier1 checkers (scaffold gap / budgets). Use for docs
-  governance, review-root config, or "should this md be protocol". Do NOT use for
-  domain architecture (cn-*-design), business JTBD (cn-product), or skill shell
-  design (cn-skillware-design). Explicit when maintaining repo docs policy.
+  disclosure, govern target-repo term-canon admission, resolve minimal path
+  config (standing/protocol/review/map/artifact/generated/term-canon), run
+  Tier1 checkers (scaffold gap / budgets). Use for docs governance, review-root
+  config, glossary/term admission, or "should this md be protocol". Do NOT use
+  for domain architecture (cn-*-design), business JTBD (cn-product), or skill
+  shell design (cn-skillware-design). Explicit when maintaining repo docs policy.
 ---
 
 # Docs protocol（steward）
@@ -36,12 +37,13 @@ resolve config → scaffold-gap check(脚本) → mode → classify/ledger
 | 0 配置 | `references/config-min.md` · `scripts/resolve_docs_config.py` | 路径表；**空 `.steward/` / 缺 toml → Scaffold gap**（禁静默 default OK） |
 | 0b P0 | `scripts/check_scaffold_p0.py`（scaffold / 乱仓首轮必跑） | 红则不得标 scaffold done |
 | 1 模式 | `references/modes.md` | scaffold \| ingest \| promote \| align \| optimize \| classify-only |
-| 2 分层 | `references/tiers.md` | tier 标签 + 升格四条件 |
+| 2 分层 | `references/tiers.md`（术语词见 `surface-terms.md`） | tier 标签 + 升格四条件 |
 | 3 生命周期 | `references/lifecycle.md` | bootstrap 只 P0；optimize 以变少为准 |
 | 4 图策略 | `references/diagram-policy.md` | 定向可薄 protocol；大图默认不升 standing |
 | 5 预算/渐进 | `references/budgets.md` · `progressive-disclosure.md` · `scripts/verify_doc_budgets.py` | 超限 → relocate/condense；**红不得标 optimize done** |
 | 6 读集 | `references/changing-read.md` | Changing→Read 补丁；pack 公开面与仓 protocol **分表** |
-| 闸 | `references/anti-patterns.md` · `references/checkers.md` | A–F + Determinism |
+| 6b 术语 | `references/term-canon.md`（涉命名/词表时） | 准入/拒收；standing 禁贴全表 |
+| 闸 | `references/anti-patterns.md` · `references/checkers.md` | A–G + Determinism |
 
 ## 输入（可很轻）
 

@@ -60,7 +60,7 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 | 类 | Skill | 管什么 | 不管 |
 |----|-------|--------|------|
 | Framing | `cn-tool-framing` | 工具主类、DevTool MVP/OOS、工具口径指标、handoff 目标 | 业务 JTBD、`cn-sw-*` 壳细部、受管 md 协议正文 |
-| Policy | `cn-docs-protocol` | 受管 md 分层/升格/预算/渐进；最小路径配置（standing/protocol/review/map/artifact/generated）；图升格政策；Changing→Read | 域架构百科、业务 JTBD、skill 壳定稿、ai-dev 实现环正文（ai-dev **消费**读点与路径） |
+| Policy | `cn-docs-protocol` | 受管 md 分层/升格/预算/渐进；最小路径配置（standing/protocol/review/map/artifact/generated/term-canon）；图升格政策；Changing→Read；目标仓规范术语准入 | 域架构百科、业务 JTBD、skill 壳定稿、ai-dev 实现环正文（ai-dev **消费**读点与路径）；业务词条正文（词条住目标仓 term home） |
 
 各面自有 `OWNERSHIP.surface.md`。Product steward **未建目录前**不要假装已有归属面。
 

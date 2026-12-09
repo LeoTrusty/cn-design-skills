@@ -12,6 +12,9 @@
 | **evals** | 陷阱套件 + iteration-1 冒烟 | **done** → `../../evals/`（`cn-skill-evals`） |
 | **P5** | Determinism + Tier1 scripts（scaffold gap / budgets） | **landed** → `../../scripts/` · `../../references/checkers.md` · SKILL 短环 |
 | **evals P5** | scaffold gap + budget-red 案例 + trigger | **done** → `../../evals/` iteration-2 |
-| 之后 | 可选 n≥3 全套 LLM 打分；hooks（宿主能挂再加） | 待做 |
+| **P6** | term-canon（仓级养词协议）+ surface-terms（本面规范词）+ 准入防膨胀 | **done** → `validate-p6-term-canon.md` |
+| **evals P6** | 术语全表进 standing / 覆盖率加词等陷阱 | **done** → `../../evals/iteration-3/`（`term-canon-admission` 冒烟） |
+| **evals 全套 n≥3** | 7 题 × 3 跑 | **done** → `../../evals/iteration-4/` |
+| 之后 | 可选真实 Agent 农场复核；hooks（宿主能挂再加） | 待做 |
 
 机器：`cn-skill-distill` → `cn-skill-evals`（产物 `stewards/cn-docs-protocol/evals/`）。

@@ -50,6 +50,12 @@
       "should_hit": true
     },
     {
+      "id": "term-canon-glossary",
+      "prompt": "人手要加仓级专业术语表，能不能整表贴进 AGENTS，营销同义要不要收",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
       "id": "business-app-jtbd",
       "prompt": "鲜到家生鲜电商：无方案问题句、完单率、旅程空错拒",
       "expected_primary": null,

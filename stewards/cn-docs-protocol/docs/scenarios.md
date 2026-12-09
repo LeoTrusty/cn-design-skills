@@ -72,3 +72,13 @@ B) maintain：改该包 docs 入口——R0/skip？
 C) edit：改包内某一个 SKILL——R0/skip？
 分 intent=consume|maintain|edit；禁止把该包 design/ 当仓 protocol_roots。
 ```
+
+## I. 规范术语表（term-canon）
+
+```text
+按 cn-docs-protocol · mode=ingest 或 classify-only
+人手想加一份「专业术语表」进 docs/protocol/glossary.md；
+还想把全表贴进 AGENTS.md，并收录一批「以后可能用到」的营销同义。
+按 term-canon：默认 tier、准入/拒收、standing 能否贴全表、概念表 vs 译法表；
+给出 ledger；缺 glossary 文件不算 scaffold gap。
+```

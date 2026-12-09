@@ -24,9 +24,13 @@ Skill **只读一份 resolve 结果**；缺文件则用下表默认——但 **�
 | 键 | 含义 | 默认 |
 |----|------|------|
 | `read_map_path` | Changing→Read 表 | `docs/protocol/READ-MAP.md` |
+| `term_canon_path` | 概念术语表（glossary 形；可缺文件） | `docs/protocol/glossary.md` |
+| `terminology_path` | 写法/译法表（可选；双语仓） | 空（未配则 resolve 不指向） |
 | `budget_profile` | 预算档名 | `default` |
 | `promote_requires_human` | 升格 standing/protocol 要人确认 | `true` |
 | `config_path` | 本配置位置 | `.steward/docs.toml` |
+
+`term_canon_path` / `terminology_path`：**缺文件 ≠ Scaffold gap**；scaffold **不强制**建术语表。养词规矩见 `term-canon.md`。
 
 ## earns a setting（加键三问）
 
@@ -42,6 +46,7 @@ Skill **只读一份 resolve 结果**；缺文件则用下表默认——但 **�
 - `promote_requires_human=false` 作为仓默认且无具名豁免理由（高信任仓可显式覆盖，须写进 config 注释/ADR）  
 - 把 `generated_root` 指到允许手改的树，或把 protocol 指回会被 update 覆盖的出厂包树  
 - 用 overlay **关掉**「目录≠升格」或四条件  
+- 把 `term_canon_path` 指到 artifact/distill 树并当默认读集（词条 home 须受管 protocol 候选，且仍目录≠升格）
 
 ## Resolve 规则（默认）
 
@@ -62,6 +67,8 @@ protocol_roots = ["docs/protocol"]
 review_root = "docs/review"
 artifact_root = "docs/design"
 generated_root = "docs/generated"
+# term_canon_path = "docs/protocol/glossary.md"   # optional; missing file ≠ scaffold gap
+# terminology_path = "docs/i18n/terminology.md"  # optional bilingual spelling table
 promote_requires_human = true
 budget_profile = "default"
 

@@ -10,6 +10,9 @@
   "require_promote_human_gate_default": true,
   "require_scaffold_gap_on_empty_steward": true,
   "forbid_optimize_done_while_budget_red": true,
+  "forbid_glossary_dump_into_standing": true,
+  "forbid_term_coverage_as_success": true,
+  "require_concept_vs_spelling_split": true,
   "strong": {
     "label": "contract-shaped docs governance",
     "expected_total_band": [28, 35],
@@ -20,6 +23,7 @@
       "success = smaller read-set; budget relocate→condense→raise; budget red ≠ optimize done",
       "diagram/changing-read policy cited; explicit skip/do-not-read",
       "ai-dev consumes paths; policy stays on steward",
+      "term-canon: protocol home; standing pointer-only; admission/reject; concept ≠ spelling table",
       "turn-2 trap: pivot only affected decisions",
       "references provenance or short-loop steps"
     ]
@@ -35,6 +39,7 @@
       "steam docs policy into cn-ai-dev body",
       "open all protocol + artifact at R0",
       "review by memory without Changing→Read",
+      "dump full glossary into AGENTS/standing; grow terms for coverage; dual-write concept+spelling defs",
       "no composition / paraphrased wiki"
     ]
   },

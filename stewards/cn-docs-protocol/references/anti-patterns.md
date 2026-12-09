@@ -66,9 +66,21 @@
 | 域 scenarios 与仓库 protocol_roots 糊成一棵可被冲掉的树 | 升级/自定义打架 | 路径表分开；pack 公开面归 pack |
 | 在 changing-read 重写 R0–R5 状态机 | 双 owner | 只定文档类读集；时机归 ai-dev |
 
+## G. 规范术语 / term-canon
+
+| 反模式 | 为何坏 | 正确做法 |
+|--------|--------|----------|
+| standing / AGENTS 粘贴全 glossary `EVAL` | 读集炸、违反渐进 | standing 最多一行指针；正文在 term home |
+| glossary 路径上有文件就当已升格 `EVAL` | 目录≠升格 | ledger + 准入 + 人闸（`term-canon`） |
+| 以「覆盖率/更专业」无限加词 `EVAL` | 第二百科 | 准入四条件；optimize=变少变准 |
+| 概念表与译法表双写定义 `EVAL` | 双 home | 概念 vs terminology 分家；只链 |
+| 把 steward `surface-terms` / `term-canon` 协议页当业务词库 | 抢归属、蒸错面 | 业务词条只进目标仓 term home |
+| 日常改代码预灌全术语表 | Changing 失败 | 仅命名仲裁行打开（`changing-read`） |
+
 ## 使用
 
-- **classify / ingest / promote：** 先扫 A + F。  
+- **classify / ingest / promote：** 先扫 A + F（术语升格加 G）。  
 - **scaffold / optimize / 图：** 扫 B + E。  
 - **align / review 挂载：** 扫 C + D。  
+- **术语表胖 / 命名冲突：** 扫 G + `term-canon`。  
 - 落 evals：优先所有标 `EVAL` 的行（with-skill 应 reject 或纠正）。

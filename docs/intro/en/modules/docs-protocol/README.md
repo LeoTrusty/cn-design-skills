@@ -16,6 +16,7 @@ Business JTBD, skill-shell design, and the coding loop each have packs. **How ma
 - Label managed md by tier (standing / protocol / unmanaged…); propose promote via the four gates
 - Resolve a minimal path table (including `.steward/docs.toml`) and run scaffold / budget checkers
 - Emit Changing→Read by intent so you do not preload artifact / intro / all protocol
+- Govern how a target repo keeps a **term canon** (admission / reject / anti-bloat; entry bodies live in-repo, not in the steward)
 
 This repo marks `docs/intro/**` as **unmanaged** on purpose: human intro may exist, but it is not default Agent protocol.
 

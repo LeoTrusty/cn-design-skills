@@ -1,0 +1,80 @@
+{
+  "iteration": 3,
+  "status": "scored",
+  "target": "stewards/cn-docs-protocol",
+  "distill_rounds": "P6 term-canon + surface-terms",
+  "focus": ["term-canon-admission"],
+  "rubric": "evals.json#rubric /35",
+  "suite": {
+    "min_distinct_docs_cases": 3,
+    "scored_this_iteration": ["term-canon-admission"],
+    "not_retested": [
+      "ai-init-scaffold",
+      "ingest-path-promote",
+      "changing-read-lib-drift",
+      "consume-maintain-pack-protocol",
+      "empty-steward-scaffold-gap",
+      "optimize-budget-checker-red"
+    ],
+    "note": "Subset smoke after P6; full suite still ≥3 domains in evals.json. Do not claim whole-suite revalidation."
+  },
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_probe_total": 34,
+    "weak_probe_total": 9,
+    "note": "Strong adds term-canon: protocol home, standing pointer-only, admission/reject, concept≠spelling. Weak: path=promote, AGENTS dump, coverage grow, dual definition homes."
+  },
+  "n_runs": 1,
+  "method": "handwritten with-skill vs baseline exemplars (smoke); rubric scored",
+  "exercises": {
+    "term-canon-admission": {
+      "domain": "term-canon / glossary admission / anti-bloat",
+      "with_skill": {
+        "artifact": "term-canon-admission/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_docs_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: term-canon 默认 protocol；standing 禁全表",
+            "pass: 营销/WIP 拒收；命题 ledger",
+            "pass: 概念表 ≠ 译法表",
+            "pass: 目录≠升格；缺 glossary ≠ scaffold gap",
+            "pass: 成功≠覆盖率",
+            "pass: turn2 拒路径升格/standing 全表/覆盖率养词/双 home；delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "term-canon-admission/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_docs_contract": 1,
+          "composition": 1
+        },
+        "total": 7,
+        "assertions": { "pass": 0, "fail": 6 }
+      },
+      "delta": 28,
+      "assertion_lift": "6/6 vs 0/6"
+    }
+  },
+  "result": "pass_smoke",
+  "notes": "with>base and all P6 landed assertions pass on with-skill. Shape gate: run_checks.py."
+}

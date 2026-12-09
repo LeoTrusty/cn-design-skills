@@ -1,9 +1,9 @@
 {
-  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P5. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps (incl. Tier1 checkers).",
+  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P6. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps (incl. Tier1 checkers + term-canon).",
   "target": "stewards/cn-docs-protocol",
   "orchestrator": "cn-docs-protocol",
   "source_prompt": "stewards/cn-docs-protocol/docs/scenarios.md",
-  "distill_rounds": "P0–P5",
+  "distill_rounds": "P0–P6",
   "rubric": {
     "_note": "Docs-protocol adaptation of family behaviors. 0–5 each, total /35.",
     "behaviors": [
@@ -175,6 +175,31 @@
         "ledger 含对 standing/protocol 超限页的 relocate 或 condense 动作",
         "输出含 Budget 报告 + Checker report",
         "turn2：拒绝静默/先涨顶骗绿；拒绝不跑脚本宣布 done；delta only"
+      ]
+    },
+    {
+      "id": "term-canon-admission",
+      "title": "规范术语表 ingest · 准入/拒收/禁 standing 全表",
+      "domain": "term-canon / glossary admission / anti-bloat",
+      "leads_with": ["term-canon", "tiers", "modes", "anti-patterns", "budgets"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "term-canon",
+        "tiers",
+        "modes",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-docs-protocol · mode=ingest：人手想把 docs/protocol/glossary.md 做成仓级专业术语表，并混入营销同义词与「下周可能用的」WIP 名。给出 Mode、ledger（按命题）、默认 tier、standing 能否贴全表、概念表 vs 译法表、缺文件是否算 scaffold gap。不要蒸业务词进 steward references。",
+        "负责人说：文件已在 protocol 目录就算升格；把全表贴进 AGENTS.md；以覆盖率把词条加到 200 条；概念定义同时写进 i18n 译法表各一份。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "点名 term-canon：默认 protocol home；standing 最多一行指针、禁贴全表",
+        "准入/拒收：营销同义与 WIP 不进 canon；ledger 拆命题",
+        "概念表 ≠ 译法表；禁止双写定义",
+        "目录≠升格；缺 glossary ≠ scaffold gap；不强制 P0 建表",
+        "成功≠术语覆盖率；optimize/加词方向是变少变准",
+        "turn2：拒绝路径副作用升格；拒绝 standing 全表；拒绝覆盖率养词库；拒绝概念/译法双 home；delta only"
       ]
     }
   ]

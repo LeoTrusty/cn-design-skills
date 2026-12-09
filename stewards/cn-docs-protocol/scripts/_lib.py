@@ -22,6 +22,8 @@ DEFAULTS: dict[str, Any] = {
     "generated_root": "docs/generated",
     "unmanaged_globs": ["**/notes/**", "**/distill/**", "**/CHAT*"],
     "read_map_path": "docs/protocol/READ-MAP.md",
+    "term_canon_path": "docs/protocol/glossary.md",
+    "terminology_path": "",
     "budget_profile": "default",
     "promote_requires_human": True,
     "index": {"map": "docs/MAP.md", "status": "STATUS.md"},

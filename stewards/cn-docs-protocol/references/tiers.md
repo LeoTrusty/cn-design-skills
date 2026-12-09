@@ -14,6 +14,8 @@
 
 **Document type 不扩大 scope：** 教程只教本页 outcome；参考只定义本页 lookup。子孙细节链到 owning 页，高层只写目的/责任/高阶行为。
 
+**规范术语表**（目标仓概念 glossary）默认按 **protocol** lookup 养：一词一义、薄条目；standing 不贴全表。准入/拒收/防膨胀 → `term-canon.md`。本 steward 自有词 → `surface-terms.md`。
+
 ## 升格四条件（须同时 · 默认）
 
 1. Agent **不读就会做错行为**（假完成、抹配置、读错契约、进错 `review_root`）。  

@@ -53,4 +53,5 @@ JIT：层 2 只留轻量标识（路径、查询、read when）；层 3/4 用读
 - 深树 references 或 SKILL 内联大段政策（违反 index-only）。  
 - 把渐进披露做成配置布尔「enable_progressive」——**本页即政策**，不设开关。  
 - 把不可错安全/预算 Forbidden **只**放在按需页且无 CI/hooks 兜底。  
-- 为「用 / 改」建平行 `docs/read` 与 `docs/write` 双树（改 Changing 表意图列）。
+- 为「用 / 改」建平行 `docs/read` 与 `docs/write` 双树（改 Changing 表意图列）。  
+- 在 standing 粘贴全术语表（词条 home 在 protocol；规矩见 `term-canon`）。

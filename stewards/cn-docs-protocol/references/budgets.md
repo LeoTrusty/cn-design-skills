@@ -8,6 +8,7 @@ Ceilings are **guardrails, not reduction targets**（对齐 deepseek `verify-doc
 |--------|--------|------------------|
 | 根 standing（AGENTS 等） | ≤ **80 行**（或 profile 词顶 ≈ 2000 词量级仓可自定，但须显式） | ① 细则 relocate → protocol ② condense ③ 显式涨顶 |
 | protocol 单页 | ≤ **500 行** | 拆子页 / 下沉例子；禁堆教程 |
+| 概念术语表（term-canon home） | 同 protocol 单页顶；**薄条目**优先 | 删并/ demote 词条；禁涨顶养词库；规矩见 `term-canon` |
 | 入口 SKILL（steward/pack） | ≤ **500 行**；index-only | 细节 → 一层 `references/` |
 | scenarios 整页 | 场景块宜 ≤ **12**；单块可粘贴 | 按域拆页 |
 | Map | 只登记 beachhead / 触达行 | 禁止目录旅游加行 |

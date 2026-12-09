@@ -16,6 +16,7 @@ AI coding 仓很容易「文档越写越多」：README 变百科、草稿当协
 - 给受管 md 打 tier（standing / protocol / unmanaged…），按升格四条件提案
 - 配最小路径表（含 `.steward/docs.toml`）、跑 scaffold / 预算机检
 - 按改动意图给 Changing→Read，避免开场灌 artifact / intro / 全 protocol
+- 定目标仓 **规范术语**怎么养（准入/拒收/防膨胀；词条正文在仓内 glossary，不在 steward）
 
 本仓的 `docs/intro/**` 刻意标成 **unmanaged**：给人看的介绍可以存在，但默认不进 Agent 协议读集。
 

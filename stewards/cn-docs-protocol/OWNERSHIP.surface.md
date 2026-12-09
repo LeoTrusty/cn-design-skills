@@ -12,6 +12,8 @@
 | Changing→Read / consume·maintain·edit / read when | `references/changing-read.md` |
 | 模式定义 | `references/modes.md` |
 | 反模式 / 边界闸 | `references/anti-patterns.md` |
+| 目标仓规范术语（准入/拒收/防膨胀；非词条库） | `references/term-canon.md` |
+| 本 steward 规范词 | `references/surface-terms.md` |
 | Tier1 checkers / Determinism 表 | `references/checkers.md` · `scripts/` |
 
 ## Link out（不深写）

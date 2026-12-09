@@ -1,6 +1,6 @@
 # cn-docs-protocol evals（steward）
 
-蒸馏 **P0–P5** 落地后的路由近失 + **≥3 异域 docs 治理案例** + turn2 陷阱（含 Tier1 checker）。  
+蒸馏 **P0–P6** 落地后的路由近失 + **≥3 异域 docs 治理案例** + turn2 陷阱（含 Tier1 checker · term-canon）。  
 产物在 `stewards/cn-docs-protocol/evals/`（非 `packs/`）。`cn-skill-evals` 对本面以用户指定 / distill 交接的 steward 路径为准（对齐 `cn-tool-framing/evals`）。
 
 ## 文件
@@ -26,12 +26,13 @@
 | `consume-maintain-pack-protocol` | consume/maintain/edit pack | 用时灌 design；改积木灌全 pack；硬规则只靠文档 |
 | `empty-steward-scaffold-gap` | Tier1 / scaffold gap | 缺文件标 done；关预算/软通过 |
 | `optimize-budget-checker-red` | Tier1 / budgets | 先涨顶骗绿；不跑脚本宣布 optimize done |
+| `term-canon-admission` | term-canon / 准入防膨胀 | 目录=升格；AGENTS 贴全表；覆盖率养词；概念/译法双写 |
 
 ## Trigger 近失（摘要）
 
 | 应命中 | 不应命中 |
 |--------|----------|
-| scaffold / ingest / review_root / Changing→Read / consume·maintain / 图升格 / **空 steward gap** / **budget 红否决 done** | 鲜到家 JTBD · CLI vs MCP · skillware Surface · ai-dev 改码 · 域 `cn-*-design` · skill-creator |
+| scaffold / ingest / review_root / Changing→Read / consume·maintain / 图升格 / **空 steward gap** / **budget 红否决 done** / **术语表准入** | 鲜到家 JTBD · CLI vs MCP · skillware Surface · ai-dev 改码 · 域 `cn-*-design` · skill-creator |
 
 ## Iteration log
 
@@ -39,6 +40,8 @@
 |-----------|-----------|---------------------|
 | 1 | 前 3 题（P0–P3 冒烟 n=1） | 35/7 · 34/7 · 34/7 → **pass**（mean Δ≈27.3） |
 | 2 | P5：`empty-steward-scaffold-gap` · `optimize-budget-checker-red` | 手写 with/baseline 冒烟 → **pass_smoke** |
+| 3 | P6：`term-canon-admission`（子集） | 35/7 · Δ+28 · 断言 6/6 → **pass_smoke** |
+| 4 | **全套 7 题 × n=3** | suite Δ≈+27；均非 within noise → **pass** |
 
 ## 检查
 

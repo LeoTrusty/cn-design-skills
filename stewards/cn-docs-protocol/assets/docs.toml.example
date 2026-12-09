@@ -15,6 +15,8 @@ unmanaged_globs = [
   # "docs/intro/**",  # family / bilingual intro trees
 ]
 read_map_path = "docs/protocol/READ-MAP.md"
+# term_canon_path = "docs/protocol/glossary.md"   # concept glossary; missing ≠ scaffold gap
+# terminology_path = "docs/i18n/terminology.md"  # optional bilingual spelling table
 budget_profile = "default"
 promote_requires_human = true
 

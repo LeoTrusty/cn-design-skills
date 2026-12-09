@@ -26,7 +26,8 @@
 | **Consume：可安装插件/包的公开调用面**（按文档开口 / 跑其编排入口） | standing + 该包 **公开调用说明书**（scenarios 或等价 README 入口） | 该包公开边界/分层 SoT 页，**迷路才开** | 该包 **artifact 定稿树**（如 `docs/design/`）；过程稿（如 `distill/`）；把插件树当仓库 `protocol_roots`；仓级用户文档里对该包的复述索引 |
 | **Maintain：该包文档入口**（改调用说明书 / GUIDE / 分层 SoT） | standing + 该包 **分层 SoT** + 触达页 | 本 steward 预算/双 home 闸（若动仓级索引） | 该包全部实现积木/deep-dive；无关定稿全集 |
 | **Edit：包内单 skill / 模块正文**（改某一 `SKILL.md` 或等价积木） | standing + **该** skill 正文 + 一层 references + 相关归属表行 | 邻接模块仅当契约交叉点名 | 整包 `docs/` 旅游；全部 sibling 模块；design/distill |
-| **受管 md / review 根 / 预算 / 升格** | **本 steward** SKILL + resolved config | `tiers` · `budgets` · `config-min`（按需 `lifecycle` / `diagram-policy` / `progressive-disclosure`） | 域架构定稿环；业务产品定稿；把插件产品壳细部当仓 protocol |
+| **受管 md / review 根 / 预算 / 升格** | **本 steward** SKILL + resolved config | `tiers` · `budgets` · `config-min`（按需 `lifecycle` / `diagram-policy` / `progressive-disclosure` / `term-canon`） | 域架构定稿环；业务产品定稿；把插件产品壳细部当仓 protocol |
+| **规范术语 / 命名仲裁**（概念冲突、双语写法、公开合同用词） | standing +（有则）`term_canon_path` 触达行 | `term-canon` 准入闸；有 `terminology_path` 且涉译法时再开写法表 | 日常改代码预灌全 glossary；把 steward `surface-terms` 当业务词库 |
 | **文档漂移嫌疑** | standing + 嫌疑路径 + **代码/机检** | `align` 模式；`tiers` 真源阶梯 | 只读旧散文「以文档为准」 |
 | **包面 / 远程 / 客户端组件…**（仓自有 defensive 表） | standing + 仓内 Changing→Read **命中页** | 同页 review 规则 | 打开未命中的 sibling 页「全读一遍」 |
 | **纯研究 / 不问实现** | 可选薄 standing | 无强制 protocol | 默认不灌 Map 全表 |
