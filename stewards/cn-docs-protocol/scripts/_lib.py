@@ -24,6 +24,7 @@ DEFAULTS: dict[str, Any] = {
     "read_map_path": "docs/protocol/READ-MAP.md",
     "term_canon_path": "docs/protocol/glossary.md",
     "terminology_path": "",
+    "decision_root": "",
     "budget_profile": "default",
     "promote_requires_human": True,
     "index": {"map": "docs/MAP.md", "status": "STATUS.md"},

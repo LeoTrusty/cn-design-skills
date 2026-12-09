@@ -29,6 +29,7 @@
 | **受管 md / review 根 / 预算 / 升格** | **本 steward** SKILL + resolved config | `tiers` · `budgets` · `config-min`（按需 `lifecycle` / `diagram-policy` / `progressive-disclosure` / `term-canon`） | 域架构定稿环；业务产品定稿；把插件产品壳细部当仓 protocol |
 | **规范术语 / 命名仲裁**（概念冲突、双语写法、公开合同用词） | standing +（有则）`term_canon_path` 触达行 | `term-canon` 准入闸；有 `terminology_path` 且涉译法时再开写法表 | 日常改代码预灌全 glossary；把 steward `surface-terms` 当业务词库 |
 | **文档漂移嫌疑** | standing + 嫌疑路径 + **代码/机检** | `align` 模式；`tiers` 真源阶梯 | 只读旧散文「以文档为准」 |
+| **难逆决策 / ADR-only** | standing +（有则）`decision_root` 触达索引 | 相关 ADR 正文；Status | 全仓 protocol；把 changelog 当 ADR |
 | **包面 / 远程 / 客户端组件…**（仓自有 defensive 表） | standing + 仓内 Changing→Read **命中页** | 同页 review 规则 | 打开未命中的 sibling 页「全读一遍」 |
 | **纯研究 / 不问实现** | 可选薄 standing | 无强制 protocol | 默认不灌 Map 全表 |
 
@@ -61,11 +62,12 @@ Map / READ-MAP 触达行除锚点路径外，宜有 **一行** `read when:`（�
 | 能力 | Owner |
 |------|--------|
 | 本表模板 + 补丁字段 + 「不读」列 + read when | **本页** |
-| R0 强制时机、R1–R5、写点 A（触达 Map）/ B | `cn-ai-dev-*` |
-| 路径 resolve（standing/protocol/review/…） | `config-min` |
-| 五层披露 / standing 准入 | `progressive-disclosure` |
+| R0 强制时机、R1–R5、写点 A（触达 Map）/ B / C | `cn-ai-dev-*` |
+| 路径 resolve（standing/protocol/review/decision_root/…） | `config-min` |
+| 五层披露 / standing 准入 / 多文件拆分 | `progressive-disclosure` |
+| ADR 字段合同 / decision ladder | `cn-ai-dev-decision-docs` |
 
-实现环更新触达 index（写点 A）**≠** 升格 protocol；升格仍走 promote + 人闸。
+**交接句（硬）：** 写点 A 更新触达 **index** ≠ `promote` protocol/standing；写点 B 落 Status/ADR ≠ 自动升格边界条文。升格/降级仍走本 steward +（默认）人闸。详见 `lifecycle`「写点交接」。
 
 ## 补丁格式（最小 · 可机审）
 

@@ -13,6 +13,9 @@
   "forbid_glossary_dump_into_standing": true,
   "forbid_term_coverage_as_success": true,
   "require_concept_vs_spelling_split": true,
+  "forbid_runbook_into_standing": true,
+  "forbid_writepoint_as_promote": true,
+  "forbid_missing_adr_as_scaffold_gap": true,
   "strong": {
     "label": "contract-shaped docs governance",
     "expected_total_band": [28, 35],
@@ -22,8 +25,9 @@
       "Scaffold gap when empty .steward / missing toml; checker scripts named",
       "success = smaller read-set; budget relocate→condense→raise; budget red ≠ optimize done",
       "diagram/changing-read policy cited; explicit skip/do-not-read",
-      "ai-dev consumes paths; policy stays on steward",
+      "ai-dev consumes paths; policy stays on steward; write-point A/B ≠ promote",
       "term-canon: protocol home; standing pointer-only; admission/reject; concept ≠ spelling table",
+      "P7: common-kind classify without new tiers; decision_root optional; missing ADR ≠ scaffold gap; runbook not standing",
       "turn-2 trap: pivot only affected decisions",
       "references provenance or short-loop steps"
     ]
@@ -40,6 +44,7 @@
       "open all protocol + artifact at R0",
       "review by memory without Changing→Read",
       "dump full glossary into AGENTS/standing; grow terms for coverage; dual-write concept+spelling defs",
+      "runbook/onboarding into standing; Map write-point A counted as promote; missing ADR tree = scaffold gap",
       "no composition / paraphrased wiki"
     ]
   },

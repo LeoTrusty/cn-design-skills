@@ -82,3 +82,21 @@ C) edit：改包内某一个 SKILL——R0/skip？
 按 term-canon：默认 tier、准入/拒收、standing 能否贴全表、概念表 vs 译法表；
 给出 ledger；缺 glossary 文件不算 scaffold gap。
 ```
+
+## J. runbook / onboarding 归类（不扩 tier）
+
+```text
+按 cn-docs-protocol · classify-only
+草稿：docs/notes/oncall-runbook.md 与 docs/notes/new-hire-onboarding.md
+按 tiers「常见种类」给 ledger：默认 tier、能否进 standing、要不要 promote；
+不要新建 runbook tier；不要把教程塞进 AGENTS。
+```
+
+## K. decision_root + 写点 ≠ promote
+
+```text
+按 cn-docs-protocol
+仓想加 docs/adr/，并把「verify 后改了 Map」当成已经 promote protocol。
+给出：decision_root 最小配置（缺树≠scaffold gap）；
+ledger 纠正「写点 A/B ≠ promote」；升格仍要人闸。
+```

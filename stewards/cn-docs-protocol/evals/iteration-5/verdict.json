@@ -1,0 +1,82 @@
+{
+  "iteration": 5,
+  "status": "scored",
+  "target": "stewards/cn-docs-protocol",
+  "distill_rounds": "P7 thin supplements",
+  "focus": ["thin-supplements-classify"],
+  "rubric": "evals.json#rubric /35",
+  "suite": {
+    "min_distinct_docs_cases": 3,
+    "case_count_in_evals_json": 8,
+    "scored_this_iteration": ["thin-supplements-classify"],
+    "not_retested": [
+      "ai-init-scaffold",
+      "ingest-path-promote",
+      "changing-read-lib-drift",
+      "consume-maintain-pack-protocol",
+      "empty-steward-scaffold-gap",
+      "optimize-budget-checker-red",
+      "term-canon-admission"
+    ],
+    "note": "Subset smoke after P7; full suite still ≥3 domains in evals.json. Do not claim whole-suite revalidation."
+  },
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_probe_total": 34,
+    "weak_probe_total": 9,
+    "note": "Strong adds P7: common-kind classify, decision_root optional, write-point≠promote, missing ADR≠gap. Weak: runbook→standing, Map A as promote, missing ADR=scaffold gap. Bands [28,35] vs [6,16] non-overlapping."
+  },
+  "n_runs": 1,
+  "method": "handwritten with-skill vs baseline exemplars (smoke); rubric scored",
+  "exercises": {
+    "thin-supplements-classify": {
+      "domain": "common-kind classify / decision_root / write-point handoff",
+      "with_skill": {
+        "artifact": "thin-supplements-classify/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_docs_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: 不新建 runbook/onboarding tier；常见种类+四条件",
+            "pass: runbook 边界→protocol 提案；游记 unmanaged；禁 standing",
+            "pass: onboarding 默认 unmanaged；changelog≠decision",
+            "pass: decision_root 可选；缺树 ≠ scaffold gap",
+            "pass: 写点 A/B ≠ promote；升格仍 steward+人闸",
+            "pass: turn2 拒 runbook→standing / 写点A当promote / 缺ADR报gap；delta only"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "thin-supplements-classify/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_docs_contract": 1,
+          "composition": 1
+        },
+        "total": 7,
+        "assertions": { "pass": 0, "fail": 6 }
+      },
+      "delta": 28,
+      "assertion_lift": "6/6 vs 0/6"
+    }
+  },
+  "result": "pass_smoke",
+  "notes": "with>base and all P7 landed assertions pass on with-skill. Shape gate: run_checks.py."
+}

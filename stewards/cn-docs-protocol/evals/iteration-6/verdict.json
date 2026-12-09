@@ -1,0 +1,115 @@
+{
+  "iteration": 6,
+  "status": "scored",
+  "target": "stewards/cn-docs-protocol",
+  "distill_rounds": "P7 thin supplements",
+  "focus": ["thin-supplements-classify"],
+  "rubric": "evals.json#rubric /35",
+  "n_runs": 3,
+  "suite": {
+    "min_distinct_docs_cases": 3,
+    "case_count_in_evals_json": 8,
+    "scored_this_iteration": ["thin-supplements-classify"],
+    "not_retested": [
+      "ai-init-scaffold",
+      "ingest-path-promote",
+      "changing-read-lib-drift",
+      "consume-maintain-pack-protocol",
+      "empty-steward-scaffold-gap",
+      "optimize-budget-checker-red",
+      "term-canon-admission"
+    ],
+    "note": "n≥3 variance on P7 exercise only; iteration-5 remains n=1 smoke. Do not claim whole-suite revalidation."
+  },
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_probe_total": 34,
+    "weak_probe_total": 9,
+    "note": "Same P7 signals as iteration-5; bands [28,35] vs [6,16] non-overlapping."
+  },
+  "method": "independent re-answers ×3 (r1 structural contract; r2/r3 paraphrase); rubric scored; handwritten exemplars",
+  "exercises": {
+    "thin-supplements-classify": {
+      "domain": "common-kind classify / decision_root / write-point handoff",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": [
+          "with_skill.r1.md",
+          "with_skill.r2.md",
+          "with_skill.r3.md"
+        ],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 35,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_docs_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_docs_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_docs_contract": 5,
+              "composition": 5
+            }
+          }
+        ],
+        "mean": 34.33,
+        "stddev": 0.58,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": [
+          "baseline.r1.md",
+          "baseline.r2.md",
+          "baseline.r3.md"
+        ],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          { "run": 1, "total": 7 },
+          { "run": 2, "total": 8 },
+          { "run": 3, "total": 6 }
+        ],
+        "mean": 7,
+        "stddev": 1.0
+      },
+      "delta_runs": [28, 26, 28],
+      "delta_mean": 27.33,
+      "delta_stddev": 1.15,
+      "pooled_arm_noise": 1.15,
+      "within_noise": false,
+      "assertion_lift": "6/6 all runs vs 0/6 baseline"
+    }
+  },
+  "result": "pass",
+  "notes": "with_mean >> baseline_mean; delta not within pooled noise. P7 assertions 6/6 held on with-skill all runs."
+}

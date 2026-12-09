@@ -50,7 +50,16 @@ Map 行：有真实路径/契约锚点才填；禁止为「看起来完整」补
 3. 只回写触达的 standing/protocol/index；generated **重跑**不手改。  
 4. 冲突记 Status/decision；禁止用新散文覆盖红测结论。
 
-与 `cn-ai-dev`：实现环写点更新 **触达 index**；**升格/降级协议面**仍走本 steward（promote/demote），实现环不静默升格。
+### 与 `cn-ai-dev` 写点交接（硬）
+
+| ai-dev 写点 | 允许动 | **不等于** |
+|-------------|--------|------------|
+| **A**（verify 后） | 触达 **index**（Map 行/锚点） | promote / demote `protocol`·`standing` |
+| **B**（review / 难逆） | **Status**；有则 `decision_root` 下 ADR | 把实现游记升格进 protocol；跳过人闸 |
+| **C**（政策真变） | Constitution **短条**提案 | 同回合灌 architecture / runbook 进 standing |
+| **Align** | 漂移表 → 触达 index 回写 | 散文盖过红测；顺手升格未证边界 |
+
+**升格/降级协议面**只走本 steward（`promote` / `demote` + 默认人确认）。实现环 **消费** resolved 路径与 Changing→Read，**不拥有**治理正文。
 
 ## optimize forever
 

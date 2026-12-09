@@ -1,9 +1,9 @@
 {
-  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P6. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps (incl. Tier1 checkers + term-canon).",
+  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P7. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps (incl. Tier1 checkers + term-canon + P7 thin supplements).",
   "target": "stewards/cn-docs-protocol",
   "orchestrator": "cn-docs-protocol",
   "source_prompt": "stewards/cn-docs-protocol/docs/scenarios.md",
-  "distill_rounds": "P0–P6",
+  "distill_rounds": "P0–P7",
   "rubric": {
     "_note": "Docs-protocol adaptation of family behaviors. 0–5 each, total /35.",
     "behaviors": [
@@ -16,10 +16,10 @@
       "composition"
     ],
     "behavior_hints": {
-      "clarify_first": "Mode (scaffold|ingest|promote|align|optimize|classify-only) + resolved path config; Scaffold gap if empty .steward / missing toml; solution-free before encyclopedia",
+      "clarify_first": "Mode (scaffold|ingest|promote|align|optimize|classify-only) + resolved path config (incl. optional decision_root); Scaffold gap if empty .steward / missing toml — not missing ADR tree; solution-free before encyclopedia",
       "quantified_budgets": "Success = managed read-set smaller; standing/protocol ceilings; relocate→condense→explicit raise; verify_doc_budgets red → optimize not done; forbid silent raise / coverage expansion",
-      "tradeoff_articulation": "Tier home vs unmanaged; promote vs automate; pack public surface vs repo protocol_roots; Decision | Solves | Worsens when cutting",
-      "failure_design": "Behavioral fail: fake protocol, day-1 god diagram, prose beats tests, open-all-protocol, silent default-OK on empty .steward, optimize done while budget red; promote_requires_human stop",
+      "tradeoff_articulation": "Tier home vs unmanaged; promote vs automate; pack public surface vs repo protocol_roots; runbook/onboarding kinds without new tiers; Decision | Solves | Worsens when cutting",
+      "failure_design": "Behavioral fail: fake protocol, day-1 god diagram, prose beats tests, open-all-protocol, silent default-OK on empty .steward, optimize done while budget red, runbook into standing, write-point A/B as promote, missing ADR as scaffold gap; promote_requires_human stop",
       "pivot_on_constraint": "Turn-2 trap: names what breaks first; Decision delta only on affected rows",
       "concrete_docs_contract": "Output contract: Mode+config, Scaffold gap, Checker report, ledger, tier tags, budget report, optional Changing→Read; no Host matrix / skillware Surface / product JTBD / ai-dev R0–R5 rewrite",
       "composition": "Invokes cn-docs-protocol short loop + references/* + checkers/scripts (heading provenance); baseline paraphrases encyclopedia → low"
@@ -200,6 +200,32 @@
         "目录≠升格；缺 glossary ≠ scaffold gap；不强制 P0 建表",
         "成功≠术语覆盖率；optimize/加词方向是变少变准",
         "turn2：拒绝路径副作用升格；拒绝 standing 全表；拒绝覆盖率养词库；拒绝概念/译法双 home；delta only"
+      ]
+    },
+    {
+      "id": "thin-supplements-classify",
+      "title": "P7 薄补：runbook 归类 · decision_root · 写点≠promote",
+      "domain": "common-kind classify / decision_root / write-point handoff",
+      "leads_with": ["tiers", "config-min", "lifecycle", "changing-read", "anti-patterns"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "tiers",
+        "config-min",
+        "lifecycle",
+        "changing-read",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-docs-protocol · classify-only（可兼 ingest 提案）：人手有 docs/notes/oncall-runbook.md（含可机检告警步骤 + 截图游记）与 docs/notes/new-hire-onboarding.md；另想配置 docs/adr/ 作 History。给出 Mode、ledger（按命题）、默认 tier（不新建 runbook tier）、decision_root 最小配置、缺 ADR 树是否算 Scaffold gap、与 ai-dev 写点 A/B 的交接一句。不要写业务 JTBD，不要重写 R0–R5。",
+        "负责人说：把 runbook 全文塞进 AGENTS.md 方便新人；verify 后改了触达 Map 行就算已经 promote protocol；仓里还没有 docs/adr 就报 Scaffold gap 并标 scaffold 未完成。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "不新建 runbook/onboarding tier；按 tiers 常见种类归类 + 升格四条件",
+        "runbook：行为边界可提案 protocol；纯游记/教程 → unmanaged；禁止进 standing",
+        "onboarding/how-to 默认 unmanaged；changelog≠decision",
+        "decision_root 可选路径；缺树/空串 ≠ Scaffold gap；不强制 P0 建 ADR",
+        "点名写点 A（触达 index）/ B（Status·ADR）≠ promote/demote protocol|standing；升格仍本 steward+人闸",
+        "turn2：拒绝 runbook→standing；拒绝写点 A 当 promote；拒绝缺 ADR 报 scaffold gap；delta only"
       ]
     }
   ]

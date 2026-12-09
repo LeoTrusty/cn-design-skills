@@ -10,10 +10,12 @@
   - 不要叫：随便说的「文档类型文件夹名」。
 - **home**：该事实唯一正文所在；别处只链。对齐 one home per fact。  
   - 不要叫：每一个提到它的副本都是 home。
-- **standing**：每会话短命令（1–3 行 + 链）；非教程堆。  
+- **standing**：每会话短命令（1–3 行 + 链）；非教程堆。可多文件（`standing_paths`），拆分见 `progressive-disclosure`。  
 - **protocol**：Agent 不读会做错的边界/调用合同。  
+- **decision**：难逆 why（ADR / History 索引）；路径键 `decision_root`；**不是** changelog。  
 - **unmanaged**：可存在于仓内、默认不进 Agent 读集；**未升格**。  
-- **目录≠升格**：落在 `protocol_roots` 内只是候选区，升格是 ledger 决策。
+- **目录≠升格**：落在 `protocol_roots` 内只是候选区，升格是 ledger 决策。  
+- **常见种类≠新 tier**：ops/runbook、onboarding、changelog 等只做归类指引（见 `tiers`），不扩类型表。
 
 ## 模式与阶段
 
@@ -35,7 +37,8 @@
 - **beachhead**：Map 上少量触达行（非目录旅游）。  
 - **read when**：beachhead 一行路由合同（何时打开该锚点）。  
 - **consume / maintain / edit**：对可安装包——用公开面 / 改文档入口 / 改单模块正文；读集分表。  
-- **pack 公开面 ≠ `protocol_roots`**：跨仓安装面与仓协议候选区分表，禁止双 home。
+- **pack 公开面 ≠ `protocol_roots`**：跨仓安装面与仓协议候选区分表，禁止双 home。  
+- **写点 A/B ≠ promote**：ai-dev 更新触达 index / Status·ADR **不是**升格 protocol/standing；升格归本 steward。见 `lifecycle`。
 
 ## 术语两层（防混）
 

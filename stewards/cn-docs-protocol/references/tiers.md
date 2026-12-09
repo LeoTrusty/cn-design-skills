@@ -16,6 +16,18 @@
 
 **规范术语表**（目标仓概念 glossary）默认按 **protocol** lookup 养：一词一义、薄条目；standing 不贴全表。准入/拒收/防膨胀 → `term-canon.md`。本 steward 自有词 → `surface-terms.md`。
 
+## 常见种类 → tier（不扩类型）
+
+下列是 **归类指引**，不是新 tier。仍过升格四条件；目录落点 ≠ 已升格。
+
+| 种类 | 默认归宿 | 硬禁止 |
+|------|----------|--------|
+| **ops / runbook**（值班步骤、故障处置） | 改 Agent/人行为且机检不能单独表达 → **protocol**；纯操作游记 / 截图教程 → **unmanaged** | 进 **standing** 当教程；用 runbook 散文盖过告警/CI |
+| **onboarding / how-to** | **unmanaged**（或 artifact 阶段讲义）；outcome 页可链 protocol home | 升 standing「方便新人」；与 protocol 双写细则 |
+| **changelog / release notes** | **unmanaged**（或发布系统生成） | 当成 **decision**/ADR；塞进 standing |
+| **ADR / History 索引** | **decision**（树根路径见 `config-min` · `decision_root`） | 日常 commit 游记冒充 ADR；把 ADR 正文贴进 Map |
+| **CONSTRAINTS / 质量闸短条** | **standing**（可与 AGENTS 分文件，见 `progressive-disclosure`） | 把长 lint 百科堆进 standing |
+
 ## 升格四条件（须同时 · 默认）
 
 1. Agent **不读就会做错行为**（假完成、抹配置、读错契约、进错 `review_root`）。  

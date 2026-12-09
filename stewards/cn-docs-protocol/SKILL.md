@@ -4,7 +4,8 @@ description: >
   Steward managed docs for AI-coding repos: classify tiers, ingest human drafts,
   promote/align/optimize protocol surfaces, enforce budgets and progressive
   disclosure, govern target-repo term-canon admission, resolve minimal path
-  config (standing/protocol/review/map/artifact/generated/term-canon), run
+  config (standing/protocol/review/map/artifact/generated/term-canon/decision_root),
+  classify common kinds (runbook/onboarding/changelog) without new tiers, run
   Tier1 checkers (scaffold gap / budgets). Use for docs governance, review-root
   config, glossary/term admission, or "should this md be protocol". Do NOT use
   for domain architecture (cn-*-design), business JTBD (cn-product), or skill

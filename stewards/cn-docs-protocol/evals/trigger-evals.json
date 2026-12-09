@@ -56,6 +56,18 @@
       "should_hit": true
     },
     {
+      "id": "runbook-kind-classify",
+      "prompt": "值班 runbook 和新人 onboarding md 该进哪一层，能不能塞进 AGENTS，要不要新建 runbook 文档类型",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
+      "id": "decision-root-writepoint",
+      "prompt": "想配 docs/adr，verify 改 Map 算不算已经 promote，缺 ADR 树是不是 scaffold gap",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
       "id": "business-app-jtbd",
       "prompt": "鲜到家生鲜电商：无方案问题句、完单率、旅程空错拒",
       "expected_primary": null,

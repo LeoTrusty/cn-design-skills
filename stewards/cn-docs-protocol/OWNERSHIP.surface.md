@@ -3,9 +3,9 @@
 | Concern | Owner |
 |---------|--------|
 | Orchestration / 短环 / 模式 | `cn-docs-protocol`（本 SKILL） |
-| Tier 与升格四条件 | `references/tiers.md` |
-| 最小路径配置 | `references/config-min.md` |
-| scaffold→promote→align/optimize | `references/lifecycle.md` |
+| Tier 与升格四条件；常见种类→tier（runbook/onboarding/changelog，不扩类型） | `references/tiers.md` |
+| 最小路径配置（含 optional `decision_root`、多文件 standing） | `references/config-min.md` |
+| scaffold→promote→align/optimize；ai-dev 写点 A/B/C 交接 | `references/lifecycle.md` |
 | 字数/行预算与涨顶流程 | `references/budgets.md` |
 | 五层披露 / standing 准入 / JIT 边界（非宿主 compaction） | `references/progressive-disclosure.md` |
 | 架构图是否升格 | `references/diagram-policy.md` |
@@ -20,7 +20,8 @@
 
 | Need | Link |
 |------|------|
-| 实现环读点 R0–R5、写点 A/B、瘦 Map 写法 | `cn-ai-dev-project-context` · `cn-ai-dev-autonomy-contract`（**消费**本面路径与 Read map，不拥有治理正文） |
+| 实现环读点 R0–R5、写点 A/B/C、瘦 Map 写法 | `cn-ai-dev-project-context` · `cn-ai-dev-autonomy-contract`（**消费**本面路径与 Read map；写点≠promote） |
+| ADR 字段 / decision ladder | `cn-ai-dev-decision-docs`（本面只定 `decision_root` 与 decision tier） |
 | 域 pack 公开调用面正文（如 skillware scenarios） | 各 `packs/cn-*`；本面只定「算不算 protocol / 如何升格」 |
 | Skill 产品壳三分 / overlay 键设计 | `cn-sw-config-overlay`（可借鉴「键即承诺」；不跑全套 skillware-design） |
 | 假完成否决 / 校验分层（借鉴，不抄全壳） | `cn-sw-determinism-boundary` · `cn-sw-verification-stack` |

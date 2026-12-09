@@ -65,6 +65,9 @@
 | 双写同一事实到 pack 与 steward | 漂移 | 一归宿，别处链接 |
 | 域 scenarios 与仓库 protocol_roots 糊成一棵可被冲掉的树 | 升级/自定义打架 | 路径表分开；pack 公开面归 pack |
 | 在 changing-read 重写 R0–R5 状态机 | 双 owner | 只定文档类读集；时机归 ai-dev |
+| 写点 A/B 当 `promote` 完成 `EVAL` | 静默升格、假协议 | index/Status/ADR ≠ 升格；promote+人闸 |
+| runbook / onboarding 进 standing「方便新人」`EVAL` | 读集炸 | 见 `tiers` 常见种类；教程 unmanaged |
+| 缺 ADR 树 / 空 `decision_root` 报 Scaffold gap `EVAL` | 逼 Day-1 百科 | 缺文件≠gap；难逆后再养 |
 
 ## G. 规范术语 / term-canon
 
