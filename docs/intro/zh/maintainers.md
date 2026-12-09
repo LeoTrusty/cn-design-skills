@@ -11,7 +11,7 @@
 | 审定稿翻盘/缺章 | `cn-design-doc-review` + pack overlay |
 | 加深/新增积木（pack 或 steward） | `cn-skill-distill` → 默认交接 `cn-skill-evals` |
 | 仓发布面（intro / README / MAP / `.steward`） | `cn-docs-protocol` |
-| 认门 / 边界（非 pack） | [stewards.md](./stewards.md) · [`stewards/README.md`](../../../stewards/README.md) |
+| 认门 / 边界（非 pack） | [stewards.md](./stewards.md) · [modules/tool-framing](./modules/tool-framing/) · [modules/docs-protocol](./modules/docs-protocol/) · [`stewards/README.md`](../../../stewards/README.md) |
 
 ## 双语维护
 

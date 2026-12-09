@@ -61,18 +61,33 @@ claude --plugin-dir ./packs/cn-frontend
 
 ## Packs → 子模块文档
 
-| Pack | 入口 | 理念 | 文档 |
-|------|------|------|------|
-| product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/intro/zh/modules/product/) |
-| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | **[GUIDE](./packs/cn-frontend/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/frontend/)） |
-| mobile | `cn-mobile-design` | — | **[GUIDE](./packs/cn-mobile/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/mobile/)） |
-| agent | `cn-agent-design` | — | **[GUIDE](./packs/cn-agent/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/agent/)） |
-| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | **[GUIDE](./packs/cn-backend/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/backend/)） |
-| delivery | `cn-delivery-design` | — | [modules/delivery](./docs/intro/zh/modules/delivery/) |
-| skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | **[GUIDE](./packs/cn-skillware/docs/GUIDE.md)**（仓级仅[链接桩](./docs/intro/zh/modules/skillware/)） |
-| ai-dev | `cn-ai-dev-design` | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md)（无 modules 专页） |
+**背景：** 每个 pack 是可单独安装的**域插件**：把模糊意图收成该域的可落盘定稿（预算、决策表、故障表），而不是背网红架构图。日常故事多是 product handoff → FE/BE/… → delivery；要做可安装 skill 产品走 skillware；人少介入改代码走 ai-dev。横切的工具形态 / docs 治理 → 下表 **Stewards**，别塞进业务 pack。
 
-一览表：[docs/intro/zh/packs.md](./docs/intro/zh/packs.md) · 概念：[concepts](./docs/intro/zh/concepts.md)
+| Pack | 入口 | 背景 / 理念 | 文档 |
+|------|------|-------------|------|
+| product | `cn-product-design` | 范围未定就写路由/QPS → 先薄 PRD + MVP/拒做 + handoff · [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/intro/zh/modules/product/) |
+| frontend | `cn-frontend-design` | Web/SEO/BFF 易空谈框架 → 预算逼架构（CWV/状态/取数）· [philosophy](./packs/cn-frontend/docs/philosophy.md) | **[GUIDE](./packs/cn-frontend/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/frontend/)） |
+| mobile | `cn-mobile-design` | App/离线/跨端易堆平台细节 → 冷启、包体积、离线与平台矩阵先定 | **[GUIDE](./packs/cn-mobile/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/mobile/)） |
+| agent | `cn-agent-design` | 工具 Agent 易只聊模型 → 工具/记忆/权限/成本与失败态 | **[GUIDE](./packs/cn-agent/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/agent/)） |
+| backend | `cn-backend-design` | 「高并发」空话 → 换成 QPS/一致性/故障模式 · [philosophy](./packs/cn-backend/docs/philosophy.md) | **[GUIDE](./packs/cn-backend/docs/GUIDE.md)**（[桩](./docs/intro/zh/modules/backend/)） |
+| delivery | `cn-delivery-design` | 只会「上 CI」→ 流水线、发布、回滚与可测交付 | [modules/delivery](./docs/intro/zh/modules/delivery/) |
+| skillware | `cn-skillware-design` | 玩具单文件 SKILL → 生产级壳（脚本闸/配置三分/宿主矩阵）· [philosophy](./packs/cn-skillware/docs/philosophy.md) | **[GUIDE](./packs/cn-skillware/docs/GUIDE.md)**（仓级仅[链接桩](./docs/intro/zh/modules/skillware/)） |
+| ai-dev | `cn-ai-dev-design` | Agent 乱改代码无闸 → 可逆自治 / 不可逆人闸 / 证据停在 ready-for-PR · [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md)（无 modules 专页） |
+
+一览表：[docs/intro/zh/packs.md](./docs/intro/zh/packs.md) · 概念：[concepts](./docs/intro/zh/concepts.md) · 组合：[composition](./docs/intro/zh/composition.md)
+
+---
+
+## Stewards → 子模块文档
+
+**背景：** 上表 Packs 管的是「做产品 / 前后端 / skill 壳 / 改代码」等**域定稿**。还有两类横切问题不该塞进某个业务 pack——工具主类还没定（CLI vs MCP vs skill），以及仓里受管文档怎么分层、升格、砍读集。这两类放在 `stewards/`：与 packs **平级**、可蒸馏，但**不能**当域插件单独安装；也不是业务 JTBD，也不是 skill 壳定稿。
+
+总览 → [docs/intro/zh/stewards.md](./docs/intro/zh/stewards.md) · [`stewards/README.md`](./stewards/README.md)
+
+| Steward | 入口 | 背景 / 管什么 | 文档 |
+|---------|------|---------------|------|
+| tool-framing | `cn-tool-framing` | 工具形态未定就冲进 skillware / 误用 product → 先切主类 + MVP/OOS + handoff | [modules/tool-framing](./docs/intro/zh/modules/tool-framing/) · [`SKILL`](./stewards/cn-tool-framing/SKILL.md) |
+| docs-protocol | `cn-docs-protocol` | 文档越写越多、草稿当协议、Agent 灌全仓 → 分层 / 升格 / 预算 / 路径闸 | [modules/docs-protocol](./docs/intro/zh/modules/docs-protocol/) · [`SKILL`](./stewards/cn-docs-protocol/SKILL.md) |
 
 ---
 
@@ -82,12 +97,10 @@ claude --plugin-dir ./packs/cn-frontend
 
 | 路径 | 是什么 |
 |------|--------|
-| `packs/cn-*` | 可安装域插件（上表） |
-| `stewards/cn-*` | 家族治理面（**非 pack**）：工具 framing + 受管 docs |
+| `packs/cn-*` | 可安装域插件（Packs 表） |
+| `stewards/cn-*` | 家族治理面（Stewards 表；**非 pack**） |
 | `docs/intro/{zh,en}/` | 给人看的仓级介绍（双语） |
 | `.steward/` | docs 路径闸（`docs.toml`） |
-
-**Stewards：** [`stewards/README.md`](./stewards/README.md) · 介绍 [docs/intro/zh/stewards.md](./docs/intro/zh/stewards.md) — 现有 `cn-tool-framing`、`cn-docs-protocol`。
 
 ---
 

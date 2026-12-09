@@ -2,16 +2,17 @@
 
 [中文](../zh/stewards.md) · [EN index](./README.md)
 
+When the tool shape is still unclear, or managed docs in the repo keep growing into noise—those are **not** jobs for a domain pack.  
 `stewards/` sits **beside** `packs/`: distillable, **not** installable domain plugins. They cover tool-shape framing and managed-docs policy — **not** business JTBD, and **not** skill-shell architecture.
 
-> **Source of truth lives under `stewards/`, not this page.** Repo intro stays an index + boundary map so we do not duplicate `SKILL.md` / `references/`.
+> **Source of truth lives under `stewards/`.** Repo intro keeps background and boundaries; it does not restate `SKILL.md` / `references/`. Human deep-dives → [modules/tool-framing](./modules/tool-framing/) · [modules/docs-protocol](./modules/docs-protocol/).
 
 ## Current surfaces
 
-| Steward | Owns | Entry | Light prompts |
-|---------|------|-------|---------------|
-| [cn-tool-framing](../../../stewards/cn-tool-framing/) | Tool primary class (CLI / MCP / skill / companion…) → MVP/OOS → handoff | [`SKILL.md`](../../../stewards/cn-tool-framing/SKILL.md) | [scenarios](../../../stewards/cn-tool-framing/docs/scenarios.md) |
-| [cn-docs-protocol](../../../stewards/cn-docs-protocol/) | Managed md tiers / promote / budgets; `.steward` path gate | [`SKILL.md`](../../../stewards/cn-docs-protocol/SKILL.md) | [scenarios](../../../stewards/cn-docs-protocol/docs/scenarios.md) |
+| Steward | Owns | Human intro | Entry | Light prompts |
+|---------|------|-------------|-------|---------------|
+| [cn-tool-framing](../../../stewards/cn-tool-framing/) | Tool primary class (CLI / MCP / skill / companion…) → MVP/OOS → handoff | [modules/tool-framing](./modules/tool-framing/) | [`SKILL.md`](../../../stewards/cn-tool-framing/SKILL.md) | [scenarios](../../../stewards/cn-tool-framing/docs/scenarios.md) |
+| [cn-docs-protocol](../../../stewards/cn-docs-protocol/) | Managed md tiers / promote / budgets; `.steward` path gate | [modules/docs-protocol](./modules/docs-protocol/) | [`SKILL.md`](../../../stewards/cn-docs-protocol/SKILL.md) | [scenarios](../../../stewards/cn-docs-protocol/docs/scenarios.md) |
 
 Directory index → [`stewards/README.md`](../../../stewards/README.md). This repo’s path gate → [`.steward/docs.toml`](../../../.steward/docs.toml). Beachheads → [`docs/MAP.md`](../../MAP.md).
 

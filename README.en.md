@@ -56,16 +56,33 @@ npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-fro
 
 ## Packs → module docs
 
-| Pack | Entry | Philosophy | Docs |
-|------|-------|------------|------|
-| product | `cn-product-design` | [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/intro/en/modules/product/) |
-| frontend | `cn-frontend-design` | [philosophy](./packs/cn-frontend/docs/philosophy.md) | **[GUIDE](./packs/cn-frontend/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/frontend/)) |
-| mobile | `cn-mobile-design` | — | **[GUIDE](./packs/cn-mobile/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/mobile/)) |
-| agent | `cn-agent-design` | — | **[GUIDE](./packs/cn-agent/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/agent/)) |
-| backend | `cn-backend-design` | [philosophy](./packs/cn-backend/docs/philosophy.md) | **[GUIDE](./packs/cn-backend/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/backend/)) |
-| delivery | `cn-delivery-design` | — | [modules/delivery](./docs/intro/en/modules/delivery/) |
-| skillware | `cn-skillware-design` | [philosophy](./packs/cn-skillware/docs/philosophy.md) | **[GUIDE](./packs/cn-skillware/docs/GUIDE.md)** (repo [stub](./docs/intro/en/modules/skillware/) only) |
-| ai-dev | `cn-ai-dev-design` | [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md) (no modules page) |
+**Background:** Each pack is an installable **domain plugin**: turn a fuzzy ask into a persistable design for that domain (budgets, decision tables, failure tables)—not viral-diagram memorization. Typical story: product handoff → FE/BE/… → delivery; shipable skill products → skillware; sparse-human coding → ai-dev. Cross-cutting tool shape / docs governance → **Stewards** below—do not stuff those into a business pack.
+
+| Pack | Entry | Background / philosophy | Docs |
+|------|-------|-------------------------|------|
+| product | `cn-product-design` | Routes/QPS before scope → thin PRD + MVP/refusals + handoff first · [philosophy](./packs/cn-product/docs/philosophy.md) | [modules/product](./docs/intro/en/modules/product/) |
+| frontend | `cn-frontend-design` | Web/SEO/BFF talks that name frameworks → budgets force architecture (CWV/state/fetch) · [philosophy](./packs/cn-frontend/docs/philosophy.md) | **[GUIDE](./packs/cn-frontend/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/frontend/)) |
+| mobile | `cn-mobile-design` | App/offline/cross-platform detail piles → cold start, size, offline, platform matrix first | **[GUIDE](./packs/cn-mobile/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/mobile/)) |
+| agent | `cn-agent-design` | Tool agents that only discuss models → tools/memory/permissions/cost + failure modes | **[GUIDE](./packs/cn-agent/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/agent/)) |
+| backend | `cn-backend-design` | Vague “high traffic” → QPS/consistency/failure modes · [philosophy](./packs/cn-backend/docs/philosophy.md) | **[GUIDE](./packs/cn-backend/docs/GUIDE.md)** ([stub](./docs/intro/en/modules/backend/)) |
+| delivery | `cn-delivery-design` | “Just add CI” → pipeline, release, rollback, testable delivery | [modules/delivery](./docs/intro/en/modules/delivery/) |
+| skillware | `cn-skillware-design` | Toy single-file SKILL → production shell (script gates/config layers/host matrix) · [philosophy](./packs/cn-skillware/docs/philosophy.md) | **[GUIDE](./packs/cn-skillware/docs/GUIDE.md)** (repo [stub](./docs/intro/en/modules/skillware/) only) |
+| ai-dev | `cn-ai-dev-design` | Agents editing code with no gates → reversible autonomy / irreversible human gates / stop at ready-for-PR · [philosophy](./packs/cn-ai-dev/docs/philosophy.md) | [pack README](./packs/cn-ai-dev/README.md) (no modules page) |
+
+Index: [packs.md](./docs/intro/en/packs.md) · [concepts](./docs/intro/en/concepts.md) · [composition](./docs/intro/en/composition.md)
+
+---
+
+## Stewards → module docs
+
+**Background:** The Packs table above covers **domain settled design** (product / FE-BE / skill shell / coding loop). Two cross-cutting jobs do not belong in a business pack—tool shape still unclear (CLI vs MCP vs skill), and how managed docs get tiered, promoted, and budgeted. Those live under `stewards/`: **beside** packs, distillable, but **not** installable as domain plugins; not business JTBD, not skill-shell architecture.
+
+Overview → [docs/intro/en/stewards.md](./docs/intro/en/stewards.md) · [`stewards/README.md`](./stewards/README.md)
+
+| Steward | Entry | Background / owns | Docs |
+|---------|-------|-------------------|------|
+| tool-framing | `cn-tool-framing` | Jumping into skillware (or misusing product) before the tool class is set → primary class + MVP/OOS + handoff first | [modules/tool-framing](./docs/intro/en/modules/tool-framing/) · [`SKILL`](./stewards/cn-tool-framing/SKILL.md) |
+| docs-protocol | `cn-docs-protocol` | Docs grow forever, drafts treated as protocol, agents preload the tree → tiers / promote / budgets / path gate | [modules/docs-protocol](./docs/intro/en/modules/docs-protocol/) · [`SKILL`](./stewards/cn-docs-protocol/SKILL.md) |
 
 ---
 
@@ -75,12 +92,10 @@ Agents editing this repo: start with **[AGENTS.md](./AGENTS.md)** (boundaries + 
 
 | Path | Role |
 |------|------|
-| `packs/cn-*` | Installable domain plugins (table above) |
-| `stewards/cn-*` | Family governance (**not** packs): tool framing + managed docs |
+| `packs/cn-*` | Installable domain plugins (Packs table) |
+| `stewards/cn-*` | Family governance (Stewards table; **not** packs) |
 | `docs/intro/{zh,en}/` | Human-facing repo intro (bilingual) |
 | `.steward/` | Docs path gate (`docs.toml`) |
-
-**Stewards:** [`stewards/README.md`](./stewards/README.md) · intro [docs/intro/en/stewards.md](./docs/intro/en/stewards.md) — currently `cn-tool-framing`, `cn-docs-protocol`.
 
 ---
 

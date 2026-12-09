@@ -2,16 +2,17 @@
 
 [English](../en/stewards.md) · [中文索引](./README.md)
 
-`stewards/` 与 `packs/` **平级**：可蒸馏、**不可单独当域插件安装**。管工具开工切刀与受管 docs 政策——**不是**业务 JTBD，也**不是** skill 产品壳定稿。
+开工工具形态还没定、或仓里受管文档越写越乱——这两类问题**不是**某个业务域 pack 的事。  
+`stewards/` 与 `packs/` **平级**：可蒸馏、**不能**当域插件单独安装。管工具开工切刀与受管 docs 政策——**不是**业务 JTBD，也**不是** skill 产品壳定稿。
 
-> **对外真源在 `stewards/`，不在本页。** 仓级 intro 只留索引与边界，避免与 `SKILL.md` / `references/` 双写。
+> **对外真源在 `stewards/`。** 仓级 intro 只写背景与边界；细则不复述 `SKILL.md` / `references/`。人读展开 → [modules/tool-framing](./modules/tool-framing/) · [modules/docs-protocol](./modules/docs-protocol/)。
 
 ## 现有面
 
-| Steward | 管什么 | 入口 | 轻开口 |
-|---------|--------|------|--------|
-| [cn-tool-framing](../../../stewards/cn-tool-framing/) | 工具主类（CLI / MCP / skill / companion…）→ MVP/OOS → handoff | [`SKILL.md`](../../../stewards/cn-tool-framing/SKILL.md) | [scenarios](../../../stewards/cn-tool-framing/docs/scenarios.md) |
-| [cn-docs-protocol](../../../stewards/cn-docs-protocol/) | 受管 md 分层 / 升格 / 预算；`.steward` 路径闸 | [`SKILL.md`](../../../stewards/cn-docs-protocol/SKILL.md) | [scenarios](../../../stewards/cn-docs-protocol/docs/scenarios.md) |
+| Steward | 管什么 | 人读介绍 | 入口 | 轻开口 |
+|---------|--------|----------|------|--------|
+| [cn-tool-framing](../../../stewards/cn-tool-framing/) | 工具主类（CLI / MCP / skill / companion…）→ MVP/OOS → handoff | [modules/tool-framing](./modules/tool-framing/) | [`SKILL.md`](../../../stewards/cn-tool-framing/SKILL.md) | [scenarios](../../../stewards/cn-tool-framing/docs/scenarios.md) |
+| [cn-docs-protocol](../../../stewards/cn-docs-protocol/) | 受管 md 分层 / 升格 / 预算；`.steward` 路径闸 | [modules/docs-protocol](./modules/docs-protocol/) | [`SKILL.md`](../../../stewards/cn-docs-protocol/SKILL.md) | [scenarios](../../../stewards/cn-docs-protocol/docs/scenarios.md) |
 
 目录总表 → [`stewards/README.md`](../../../stewards/README.md)。本仓路径闸 → [`.steward/docs.toml`](../../../.steward/docs.toml)。触达索引 → [`docs/MAP.md`](../../MAP.md)。
 

@@ -20,7 +20,7 @@
 | `docs/protocol/` | 仓级受管协议（升格后） | 空目录 ≠ 已升格 |
 | `docs/review/` · `docs/design/` · `docs/generated/` | review / 定稿产物 / 生成物根 | 默认介绍读集 |
 | `packs/*/docs/` | **可安装模块自己的**公开面（GUIDE / scenarios …） | 仓级 `intro` 复述百科 |
-| `stewards/*/docs/` | steward 场景与 distill | 用户介绍 |
+| `stewards/*/docs/` | steward 场景与 distill | 用户介绍（人读介绍在 `docs/intro/*/modules/{tool-framing,docs-protocol}/`） |
 
 ## Bilingual convention · 双语约定
 
