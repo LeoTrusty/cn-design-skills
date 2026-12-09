@@ -15,7 +15,7 @@ This repo **distills system-design / interview corpora into composable blocks** 
 | Interview → senior path | [Senior path](./senior-path.md) |
 | Per-domain deep dive | [modules/](./modules/README.md) |
 | End-to-end journeys | [XianDaoJia](./journeys/xiandaojia.md) · [A-share Skillware](./journeys/ashare-skillware.md) |
-| Maintainers | [Maintainers](./maintainers.md) · [Multica](../../multical.md) |
+| Maintainers | [Maintainers](./maintainers.md) |
 
 `cn-ai-dev` has **no modules pages** — see [packs.md](./packs.md#cn-ai-dev), [philosophy](../../../packs/cn-ai-dev/docs/philosophy.md), [landing roadmap](../../../packs/cn-ai-dev/docs/landing-roadmap.en.md), and [pack README](../../../packs/cn-ai-dev/README.md).
 

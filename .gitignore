@@ -10,3 +10,4 @@ __pycache__/
 docs/design/
 .claude/settings.local.json
 lx-ai-dev
+.multica/

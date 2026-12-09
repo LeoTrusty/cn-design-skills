@@ -46,7 +46,6 @@
 | Journey: 鲜到家 | [zh/journeys/xiandaojia.md](./intro/zh/journeys/xiandaojia.md) | [en/journeys/xiandaojia.md](./intro/en/journeys/xiandaojia.md) |
 | Journey: Skillware | [zh/journeys/ashare-skillware.md](./intro/zh/journeys/ashare-skillware.md) | [en/journeys/ashare-skillware.md](./intro/en/journeys/ashare-skillware.md) |
 | Maintainers | [zh/maintainers.md](./intro/zh/maintainers.md) | [en/maintainers.md](./intro/en/maintainers.md) |
-| Multica (ops) | [multical.md](./multical.md) | same |
 
 `cn-ai-dev` 不设 modules 专页；见 packs 一览。旧路径 `docs/intro/zh` · `docs/intro/en` 已迁到 `docs/intro/{zh,en}`。
 

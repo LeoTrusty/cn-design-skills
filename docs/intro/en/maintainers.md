@@ -7,9 +7,8 @@
 | Product design | `cn-*-design` ([modules](./modules/README.md)) |
 | Skillware shell | `cn-skillware-design` |
 | Design-doc review | `cn-design-doc-review` + overlay |
-| Deepen blocks | `cn-skill-distill` → hand off `cn-skill-evals` |
-
-Task templates: [docs/multical.md](../../multical.md)
+| Deepen blocks (pack or steward) | `cn-skill-distill` → hand off `cn-skill-evals` |
+| Repo publish surface (intro / README / MAP / `.steward`) | `cn-docs-protocol` |
 
 ## Bilingual
 

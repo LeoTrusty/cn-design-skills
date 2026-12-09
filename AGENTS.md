@@ -12,6 +12,7 @@
 | `stewards/cn-*` | 家族治理面（可蒸馏、非 pack） | 业务 JTBD；skill 产品壳 |
 | `meta/` | 家族契约 + distill / evals / design-doc-review | 域定稿正文 |
 | `docs/intro/{zh,en}/` | 给人看的仓级介绍（双语） | claim 归属真源；pack 对外面 |
+| `.steward/` | docs 路径闸（`docs.toml`） | 用户介绍 |
 | `hosts/` | 宿主薄入口 | 积木深写 |
 
 现有 steward：`cn-tool-framing`（工具 framing）、`cn-docs-protocol`（受管 docs / 路径配置）。Product steward **未建** → 勿假装已有、勿发明平行面。

@@ -9,9 +9,8 @@
 | 给产品做设计 | 各 `cn-*-design`（见 [modules](./modules/README.md)） |
 | 设计生产级 skill 产品壳 | `cn-skillware-design` |
 | 审定稿翻盘/缺章 | `cn-design-doc-review` + pack overlay |
-| 加深/新增积木 | `cn-skill-distill` → 默认交接 `cn-skill-evals` |
-
-蒸馏任务模板 → [docs/multical.md](../../multical.md)
+| 加深/新增积木（pack 或 steward） | `cn-skill-distill` → 默认交接 `cn-skill-evals` |
+| 仓发布面（intro / README / MAP / `.steward`） | `cn-docs-protocol` |
 
 ## 双语维护
 

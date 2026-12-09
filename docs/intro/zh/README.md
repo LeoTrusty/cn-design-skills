@@ -15,7 +15,7 @@
 | 面试 → 资深路径 | [资深工程师路径](./senior-path.md) |
 | 各子模块深读 | [modules/](./modules/README.md) |
 | 端到端故事 | [鲜到家旅程](./journeys/xiandaojia.md) · [A 股研究 Skillware](./journeys/ashare-skillware.md) |
-| 维护 / 蒸馏 | [维护者](./maintainers.md) · [Multica](../../multical.md) |
+| 维护 / 蒸馏 | [维护者](./maintainers.md) |
 
 `cn-ai-dev` 是工程变更工作流 pack，**不设 modules 专页**；见 [packs 一览](./packs.md#cn-ai-dev)、[设计理念](../../../packs/cn-ai-dev/docs/philosophy.md) 与 [pack README](../../../packs/cn-ai-dev/README.md)。
 
