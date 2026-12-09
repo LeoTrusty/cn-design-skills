@@ -7,7 +7,6 @@ __pycache__/
 .vscode/
 *.html
 !**/assets/**/*.html
-docs/design/
 .claude/settings.local.json
 lx-ai-dev
 .multica/日常迭代小队-需求.md

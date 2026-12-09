@@ -19,6 +19,7 @@
 | `docs/intro/{zh,en}/` | 仓级介绍 / 组合 / 旅程（双语） | pack 对外调用面；Agent 协议面 |
 | `docs/protocol/` | 仓级受管协议（升格后） | 空目录 ≠ 已升格 |
 | `docs/review/` · `docs/design/` · `docs/generated/` | review / 定稿产物 / 生成物根 | 默认介绍读集 |
+| `docs/design/cn-docs-protocol-dev-flow-doc-types.md` | docs-protocol 阶段评估（开发流程×类型；artifact） | standing / protocol；默认 R0 |
 | `packs/*/docs/` | **可安装模块自己的**公开面（GUIDE / scenarios …） | 仓级 `intro` 复述百科 |
 | `stewards/*/docs/` | steward 场景与 distill | 用户介绍（人读介绍在 `docs/intro/*/modules/{tool-framing,docs-protocol}/`） |
 
