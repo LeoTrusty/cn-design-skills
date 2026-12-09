@@ -10,7 +10,8 @@
 1. 找「某类 AI skill 开源怎么做」→ 先扫本表一句话 + GitHub。  
 2. 要翻正文 → 用 **本地路径**（已在同盘 `ai_workflow/` 下）。  
 3. 要上游最新 → 用 **GitHub**；本地可能落后。  
-4. 学到可蒸馏 claim → 走 `cn-skill-distill` 落到**归属面**；勿把本笔记升格成 protocol。
+4. 学到可蒸馏 claim → 走 `cn-skill-distill` 落到**归属面**；勿把本笔记升格成 protocol。  
+5. 对照「cn-ai-dev 外围 / lx 骨架」二次开发 → [`lx-ai-dev-periphery/`](./lx-ai-dev-periphery/README.md)（unmanaged；非 protocol）。
 
 ## 目录
 
