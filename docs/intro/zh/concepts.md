@@ -2,7 +2,24 @@
 
 [English](../en/concepts.md) · [中文索引](./README.md)
 
-权威细则在仓库 `meta/`（中文单一真相）；本文是摘要。跨 pack 怎么串 → [组合用法](./composition.md)。
+权威细则在仓库 `meta/`（中文单一真相）；本文是摘要。跨 pack 怎么串 → [组合用法](./composition.md)。  
+**一词一义（布局 / 维护）** → [`docs/protocol/glossary.md`](../../protocol/glossary.md)（定义真源；本页只扫读）。
+
+## 名词扫读（仓布局）
+
+新人最容易糊的几组；细则与「不要叫」以 glossary 为准。
+
+| 怎么叫 | 人话 | 锚点 |
+|--------|------|------|
+| **pack** | 可安装的域插件（`packs/cn-*`） | [pack](../../protocol/glossary.md#pack) |
+| **steward** | 家族治理面，**不是**域 pack | [steward](../../protocol/glossary.md#steward) |
+| **meta** | 家族契约 + distill / evals 等维护机器 | [meta](../../protocol/glossary.md#meta) |
+| **积木** | pack 里的一块 skill | [积木](../../protocol/glossary.md#block) |
+| **壳** | skill 产品壳（skillware），不是 docs 协议 | [壳](../../protocol/glossary.md#shell) |
+| **蒸馏** | ACCEPT 落到 `references/`；过程稿不进正文 | [蒸馏](../../protocol/glossary.md#distill) |
+| **intro** | 给人看的介绍；**不是**归属真源 | [intro](../../protocol/glossary.md#intro) |
+
+易混：`cn-skill-distill` / `cn-skill-evals`（meta）≠ `cn-skillware` / `cn-sw-*`（壳）。Product steward **未建**。
 
 ## 推理环（每个设计会话）
 

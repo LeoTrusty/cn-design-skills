@@ -9,7 +9,7 @@ This repo **distills system-design / interview corpora into composable blocks** 
 | Goal | Doc |
 |------|-----|
 | Install + prompts | [Getting started](./getting-started.md) |
-| Loop / contract / settled | [Concepts](./concepts.md) |
+| Loop / contract / settled / **vocab skim** | [Concepts](./concepts.md) (one meaning → [glossary](../../protocol/glossary.md)) |
 | **Cross-pack composition** | [Composition](./composition.md) |
 | **Expert pack philosophies** | Root [README.en §Expert stance](../../../README.en.md#expert-stance-pack-philosophies) · product / frontend / backend / skillware / ai-dev `docs/philosophy.md` |
 | Interview → senior path | [Senior path](./senior-path.md) |

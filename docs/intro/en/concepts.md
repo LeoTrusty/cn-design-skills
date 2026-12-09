@@ -2,7 +2,22 @@
 
 [中文](../zh/concepts.md) · [EN index](./README.md)
 
-Authority lives in `meta/` (Chinese SoT). Cross-pack chaining → [composition](./composition.md).
+Authority lives in `meta/` (Chinese SoT). Cross-pack chaining → [composition](./composition.md).  
+**One name, one meaning (layout / maintenance)** → [`docs/protocol/glossary.md`](../../protocol/glossary.md) (definition home; this page is a skim).
+
+## Vocabulary skim (repo layout)
+
+| Term | In plain English | Anchor |
+|------|------------------|--------|
+| **pack** | Installable domain plugin (`packs/cn-*`) | [pack](../../protocol/glossary.md#pack) |
+| **steward** | Family governance surface — **not** a domain pack | [steward](../../protocol/glossary.md#steward) |
+| **meta** | Family contracts + distill / evals machinery | [meta](../../protocol/glossary.md#meta) |
+| **block (积木)** | One skill inside a pack | [block](../../protocol/glossary.md#block) |
+| **shell (壳)** | Skill product shell (skillware), not docs protocol | [shell](../../protocol/glossary.md#shell) |
+| **distill** | ACCEPT lands in `references/`; process drafts stay out | [distill](../../protocol/glossary.md#distill) |
+| **intro** | Human-facing intro — **not** ownership SoT | [intro](../../protocol/glossary.md#intro) |
+
+Do not confuse: `cn-skill-distill` / `cn-skill-evals` (meta) ≠ `cn-skillware` / `cn-sw-*` (shell). Product steward is **not built**.
 
 ## Reasoning loop
 

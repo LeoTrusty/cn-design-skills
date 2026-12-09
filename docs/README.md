@@ -38,7 +38,8 @@
 | Topic | 中文 | English |
 |-------|------|---------|
 | Getting started | [zh/getting-started.md](./intro/zh/getting-started.md) | [en/getting-started.md](./intro/en/getting-started.md) |
-| Concepts | [zh/concepts.md](./intro/zh/concepts.md) | [en/concepts.md](./intro/en/concepts.md) |
+| Concepts（含名词扫读） | [zh/concepts.md](./intro/zh/concepts.md) | [en/concepts.md](./intro/en/concepts.md) |
+| 规范术语（定义真源） | [protocol/glossary.md](./protocol/glossary.md) | 同上（中文 SoT） |
 | **Composition** | [zh/composition.md](./intro/zh/composition.md) | [en/composition.md](./intro/en/composition.md) |
 | **Senior path** | [zh/senior-path.md](./intro/zh/senior-path.md) | [en/senior-path.md](./intro/en/senior-path.md) |
 | Packs index | [zh/packs.md](./intro/zh/packs.md) | [en/packs.md](./intro/en/packs.md) |

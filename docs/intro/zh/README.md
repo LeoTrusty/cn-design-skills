@@ -9,7 +9,7 @@
 | 目的 | 文档 |
 |------|------|
 | 安装 + 复制提示词 | [快速开始](./getting-started.md) |
-| 推理环 / 合同 / Settled | [核心概念](./concepts.md) |
+| 推理环 / 合同 / Settled / **名词扫读** | [核心概念](./concepts.md)（一词一义 → [glossary](../../protocol/glossary.md)） |
 | **跨 pack 怎么组合** | [组合用法](./composition.md) |
 | **各域专家级理念** | 根 [README §专家级](../../../README.md#专家级怎么写各-pack-理念) · product / frontend / backend / skillware / ai-dev 的 `docs/philosophy.md` |
 | 面试 → 资深路径 | [资深工程师路径](./senior-path.md) |
