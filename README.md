@@ -80,6 +80,15 @@ claude --plugin-dir ./packs/cn-frontend
 
 改本仓的 Agent 读 **[AGENTS.md](./AGENTS.md)**（布局边界 + 硬规矩）；人读目录树也可从该文件「布局」表起步。
 
+| 路径 | 是什么 |
+|------|--------|
+| `packs/cn-*` | 可安装域插件（上表） |
+| `stewards/cn-*` | 家族治理面（**非 pack**）：工具 framing + 受管 docs |
+| `docs/intro/{zh,en}/` | 给人看的仓级介绍（双语） |
+| `.steward/` | docs 路径闸（`docs.toml`） |
+
+**Stewards：** [`stewards/README.md`](./stewards/README.md) · 介绍 [docs/intro/zh/stewards.md](./docs/intro/zh/stewards.md) — 现有 `cn-tool-framing`、`cn-docs-protocol`。
+
 ---
 
 ## GitHub Topics / About

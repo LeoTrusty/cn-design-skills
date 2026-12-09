@@ -9,6 +9,7 @@
 | Design-doc review | `cn-design-doc-review` + overlay |
 | Deepen blocks (pack or steward) | `cn-skill-distill` → hand off `cn-skill-evals` |
 | Repo publish surface (intro / README / MAP / `.steward`) | `cn-docs-protocol` |
+| Find the door / boundaries (not packs) | [stewards.md](./stewards.md) · [`stewards/README.md`](../../../stewards/README.md) |
 
 ## Bilingual
 

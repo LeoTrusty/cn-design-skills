@@ -32,4 +32,5 @@ Shards / queues / consistency? → cn-backend
 Canary / IaC / rollback?    → cn-delivery
 Installable skill product?  → cn-skillware
 Autonomous coding loop?     → cn-ai-dev
+Tool class unclear / docs policy? → stewards (not packs) → [stewards.md](./stewards.md)
 ```

@@ -32,6 +32,7 @@ Web / SEO / BFF 塑形？            → cn-frontend
 流水线、金丝雀、IaC？             → cn-delivery
 可安装可配置的 skill 产品？       → cn-skillware
 迭代/重构/高自治改代码？           → cn-ai-dev
+工具主类未定 / 受管 docs 政策？     → stewards（非 pack）→ [stewards.md](./stewards.md)
 ```
 
 命令：`/design-product` · `/design-frontend` · `/design-mobile` · `/design-backend` · `/design-delivery` · `/design-skillware` · `/design-ai-dev` · `/design-agent`

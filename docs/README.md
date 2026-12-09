@@ -43,6 +43,7 @@
 | **Senior path** | [zh/senior-path.md](./intro/zh/senior-path.md) | [en/senior-path.md](./intro/en/senior-path.md) |
 | Packs index | [zh/packs.md](./intro/zh/packs.md) | [en/packs.md](./intro/en/packs.md) |
 | **Modules** | [zh/modules/](./intro/zh/modules/README.md) | [en/modules/](./intro/en/modules/README.md) |
+| **Stewards** | [zh/stewards.md](./intro/zh/stewards.md) | [en/stewards.md](./intro/en/stewards.md) |
 | Journey: 鲜到家 | [zh/journeys/xiandaojia.md](./intro/zh/journeys/xiandaojia.md) | [en/journeys/xiandaojia.md](./intro/en/journeys/xiandaojia.md) |
 | Journey: Skillware | [zh/journeys/ashare-skillware.md](./intro/zh/journeys/ashare-skillware.md) | [en/journeys/ashare-skillware.md](./intro/en/journeys/ashare-skillware.md) |
 | Maintainers | [zh/maintainers.md](./intro/zh/maintainers.md) | [en/maintainers.md](./intro/en/maintainers.md) |
