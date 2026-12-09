@@ -2,6 +2,8 @@
 
 家族级、可蒸馏、**非 pack** 的仓库/工具治理面。与 `packs/` 平级；服务任意 AI coding 仓与工具开工，不只本仓域插件。
 
+仓级介绍（双语链接桩，无双写长文）：[docs/intro/zh/stewards.md](../docs/intro/zh/stewards.md) · [docs/intro/en/stewards.md](../docs/intro/en/stewards.md)
+
 | 类 | 目录 | Skill id | 管什么 |
 |----|------|----------|--------|
 | Framing | `cn-tool-framing/` | `cn-tool-framing` | 工具主类（CLI/skill/MCP…）→ MVP/OOS → handoff |

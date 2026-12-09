@@ -73,6 +73,15 @@ npx skills add https://github.com/LeoTrusty/cn-design-skills --path packs/cn-fro
 
 Agents editing this repo: start with **[AGENTS.md](./AGENTS.md)** (boundaries + hard rules). The layout table there is the SoT for folder roles.
 
+| Path | Role |
+|------|------|
+| `packs/cn-*` | Installable domain plugins (table above) |
+| `stewards/cn-*` | Family governance (**not** packs): tool framing + managed docs |
+| `docs/intro/{zh,en}/` | Human-facing repo intro (bilingual) |
+| `.steward/` | Docs path gate (`docs.toml`) |
+
+**Stewards:** [`stewards/README.md`](./stewards/README.md) · intro [docs/intro/en/stewards.md](./docs/intro/en/stewards.md) — currently `cn-tool-framing`, `cn-docs-protocol`.
+
 ---
 
 ## License

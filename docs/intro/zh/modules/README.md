@@ -5,6 +5,8 @@
 除 **cn-ai-dev**（工程变更工作流，见 [packs.md](../packs.md)）外，每个可组合设计域在此有独立目录。  
 **已有 pack 对外面的模块（如 skillware）只放链接桩**；正文在 `packs/<name>/docs/`。
 
+**Stewards**（`cn-tool-framing` / `cn-docs-protocol`）不是域 pack，**不进本目录** → [../stewards.md](../stewards.md)。
+
 | 目录 | 内容 |
 |------|------|
 | `README.md` | 介绍或指向 pack GUIDE 的桩 |

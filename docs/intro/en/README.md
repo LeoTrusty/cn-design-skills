@@ -14,10 +14,13 @@ This repo **distills system-design / interview corpora into composable blocks** 
 | **Expert pack philosophies** | Root [README.en §Expert stance](../../../README.en.md#expert-stance-pack-philosophies) · product / frontend / backend / skillware / ai-dev `docs/philosophy.md` |
 | Interview → senior path | [Senior path](./senior-path.md) |
 | Per-domain deep dive | [modules/](./modules/README.md) |
+| **Stewards (governance)** | [stewards.md](./stewards.md) (not packs; tool-framing / docs-protocol) |
 | End-to-end journeys | [XianDaoJia](./journeys/xiandaojia.md) · [A-share Skillware](./journeys/ashare-skillware.md) |
 | Maintainers | [Maintainers](./maintainers.md) |
 
 `cn-ai-dev` has **no modules pages** — see [packs.md](./packs.md#cn-ai-dev), [philosophy](../../../packs/cn-ai-dev/docs/philosophy.md), [landing roadmap](../../../packs/cn-ai-dev/docs/landing-roadmap.en.md), and [pack README](../../../packs/cn-ai-dev/README.md).
+
+`stewards/` are **not** installable domain packs and **do not** live under `modules/` — see [stewards.md](./stewards.md) and [`stewards/README.md`](../../../stewards/README.md).
 
 ## Modules at a glance
 

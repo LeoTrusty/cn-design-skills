@@ -5,6 +5,8 @@
 Except **cn-ai-dev** (see [packs.md](../packs.md)), each composable design domain has a folder here.  
 Domains with a pack-owned public surface (e.g. skillware) keep **link stubs only**; canonical text lives under `packs/<name>/docs/`.
 
+**Stewards** (`cn-tool-framing` / `cn-docs-protocol`) are not domain packs and **do not** live here → [../stewards.md](../stewards.md).
+
 | File | Role |
 |------|------|
 | `README.md` | Intro, or stub → pack GUIDE |
