@@ -14,8 +14,10 @@ unmanaged_globs = [
   "**/CHAT*",
   # "docs/intro/**",  # family / bilingual intro trees
 ]
+# research_globs = []  # optional Research allowlist; empty → derive unmanaged∪artifact_root/**
+# research_globs = ["**/notes/**", "docs/design/**", "docs/intro/**"]
 read_map_path = "docs/protocol/READ-MAP.md"
-# term_canon_path = "docs/protocol/glossary.md"   # concept glossary; missing ≠ scaffold gap
+# term_canon_path = "docs/protocol/glossary.md"   # concept glossary; missing file ≠ scaffold gap
 # terminology_path = "docs/i18n/terminology.md"  # optional bilingual spelling table
 # decision_root = "docs/adr"                     # ADR/History tree; missing ≠ scaffold gap
 # standing_paths = ["AGENTS.md", "CONSTRAINTS.md"]  # only if standing admission earns split

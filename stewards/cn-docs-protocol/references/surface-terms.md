@@ -50,4 +50,5 @@
 ## 披露
 
 - **五层交付**：机械硬闸 → 瘦 standing → 路由索引 → 命中正文 → 外链附录。见 `progressive-disclosure.md`。  
-- **R0**：开场最低读集（通常 standing + 触达 Map 行）；非「全 protocol」。
+- **R0**：开场最低读集（通常 standing + 触达 Map 行）；非「全 protocol」。  
+- **Research 读集**：调研/背景对照用的可选打开集；路径键 `research_globs`（resolve 必吐；空则回退 unmanaged∪artifact）；**不是** Map / 实现默认 R0。见 `changing-read` · `config-min`。

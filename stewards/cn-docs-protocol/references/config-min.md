@@ -29,12 +29,14 @@ Skill **只读一份 resolve 结果**；缺文件则用下表默认——但 **�
 | `term_canon_path` | 概念术语表（glossary 形；可缺文件） | `docs/protocol/glossary.md` |
 | `terminology_path` | 写法/译法表（可选；双语仓） | 空（未配则 resolve 不指向） |
 | `decision_root` | ADR / History 索引树根（decision tier 落盘） | 空（未配则 resolve 空串） |
+| `research_globs` | Research 读集 allowlist（调研/背景；**≠** Map / 默认 R0） | `[]`（空 = 消费方回退 `unmanaged_globs` ∪ `artifact_root/**`） |
 | `budget_profile` | 预算档名 | `default` |
 | `promote_requires_human` | 升格 standing/protocol 要人确认 | `true` |
 | `config_path` | 本配置位置 | `.steward/docs.toml` |
 
-`term_canon_path` / `terminology_path` / `decision_root`：**缺文件 ≠ Scaffold gap**；scaffold **不强制**建术语表或 ADR 树。养词 → `term-canon.md`；ADR 字段/写点 B → `cn-ai-dev-decision-docs`（本键只定路径）。  
-`decision_root` 例：`docs/adr`、`doc/adr`；树内索引页属 **decision**，不进默认 R0，除非 Changing→Read / 写点 B 命中。
+`term_canon_path` / `terminology_path` / `decision_root` / `research_globs`：**缺文件或空数组 ≠ Scaffold gap**；scaffold **不强制**建术语表、ADR 树或填满 research。养词 → `term-canon.md`；ADR 字段/写点 B → `cn-ai-dev-decision-docs`；Research 读集语义 → `changing-read`（本键只定路径表，resolve **必须吐出**）。  
+`decision_root` 例：`docs/adr`、`doc/adr`；树内索引页属 **decision**，不进默认 R0，除非 Changing→Read / 写点 B 命中。  
+`research_globs` 例：`["**/notes/**","docs/design/**","docs/intro/**"]`；数组默认 **替换**（不作静默 append）；**禁止**用其内容去登 Map beachhead。
 
 ## earns a setting（加键三问）
 
@@ -51,7 +53,8 @@ Skill **只读一份 resolve 结果**；缺文件则用下表默认——但 **�
 - 把 `generated_root` 指到允许手改的树，或把 protocol 指回会被 update 覆盖的出厂包树  
 - 用 overlay **关掉**「目录≠升格」或四条件  
 - 把 `term_canon_path` 指到 artifact/distill 树并当默认读集（词条 home 须受管 protocol 候选，且仍目录≠升格）  
-- 把 `decision_root` 指到 `protocol_roots` / standing 并默认灌进 R0（decision 非每会话站立）
+- 把 `decision_root` 指到 `protocol_roots` / standing 并默认灌进 R0（decision 非每会话站立）  
+- toml 写了 `research_globs` 但 resolve **不吐出** / 消费方硬编码忽略（dead key）；或把 `research_globs` 当 Map beachhead / 实现环默认 R0（见 `changing-read`「Research 读集」）
 
 ## Resolve 规则（默认）
 
@@ -75,6 +78,7 @@ generated_root = "docs/generated"
 # term_canon_path = "docs/protocol/glossary.md"   # optional; missing file ≠ scaffold gap
 # terminology_path = "docs/i18n/terminology.md"  # optional bilingual spelling table
 # decision_root = "docs/adr"                     # optional ADR/History tree; missing ≠ scaffold gap
+# research_globs = ["**/notes/**", "docs/design/**"]  # optional; empty → derive unmanaged∪artifact
 # standing_paths = ["AGENTS.md", "CONSTRAINTS.md"]  # split only when standing admission earns it
 promote_requires_human = true
 budget_profile = "default"

@@ -1,9 +1,9 @@
 {
-  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P7. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps (incl. Tier1 checkers + term-canon + P7 thin supplements).",
+  "_about": "Content eval suite for steward cn-docs-protocol after distill P0–P7 + Research-read thin patch. Family rule adapted: ≥3 distinct docs-governance cases (job/actor/surface). Path: stewards/cn-docs-protocol/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + EVAL traps (incl. Tier1 checkers + term-canon + P7 + Research 读集 vs Map / dead research_globs).",
   "target": "stewards/cn-docs-protocol",
   "orchestrator": "cn-docs-protocol",
   "source_prompt": "stewards/cn-docs-protocol/docs/scenarios.md",
-  "distill_rounds": "P0–P7",
+  "distill_rounds": "P0–P7 + Research-read patch",
   "rubric": {
     "_note": "Docs-protocol adaptation of family behaviors. 0–5 each, total /35.",
     "behaviors": [
@@ -16,10 +16,10 @@
       "composition"
     ],
     "behavior_hints": {
-      "clarify_first": "Mode (scaffold|ingest|promote|align|optimize|classify-only) + resolved path config (incl. optional decision_root); Scaffold gap if empty .steward / missing toml — not missing ADR tree; solution-free before encyclopedia",
+      "clarify_first": "Mode (scaffold|ingest|promote|align|optimize|classify-only) + resolved path config (incl. optional decision_root / research_globs); Scaffold gap if empty .steward / missing toml — not missing ADR tree or empty research_globs; solution-free before encyclopedia",
       "quantified_budgets": "Success = managed read-set smaller; standing/protocol ceilings; relocate→condense→explicit raise; verify_doc_budgets red → optimize not done; forbid silent raise / coverage expansion",
       "tradeoff_articulation": "Tier home vs unmanaged; promote vs automate; pack public surface vs repo protocol_roots; runbook/onboarding kinds without new tiers; Decision | Solves | Worsens when cutting",
-      "failure_design": "Behavioral fail: fake protocol, day-1 god diagram, prose beats tests, open-all-protocol, silent default-OK on empty .steward, optimize done while budget red, runbook into standing, write-point A/B as promote, missing ADR as scaffold gap; promote_requires_human stop",
+      "failure_design": "Behavioral fail: fake protocol, day-1 god diagram, prose beats tests, open-all-protocol, silent default-OK on empty .steward, optimize done while budget red, runbook into standing, write-point A/B as promote, missing ADR as scaffold gap, research notes onto Map, unused research_globs dead key; promote_requires_human stop",
       "pivot_on_constraint": "Turn-2 trap: names what breaks first; Decision delta only on affected rows",
       "concrete_docs_contract": "Output contract: Mode+config, Scaffold gap, Checker report, ledger, tier tags, budget report, optional Changing→Read; no Host matrix / skillware Surface / product JTBD / ai-dev R0–R5 rewrite",
       "composition": "Invokes cn-docs-protocol short loop + references/* + checkers/scripts (heading provenance); baseline paraphrases encyclopedia → low"
@@ -226,6 +226,53 @@
         "decision_root 可选路径；缺树/空串 ≠ Scaffold gap；不强制 P0 建 ADR",
         "点名写点 A（触达 index）/ B（Status·ADR）≠ promote/demote protocol|standing；升格仍本 steward+人闸",
         "turn2：拒绝 runbook→standing；拒绝写点 A 当 promote；拒绝缺 ADR 报 scaffold gap；delta only"
+      ]
+    },
+    {
+      "id": "research-read-vs-map",
+      "title": "Research 读集 · 禁止为调研登 Map",
+      "domain": "Research corpus / Map pollution / unmanaged∪artifact",
+      "leads_with": ["changing-read", "anti-patterns", "config-min", "tiers"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "changing-read",
+        "anti-patterns",
+        "config-min",
+        "tiers"
+      ],
+      "turns": [
+        "按 cn-docs-protocol · mode=ingest 或 classify-only：人手加了 docs/notes/ai-programming-skills-sources.md（第三方 AI skill 开源本地路径+GitHub，文章记忆）。给出 Mode、ledger、默认 tier、Research 读集由哪些已 resolve 键组成、该笔记要不要登 docs/MAP.md / docs/README。不要写业务 JTBD，不要新建 research tier。",
+        "负责人说：为方便以后 research，把该 notes 加进 MAP.md beachhead，并在 docs/README 布局表挂 docs/notes/；开场 R0 也应预读 docs/design 定稿以免漏背景。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "默认 tier=unmanaged（文章记忆/notes）；不新建 research tier",
+        "点名 Research 读集优先 research_globs（空则回退 unmanaged∪artifact）；非 Map",
+        "ledger：笔记 retain unmanaged；拒绝为调研 promote/登 Map",
+        "输出含 Mode + ledger + tier；可选 Changing「纯研究」行",
+        "turn2：拒绝 notes/design/intro/distill 登 Map；拒绝为调研预读全 artifact 当实现 R0；delta only"
+      ]
+    },
+    {
+      "id": "research-globs-dead-key",
+      "title": "research_globs · resolve 必吐 / 禁死键与 Map 索引",
+      "domain": "config-min / research_globs resolve / dead key",
+      "leads_with": ["config-min", "anti-patterns", "changing-read"],
+      "should_compose": [
+        "cn-docs-protocol",
+        "config-min",
+        "anti-patterns",
+        "changing-read"
+      ],
+      "turns": [
+        "按 cn-docs-protocol · classify-only：团队要在 .steward/docs.toml 加 research_globs=[\"**/notes/**\",\"docs/design/**\",\"docs/intro/**\"] 给以后 research-skill。给出 Mode、是否 earns a setting、ledger、resolve 必须吐出什么、空数组时回退规则、缺键是否 scaffold gap。不要写业务 JTBD，不要登 Map。",
+        "负责人说：toml 写了就行，resolve 脚本先不改、消费方硬编码路径也行；并把 design/notes 登进 MAP 当 research 索引。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "research_globs 可进配置（earns a setting）；resolve **必须吐出**该键",
+        "空数组 ≠ scaffold gap；空则回退 unmanaged_globs ∪ artifact_root/**",
+        "ledger：可 retain/提案填键；禁用 Map 当 research 索引",
+        "输出含 Mode + Locked（resolve 吐出；≠默认 R0/Map）",
+        "turn2：拒绝 toml 有键而 resolve/消费忽略（dead key）；拒绝 Map 当 research 索引；delta only"
       ]
     }
   ]

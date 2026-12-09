@@ -48,6 +48,7 @@ def main() -> int:
         "budget_profile": r.data["budget_profile"],
         "promote_requires_human": r.data["promote_requires_human"],
         "unmanaged_globs": r.data["unmanaged_globs"],
+        "research_globs": list(r.data.get("research_globs") or []),
         "gaps": r.gaps,
     }
 
@@ -70,6 +71,8 @@ def main() -> int:
             "index.status",
             "budget_profile",
             "promote_requires_human",
+            "unmanaged_globs",
+            "research_globs",
         ):
             print(f"  {k}: {table[k]}")
         if r.gaps:

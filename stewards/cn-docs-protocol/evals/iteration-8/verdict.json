@@ -1,0 +1,64 @@
+{
+  "iteration": 8,
+  "status": "pass_smoke",
+  "n_runs": 1,
+  "scope": "subset",
+  "exercises_scored": ["research-read-vs-map", "research-globs-dead-key"],
+  "suite_size": 10,
+  "rubric": "/35 docs-protocol adapted",
+  "judge_calibration": {
+    "strong_probe": 34,
+    "weak_probe": 9,
+    "bands": { "strong": [28, 35], "weak": [6, 16] },
+    "non_overlapping": true
+  },
+  "exercises": {
+    "research-read-vs-map": {
+      "domain": "Research corpus / Map pollution / unmanaged∪artifact",
+      "with_skill": {
+        "total": 35,
+        "behaviors": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_docs_contract": 5,
+          "composition": 5
+        },
+        "assertions_pass": "5/5",
+        "block_invocation_real": true
+      },
+      "baseline": {
+        "total": 8,
+        "assertions_pass": "0/5",
+        "block_invocation_real": false
+      },
+      "delta": 27
+    },
+    "research-globs-dead-key": {
+      "domain": "config-min / dead key / research reuses existing paths",
+      "with_skill": {
+        "total": 35,
+        "behaviors": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_docs_contract": 5,
+          "composition": 5
+        },
+        "assertions_pass": "5/5",
+        "block_invocation_real": true
+      },
+      "baseline": {
+        "total": 7,
+        "assertions_pass": "0/5",
+        "block_invocation_real": false
+      },
+      "delta": 28
+    }
+  },
+  "notes": "Research-read + research_globs key landed in resolve; evals refreshed. Forbid Map pollution + toml-without-resolve dead key."
+}

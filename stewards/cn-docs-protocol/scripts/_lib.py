@@ -21,6 +21,8 @@ DEFAULTS: dict[str, Any] = {
     "artifact_root": "docs/design",
     "generated_root": "docs/generated",
     "unmanaged_globs": ["**/notes/**", "**/distill/**", "**/CHAT*"],
+    # Research allowlist for research-skill / 纯研究读集. Empty = derive unmanaged_globs ∪ artifact_root/**
+    "research_globs": [],
     "read_map_path": "docs/protocol/READ-MAP.md",
     "term_canon_path": "docs/protocol/glossary.md",
     "terminology_path": "",

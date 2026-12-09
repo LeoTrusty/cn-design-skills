@@ -100,3 +100,21 @@ C) edit：改包内某一个 SKILL——R0/skip？
 给出：decision_root 最小配置（缺树≠scaffold gap）；
 ledger 纠正「写点 A/B ≠ promote」；升格仍要人闸。
 ```
+
+## L. Research 读集 · 禁登 Map
+
+```text
+按 cn-docs-protocol · ingest 或 classify-only
+草稿：docs/notes/…（第三方参考 / 文章记忆）。
+给出：默认 tier、Research 读集=unmanaged∪artifact、要不要登 MAP；
+禁止为调研把 notes/design 加进 beachhead。
+```
+
+## M. research_globs（resolve 必吐）
+
+```text
+按 cn-docs-protocol · classify-only
+要在 .steward/docs.toml 加 research_globs 给 research-skill。
+给出：earns a setting、resolve 必吐、空数组回退 unmanaged∪artifact、
+缺键≠scaffold gap；禁止不改 resolve 的死键；禁止登 Map。
+```

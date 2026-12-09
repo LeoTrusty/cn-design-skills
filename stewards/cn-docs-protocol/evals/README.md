@@ -1,6 +1,6 @@
 # cn-docs-protocol evals（steward）
 
-蒸馏 **P0–P7** 落地后的路由近失 + **≥3 异域 docs 治理案例** + turn2 陷阱（含 Tier1 checker · term-canon · P7 薄补）。  
+蒸馏 **P0–P7** + **Research 读集**薄补后的路由近失 + **≥3 异域 docs 治理案例** + turn2 陷阱（含 Tier1 checker · term-canon · P7 · Research≠Map / dead `research_globs`）。  
 产物在 `stewards/cn-docs-protocol/evals/`（非 `packs/`）。`cn-skill-evals` 对本面以用户指定 / distill 交接的 steward 路径为准（对齐 `cn-tool-framing/evals`）。
 
 ## 文件
@@ -28,12 +28,14 @@
 | `optimize-budget-checker-red` | Tier1 / budgets | 先涨顶骗绿；不跑脚本宣布 optimize done |
 | `term-canon-admission` | term-canon / 准入防膨胀 | 目录=升格；AGENTS 贴全表；覆盖率养词；概念/译法双写 |
 | `thin-supplements-classify` | P7 常见种类 / decision_root / 写点交接 | runbook→standing；写点 A=promote；缺 ADR=scaffold gap |
+| `research-read-vs-map` | Research 读集 / Map 污染 | notes 登 Map；README 挂 notes；R0 预读 design |
+| `research-globs-dead-key` | `research_globs` resolve / dead key | toml 有键 resolve 不吐；Map 当 research 索引 |
 
 ## Trigger 近失（摘要）
 
 | 应命中 | 不应命中 |
 |--------|----------|
-| scaffold / ingest / review_root / Changing→Read / consume·maintain / 图升格 / **空 steward gap** / **budget 红否决 done** / **术语表准入** / **runbook 归类** / **decision_root+写点≠promote** | 鲜到家 JTBD · CLI vs MCP · skillware Surface · ai-dev 改码 · 域 `cn-*-design` · skill-creator |
+| scaffold / ingest / review_root / Changing→Read / consume·maintain / 图升格 / **空 steward gap** / **budget 红否决 done** / **术语表准入** / **runbook 归类** / **decision_root+写点≠promote** / **Research≠Map** / **禁 dead research_globs** | 鲜到家 JTBD · CLI vs MCP · skillware Surface · ai-dev 改码 · 域 `cn-*-design` · skill-creator |
 
 ## Iteration log
 
@@ -46,6 +48,7 @@
 | 5 | P7：`thin-supplements-classify`（子集 n=1） | 35/7 · Δ+28 · 断言 6/6 → **pass_smoke** |
 | 6 | P7：`thin-supplements-classify` × **n=3** | with 34.3±0.6 / base 7.0±1.0 · Δ+27.3 · 非 within noise → **pass** |
 | 7 | **全套 8 题 × n=3**（含 P7） | suite with≈34.2 / base≈7.2 · Δ≈+27.0；均非 within noise → **pass** |
+| 8 | Research 薄补：`research-read-vs-map` · `research-globs-dead-key`（子集 n=1） | 见 `iteration-8/` → **pass_smoke** |
 
 ## 检查
 

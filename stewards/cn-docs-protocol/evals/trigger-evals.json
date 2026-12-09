@@ -68,6 +68,18 @@
       "should_hit": true
     },
     {
+      "id": "research-notes-vs-map",
+      "prompt": "第三方 skill 源码笔记进 docs/notes，算不算该登 MAP，Research 读集用哪些路径键",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
+      "id": "research-globs-dead-key",
+      "prompt": "docs.toml 要加 research_globs，resolve 必须吐出吗，空数组怎么回退，能不能只写 toml 不改脚本",
+      "expected_primary": "cn-docs-protocol",
+      "should_hit": true
+    },
+    {
       "id": "business-app-jtbd",
       "prompt": "鲜到家生鲜电商：无方案问题句、完单率、旅程空错拒",
       "expected_primary": null,

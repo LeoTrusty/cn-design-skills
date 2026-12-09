@@ -14,6 +14,14 @@ unmanaged_globs = [
   "**/CHAT*",
   "docs/intro/**",
 ]
+# Research 读集 allowlist（resolve 必吐；research-skill 消费；≠ Map / 默认 R0）
+# 空数组 = 消费方回退 unmanaged_globs ∪ artifact_root/**
+research_globs = [
+  "**/notes/**",
+  "**/distill/**",
+  "docs/intro/**",
+  "docs/design/**",
+]
 read_map_path = "docs/protocol/READ-MAP.md"
 budget_profile = "default"
 term_canon_path = "docs/protocol/glossary.md"

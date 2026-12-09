@@ -42,6 +42,7 @@
 | 无锚点编造 Map 行凑完整 | 假地图 | 空表或转 align/补壳 |
 | Map 无 **read when** / 描述含糊导致乱开 | 路由合同失效 | beachhead 一行 read when；先改描述 |
 | Map 登「每个微服务/全仓目录游」 | 索引变百科 | 1–3 beachhead；子孙链 owning |
+| 为调研把 notes/design/intro/distill 登 Map `EVAL` | 污染触达；R0 变百科 | Research 读集 = unmanaged∪artifact；Map 只登做事触达（`changing-read`） |
 | 仅靠文档路由保证安全/预算 Forbidden | 软控制可漏 | 层 0 机检/hooks/人闸兜底（`progressive-disclosure`） |
 | 为用/改建 `docs/read` 与 `docs/write` 双树 | 双写 | Changing 意图列分流 |
 
@@ -53,6 +54,7 @@
 | 静默涨 budget 顶掩盖超限 `EVAL` | 读集继续膨胀 | relocate→condense→显式涨顶+理由 |
 | Optimize 以「覆盖率」扩写 `EVAL` | 与成功指标相反 | relocate/demote；token↓ |
 | 每个布尔「要不要图/双语/渐进」做成配置 | 开关爆炸 | 政策页；少键路径配置 |
+| toml 有 `research_globs` 但 resolve 不吐 / 硬编码忽略 `EVAL` | dead key | resolve **必须**吐出；空数组=回退 unmanaged∪artifact；消费方只读 resolve |
 | references 深树 | 违反一层披露 | 扁文件，SKILL 直链 |
 | `docs/distill/*` 当 standing | 过程稿进读集 | 只升 ACCEPT 进 references |
 

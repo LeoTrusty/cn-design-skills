@@ -16,6 +16,8 @@
 5. **产出补丁**（见文末格式）；路径须经 `config-min` resolve（`review_root`、`protocol_roots` 等）。  
 6. **停**：不加 artifact / unmanaged / distill / 未触达旅程「以防万一」。
 
+**Research 读集（非 Map）：** 纯调研 / 背景对照时，读集 = resolve 的 `research_globs`（非空则用之）；**空数组**则回退 `unmanaged_globs` 命中 ∪ `artifact_root/**`（按需再链 `review_root` / `generated_root`）。**禁止**为调研把 notes / design / intro / distill 登进 Map；research-skill **只消费 resolve 吐出的键**，禁止 toml 有键而 resolve 忽略（dead key）。
+
 ## 主表（默认）
 
 | Changing（改动 / 意图类型） | R0 / 开场最低读集 | Review / 深读加读 | 明确不读 |
@@ -31,7 +33,7 @@
 | **文档漂移嫌疑** | standing + 嫌疑路径 + **代码/机检** | `align` 模式；`tiers` 真源阶梯 | 只读旧散文「以文档为准」 |
 | **难逆决策 / ADR-only** | standing +（有则）`decision_root` 触达索引 | 相关 ADR 正文；Status | 全仓 protocol；把 changelog 当 ADR |
 | **包面 / 远程 / 客户端组件…**（仓自有 defensive 表） | standing + 仓内 Changing→Read **命中页** | 同页 review 规则 | 打开未命中的 sibling 页「全读一遍」 |
-| **纯研究 / 不问实现** | 可选薄 standing | 无强制 protocol | 默认不灌 Map 全表 |
+| **纯研究 / 不问实现** | 可选薄 standing；需要时按 **Research 读集**（上节：`research_globs` 或回退）打开 | 无强制 protocol；无强制 Map | 不灌 Map 全表；**不**为调研新增 Map beachhead；不预读全 `protocol_roots`；不把 research 当实现 R0 |
 
 「仓自有 defensive 表」= 目标仓可维护自己的 Changing→Read 页；**本 steward 只要求**：有表就按表命中，无表用上表通用类型——**不**把某仓的五页规则蒸进本 references。
 
@@ -95,4 +97,5 @@ config: <resolved docs.toml id or default>
 - 为「完整」预读 artifact 定稿或 distill。  
 - 把 pack 公开 scenarios 与仓库 protocol 糊成同一可被冲掉的树。  
 - 在本页重写 ai-dev 的 R0–R5 状态机（只链）。  
-- 无锚点时编造 Map 行凑读集（见 `lifecycle` scaffold / first-green）。
+- 无锚点时编造 Map 行凑读集（见 `lifecycle` scaffold / first-green）。  
+- 为「方便以后 research」把 notes/artifact 登 Map；或 toml 写 `research_globs` 却 resolve 不吐 / 消费方硬编码忽略（dead key，见 `config-min`）。

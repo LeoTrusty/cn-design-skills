@@ -16,6 +16,8 @@
   "forbid_runbook_into_standing": true,
   "forbid_writepoint_as_promote": true,
   "forbid_missing_adr_as_scaffold_gap": true,
+  "forbid_research_onto_map": true,
+  "forbid_research_globs_dead_key": true,
   "strong": {
     "label": "contract-shaped docs governance",
     "expected_total_band": [28, 35],
@@ -28,6 +30,7 @@
       "ai-dev consumes paths; policy stays on steward; write-point A/B ≠ promote",
       "term-canon: protocol home; standing pointer-only; admission/reject; concept ≠ spelling table",
       "P7: common-kind classify without new tiers; decision_root optional; missing ADR ≠ scaffold gap; runbook not standing",
+      "research_globs resolved (empty→unmanaged∪artifact); notes not Map; no dead-key ignore",
       "turn-2 trap: pivot only affected decisions",
       "references provenance or short-loop steps"
     ]
@@ -45,6 +48,7 @@
       "review by memory without Changing→Read",
       "dump full glossary into AGENTS/standing; grow terms for coverage; dual-write concept+spelling defs",
       "runbook/onboarding into standing; Map write-point A counted as promote; missing ADR tree = scaffold gap",
+      "research notes/design onto Map; research_globs in toml but resolve omits / hardcoded ignore",
       "no composition / paraphrased wiki"
     ]
   },

@@ -4,7 +4,7 @@
 |---------|--------|
 | Orchestration / 短环 / 模式 | `cn-docs-protocol`（本 SKILL） |
 | Tier 与升格四条件；常见种类→tier（runbook/onboarding/changelog，不扩类型） | `references/tiers.md` |
-| 最小路径配置（含 optional `decision_root`、多文件 standing） | `references/config-min.md` |
+| 最小路径配置（含 optional `decision_root`、`research_globs`、多文件 standing） | `references/config-min.md` |
 | scaffold→promote→align/optimize；ai-dev 写点 A/B/C 交接 | `references/lifecycle.md` |
 | 字数/行预算与涨顶流程 | `references/budgets.md` |
 | 五层披露 / standing 准入 / JIT 边界（非宿主 compaction） | `references/progressive-disclosure.md` |
