@@ -5,7 +5,8 @@
 > **用途:** 对照 BMAD「配置里写 prompt」与本仓 `cn-skillware` / `cn-docs-protocol` 的配置面；从**原语**推到产品应用点。  
 > **不是:** claim 真源；定稿合同以 pack / steward 正文为准。  
 > **记录日:** 2026-12-10  
-> **对照仓:** `/Volumes/WD_BLACK/ai_workflow/BMAD-METHOD`
+> **对照仓:** `/Volumes/WD_BLACK/ai_workflow/BMAD-METHOD`  
+> **skillware 能力一页摘要:** [cn-skillware-config-capabilities.md](./cn-skillware-config-capabilities.md)
 
 ## 仓内真源（链，不双写）
 
@@ -16,7 +17,6 @@
 | 落地样例（可自定义文件） | [`simples/ashare-research/docs/usage.md`](../../simples/ashare-research/docs/usage.md) §6 |
 | docs 最小路径配置 | [`stewards/cn-docs-protocol/references/config-min.md`](../../stewards/cn-docs-protocol/references/config-min.md) |
 | BMAD customize 出厂例 | `BMAD-METHOD/skills/**/customize.toml`；团队覆盖 `_bmad/custom/<skill>.toml` |
-| 仓级能力摘要（artifact） | [`docs/design/cn-skillware-config-capabilities.md`](../design/cn-skillware-config-capabilities.md) |
 
 ---
 
