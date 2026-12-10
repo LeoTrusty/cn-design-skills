@@ -61,6 +61,7 @@ CI 门禁、环境晋升、发布策略、IaC、密钥/配置晋升、回滚、�
 |----|-------|--------|------|
 | Framing | `cn-tool-framing` | 工具主类、DevTool MVP/OOS、工具口径指标、handoff 目标 | 业务 JTBD、`cn-sw-*` 壳细部、受管 md 协议正文 |
 | Policy | `cn-docs-protocol` | 受管 md 分层/升格/预算/渐进；最小路径配置（standing/protocol/review/map/artifact/generated/term-canon/decision_root）；常见种类归类（不扩 tier）；图升格政策；Changing→Read；目标仓规范术语准入；与 ai-dev 写点交接（写点≠promote） | 域架构百科、业务 JTBD、skill 壳定稿、ai-dev 实现环/ADR 字段正文（ai-dev **消费**读点与路径）；业务词条正文（词条住目标仓 term home） |
+| Explore | `cn-tech-explore` | 技术要求发散调研；本地文章/本地 OSS 绝对路径清单 + 网络种子（默认 awesome）；LandscapeBrief 落 `.steward/explore/out`；resolve + 结构 checker | 可证伪可行性 / promote 写码（`cn-ai-dev-research`）；受管 md 升格（`cn-docs-protocol`）；主码；Adopt 终裁；与 docs/research **无流水线交接** |
 
 各面自有 `OWNERSHIP.surface.md`。Product steward **未建目录前**不要假装已有归属面。
 

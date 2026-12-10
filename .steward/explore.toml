@@ -1,0 +1,13 @@
+# cn-design-skills · tech explore config
+# Resolve: stewards/cn-tech-explore/scripts/resolve_explore_config.py
+
+local_articles_md = ".steward/explore/local-articles.md"
+local_repos_md = ".steward/explore/local-repos.md"
+network_seeds_md = ".steward/explore/network-seeds.md"
+output_root = ".steward/explore/out"
+skip_channels = []
+max_candidates = 12
+
+# Network: only override when not using shipped defaults.
+network_fetch_mode = "webbridge_then_direct"  # or webbridge_only | direct_only
+# network_fetch_talk = "file:.steward/explore/network-fetch-talk.md"

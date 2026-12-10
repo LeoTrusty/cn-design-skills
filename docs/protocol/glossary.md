@@ -47,3 +47,5 @@ docs 治理面自有词 → `stewards/cn-docs-protocol/references/surface-terms.
 - <a id="tool-framing"></a>**工具主类（CLI / MCP / companion skill / DevTool）**：归 `cn-tool-framing`。  
   - **禁止**蒸进 `cn-product-*`。
 - <a id="product-steward"></a>**Product steward**：**未建**。勿假装已有目录、勿发明平行归属面。
+- <a id="tech-explore"></a>**`cn-tech-explore`**：技术要求 → 多源发散 landscape → `.steward/explore/out` 即停。  
+  - 不要叫：`cn-ai-dev-research`（可证伪可行性 / promote）、`cn-docs-protocol` 流水线、写码轨。

@@ -13,10 +13,10 @@
 | `stewards/cn-*` | 家族治理面（可蒸馏、非 pack） | 业务 JTBD；skill 产品壳 |
 | `meta/` | 家族契约 + distill / evals / design-doc-review | 域定稿正文 |
 | `docs/intro/{zh,en}/` | 给人看的仓级介绍（双语） | claim 归属真源；pack 对外面 |
-| `.steward/` | docs 路径闸（`docs.toml`） | 用户介绍 |
+| `.steward/` | docs 路径闸（`docs.toml`）；explore 配置（`explore.toml` + `explore/`） | 用户介绍 |
 | `hosts/` | 宿主薄入口 | 积木深写 |
 
-现有 steward：`cn-tool-framing`（工具 framing）、`cn-docs-protocol`（受管 docs / 路径配置）。Product steward **未建** → 勿假装已有、勿发明平行面。
+现有 steward：`cn-tool-framing`（工具 framing）、`cn-docs-protocol`（受管 docs / 路径配置）、`cn-tech-explore`（技术发散调研 → `.steward/explore/out`）。Product steward **未建** → 勿假装已有、勿发明平行面。
 
 ## 硬规矩
 
@@ -39,4 +39,5 @@
 | 定稿合同回归 | `cn-design-doc-review` |
 | 工具主类未定 | `cn-tool-framing` |
 | 受管 docs / 路径配置 / ingest | `cn-docs-protocol` |
+| 技术要求发散调研 / landscape | `cn-tech-explore` |
 | 域架构定稿 | 对应 `cn-*-design` |

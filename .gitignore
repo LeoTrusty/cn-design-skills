@@ -10,3 +10,4 @@ __pycache__/
 .claude/settings.local.json
 lx-ai-dev
 .multica/日常迭代小队-需求.md
+.steward/explore/out

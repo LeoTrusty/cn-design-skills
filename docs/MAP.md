@@ -20,3 +20,4 @@
 | Agent 对外 | `packs/cn-agent/docs/GUIDE.md` | consume agent（应用内协议；非 skillware） |
 | AI-dev 开口 | `packs/cn-ai-dev/docs/scenarios.md` | consume ai-dev 改代码工作流 |
 | Tool framing | `stewards/cn-tool-framing/SKILL.md` | CLI/MCP/companion 主类未定 |
+| Tech explore | `stewards/cn-tech-explore/SKILL.md` | 技术要求发散调研 / landscape / awesome·本地清单 |
