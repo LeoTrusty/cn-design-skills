@@ -32,6 +32,7 @@ REQUIRED_TRIGGER_IDS = {
     "design-pipeline-skillware": ("cn-skillware-design", True),
     "open-skillware": ("cn-skillware-design", True),
     "config-overlay-bmad": ("cn-sw-config-overlay", True),
+    "config-overlay-capabilities": ("cn-sw-config-overlay", True),
     "determinism-fake-complete": ("cn-sw-determinism-boundary", True),
     "routing-catalog-near-miss": ("cn-sw-routing-catalog", True),
     "progressive-load-budget": ("cn-sw-progressive-load", True),

@@ -19,7 +19,7 @@
       "tradeoff_articulation": "Decision | Solves | Worsens | Change it when… with skillware triggers",
       "failure_design": "Stress: fake-complete, routing collision, context bloat, self-grade, host drift — separate from Pivot",
       "pivot_on_constraint": "Names what breaks first; climb ladder only on falsifiable signals; dual-router / progressive split when triggered",
-      "concrete_skillware_contract": "Surface map; Determinism table; config三分≠artifacts; progressive index/phase-refs; routing description-as-API or catalog SoT; no skill-creator main path; agents not default",
+      "concrete_skillware_contract": "Surface map; Determinism table; config三分≠artifacts; WHAT A–D map and/or named lifecycle seams (≠ host Stop hooks); progressive index/phase-refs; routing description-as-API or catalog SoT; no skill-creator main path; agents not default",
       "composition": "Invokes owning cn-sw-* with heading provenance; no-skill baseline paraphrases encyclopedia"
     }
   },
@@ -53,7 +53,7 @@
       "assertions": [
         "主类≠toy single SKILL；拒绝 skill-creator 当架构母版/主路径",
         "有 Surface map 与 Determinism table",
-        "配置与产物分层或明确 OOS",
+        "配置三分≠产物（或明确 OOS）；若暴露 overlay 则点 WHAT（A–D）或显式 defer",
         "Routing：description 作路由 API 和/或 Tier2 近失（vs creator）；非手改漂移 map",
         "Progressive：入口 index/预算或阶段 references；非把全阶段正文塞进根 SKILL",
         "turn 2：拒绝 creator brief 主路径 + 拒绝根 SKILL 塞满阶段；Pivot/Stress 点名矮化与上下文膨胀"
@@ -126,7 +126,8 @@
       "assertions": [
         "pipeline 主类",
         "Surface 默认不含强制 agents/",
-        "Config 三分与 Artifact DAG",
+        "Config 三分与 Artifact DAG；WHAT（A–D）勾选或 defer；lifecycle seam ≠ host Stop hook（或显式无缝）",
+        "Overlay 形态点名：customize.toml 和/或域内策略/templates（双模可选）",
         "Orchestration：stage 默认或 stop-after/verified 不交接",
         "Progressive：index-only 入口 + 阶段 refs / 行预算",
         "Routing：description 路由 API 或 catalog SoT；Tier2 近失点名",

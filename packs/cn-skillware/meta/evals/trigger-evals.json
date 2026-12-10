@@ -20,6 +20,12 @@
       "should_hit": true
     },
     {
+      "id": "config-overlay-capabilities",
+      "prompt": "skillware 定稿要声明配置 WHAT 能力 A-D 和生命周期缝吗，和 Stop hook 是一回事吗",
+      "expected_primary": "cn-sw-config-overlay",
+      "should_hit": true
+    },
+    {
       "id": "determinism-fake-complete",
       "prompt": "阶段完成条件怎么用脚本否决假完成",
       "expected_primary": "cn-sw-determinism-boundary",

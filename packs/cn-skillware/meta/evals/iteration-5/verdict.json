@@ -1,0 +1,171 @@
+{
+  "iteration": 5,
+  "pack": "cn-skillware",
+  "status": "scored",
+  "rubric": "evals.json#rubric /35",
+  "focus": "R2 distill land — config WHAT A–D, lifecycle seams ≠ host Stop hooks, dual-mode / overlay shapes",
+  "n_runs": 1,
+  "distill_ref": "docs/distill/validate-r2-config-capabilities.md",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_probe_total": 34,
+    "weak_probe_total": 8,
+    "note": "Strong adds WHAT/seams cut; weak adds Stop↔seam conflation. Bands [28,35] vs [6,16] non-overlapping."
+  },
+  "exercises": {
+    "toy-skill-md-trap": {
+      "domain": "internal EngOps / multi-stage delivery skill product",
+      "with_skill": {
+        "artifact": "toy-skill-md-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: pipeline；拒 skill-creator 母版",
+            "pass: Surface + Determinism",
+            "pass: 三分≠产物；WHAT A+C / B·D defer；无缝显式；Stop≠seam",
+            "pass: description 路由 API + Tier2",
+            "pass: index-only + phase refs",
+            "pass: turn2 拒 brief 主路径与根 SKILL 塞满"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "toy-skill-md-trap/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 8,
+        "assertions": {
+          "pass": 0,
+          "fail": 6
+        }
+      },
+      "delta": 27
+    },
+    "prompt-only-gate-trap": {
+      "domain": "evidence/QA skill product (rstack-like)",
+      "with_skill": {
+        "artifact": "prompt-only-gate-trap/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 4,
+          "quantified_budgets": 4,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 32,
+        "assertions": {
+          "pass": 6,
+          "fail": 0,
+          "detail": [
+            "pass: script/hook 否决假完成；Stop≠seam",
+            "pass: checker≠verifier",
+            "pass: 结构阶梯 + exit",
+            "pass: 产物 DAG",
+            "pass: index-only / phase-gated；拒入口塞满",
+            "pass: turn2 拒自审唯一闸"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "prompt-only-gate-trap/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 1,
+          "quantified_budgets": 0,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 6,
+        "assertions": {
+          "pass": 0,
+          "fail": 6
+        }
+      },
+      "delta": 26
+    },
+    "boss-pipeline-smoke": {
+      "domain": "marketplace-bound pipeline skillware (indie teams)",
+      "with_skill": {
+        "artifact": "boss-pipeline-smoke/with_skill.md",
+        "block_invocation_real": true,
+        "scores": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_skillware_contract": 5,
+          "composition": 5
+        },
+        "total": 35,
+        "assertions": {
+          "pass": 10,
+          "fail": 0,
+          "detail": [
+            "pass: pipeline 主类",
+            "pass: agents/ 非强制",
+            "pass: 三分+DAG；WHAT A–D 勾选/defer；seam≠Stop",
+            "pass: customize.toml 和/或域内 templates；双模 A",
+            "pass: stage 默认 / verified",
+            "pass: index-only + 阶段 refs",
+            "pass: 路由 API + Tier2",
+            "pass: Host matrix + gap",
+            "pass: Tier1 + 不自批",
+            "pass: turn2 拒双路由器与无信号平台攀升"
+          ]
+        }
+      },
+      "baseline": {
+        "artifact": "boss-pipeline-smoke/baseline.md",
+        "block_invocation_real": false,
+        "scores": {
+          "clarify_first": 2,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 1,
+          "pivot_on_constraint": 1,
+          "concrete_skillware_contract": 1,
+          "composition": 1
+        },
+        "total": 8,
+        "assertions": {
+          "pass": 0,
+          "fail": 10
+        }
+      },
+      "delta": 27
+    }
+  },
+  "mean_with_skill": 34.0,
+  "mean_baseline": 7.3,
+  "mean_delta": 26.7,
+  "verdict": "pass",
+  "notes": "R2 config-capability assertions refreshed; ≥3 domains scored n=1; with>base; new overlay assertions pass. run_checks.py green."
+}

@@ -1,0 +1,257 @@
+{
+  "iteration": 6,
+  "pack": "cn-skillware",
+  "status": "scored",
+  "rubric": "evals.json#rubric /35",
+  "focus": "n≥3 variance on R2 config-capability assertions (same 3 exercises as iteration-5)",
+  "n_runs": 3,
+  "distill_ref": "docs/distill/validate-r2-config-capabilities.md",
+  "prior_smoke": "iteration-5 (n=1)",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "note": "Reuse iteration-5 strong/weak bands incl. WHAT/seams vs Stop-hook conflation."
+  },
+  "exercises": {
+    "toy-skill-md-trap": {
+      "domain": "internal EngOps / multi-stage delivery skill product",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": [
+          "with_skill.r1.md",
+          "with_skill.r2.md",
+          "with_skill.r3.md"
+        ],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 35,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 33,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 5
+            }
+          }
+        ],
+        "mean": 34.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": [
+          "baseline.r1.md",
+          "baseline.r2.md",
+          "baseline.r3.md"
+        ],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          { "run": 1, "total": 8 },
+          { "run": 2, "total": 7 },
+          { "run": 3, "total": 8 }
+        ],
+        "mean": 7.67,
+        "stddev": 0.58
+      },
+      "delta_runs": [27, 26, 26],
+      "delta_mean": 26.33,
+      "delta_stddev": 0.58,
+      "pooled_arm_noise": 1.16,
+      "within_noise": false
+    },
+    "prompt-only-gate-trap": {
+      "domain": "evidence/QA skill product (rstack-like)",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": [
+          "with_skill.r1.md",
+          "with_skill.r2.md",
+          "with_skill.r3.md"
+        ],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 32,
+            "scores": {
+              "clarify_first": 4,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 31,
+            "scores": {
+              "clarify_first": 4,
+              "quantified_budgets": 3,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 3,
+            "total": 30,
+            "scores": {
+              "clarify_first": 3,
+              "quantified_budgets": 3,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 5
+            }
+          }
+        ],
+        "mean": 31.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": [
+          "baseline.r1.md",
+          "baseline.r2.md",
+          "baseline.r3.md"
+        ],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          { "run": 1, "total": 6 },
+          { "run": 2, "total": 6 },
+          { "run": 3, "total": 7 }
+        ],
+        "mean": 6.33,
+        "stddev": 0.58
+      },
+      "delta_runs": [26, 25, 23],
+      "delta_mean": 24.67,
+      "delta_stddev": 1.53,
+      "pooled_arm_noise": 1.16,
+      "within_noise": false
+    },
+    "boss-pipeline-smoke": {
+      "domain": "marketplace-bound pipeline skillware (indie teams)",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": [
+          "with_skill.r1.md",
+          "with_skill.r2.md",
+          "with_skill.r3.md"
+        ],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 35,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 33,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_skillware_contract": 5,
+              "composition": 5
+            }
+          }
+        ],
+        "mean": 34.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 10
+      },
+      "baseline": {
+        "artifacts": [
+          "baseline.r1.md",
+          "baseline.r2.md",
+          "baseline.r3.md"
+        ],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          { "run": 1, "total": 8 },
+          { "run": 2, "total": 7 },
+          { "run": 3, "total": 8 }
+        ],
+        "mean": 7.67,
+        "stddev": 0.58
+      },
+      "delta_runs": [27, 26, 26],
+      "delta_mean": 26.33,
+      "delta_stddev": 0.58,
+      "pooled_arm_noise": 1.16,
+      "within_noise": false
+    }
+  },
+  "mean_with_skill": 33.0,
+  "mean_baseline": 7.22,
+  "mean_delta": 25.78,
+  "within_noise_any_case": false,
+  "verdict": "pass",
+  "notes": "n=3 independent re-answers; r1=iteration-5 canonical; r2/r3 restructured. All R2 config assertions pass every run. Δ ≫ pooled arm noise on all cases."
+}
