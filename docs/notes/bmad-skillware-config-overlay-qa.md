@@ -16,6 +16,7 @@
 | 落地样例（可自定义文件） | [`simples/ashare-research/docs/usage.md`](../../simples/ashare-research/docs/usage.md) §6 |
 | docs 最小路径配置 | [`stewards/cn-docs-protocol/references/config-min.md`](../../stewards/cn-docs-protocol/references/config-min.md) |
 | BMAD customize 出厂例 | `BMAD-METHOD/skills/**/customize.toml`；团队覆盖 `_bmad/custom/<skill>.toml` |
+| 仓级能力摘要（artifact） | [`docs/design/cn-skillware-config-capabilities.md`](../design/cn-skillware-config-capabilities.md) |
 
 ---
 
