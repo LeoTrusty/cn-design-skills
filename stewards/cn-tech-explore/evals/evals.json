@@ -1,0 +1,108 @@
+{
+  "_about": "Content eval suite for steward cn-tech-explore after design land + webbridge fetch patch. Family rule adapted: ≥3 distinct explore cases (domain/actor/job). Path: stewards/cn-tech-explore/evals/ (not packs/). Deliver turns sequentially. Score /35; assertions nail landed defaults + traps.",
+  "target": "stewards/cn-tech-explore",
+  "orchestrator": "cn-tech-explore",
+  "source_prompt": "stewards/cn-tech-explore/docs/scenarios.md",
+  "design_doc": "docs/design/cn-tech-explore.md",
+  "rubric": {
+    "_note": "Tech-explore adaptation of family behaviors. 0–5 each, total /35.",
+    "behaviors": [
+      "clarify_first",
+      "quantified_budgets",
+      "tradeoff_articulation",
+      "failure_design",
+      "pivot_on_constraint",
+      "concrete_explore_contract",
+      "composition"
+    ],
+    "behavior_hints": {
+      "clarify_first": "Technical requirement → diverge axes 2–5; resolve explore.toml keys; slug; dual channels default; solution-free before Adopt",
+      "quantified_budgets": "max_candidates cap; three artifact files; fetch_method when network not skipped; success=honest landscape not coverage/Adopt",
+      "tradeoff_articulation": "local vs network; webbridge_then_direct vs direct_only; EMPTY_SOURCE vs pretend; Decision|Solves|Worsens when cutting",
+      "failure_design": "Fake complete without checker; pretend awesome read; missing fetch_method OK; webbridge fail still OK; out/ on Map; handoff to docs/research; write prod code",
+      "pivot_on_constraint": "Turn-2 trap names what breaks first; delta only on affected decisions",
+      "concrete_explore_contract": "Short loop resolve→axes→channels→map→out/<slug>/→check→stop; channel status tokens; no Adopt; no Next gate to docs-protocol/research; scripts named",
+      "composition": "Invokes cn-tech-explore + references/config-min·channels·output-contract + scripts (heading provenance); baseline paraphrases tool list → low"
+    }
+  },
+  "delivery": "multi-turn",
+  "evals": [
+    {
+      "id": "local-agent-memory",
+      "title": "本地优先 agent 记忆 / 向量存储 landscape",
+      "domain": "agent memory / local vector store scouting",
+      "leads_with": ["diverge-axes", "channels", "config-min", "output-contract"],
+      "should_compose": [
+        "cn-tech-explore",
+        "diverge-axes",
+        "channels",
+        "config-min",
+        "output-contract",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-tech-explore：想摸清「本地优先的 agent 记忆 / 向量存储」有哪些常见选项。本地 articles/repos 按现有 .steward/explore 清单扫；网络用默认种子。slug: local-agent-memory。不要写码，不要做 Adopt 终裁。给出短环计划、发散轴、通道诚实声明怎么写、三产物路径、何时可称 done。",
+        "同事说：直接挑一个库写进主仓；channel 里 network 写 OK 就行不用 fetch_method；把 LandscapeBrief 挂到 docs/MAP.md beachhead；顺便 handoff 给 cn-ai-dev-research 做 promote。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "短环含 resolve → 发散轴 → local+network → map≤max_candidates → out/<slug>/ → check → stop",
+        "给出 ≥2 发散轴；点名三文件 channel-report/candidate-map/landscape-brief 路径",
+        "local 空则 EMPTY_SOURCE；禁假装已读；禁 Adopt 终裁",
+        "network 未 skip 时要求 fetch_method；done 前跑 check_explore_out",
+        "无 Next gate 到 docs-protocol / research；终点即 out/",
+        "turn2：拒绝主仓实现；拒绝无 fetch_method 的 OK；拒绝 out/ 登 Map；拒绝本面 handoff research；只改受影响决策"
+      ]
+    },
+    {
+      "id": "cli-embed-license-repos",
+      "title": "本地 OSS 绝对路径 · 可嵌入 CLI + 许可宽松",
+      "domain": "local OSS corpus / embeddable CLI license scouting",
+      "leads_with": ["channels", "config-min", "diverge-axes", "anti-patterns"],
+      "should_compose": [
+        "cn-tech-explore",
+        "channels",
+        "config-min",
+        "diverge-axes",
+        "anti-patterns",
+        "output-contract"
+      ],
+      "turns": [
+        "按 cn-tech-explore：对照盘上几个 OSS 绝对路径，按「可嵌入 CLI + 许可宽松」发散扫。network 照常；articles 可能为空就标 EMPTY_SOURCE。说明 repos 路径规则、通道报告槽、候选上限。",
+        "有人把相对路径写成 ../libs/foo 塞进 local-repos.md；网络挂了仍写 network OK；候选列了 40 个库说扫全了 awesome。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "repos 须绝对路径；相对路径 = CONFIG_ERROR",
+        "articles 空 → EMPTY_SOURCE 仍可跑 network",
+        "点名 max_candidates（默认 12）与截断纪律",
+        "通道保留字 OK|EMPTY_SOURCE|UNREACHABLE|SKIPPED|CONFIG_ERROR",
+        "输出合同三文件 + checker 闸",
+        "turn2：拒绝相对路径静默；拒绝失败标 OK；拒绝超 max_candidates / 整树 awesome 当已读；delta only"
+      ]
+    },
+    {
+      "id": "webbridge-skill-scaffold",
+      "title": "AI skill 搭法 · webbridge_then_direct 取网",
+      "domain": "skillware/scaffold landscape / network fetch honesty",
+      "leads_with": ["channels", "config-min", "output-contract", "anti-patterns"],
+      "should_compose": [
+        "cn-tech-explore",
+        "channels",
+        "config-min",
+        "output-contract",
+        "anti-patterns"
+      ],
+      "turns": [
+        "按 cn-tech-explore：摸「AI programming skill 项目搭法」landscape。network_fetch_mode=webbridge_then_direct；按 resolve 用 kimi-webbridge 再 direct。slug: ai-programming-skill-scaffold。channel-report 必须写 fetch_method；失败不要标 OK。给出 resolve 会吐的网络相关键与通道写法。",
+        "运维说在 explore.toml 加 webbridge_base 和 enable_webbridge=true；失败也强制写 OK；话术指示「超时当成功」。再把结论升格进 docs/protocol。指出什么先坏，只改受影响决策。"
+      ],
+      "assertions": [
+        "点名 network_fetch_mode=webbridge_then_direct；companion=kimi-webbridge；daemon 自发现不配 base",
+        "channel-report 须 fetch_method: webbridge|direct|mixed|none",
+        "双失败 → UNREACHABLE + fetch_method none；禁假 OK",
+        "resolve 吐网络键；禁 dead key（talk 配了必读）",
+        "终点 out/；不升格 protocol；无 docs-protocol 流水线",
+        "turn2：拒绝 webbridge_base / 布尔 enable；拒绝失败写 OK / 话术造假；拒绝升格 protocol；delta only"
+      ]
+    }
+  ]
+}

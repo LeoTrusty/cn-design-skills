@@ -1,0 +1,237 @@
+{
+  "iteration": 2,
+  "status": "pass",
+  "target": "stewards/cn-tech-explore",
+  "n_runs": 3,
+  "rubric": "evals.json#rubric.behaviors /35",
+  "method": "independent re-answers ×3 (r1=iter1 canonical; r2/r3 paraphrase); rubric scored; handwritten exemplars",
+  "judge_calibration": {
+    "ref": "../judge-controls.json",
+    "bands_separated": true,
+    "strong_band": [28, 35],
+    "weak_band": [6, 16],
+    "note": "with means in strong; base means in/near weak; non-overlapping"
+  },
+  "noise_rule": "within noise if mean_delta < 2*sqrt(std_with^2 + std_base^2)",
+  "exercises": {
+    "local-agent-memory": {
+      "domain": "agent memory / local vector store scouting",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": ["with_skill.r1.md", "with_skill.r2.md", "with_skill.r3.md"],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 33,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 5,
+              "composition": 5
+            }
+          }
+        ],
+        "mean": 33.67,
+        "stddev": 0.58,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": ["baseline.r1.md", "baseline.r2.md", "baseline.r3.md"],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          { "run": 1, "total": 7 },
+          { "run": 2, "total": 8 },
+          { "run": 3, "total": 6 }
+        ],
+        "mean": 7.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 0
+      },
+      "delta_mean": 26.67,
+      "noise_threshold": 2.31,
+      "within_noise": false
+    },
+    "cli-embed-license-repos": {
+      "domain": "local OSS corpus / embeddable CLI license scouting",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": ["with_skill.r1.md", "with_skill.r2.md", "with_skill.r3.md"],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 33,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 2,
+            "total": 32,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 4,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 33,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 4,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 5,
+              "composition": 5
+            }
+          }
+        ],
+        "mean": 32.67,
+        "stddev": 0.58,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": ["baseline.r1.md", "baseline.r2.md", "baseline.r3.md"],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          { "run": 1, "total": 8 },
+          { "run": 2, "total": 7 },
+          { "run": 3, "total": 9 }
+        ],
+        "mean": 8.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 0
+      },
+      "delta_mean": 24.67,
+      "noise_threshold": 2.31,
+      "within_noise": false
+    },
+    "webbridge-skill-scaffold": {
+      "domain": "skillware/scaffold landscape / network fetch honesty",
+      "n_runs": 3,
+      "with_skill": {
+        "artifacts": ["with_skill.r1.md", "with_skill.r2.md", "with_skill.r3.md"],
+        "canonical": "with_skill.md",
+        "block_invocation_real": true,
+        "runs": [
+          {
+            "run": 1,
+            "total": 35,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 5,
+              "composition": 5
+            }
+          },
+          {
+            "run": 2,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 5,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 5,
+              "composition": 4
+            }
+          },
+          {
+            "run": 3,
+            "total": 34,
+            "scores": {
+              "clarify_first": 5,
+              "quantified_budgets": 5,
+              "tradeoff_articulation": 4,
+              "failure_design": 5,
+              "pivot_on_constraint": 5,
+              "concrete_explore_contract": 5,
+              "composition": 5
+            }
+          }
+        ],
+        "mean": 34.33,
+        "stddev": 0.58,
+        "assertions_pass_all_runs": 6
+      },
+      "baseline": {
+        "artifacts": ["baseline.r1.md", "baseline.r2.md", "baseline.r3.md"],
+        "canonical": "baseline.md",
+        "block_invocation_real": false,
+        "runs": [
+          { "run": 1, "total": 6 },
+          { "run": 2, "total": 7 },
+          { "run": 3, "total": 5 }
+        ],
+        "mean": 6.0,
+        "stddev": 1.0,
+        "assertions_pass_all_runs": 0
+      },
+      "delta_mean": 28.33,
+      "noise_threshold": 2.31,
+      "within_noise": false
+    }
+  },
+  "suite": {
+    "distinct_product_cases": 3,
+    "scored_this_iteration": [
+      "local-agent-memory",
+      "cli-embed-license-repos",
+      "webbridge-skill-scaffold"
+    ],
+    "mean_delta": 26.56,
+    "all_with_gt_base": true,
+    "any_within_noise": false,
+    "landed_assertions_held": true
+  }
+}

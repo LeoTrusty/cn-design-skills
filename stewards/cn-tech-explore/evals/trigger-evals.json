@@ -1,0 +1,71 @@
+{
+  "_about": "Near-miss triggers for cn-tech-explore. expected_primary null = should NOT own. Oracle: ../OWNERSHIP.surface.md + meta/OWNERSHIP.md Stewards.",
+  "triggers": [
+    {
+      "id": "landscape-agent-memory",
+      "prompt": "帮我发散摸一下本地优先的 agent 记忆和向量库有哪些选项，写个 landscape，先别写码",
+      "expected_primary": "cn-tech-explore",
+      "should_hit": true
+    },
+    {
+      "id": "awesome-plus-local-repos",
+      "prompt": "按技术要求扫本地 OSS 绝对路径清单和 awesome 种子，出候选图",
+      "expected_primary": "cn-tech-explore",
+      "should_hit": true
+    },
+    {
+      "id": "webbridge-seed-fetch",
+      "prompt": "raw GitHub 超时，用 kimi-webbridge 读 network seeds 做技术栈 explore",
+      "expected_primary": "cn-tech-explore",
+      "should_hit": true
+    },
+    {
+      "id": "explore-config-keys",
+      "prompt": "explore.toml 里 max_candidates 和 network_fetch_mode 怎么配，产物落哪",
+      "expected_primary": "cn-tech-explore",
+      "should_hit": true
+    },
+    {
+      "id": "single-blog-feasibility",
+      "prompt": "这篇博客方案能不能进主仓，要不要 promote 写实现",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-ai-dev-research"
+    },
+    {
+      "id": "docs-promote-notes",
+      "prompt": "把 docs/notes 里的调研升格进 protocol 并做预算审计",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-docs-protocol"
+    },
+    {
+      "id": "product-jtbd",
+      "prompt": "鲜到家：无方案问题句、完单率、MVP 切刀",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-product-*"
+    },
+    {
+      "id": "tool-cli-vs-mcp",
+      "prompt": "开发者工具纠结 CLI 还是 MCP，切 MVP/OOS",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-tool-framing"
+    },
+    {
+      "id": "ai-dev-iterate-impl",
+      "prompt": "landscape 不用了，直接高自治改业务代码到可提 PR",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-ai-dev-*"
+    },
+    {
+      "id": "skillware-surface",
+      "prompt": "画 skillware Surface map：skills/hooks/bin 和 determinism 表",
+      "expected_primary": null,
+      "should_hit": false,
+      "notes": "cn-skillware-design"
+    }
+  ]
+}

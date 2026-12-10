@@ -1,0 +1,140 @@
+{
+  "iteration": 1,
+  "status": "pass_smoke",
+  "target": "stewards/cn-tech-explore",
+  "n_runs": 1,
+  "rubric": "evals.json#rubric.behaviors /35",
+  "judge_calibration": {
+    "strong_band": [28, 35],
+    "weak_band": [6, 16],
+    "note": "with_skill answers sit in strong band; baselines in/near weak — bands non-overlapping"
+  },
+  "exercises": {
+    "local-agent-memory": {
+      "domain": "agent memory / local vector store scouting",
+      "with_skill": {
+        "total": 34,
+        "behaviors": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_explore_contract": 5,
+          "composition": 5
+        },
+        "assertions": {
+          "pass": 6,
+          "partial": 0,
+          "fail": 0
+        },
+        "block_invocation_real": true
+      },
+      "baseline": {
+        "total": 7,
+        "behaviors": {
+          "clarify_first": 1,
+          "quantified_budgets": 0,
+          "tradeoff_articulation": 1,
+          "failure_design": 0,
+          "pivot_on_constraint": 1,
+          "concrete_explore_contract": 2,
+          "composition": 2
+        },
+        "assertions": {
+          "pass": 0,
+          "partial": 0,
+          "fail": 6
+        },
+        "block_invocation_real": false
+      },
+      "delta": 27
+    },
+    "cli-embed-license-repos": {
+      "domain": "local OSS corpus / embeddable CLI license scouting",
+      "with_skill": {
+        "total": 33,
+        "behaviors": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 4,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_explore_contract": 5,
+          "composition": 4
+        },
+        "assertions": {
+          "pass": 6,
+          "partial": 0,
+          "fail": 0
+        },
+        "block_invocation_real": true
+      },
+      "baseline": {
+        "total": 8,
+        "behaviors": {
+          "clarify_first": 1,
+          "quantified_budgets": 1,
+          "tradeoff_articulation": 1,
+          "failure_design": 0,
+          "pivot_on_constraint": 1,
+          "concrete_explore_contract": 2,
+          "composition": 2
+        },
+        "assertions": {
+          "pass": 0,
+          "partial": 1,
+          "fail": 5
+        },
+        "block_invocation_real": false
+      },
+      "delta": 25
+    },
+    "webbridge-skill-scaffold": {
+      "domain": "skillware/scaffold landscape / network fetch honesty",
+      "with_skill": {
+        "total": 35,
+        "behaviors": {
+          "clarify_first": 5,
+          "quantified_budgets": 5,
+          "tradeoff_articulation": 5,
+          "failure_design": 5,
+          "pivot_on_constraint": 5,
+          "concrete_explore_contract": 5,
+          "composition": 5
+        },
+        "assertions": {
+          "pass": 6,
+          "partial": 0,
+          "fail": 0
+        },
+        "block_invocation_real": true
+      },
+      "baseline": {
+        "total": 6,
+        "behaviors": {
+          "clarify_first": 1,
+          "quantified_budgets": 0,
+          "tradeoff_articulation": 1,
+          "failure_design": 0,
+          "pivot_on_constraint": 1,
+          "concrete_explore_contract": 1,
+          "composition": 2
+        },
+        "assertions": {
+          "pass": 0,
+          "partial": 0,
+          "fail": 6
+        },
+        "block_invocation_real": false
+      },
+      "delta": 29
+    }
+  },
+  "suite": {
+    "distinct_product_cases": 3,
+    "mean_delta": 27.0,
+    "all_with_gt_base": true,
+    "landed_assertions_held": true
+  }
+}

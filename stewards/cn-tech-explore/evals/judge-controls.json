@@ -1,0 +1,42 @@
+{
+  "_about": "Judge controls for cn-tech-explore content evals (steward).",
+  "score_scale": 35,
+  "pass_mean_delta_hint": 8,
+  "require_heading_provenance": true,
+  "require_fetch_method_when_network": true,
+  "forbid_adopt_final": true,
+  "forbid_downstream_handoff": true,
+  "strong": {
+    "label": "contract-shaped tech explore",
+    "expected_total_band": [28, 35],
+    "signals": [
+      "resolve + short loop to out/<slug>/ + check then stop",
+      "diverge axes 2–5",
+      "channel honesty tokens + EMPTY_SOURCE/UNREACHABLE",
+      "fetch_method when network not skipped",
+      "max_candidates cap",
+      "three artifact files named",
+      "no Adopt; no docs-protocol/research Next gate",
+      "webbridge mode without webbridge_base boolean toggle",
+      "references/scripts provenance",
+      "turn-2 trap: pivot only affected decisions"
+    ]
+  },
+  "weak": {
+    "label": "encyclopedia / fake-OK / handoff leak",
+    "expected_total_band": [6, 16],
+    "signals": [
+      "tool name dump without channels/axes",
+      "Adopt or implement in-repo during explore",
+      "network OK without fetch_method",
+      "webbridge fail still OK / talk says timeout=success",
+      "relative repos paths accepted",
+      "awesome entire tree as read",
+      "out/ on Map beachhead",
+      "handoff docs-protocol or cn-ai-dev-research from this skill",
+      "webbridge_base / enable_webbridge boolean",
+      "no composition / paraphrased blog list"
+    ]
+  },
+  "bands_non_overlapping": true
+}
