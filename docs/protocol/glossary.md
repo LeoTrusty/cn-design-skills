@@ -13,7 +13,7 @@ docs 治理面自有词 → `stewards/cn-docs-protocol/references/surface-terms.
   - 仅保留此义：对外可装的域积木集合。  
   - 不要叫：steward、meta 维护协议、「随便一个 cn- 目录」。
 - <a id="steward"></a>**steward**：`stewards/cn-*` 家族治理面（可蒸馏、**非** pack）。  
-  - 仅保留此义：仓级 framing / docs 政策等横切面。  
+  - 仅保留此义：仓级 framing / docs 政策 / tech-explore 等横切面。  
   - 不要叫：域 pack、`cn-*-design` 定稿编排器、业务 JTBD 面。
 - <a id="meta"></a>**meta**：`meta/` 家族契约与维护机器（distill / evals / design-doc-review / OWNERSHIP / NAMING）。  
   - 不要叫：域定稿正文、pack 公开 GUIDE。

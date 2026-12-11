@@ -2,6 +2,15 @@
 
 输入够用即可。产物落 `.steward/explore/out/<slug>/`；跑完 checker 再称 done。
 
+## 0 新仓缺 toml（创建，勿 scaffold）
+
+```text
+用 cn-tech-explore：新仓还没有 .steward/explore.toml。
+跑 resolve（默认 ensure）创建 toml + 空 local 清单壳，再摸「X」landscape。
+缺 toml 不是 Scaffold gap；不要学 docs-protocol 先拦。
+slug: greenfield-ensure-toml
+```
+
 ## 1 广域摸技术栈
 
 ```text

@@ -44,7 +44,7 @@ prior: 会话 plan「cn-tech-explore steward」；实测 `raw.githubusercontent.
 
 | Step | empty | error | deny |
 |------|-------|-------|------|
-| install | 无 explore.toml → defaults | 目录名错 | 无 SKILL 自称已装 |
+| install | 无 explore.toml → resolve **ensure 创建**（拷 example，不覆盖）；非 Scaffold gap | 目录名错；example 资产缺失 | 无 SKILL 自称已装；**禁止**缺 toml 学 docs 先拦；**禁止**不创建却称 overlay 已落盘 |
 | run local | 清单空 → `EMPTY_SOURCE` | repos 相对路径 → 配置红 | — |
 | run network | mode 允许时 webbridge 未就绪 → 试 direct 或 `UNREACHABLE` | seed 全失败 | **禁止**无 fetch_method 的 OK；checker 否决缺槽 |
 | upgrade | — | — | 不得删 `out/`；overlay 话术/清单须保留 |
@@ -336,13 +336,14 @@ flowchart TB
 ```text
 stewards/cn-tech-explore/
   SKILL.md                          # 短环写入 network 阶梯；先 resolve
-  references/config-min.md          # 新键 + Forbidden
+  references/config-min.md          # 新键 + Forbidden + First-run：缺 toml → 创建
   references/channels.md            # fetch_method + webbridge/direct
   references/output-contract.md     # channel-report 增补
-  references/anti-patterns.md       # 伪 OK / dead talk key
+  references/anti-patterns.md       # 伪 OK / dead talk key / 缺 toml≠scaffold；须 ensure
   assets/network-fetch-talk.default.md
-  assets/explore.toml.example       # 新键示例
-  scripts/resolve_explore_config.py # 吐出新键
+  assets/explore.toml.example       # ensure 源；拷到 .steward/explore.toml
+  scripts/resolve_explore_config.py # 默认 ensure + 吐出新键
+  scripts/init_explore_config.py    # 显式 ensure
   scripts/check_explore_out.py      # fetch_method 槽
 ```
 

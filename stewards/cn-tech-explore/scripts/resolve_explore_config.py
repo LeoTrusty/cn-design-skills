@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Resolve cn-tech-explore config. Exit 1 on config errors; 2 on usage."""
+"""Resolve cn-tech-explore config. Exit 1 on config errors; 2 on usage.
+
+By default ensures `.steward/explore.toml` exists (copy from shipped example if
+missing; never overwrite). Pass --no-ensure for read-only resolve.
+"""
 from __future__ import annotations
 
 import argparse
@@ -36,17 +40,23 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repo", type=Path, default=Path.cwd(), help="target repo root")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument(
+        "--no-ensure",
+        action="store_true",
+        help="do not create missing .steward/explore.toml / list stubs",
+    )
     args = ap.parse_args()
     repo = args.repo.resolve()
     if not repo.is_dir():
         print(f"usage error: not a directory: {repo}", file=sys.stderr)
         return 2
 
-    r = resolve(repo)
+    r = resolve(repo, ensure=not args.no_ensure)
     table = {
         "repo": str(r.repo),
         "source": r.source,
         "config_path": str(r.config_path) if r.config_path else None,
+        "created": r.created,
         "local_articles_md": r.data["local_articles_md"],
         "local_repos_md": r.data["local_repos_md"],
         "network_seeds_md": r.data["network_seeds_md"],
@@ -71,6 +81,10 @@ def main() -> int:
     else:
         print(f"source={r.source}")
         print(f"config={table['config_path'] or '(defaults)'}")
+        if r.created:
+            print("created:")
+            for p in r.created:
+                print(f"  - {p}")
         for k in PRINT_KEYS:
             print(f"  {k}: {table[k]}")
         if r.gaps:

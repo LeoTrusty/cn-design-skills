@@ -80,7 +80,7 @@ claude --plugin-dir ./packs/cn-frontend
 
 ## Stewards → 子模块文档
 
-**背景：** 上表 Packs 管的是「做产品 / 前后端 / skill 壳 / 改代码」等**域定稿**。还有两类横切问题不该塞进某个业务 pack——工具主类还没定（CLI vs MCP vs skill），以及仓里受管文档怎么分层、升格、砍读集。这两类放在 `stewards/`：与 packs **平级**、可蒸馏，但**不能**当域插件单独安装；也不是业务 JTBD，也不是 skill 壳定稿。
+**背景：** 上表 Packs 管的是「做产品 / 前后端 / skill 壳 / 改代码」等**域定稿**。还有横切问题不该塞进某个业务 pack——工具主类还没定（CLI vs MCP vs skill）、仓里受管文档怎么分层/升格/砍读集、以及技术要求要先多源发散摸 landscape。这些放在 `stewards/`：与 packs **平级**、可蒸馏，但**不能**当域插件单独安装；也不是业务 JTBD，也不是 skill 壳定稿。
 
 总览 → [docs/intro/zh/stewards.md](./docs/intro/zh/stewards.md) · [`stewards/README.md`](./stewards/README.md)
 
@@ -88,6 +88,7 @@ claude --plugin-dir ./packs/cn-frontend
 |---------|------|---------------|------|
 | tool-framing | `cn-tool-framing` | 工具形态未定就冲进 skillware / 误用 product → 先切主类 + MVP/OOS + handoff | [modules/tool-framing](./docs/intro/zh/modules/tool-framing/) · [`SKILL`](./stewards/cn-tool-framing/SKILL.md) |
 | docs-protocol | `cn-docs-protocol` | 文档越写越多、草稿当协议、Agent 灌全仓 → 分层 / 升格 / 预算 / 路径闸 | [modules/docs-protocol](./docs/intro/zh/modules/docs-protocol/) · [`SKILL`](./stewards/cn-docs-protocol/SKILL.md) |
+| tech-explore | `cn-tech-explore` | 技术要求要先多源摸选项图，不是单文深读或立刻写码 → LandscapeBrief 即停 | [modules/tech-explore](./docs/intro/zh/modules/tech-explore/) · [`SKILL`](./stewards/cn-tech-explore/SKILL.md) |
 
 ---
 
@@ -100,7 +101,7 @@ claude --plugin-dir ./packs/cn-frontend
 | `packs/cn-*` | 可安装域插件（Packs 表） |
 | `stewards/cn-*` | 家族治理面（Stewards 表；**非 pack**） |
 | `docs/intro/{zh,en}/` | 给人看的仓级介绍（双语） |
-| `.steward/` | docs 路径闸（`docs.toml`） |
+| `.steward/` | docs 路径闸（`docs.toml`）；explore 配置（`explore.toml` + `explore/`） |
 
 ---
 

@@ -10,6 +10,7 @@
 | 命名 | `meta/NAMING.md` | 新 skill / 目录名 |
 | Docs 治理 | `stewards/cn-docs-protocol/SKILL.md` | 受管 md / 升格 / 预算 / review 根 |
 | Docs 配置 | `.steward/docs.toml` | 改路径根或闸 |
+| Explore 配置 | `.steward/explore.toml` | 改 explore 清单路径 / 取数策略 |
 | Changing→Read | `docs/protocol/READ-MAP.md` | 定改动类型后组 R0 |
 | 规范术语 | `docs/protocol/glossary.md` | 命名冲突 / pack·steward·meta·蒸馏 仲裁 |
 | Skillware 对外 | `packs/cn-skillware/docs/GUIDE.md` | consume skillware（公开入口） |

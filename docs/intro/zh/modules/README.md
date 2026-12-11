@@ -5,7 +5,7 @@
 除 **cn-ai-dev**（工程变更工作流，见 [packs.md](../packs.md)）外，每个可组合设计域在此有独立目录。  
 **已有 pack 对外面的模块（如 skillware）只放链接桩**；正文在 `packs/<name>/docs/`。
 
-**Stewards** 不是可安装域 pack，但给人看的介绍也放在本目录（`tool-framing` / `docs-protocol`）：只写背景与何时用，细则链回 `stewards/`。总览 → [../stewards.md](../stewards.md)。
+**Stewards** 不是可安装域 pack，但给人看的介绍也放在本目录（`tool-framing` / `docs-protocol` / `tech-explore`）：只写背景与何时用，细则链回 `stewards/`。总览 → [../stewards.md](../stewards.md)。
 
 | 目录 | 内容 |
 |------|------|
@@ -24,6 +24,7 @@
 | skillware | [介绍→GUIDE 桩](./skillware/) | [高级桩](./skillware/advanced.md) | [架构桩](./skillware/architecture.md) |
 | tool-framing（steward） | [介绍](./tool-framing/) | — | — |
 | docs-protocol（steward） | [介绍](./docs-protocol/) | — | — |
+| tech-explore（steward） | [介绍](./tech-explore/) | — | — |
 
 跨模块怎么串 → [组合用法](../composition.md)  
 面试 / 资深路径 → [senior-path.md](../senior-path.md)

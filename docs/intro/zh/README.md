@@ -14,13 +14,13 @@
 | **各域专家级理念** | 根 [README §专家级](../../../README.md#专家级怎么写各-pack-理念) · product / frontend / backend / skillware / ai-dev 的 `docs/philosophy.md` |
 | 面试 → 资深路径 | [资深工程师路径](./senior-path.md) |
 | 各子模块深读 | [modules/](./modules/README.md) |
-| **Stewards（治理面）** | [stewards.md](./stewards.md) · modules：[tool-framing](./modules/tool-framing/) · [docs-protocol](./modules/docs-protocol/) |
+| **Stewards（治理面）** | [stewards.md](./stewards.md) · modules：[tool-framing](./modules/tool-framing/) · [docs-protocol](./modules/docs-protocol/) · [tech-explore](./modules/tech-explore/) |
 | 端到端故事 | [鲜到家旅程](./journeys/xiandaojia.md) · [A 股研究 Skillware](./journeys/ashare-skillware.md) |
 | 维护 / 蒸馏 | [维护者](./maintainers.md) |
 
 `cn-ai-dev` 是工程变更工作流 pack，**不设 modules 专页**；见 [packs 一览](./packs.md#cn-ai-dev)、[设计理念](../../../packs/cn-ai-dev/docs/philosophy.md) 与 [pack README](../../../packs/cn-ai-dev/README.md)。
 
-`stewards/` 不是可安装域 pack；给人看的介绍在 [modules/tool-framing](./modules/tool-framing/) · [modules/docs-protocol](./modules/docs-protocol/)，细则仍在 [`stewards/`](../../../stewards/README.md)。
+`stewards/` 不是可安装域 pack；给人看的介绍在 [modules/tool-framing](./modules/tool-framing/) · [modules/docs-protocol](./modules/docs-protocol/) · [modules/tech-explore](./modules/tech-explore/)，细则仍在 [`stewards/`](../../../stewards/README.md)。
 
 ## 子模块速览
 
@@ -35,3 +35,4 @@
 | [skillware](./modules/skillware/) | 生产级 skill 产品壳 → **[GUIDE](../../../packs/cn-skillware/docs/GUIDE.md)** | [个股研究](../../../packs/cn-skillware/docs/design/a-share-individual-research.md) · [落地样例](../../../simples/ashare-research/) |
 | [tool-framing](./modules/tool-framing/)（steward） | 工具主类 / MVP / handoff | 真源 [`stewards/cn-tool-framing`](../../../stewards/cn-tool-framing/) |
 | [docs-protocol](./modules/docs-protocol/)（steward） | 受管 md 分层 / 升格 / 预算 | 真源 [`stewards/cn-docs-protocol`](../../../stewards/cn-docs-protocol/) |
+| [tech-explore](./modules/tech-explore/)（steward） | 技术要求发散调研 / landscape | 真源 [`stewards/cn-tech-explore`](../../../stewards/cn-tech-explore/) |

@@ -14,8 +14,12 @@ except ModuleNotFoundError:  # pragma: no cover
         tomllib = None  # type: ignore
 
 STEWARD_ROOT = Path(__file__).resolve().parents[1]
-SHIPPED_NETWORK_DEFAULT = STEWARD_ROOT / "assets" / "network-seeds.default.md"
-SHIPPED_FETCH_TALK = STEWARD_ROOT / "assets" / "network-fetch-talk.default.md"
+ASSETS = STEWARD_ROOT / "assets"
+SHIPPED_NETWORK_DEFAULT = ASSETS / "network-seeds.default.md"
+SHIPPED_FETCH_TALK = ASSETS / "network-fetch-talk.default.md"
+SHIPPED_TOML_EXAMPLE = ASSETS / "explore.toml.example"
+SHIPPED_LOCAL_ARTICLES_EXAMPLE = ASSETS / "local-articles.example.md"
+SHIPPED_LOCAL_REPOS_EXAMPLE = ASSETS / "local-repos.example.md"
 
 ALLOWED_SKIP = frozenset({"local", "network"})
 ALLOWED_FETCH_MODES = frozenset(
@@ -48,6 +52,7 @@ class Resolved:
     data: dict[str, Any] = field(default_factory=dict)
     network_seeds_source: str = "project"  # project | shipped-default | missing
     network_fetch_talk_source: str = "shipped-default"  # shipped-default | file | literal
+    created: list[str] = field(default_factory=list)
 
 
 def _parse_toml(path: Path) -> dict[str, Any]:
@@ -72,8 +77,52 @@ def _resolve_dual_mode_path(repo: Path, value: str) -> tuple[str, Path | None, s
     return "literal", None, s
 
 
-def resolve(repo: Path) -> Resolved:
+def _copy_if_missing(src: Path, dest: Path) -> bool:
+    """Copy src → dest if dest missing. Returns True if created."""
+    if dest.is_file():
+        return False
+    if not src.is_file():
+        return False
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    return True
+
+
+def ensure_project_config(repo: Path) -> list[str]:
+    """Create missing project overlay from shipped examples. Never overwrite.
+
+    Materializes `.steward/explore.toml`, local list stubs, and
+    `network-seeds.md` (from shipped default) when absent. Does not wipe `out/`.
+    """
     repo = repo.resolve()
+    created: list[str] = []
+    (repo / ".steward" / "explore").mkdir(parents=True, exist_ok=True)
+
+    toml_dest = repo / DEFAULTS["config_path"]
+    if _copy_if_missing(SHIPPED_TOML_EXAMPLE, toml_dest):
+        created.append(DEFAULTS["config_path"])
+
+    articles = DEFAULTS["local_articles_md"]
+    if _copy_if_missing(SHIPPED_LOCAL_ARTICLES_EXAMPLE, repo / articles):
+        created.append(articles)
+
+    repos = DEFAULTS["local_repos_md"]
+    if _copy_if_missing(SHIPPED_LOCAL_REPOS_EXAMPLE, repo / repos):
+        created.append(repos)
+
+    seeds = DEFAULTS["network_seeds_md"]
+    if _copy_if_missing(SHIPPED_NETWORK_DEFAULT, repo / seeds):
+        created.append(seeds)
+
+    return created
+
+
+def resolve(repo: Path, *, ensure: bool = True) -> Resolved:
+    repo = repo.resolve()
+    created: list[str] = []
+    if ensure:
+        created = ensure_project_config(repo)
+
     cfg = repo / DEFAULTS["config_path"]
     data = dict(DEFAULTS)
     source = "defaults"
@@ -93,7 +142,10 @@ def resolve(repo: Path) -> Resolved:
         source = "file"
         config_path = cfg
     else:
+        # Only when --no-ensure or example asset missing
         gaps.append("no .steward/explore.toml (using shipped defaults; not a scaffold gap)")
+        if ensure and not SHIPPED_TOML_EXAMPLE.is_file():
+            errors.append("ensure wanted but assets/explore.toml.example missing")
 
     # skip_channels
     if not isinstance(data["skip_channels"], list):
@@ -231,4 +283,5 @@ def resolve(repo: Path) -> Resolved:
         data=data,
         network_seeds_source=network_seeds_source,
         network_fetch_talk_source=network_fetch_talk_source,
+        created=created,
     )

@@ -14,13 +14,13 @@ This repo **distills system-design / interview corpora into composable blocks** 
 | **Expert pack philosophies** | Root [README.en §Expert stance](../../../README.en.md#expert-stance-pack-philosophies) · product / frontend / backend / skillware / ai-dev `docs/philosophy.md` |
 | Interview → senior path | [Senior path](./senior-path.md) |
 | Per-domain deep dive | [modules/](./modules/README.md) |
-| **Stewards (governance)** | [stewards.md](./stewards.md) · modules: [tool-framing](./modules/tool-framing/) · [docs-protocol](./modules/docs-protocol/) |
+| **Stewards (governance)** | [stewards.md](./stewards.md) · modules: [tool-framing](./modules/tool-framing/) · [docs-protocol](./modules/docs-protocol/) · [tech-explore](./modules/tech-explore/) |
 | End-to-end journeys | [XianDaoJia](./journeys/xiandaojia.md) · [A-share Skillware](./journeys/ashare-skillware.md) |
 | Maintainers | [Maintainers](./maintainers.md) |
 
 `cn-ai-dev` has **no modules pages** — see [packs.md](./packs.md#cn-ai-dev), [philosophy](../../../packs/cn-ai-dev/docs/philosophy.md), [landing roadmap](../../../packs/cn-ai-dev/docs/landing-roadmap.en.md), and [pack README](../../../packs/cn-ai-dev/README.md).
 
-`stewards/` are **not** installable domain packs; human intros live under [modules/tool-framing](./modules/tool-framing/) · [modules/docs-protocol](./modules/docs-protocol/); canonical text stays in [`stewards/`](../../../stewards/README.md).
+`stewards/` are **not** installable domain packs; human intros live under [modules/tool-framing](./modules/tool-framing/) · [modules/docs-protocol](./modules/docs-protocol/) · [modules/tech-explore](./modules/tech-explore/); canonical text stays in [`stewards/`](../../../stewards/README.md).
 
 ## Modules at a glance
 
@@ -35,3 +35,4 @@ This repo **distills system-design / interview corpora into composable blocks** 
 | [skillware](./modules/skillware/) | Production skill shell → **[GUIDE](../../../packs/cn-skillware/docs/GUIDE.md)** | [individual research](../../../packs/cn-skillware/docs/design/a-share-individual-research.md) · [simple](../../../simples/ashare-research/) |
 | [tool-framing](./modules/tool-framing/) (steward) | Tool class / MVP / handoff | SoT [`stewards/cn-tool-framing`](../../../stewards/cn-tool-framing/) |
 | [docs-protocol](./modules/docs-protocol/) (steward) | Managed md tiers / promote / budgets | SoT [`stewards/cn-docs-protocol`](../../../stewards/cn-docs-protocol/) |
+| [tech-explore](./modules/tech-explore/) (steward) | Tech-ask landscape diverge | SoT [`stewards/cn-tech-explore`](../../../stewards/cn-tech-explore/) |

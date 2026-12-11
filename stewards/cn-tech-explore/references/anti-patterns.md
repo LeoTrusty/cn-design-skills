@@ -11,6 +11,9 @@
 | 清单与 out 糊同一目录无区分 | 配置被当产物 | 清单在 explore 根；产物在 `out/` |
 | 本轨写主码 / Adopt 终裁 | 越界 | stop；人另开会话 |
 | 配置写进 docs.toml | 抢 docs 面 | 只用 `explore.toml` |
+| 缺 toml / 空 local 当 Scaffold gap 先拦 | 错切 docs 合同 | resolve ensure **创建** toml；local 空=`EMPTY_SOURCE` |
+| 缺 toml 不 ensure 仍称 overlay 已落盘 | 假配置 | 跑 resolve（默认 ensure）或 `init_explore_config` |
+| ensure 覆盖已有 toml/清单 | 抹团队 overlay | 只建缺失；永不 overwrite |
 | 串 docs-protocol / research handoff | 合同无下游 | 本面停在 LandscapeBrief |
 | webbridge/直连失败仍标 network OK | 假完成 | `UNREACHABLE` + `fetch_method: none` |
 | 缺 `fetch_method:` 称 network 完成 | checker 红 / 不可审计 | 按 channels 合同写明 |

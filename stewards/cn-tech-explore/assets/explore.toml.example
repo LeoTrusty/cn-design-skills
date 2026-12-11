@@ -1,4 +1,5 @@
-# Example — copy to .steward/explore.toml and edit.
+# Project explore config — created by resolve/init ensure when missing.
+# Edit freely; ensure never overwrites an existing file.
 # Keys are compatibility promises. See references/config-min.md.
 
 local_articles_md = ".steward/explore/local-articles.md"

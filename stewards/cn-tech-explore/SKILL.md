@@ -25,12 +25,13 @@ description: >
 1. 读本文件；按需打开 `references/`（一层）。
 2. 单文可行性 / promote 写码 → **转** `cn-ai-dev-research`。
 3. 受管 docs 升格 → **转** `cn-docs-protocol`。
-4. 跑 resolve；读吐出的 `network_fetch_mode` / talk 路径；再开扫。
+4. 跑 resolve（**默认 ensure**）；读 `network_fetch_mode` / talk；再开扫。  
+   缺 `.steward/explore.toml` → **创建**（拷 example，不覆盖已有）；**不是** Scaffold gap。见 `config-min`。
 
 ## 短环
 
 ```text
-resolve
+resolve（缺 toml → 创建 → 再读）
   → frame 发散轴
   → local + [network_before] + network（按 mode：webbridge → direct）
   → candidate map ≤ max_candidates
@@ -40,7 +41,7 @@ resolve
 
 | 步 | 读 / 跑 | 产出 |
 |----|---------|------|
-| 0 | `references/config-min.md` · `resolve_explore_config.py` | 全键表（含 fetch mode / talk） |
+| 0 | `config-min.md` · `resolve_explore_config.py`（或 `init_explore_config.py`） | 全键表；缺 toml 则 `created:` |
 | 1 | `diverge-axes.md` | 2–5 轴 |
 | 2 | `channels.md` + 清单 + resolve 的 talk 正文 | Channel report（含 `fetch_method:`） |
 | 3 | ≤ max_candidates | Candidate map |
@@ -56,7 +57,7 @@ python3 stewards/cn-tech-explore/scripts/check_explore_out.py --repo . --slug <s
 
 ## 输入
 
-- 技术要求；可选 slug；可选 `.steward/explore.toml`
+- 技术要求；可选 slug；缺 `.steward/explore.toml` 时 resolve 会创建
 
 ## 输出合同
 

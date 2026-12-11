@@ -17,3 +17,6 @@
 | 改包内某一个域 skill | edit | 该 skill + 一层 refs | 整包 docs 旅游 |
 | 用 ai-dev 改代码工作流 | consume | standing + `packs/cn-ai-dev/docs/scenarios.md` | 把 ai-dev 当文档百科；灌全 protocol |
 | 新 claim / 跨 pack 归属 | other | `meta/OWNERSHIP.md` + 目标 OWNERSHIP.* | 复制长文进多处 |
+| 技术要求发散调研 / landscape | other | standing + `stewards/cn-tech-explore/SKILL.md` · `.steward/explore.toml` | 把 `out/` 登 Map；配置写进 `docs.toml`；串 research/docs 流水线；全 protocol |
+| 改 explore 清单 / 取数策略 | other | standing + `stewards/cn-tech-explore/references/config-min.md` + 触达清单 md | 升格 LandscapeBrief 进 protocol；学 docs 报 Scaffold gap |
+| 工具主类未定（CLI/MCP/skill） | other | standing + `stewards/cn-tool-framing/SKILL.md` | 业务 JTBD；skillware 壳细部；灌全 protocol |

@@ -13,14 +13,17 @@ unmanaged_globs = [
   "**/distill/**",
   "**/CHAT*",
   "docs/intro/**",
+  ".steward/explore/out/**",
 ]
 # Research 读集 allowlist（resolve 必吐；research-skill 消费；≠ Map / 默认 R0）
 # 空数组 = 消费方回退 unmanaged_globs ∪ artifact_root/**
+# explore/out = LandscapeBrief 产物（≠ Map beachhead；配置仍只走 explore.toml）
 research_globs = [
   "**/notes/**",
   "**/distill/**",
   "docs/intro/**",
   "docs/design/**",
+  ".steward/explore/out/**",
 ]
 read_map_path = "docs/protocol/READ-MAP.md"
 budget_profile = "default"
