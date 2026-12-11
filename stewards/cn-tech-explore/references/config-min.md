@@ -35,7 +35,7 @@ ensure 行为（永不覆盖已有文件）：
 | 键 | 含义 | 默认 | WHAT |
 |----|------|------|------|
 | `local_articles_md` | 文章清单 md | `.steward/explore/local-articles.md` | C |
-| `local_repos_md` | 本地开源库绝对路径清单 | `.steward/explore/local-repos.md` | C |
+| `local_repos_md` | 本地库清单 md（**string \| string[]**） | `.steward/explore/local-repos.md` | C |
 | `network_seeds_md` | 网络种子清单 | `.steward/explore/network-seeds.md` | C |
 | `output_root` | Landscape 落盘根 | `.steward/explore/out` | C |
 | `skip_channels` | 显式跳过 `local`/`network`；空=双开 | `[]` | C |
@@ -54,6 +54,24 @@ ensure 行为（永不覆盖已有文件）：
 `network_seeds_md` 无列表项 → 回退 shipped network seeds default。  
 `local_*` 缺失 → 空清单 + `EMPTY_SOURCE`。
 
+### `local_repos_md` 多清单
+
+- toml：**一个路径**或**路径数组**均可；resolve 归一为 `local_repos_md: string[]`，并吐出 `local_repos_resolved: abs[]`。  
+- 默认仍指向 `.steward/explore/local-repos.md`（入口）；**不要**为塞主题列表而改掉默认键名去单指某个主题文件。  
+- 主题归档：新建 `local-repos-<theme>.md`，在入口 md **include**，或把路径加进 toml 数组。  
+- 清单行：绝对路径 = 仓库；相对 `*.md` = include 另一份清单（见 `channels.md`）。
+
+```toml
+# 推荐：入口保持默认，主题文件用 include
+local_repos_md = ".steward/explore/local-repos.md"
+
+# 或显式多文件（仍合并扫）
+# local_repos_md = [
+#   ".steward/explore/local-repos.md",
+#   ".steward/explore/local-repos-ai-programming-skills.md",
+# ]
+```
+
 ## Forbidden
 
 - 缺 toml 当 Scaffold gap 并拦住 explore（学 docs-protocol 错切）  
@@ -61,7 +79,8 @@ ensure 行为（永不覆盖已有文件）：
 - 清单并进 `docs.toml` / 抢 `research_globs`  
 - 用配置关闭 checker，或话术/缝指示「失败也写 OK」  
 - `output_root` 指进 protocol 当默认 R0  
-- repos 相对路径  
+- **仓库**行写相对路径（清单 include 的相对 `*.md` 除外）  
+- 为「主题归档」把 `local_repos_md` 从入口改成单指主题文件，并掏空 `local-repos.md`  
 - declare 键但 resolve 不吐出 / SKILL 不读（dead key）  
 - 布尔「启用 webbridge」（用 enum mode）  
 - ensure 覆盖已有 toml / 清单

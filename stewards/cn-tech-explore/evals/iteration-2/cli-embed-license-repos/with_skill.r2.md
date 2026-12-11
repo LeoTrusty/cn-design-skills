@@ -4,7 +4,7 @@ provenance: `channels` · `config-min` · `anti-patterns` · `output-contract`
 
 ## Turn 1
 
-`local_repos_md`：**绝对路径** only。articles 空 → `EMPTY_SOURCE`，network 仍开。  
+`local_repos_resolved`：可多 md / include；仓库行 **绝对路径** only。articles 空 → `EMPTY_SOURCE`，network 仍开。  
 轴：可嵌入 CLI、许可、维护信号。  
 候选 ≤ `max_candidates`（默认 12）。三文件 + checker。stop。
 

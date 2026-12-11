@@ -28,6 +28,7 @@ ALLOWED_FETCH_MODES = frozenset(
 
 DEFAULTS: dict[str, Any] = {
     "local_articles_md": ".steward/explore/local-articles.md",
+    # string | string[] accepted in toml; resolve normalizes to list[str]
     "local_repos_md": ".steward/explore/local-repos.md",
     "network_seeds_md": ".steward/explore/network-seeds.md",
     "output_root": ".steward/explore/out",
@@ -88,6 +89,41 @@ def _copy_if_missing(src: Path, dest: Path) -> bool:
     return True
 
 
+def _normalize_path_list(value: Any, *, key: str, errors: list[str]) -> list[str]:
+    """Accept string or string[]; return non-empty relative/absolute path strings."""
+    if isinstance(value, str):
+        items = [value]
+    elif isinstance(value, list):
+        items = list(value)
+    else:
+        errors.append(f"{key} must be string or array of strings")
+        return []
+    out: list[str] = []
+    for i, raw in enumerate(items):
+        if not isinstance(raw, str):
+            errors.append(f"{key}[{i}] must be string")
+            continue
+        s = raw.strip()
+        if not s:
+            errors.append(f"{key}[{i}] empty")
+            continue
+        out.append(s)
+    if not out:
+        errors.append(f"{key} resolved to empty list")
+    return out
+
+
+def _resolve_repo_relative_paths(repo: Path, rels: list[str]) -> list[str]:
+    """Map configured paths to absolute strings (repo-relative if not absolute)."""
+    resolved: list[str] = []
+    for rel in rels:
+        p = Path(rel)
+        if not p.is_absolute():
+            p = repo / rel
+        resolved.append(str(p))
+    return resolved
+
+
 def ensure_project_config(repo: Path) -> list[str]:
     """Create missing project overlay from shipped examples. Never overwrite.
 
@@ -106,8 +142,9 @@ def ensure_project_config(repo: Path) -> list[str]:
     if _copy_if_missing(SHIPPED_LOCAL_ARTICLES_EXAMPLE, repo / articles):
         created.append(articles)
 
+    # Default single entry path only; project arrays are user overlay.
     repos = DEFAULTS["local_repos_md"]
-    if _copy_if_missing(SHIPPED_LOCAL_REPOS_EXAMPLE, repo / repos):
+    if isinstance(repos, str) and _copy_if_missing(SHIPPED_LOCAL_REPOS_EXAMPLE, repo / repos):
         created.append(repos)
 
     seeds = DEFAULTS["network_seeds_md"]
@@ -189,12 +226,15 @@ def resolve(repo: Path, *, ensure: bool = True) -> Resolved:
 
     for key in (
         "local_articles_md",
-        "local_repos_md",
         "network_seeds_md",
         "output_root",
         "config_path",
     ):
         data[key] = str(data[key])
+
+    data["local_repos_md"] = _normalize_path_list(
+        data.get("local_repos_md"), key="local_repos_md", errors=errors
+    )
 
     # network seeds
     network_path = repo / data["network_seeds_md"]
@@ -271,7 +311,9 @@ def resolve(repo: Path, *, ensure: bool = True) -> Resolved:
         data["_network_before_text"] = ""
 
     data["_local_articles_resolved"] = str(repo / data["local_articles_md"])
-    data["_local_repos_resolved"] = str(repo / data["local_repos_md"])
+    data["_local_repos_resolved"] = _resolve_repo_relative_paths(
+        repo, data["local_repos_md"]
+    )
     data["_output_root_resolved"] = str(repo / data["output_root"])
 
     return Resolved(

@@ -14,6 +14,7 @@
 | 缺 toml / 空 local 当 Scaffold gap 先拦 | 错切 docs 合同 | resolve ensure **创建** toml；local 空=`EMPTY_SOURCE` |
 | 缺 toml 不 ensure 仍称 overlay 已落盘 | 假配置 | 跑 resolve（默认 ensure）或 `init_explore_config` |
 | ensure 覆盖已有 toml/清单 | 抹团队 overlay | 只建缺失；永不 overwrite |
+| 主题归档时把 `local_repos_md` 改成单指主题文件、掏空入口 | 默认入口失效、多主题无法叠加 | 入口保持 `local-repos.md`；主题 md 用 include 或 toml 数组 |
 | 串 docs-protocol / research handoff | 合同无下游 | 本面停在 LandscapeBrief |
 | webbridge/直连失败仍标 network OK | 假完成 | `UNREACHABLE` + `fetch_method: none` |
 | 缺 `fetch_method:` 称 network 完成 | checker 红 / 不可审计 | 按 channels 合同写明 |

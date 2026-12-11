@@ -35,7 +35,7 @@ prior: 会话 plan「cn-tech-explore steward」；实测 `raw.githubusercontent.
 | # | Assumption |
 |---|------------|
 | A1 | 目标仓可写 `.steward/`；零配置用 shipped defaults 可跑 |
-| A2 | 本地库以**绝对路径**清单给出 |
+| A2 | 本地**仓库**以绝对路径给出；清单可为多 md（toml 数组或入口 include） |
 | A3 | 网络：默认先试 **kimi-webbridge**（用户浏览器会话）；失败再 **direct**（curl/宿主 HTTP）；皆失败 → `UNREACHABLE`，不假装 |
 | A4 | kimi-webbridge **自发现** daemon（explore **不**配 base URL）；未装扩展/daemon = 按 mode 降级或 `UNREACHABLE` |
 | A5 | 升格 docs / 开 research **不在本产品合同内** |
@@ -45,7 +45,7 @@ prior: 会话 plan「cn-tech-explore steward」；实测 `raw.githubusercontent.
 | Step | empty | error | deny |
 |------|-------|-------|------|
 | install | 无 explore.toml → resolve **ensure 创建**（拷 example，不覆盖）；非 Scaffold gap | 目录名错；example 资产缺失 | 无 SKILL 自称已装；**禁止**缺 toml 学 docs 先拦；**禁止**不创建却称 overlay 已落盘 |
-| run local | 清单空 → `EMPTY_SOURCE` | repos 相对路径 → 配置红 | — |
+| run local | 清单空 → `EMPTY_SOURCE` | **仓库**相对路径 → 配置红；相对 `*.md` = include | — |
 | run network | mode 允许时 webbridge 未就绪 → 试 direct 或 `UNREACHABLE` | seed 全失败 | **禁止**无 fetch_method 的 OK；checker 否决缺槽 |
 | upgrade | — | — | 不得删 `out/`；overlay 话术/清单须保留 |
 
@@ -166,7 +166,7 @@ Upgrade 仍不得删 `out/`。
 | 键 | 默认 | Shape | WHAT |
 |----|------|-------|------|
 | `local_articles_md` | `.steward/explore/local-articles.md` | path | C |
-| `local_repos_md` | `.steward/explore/local-repos.md` | path | C |
+| `local_repos_md` | `.steward/explore/local-repos.md` | path \| path[]（resolve → list） | C |
 | `network_seeds_md` | `.steward/explore/network-seeds.md` | path | C |
 | `output_root` | `.steward/explore/out` | path | C |
 | `skip_channels` | `[]` | array | C |
@@ -192,7 +192,8 @@ Upgrade 仍不得删 `out/`。
 
 ### MD 清单形
 
-同首版。种子可为 raw、jsDelivr 或任意 https；**取数方式由 mode 决定**，不靠改 URL 才能活。
+repos：绝对路径仓库行；相对 `*.md` = include 另一份清单。`local_repos_md` 可为 path 或 path[]。  
+种子可为 raw、jsDelivr 或任意 https；**取数方式由 mode 决定**，不靠改 URL 才能活。
 
 ## 10. Progressive load · `cn-sw-progressive-load`
 

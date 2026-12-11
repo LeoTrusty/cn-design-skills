@@ -3,7 +3,12 @@
 # Keys are compatibility promises. See references/config-min.md.
 
 local_articles_md = ".steward/explore/local-articles.md"
+# string or string[]; default entry list. Theme files: include from entry md, or add paths here.
 local_repos_md = ".steward/explore/local-repos.md"
+# local_repos_md = [
+#   ".steward/explore/local-repos.md",
+#   ".steward/explore/local-repos-ai-programming-skills.md",
+# ]
 network_seeds_md = ".steward/explore/network-seeds.md"
 output_root = ".steward/explore/out"
 skip_channels = []

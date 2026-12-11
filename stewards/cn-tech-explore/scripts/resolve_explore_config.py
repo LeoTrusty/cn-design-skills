@@ -20,6 +20,7 @@ from _lib import resolve  # noqa: E402
 PRINT_KEYS = (
     "local_articles_md",
     "local_repos_md",
+    "local_repos_resolved",
     "network_seeds_md",
     "network_seeds_source",
     "network_seeds_resolved",
@@ -59,6 +60,7 @@ def main() -> int:
         "created": r.created,
         "local_articles_md": r.data["local_articles_md"],
         "local_repos_md": r.data["local_repos_md"],
+        "local_repos_resolved": r.data.get("_local_repos_resolved", []),
         "network_seeds_md": r.data["network_seeds_md"],
         "network_seeds_source": r.network_seeds_source,
         "network_seeds_resolved": r.data.get("_network_seeds_resolved", ""),

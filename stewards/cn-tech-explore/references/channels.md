@@ -4,14 +4,18 @@
 
 ## Local
 
-读 resolve 的 `local_articles_md` 与 `local_repos_md`。
+读 resolve 的 `local_articles_md` 与 **`local_repos_resolved`（一份或多份）**。  
+`local_repos_md` 可为单路径或路径数组；resolve 归一成列表后扫**全部**。
 
 | 源 | 规则 |
 |----|------|
 | articles | `- path-or-url \| tag \| note` |
-| repos | `- /abs/path \| tag \| note`（相对路径 = CONFIG_ERROR） |
+| repos（仓库行） | `- /abs/path \| tag \| note`（**仓库**相对路径 = CONFIG_ERROR） |
+| repos（清单 include） | `- ./other-list.md \| tag \| note` 或 `- other-list.md \| …`：相对路径且以 `.md` 结尾 → **再打开合并**（相对定位：相对当前清单文件） |
 
-空 → `EMPTY_SOURCE`。按发散轴挑条目；勿把整份清单当已读。
+入口常用 `.steward/explore/local-repos.md`：可直接写绝对路径仓库，也可列出多个主题清单 md（include）。  
+禁止把 markdown 链接当已读代替打开；include 行必须实际读入。循环 include / 缺失文件 → `CONFIG_ERROR`。  
+空（所有清单都无仓库行）→ `EMPTY_SOURCE`。按发散轴挑条目；勿把整份清单当已读。
 
 ## Network
 

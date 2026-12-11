@@ -6,7 +6,7 @@ provenance: `cn-tech-explore` · `channels` · `config-min` · `diverge-axes` ·
 
 ### Resolve
 
-读 `.steward/explore.toml` → `local_repos_md` 须列 **绝对路径**；`local_articles_md` 可空；network 默认开。
+读 `.steward/explore.toml` → `local_repos_resolved`（可多 md；入口可 include）；仓库行须 **绝对路径**；`local_articles_md` 可空；network 默认开。
 
 ### 发散轴
 
