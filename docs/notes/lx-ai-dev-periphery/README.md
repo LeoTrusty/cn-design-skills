@@ -18,6 +18,10 @@
 |------|--------|
 | [gap-vs-peers.md](./gap-vs-peers.md) | 五仓第三方机制对照 + cn-ai-dev 缺口表 |
 | [scaffold-draft.md](./scaffold-draft.md) | `./lx-ai-dev` 骨架草案、字段取舍、刻意不做 |
+| [repo-mock-io.md](./repo-mock-io.md) | **Q:** ai-dev 运行时读写？mock 树谁产谁读？ |
+| [docs-protocol-repo-io.md](./docs-protocol-repo-io.md) | **Q:** docs-protocol 目标仓文件结构？改动点有哪些？ |
+| [docs-protocol-vs-ai-dev-repo-layout.md](./docs-protocol-vs-ai-dev-repo-layout.md) | **Q:** docs-protocol 与 ai-dev 目标仓目录异同？谁盖章？ |
+| [agent-lean-constitution.md](./agent-lean-constitution.md) | 新仓通用 **Lean Constitution** 开场草稿（`AGENTS.md` 瘦模板；非本仓真源） |
 | [../lx-ai-dev-constraints/](../lx-ai-dev-constraints/) | 二次开发防偏离合同（INVARIANTS / 归属 / 调用 / 落盘 / Forbidden…） |
 | [../ai-programming-skills-sources.md](../ai-programming-skills-sources.md) | 本地克隆路径 + GitHub（翻源码入口） |
 
